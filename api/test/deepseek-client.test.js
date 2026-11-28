@@ -23,10 +23,10 @@ test("uses official Search endpoint and bearer authentication", async () => {
   assert.equal(result.results.length, 1);
 });
 
-test("rejects unsafe fetch URLs", async () => {
+test("rejects unsafe fetch URLs", () => {
   const client = new DeepSeekClient({ apiKey: "test-secret" });
-  await assert.rejects(client.fetchPage("file:///etc/passwd"), /public HTTP\(S\)/);
-  await assert.rejects(client.fetchPage("https://user:pass@example.com"), /public HTTP\(S\)/);
+  assert.throws(() => client.fetchPage("file:///etc/passwd"), /public HTTP\(S\)/);
+  assert.throws(() => client.fetchPage("https://user:pass@example.com"), /public HTTP\(S\)/);
 });
 
 test("posts chat completions to the OpenAI-compatible endpoint", async () => {
