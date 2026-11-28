@@ -6,6 +6,7 @@
  const nav=[
   ['dashboard','▦','داشبورد مدیریتی'],
   ['reports','▤','گزارش‌ها و تحلیل'],
+  ['visitors','♙','بازدیدکنندگان و مشتریان'],
   ['orders','▤','مدیریت سفارش‌ها'],
   ['products','⚙','محصولات و کاتالوگ'],
   ['customers','♙','مدیریت کاربران'],
@@ -29,7 +30,7 @@
   window.showModal=(html)=>{const host=document.getElementById('amootAdminContent');if(host){host.innerHTML=html;host.scrollTop=0}else originalShowModal(html)};
   navigate('dashboard');
  }
- const titles={dashboard:'داشبورد مدیریتی',reports:'گزارش‌ها و تحلیل',orders:'مدیریت سفارش‌ها',products:'محصولات و کاتالوگ',customers:'مدیریت کاربران',quotes:'استعلام‌ها و درخواست‌ها',inventory:'دفتر گردش موجودی',receipts:'رسید ورود انبار',lowstock:'هشدار کمبود موجودی'};
+ const titles={dashboard:'داشبورد مدیریتی',reports:'گزارش‌ها و تحلیل',visitors:'بازدیدکنندگان و مشتریان',orders:'مدیریت سفارش‌ها',products:'محصولات و کاتالوگ',customers:'مدیریت کاربران',quotes:'استعلام‌ها و درخواست‌ها',inventory:'دفتر گردش موجودی',receipts:'رسید ورود انبار',lowstock:'هشدار کمبود موجودی'};
  async function navigate(tab){
   active=tab;const root=document.getElementById('amootAdminWorkspace');if(!root)return;
   root.querySelector('#amAdminTitle').textContent=titles[tab]||'مدیریت';
@@ -39,6 +40,7 @@
   try{
    if(tab==='dashboard')await window.renderAdminDashboard();
    if(tab==='reports')await window.renderAdminReports('30d');
+   if(tab==='visitors')await window.renderAdminVisitors('30d');
    if(tab==='orders')await window.renderAdminOrders();
    if(tab==='products')await window.renderAdminProducts();
    if(tab==='customers')await window.renderAdminCustomers();
@@ -65,6 +67,24 @@
   '<section class="am-panel"><div class="am-panel-head"><h3>جستجوهای پرتکرار</h3></div>'+list(d.topSearches,'query','count')+'</section>'+
   '<section class="am-panel"><div class="am-panel-head"><h3>دسته‌بندی‌های برتر</h3></div>'+list(d.productCategories,'name','count')+'</section></div>'+
   '<section class="am-panel am-quick-tools"><div class="am-panel-head"><div><h3>ابزارهای سریع مدیریت</h3><small>دسترسی مستقیم به عملیات روزانه</small></div></div><div class="am-tool-grid"><button onclick="window.amootAdminNavigate(\'products\')"><b>▦</b><span>مدیریت محصولات</span><small>ویرایش، قیمت و ورود Excel</small></button><button onclick="window.amootAdminNavigate(\'orders\')"><b>▤</b><span>مدیریت سفارش‌ها</span><small>وضعیت و رهگیری ارسال</small></button><button onclick="window.amootAdminNavigate(\'customers\')"><b>♙</b><span>مدیریت مشتریان</span><small>حساب‌ها و اطلاعات کاربران</small></button><button onclick="window.amootAdminNavigate(\'quotes\')"><b>▧</b><span>استعلام‌ها</span><small>پیگیری درخواست‌های قیمت</small></button><button onclick="window.amootAdminNavigate(\'inventory\')"><b>▥</b><span>گردش انبار</span><small>سوابق ورود و خروج</small></button><button onclick="window.amootAdminNavigate(\'receipts\')"><b>＋</b><span>ثبت رسید انبار</span><small>افزایش موجودی با سند</small></button><button onclick="window.amootAdminNavigate(\'lowstock\')"><b>⚠</b><span>هشدار موجودی</span><small>کالاهای زیر حد مجاز</small></button><button onclick="window.amootAdminNavigate(\'reports\')"><b>◫</b><span>گزارش‌های تحلیلی</span><small>عملکرد فروشگاه و جستجو</small></button></div></section>';
+ };
+ window.renderAdminVisitors=async(range='30d')=>{
+  const host=document.getElementById('amootAdminContent');if(!host)return;
+  host.innerHTML='<div class="am-admin-loading"><span></span> در حال دریافت پرونده بازدیدکنندگان…</div>';
+  const d=await window.amootApi('/api/admin/visitors?range='+encodeURIComponent(range));
+  const fmt=n=>Number(n||0).toLocaleString('fa-IR'),date=v=>v?new Date(v).toLocaleString('fa-IR'):'—';
+  const money=n=>fmt(n)+' ریال';
+  const rows=(d.items||[]).map(v=>{
+   const p=v.profile||{},device=v.device||{},orders=(v.orders||[]).map(o=>'<div class="am-visitor-record"><b>'+esc(o.order_number||'سفارش')+'</b><span>'+esc(o.status||'')+' · '+money(o.total_irr)+'</span><small>'+date(o.created_at)+' · '+esc([o.recipient,o.phone,o.city,o.province].filter(Boolean).join('، '))+'</small></div>').join('')||'<small>سفارشی ثبت نشده است.</small>';
+   const quotes=(v.quotes||[]).map(q=>'<div class="am-visitor-record"><b>'+esc(q.quote_number||'استعلام')+'</b><span>'+esc(q.status||'')+'</span><small>'+date(q.created_at)+' · '+esc([q.name,q.phone,q.product_sku,q.machine_model].filter(Boolean).join('، '))+'</small></div>').join('')||'<small>استعلامی ثبت نشده است.</small>';
+   const searches=(v.searches||[]).slice(0,30).map(x=>'<li>'+esc(x.query)+' <small>('+fmt(x.results)+' نتیجه · '+date(x.at)+')</small></li>').join('')||'<li>جست‌وجویی ثبت نشده است.</li>';
+   const products=(v.viewedProducts||[]).slice(0,30).map(x=>'<li>'+esc(x.name||x.sku)+' <small>'+esc(x.sku||'')+' · '+date(x.at)+'</small></li>').join('')||'<li>قطعه‌ای مشاهده نشده است.</li>';
+   const pages=(v.pages||[]).slice(0,40).map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>مسیر صفحه ثبت نشده است.</li>';
+   const name=p.name||p.identifier||'بازدیدکننده مهمان',phone=p.phone||'—',company=p.company||'—',identifier=p.identifier||'—';
+   const searchText=[name,phone,company,identifier,v.sessionId,...(v.searches||[]).map(x=>x.query),...(v.viewedProducts||[]).map(x=>x.name+' '+x.sku)].join(' ').toLowerCase();
+   return '<details class="am-visitor-item" data-visitor-search="'+esc(searchText)+'"><summary><span class="am-visitor-name"><b>'+esc(name)+'</b><small>'+esc(v.visitorType==='REGISTERED'?'کاربر ثبت‌نام‌شده':'مهمان')+' · '+esc(phone)+'</small></span><span>'+fmt(v.eventCount)+' رویداد</span><span>'+fmt(v.productViews)+' مشاهده قطعه</span><span>'+fmt(v.orderCount)+' سفارش</span><span>'+date(v.lastSeen)+'</span></summary><div class="am-visitor-detail"><div class="am-visitor-facts"><div><small>شناسه نشست</small><b>'+esc(v.sessionId)+'</b></div><div><small>شناسه حساب</small><b>'+esc(v.userId||'بدون حساب متصل')+'</b></div><div><small>ایمیل / شناسه ورود</small><b>'+esc(identifier)+'</b></div><div><small>شماره تماس</small><b>'+esc(phone)+'</b></div><div><small>شرکت</small><b>'+esc(company)+'</b></div><div><small>نقش / وضعیت حساب</small><b>'+esc(p.role||'مهمان')+' / '+esc(p.active===true?'فعال':p.active===false?'غیرفعال':'—')+'</b></div><div><small>اولین بازدید</small><b>'+date(v.firstSeen)+'</b></div><div><small>آخرین بازدید</small><b>'+date(v.lastSeen)+'</b></div><div><small>بازدید صفحه / قطعه</small><b>'+fmt(v.pageViews)+' / '+fmt(v.productViews)+'</b></div><div><small>ارزش سفارش‌ها</small><b>'+money(v.orderValueIrr)+'</b></div><div><small>مرورگر / دستگاه</small><b>'+esc(device.userAgent||'در دسترس نیست')+'</b></div><div><small>زبان / منطقه زمانی</small><b>'+esc([device.language,device.timezone].filter(Boolean).join(' · ')||'—')+'</b></div><div><small>اندازه نمایشگر</small><b>'+esc([device.screen,device.viewport].filter(Boolean).join(' / ')||'—')+'</b></div><div><small>ارجاع‌دهنده</small><b>'+esc(device.referrer||'ورود مستقیم / نامشخص')+'</b></div></div><div class="am-visitor-columns"><section><h4>جست‌وجوها</h4><ul>'+searches+'</ul></section><section><h4>قطعات مشاهده‌شده</h4><ul>'+products+'</ul></section><section><h4>صفحات بازدیدشده</h4><ul>'+pages+'</ul></section><section><h4>سفارش‌ها</h4>'+orders+'</section><section><h4>استعلام‌ها</h4>'+quotes+'</section></div></div></details>';
+  }).join('');
+  host.innerHTML='<div class="am-dashboard-intro"><div><span class="am-eyebrow">VISITOR INTELLIGENCE</span><h2>پرونده بازدیدکنندگان</h2><p>کاربران شناسایی‌شده و نشست‌های مهمان، همراه با رفتار بازدید و سوابق خرید</p></div><select class="am-range-select" onchange="window.renderAdminVisitors(this.value)"><option value="7d" '+(range==='7d'?'selected':'')+'>۷ روز اخیر</option><option value="30d" '+(range==='30d'?'selected':'')+'>۳۰ روز اخیر</option><option value="90d" '+(range==='90d'?'selected':'')+'>۹۰ روز اخیر</option><option value="365d" '+(range==='365d'?'selected':'')+'>یک سال اخیر</option></select></div><div class="am-visitor-summary"><article><small>کل نشست‌ها</small><b>'+fmt(d.totalSessions)+'</b></article><article><small>نشست‌های متصل به حساب</small><b>'+fmt(d.registeredSessions)+'</b></article><article><small>نشست‌های مهمان</small><b>'+fmt(d.guestSessions)+'</b></article></div><div class="am-panel"><div class="am-panel-head"><div><h3>فهرست بازدیدکنندگان</h3><small>برای مشاهده جزئیات هر پرونده روی ردیف کلیک کنید</small></div><input class="am-visitor-filter" placeholder="جست‌وجو در نام، تماس، شرکت، قطعه یا شناسه…" oninput="document.querySelectorAll(\'.am-visitor-item\').forEach(x=>x.hidden=!x.dataset.visitorSearch.includes(this.value.toLowerCase()))"></div><div class="am-visitor-list">'+(rows||'<p class="am-empty">در این بازه هنوز رویدادی ثبت نشده است. پس از فعال شدن رهگیری جدید، بازدیدها در این بخش ظاهر می‌شوند.</p>')+'</div>'+(d.cappedEvents?'<p class="am-visitor-warning">تعداد رویدادها به سقف نمایش رسیده است؛ بازه کوتاه‌تری انتخاب کنید.</p>':'')+'</div>';
  };
  window.renderAdminReports=async(range='30d')=>{
   const host=document.getElementById('amootAdminContent');if(!host)return;
