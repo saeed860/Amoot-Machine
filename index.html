@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="آموت ماشین">
 <link rel="stylesheet" href="./style.css?v=20261126adminfilterfix1">
-<link rel="stylesheet" href="./admin-panel.css?v=20261128navfix3">
+<link rel="stylesheet" href="./admin-panel.css?v=20261128visitor2">
 </head>
 <body>
 <div class="topline"><div class="wrap top-inner"><div class="top-left"><button type="button" class="account-entry" id="accountEntry" onclick="openAuth('login')">♙ ورود / ثبت‌نام</button><button type="button" class="admin-entry" onclick="openAdmin()">ورود مدیریت</button><button type="button" class="cart-entry" onclick="openCart()">▣ سبد خرید <b id="cartCount">۰</b></button><span>☎ 021-12345678</span></div><div class="top-right">تأمین تخصصی قطعات و ماشین‌آلات صنعتی <b></b></div></div></div>
@@ -48,7 +48,7 @@
  <div class="footer-bottom"><small>© تمامی حقوق برای آموت ماشین محفوظ است.</small><small>AMOOT MACHINE · HEAVY EQUIPMENT & INDUSTRIAL PARTS</small><small class="photo-credits">اعتبار تصاویر بنر: <a href="./assets/BANNER_IMAGE_CREDITS.md" target="_blank" rel="noopener">مشاهده منابع و مجوز استفاده</a></small></div>
 </div></footer>
 <div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><div id="modalBody"></div></div></div><div id="toast" class="toast"></div>
-<script src="./offroad-catalog.js?v=20261128verifiedimages12"></script><script src="./app.js?v=20261126adminfilterfix1"></script><script src="./api-config.js?v=20261122h"></script><script src="./analytics.js?v=20261125analytics1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./api-client.js?v=20261125googleoauth2"></script><script src="./admin-panel.js?v=20261128authfix1"></script><script src="./cart.js?v=20261122m"></script>
+<script src="./offroad-catalog.js?v=20261128verifiedimages12"></script><script src="./app.js?v=20261128visitor2"></script><script src="./api-config.js?v=20261122h"></script><script src="./analytics.js?v=20261128visitor2"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./api-client.js?v=20261125googleoauth2"></script><script src="./admin-panel.js?v=20261128visitor2"></script><script src="./cart.js?v=20261122m"></script>
 <script>(function(){const f=document.getElementById("quickSearchForm");if(!f)return;f.addEventListener("submit",function(e){const input=f.querySelector('input[name="q"]');const q=(input?.value||"").trim();if(!q){e.preventDefault();input?.focus();return;}e.preventDefault();window.location.href="./search.html?q="+encodeURIComponent(q);});})();</script>
 <script>
 (function(){
