@@ -131,6 +131,7 @@
    if(!result.token||!result.user?.id)throw new Error('پاسخ سرور آموت ناقص است؛ ورود تکمیل نشد.');
    localStorage.setItem(TOKEN_KEY,result.token);
    localStorage.setItem(USER_KEY,JSON.stringify(result.user));
+   window.amootTrack?.("session_identified",{});
    const u={id:result.user.id,name:result.user.displayName||session.user?.user_metadata?.full_name||session.user?.email||'کاربر آموت',contact:result.user.identifier||session.user?.email||'',profile:result.user.profile||{},addresses:[],favorites:[],orders:[]};
    if(typeof window.persistUser==='function')window.persistUser(u);
    await client.auth.signOut();
