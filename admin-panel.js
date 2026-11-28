@@ -4,7 +4,8 @@
  const originalShowModal=window.showModal;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const nav=[
-  ['dashboard','▦','نمای کلی و تحلیل'],
+  ['dashboard','▦','داشبورد مدیریتی'],
+  ['reports','▤','گزارش‌ها و تحلیل'],
   ['orders','▤','مدیریت سفارش‌ها'],
   ['products','⚙','محصولات و کاتالوگ'],
   ['customers','♙','مدیریت کاربران'],
@@ -28,7 +29,7 @@
   window.showModal=(html)=>{const host=document.getElementById('amootAdminContent');if(host){host.innerHTML=html;host.scrollTop=0}else originalShowModal(html)};
   navigate('dashboard');
  }
- const titles={dashboard:'نمای کلی و تحلیل',orders:'مدیریت سفارش‌ها',products:'محصولات و کاتالوگ',customers:'مدیریت کاربران',quotes:'استعلام‌ها و درخواست‌ها',inventory:'دفتر گردش موجودی',receipts:'رسید ورود انبار',lowstock:'هشدار کمبود موجودی'};
+ const titles={dashboard:'داشبورد مدیریتی',reports:'گزارش‌ها و تحلیل',orders:'مدیریت سفارش‌ها',products:'محصولات و کاتالوگ',customers:'مدیریت کاربران',quotes:'استعلام‌ها و درخواست‌ها',inventory:'دفتر گردش موجودی',receipts:'رسید ورود انبار',lowstock:'هشدار کمبود موجودی'};
  async function navigate(tab){
   active=tab;const root=document.getElementById('amootAdminWorkspace');if(!root)return;
   root.querySelector('#amAdminTitle').textContent=titles[tab]||'مدیریت';
@@ -36,7 +37,8 @@
   root.classList.remove('am-sidebar-open');
   const host=root.querySelector('#amootAdminContent');host.innerHTML='<div class="am-admin-loading"><span></span> در حال دریافت اطلاعات از سرور…</div>';
   try{
-   if(tab==='dashboard'){host.innerHTML='<div id="adminContent"></div>';if(typeof window.analyticsTab==='function')await window.analyticsTab('30d');else await window.renderAdminOrders()}
+   if(tab==='dashboard')await window.renderAdminDashboard();
+   if(tab==='reports')await window.renderAdminReports('30d');
    if(tab==='orders')await window.renderAdminOrders();
    if(tab==='products')await window.renderAdminProducts();
    if(tab==='customers')await window.renderAdminCustomers();
@@ -47,8 +49,35 @@
   }catch(e){host.innerHTML='<div class="am-admin-error"><b>بارگذاری این بخش ناموفق بود</b><p>'+esc(e.message)+'</p><button onclick="window.amootAdminNavigate(\''+tab+'\')">تلاش مجدد</button></div>'}
   finally{if(host.querySelector('.am-admin-loading'))host.innerHTML='<div class="am-admin-error"><b>دریافت اطلاعات تکمیل نشد</b><p>این بخش نتیجه‌ای از سرور دریافت نکرد. نشست را بررسی کنید و دوباره تلاش کنید.</p><button onclick="window.amootAdminNavigate(\''+tab+'\')">تلاش مجدد</button></div>'}
  }
+
+ window.renderAdminDashboard=async()=>{
+  const host=document.getElementById('amootAdminContent');if(!host)return;
+  const d=await window.amootApi('/api/admin/analytics?range=30d');
+  const t=d.totals||{},fmt=n=>Number(n||0).toLocaleString('fa-IR'),money=n=>fmt(n)+' ریال';
+  const kpi=(label,value,sub,icon)=>'<article class="am-kpi"><span class="am-kpi-icon">'+icon+'</span><div><small>'+label+'</small><strong>'+value+'</strong><em>'+sub+'</em></div></article>';
+  const max=Math.max(1,...(d.daily||[]).map(x=>Number(x.pageViews||0)+Number(x.productViews||0)));
+  const bars=(d.daily||[]).slice(-14).map(x=>'<div class="am-chart-col" title="'+x.date+' · '+fmt(x.pageViews+x.productViews)+'"><i style="height:'+Math.max(3,((Number(x.pageViews||0)+Number(x.productViews||0))/max)*100)+'%"></i><small>'+String(x.date).slice(8)+'</small></div>').join('');
+  const list=(items,key,label)=>items?.length?items.slice(0,6).map(x=>'<div class="am-rank-row"><span>'+esc(x[key]||'نامشخص')+'</span><b>'+fmt(x[label]||0)+'</b></div>').join(''):'<p class="am-empty">هنوز داده‌ای ثبت نشده است.</p>';
+  host.innerHTML='<div class="am-dashboard-intro"><div><span class="am-eyebrow">AMOOT MACHINE · CONTROL CENTER</span><h2>سلام، '+esc(user().displayName||'مدیر آموت')+'</h2><p>نمای زنده عملکرد فروشگاه، کاتالوگ و عملیات انبار</p></div><div class="am-dashboard-date">آخرین بروزرسانی<br><b>'+new Date(d.generatedAt||Date.now()).toLocaleString("fa-IR")+'</b></div></div>'+
+  '<div class="am-kpi-grid">'+kpi('کل محصولات فروشگاه',fmt(t.products),'فعال: '+fmt(t.activeProducts),'▦')+kpi('کاتالوگ قطعات',fmt(t.partNumbers),'قطعات فعال: '+fmt(t.activePartNumbers),'⚙')+kpi('بازدید صفحات',fmt(t.pageViews),'بازدید قطعات: '+fmt(t.productViews),'◉')+kpi('بازدیدکنندگان یکتا',fmt(t.uniqueVisitors),'جستجوها: '+fmt(t.searches),'♙')+kpi('سفارش‌ها',fmt(t.orders),'ارزش سفارش‌ها: '+money(t.orderValueIrr),'▤')+kpi('استعلام‌ها',fmt(t.quotes),'درخواست‌های ثبت‌شده','▧')+kpi('کالاهای کم‌موجود',fmt(t.lowStockProducts),'نیازمند بررسی انبار','⚠')+kpi('دسته‌بندی محصولات',fmt(t.productCategories),'گروه‌های فعال','▥')+'</div>'+
+  '<div class="am-dashboard-grid"><section class="am-panel am-traffic"><div class="am-panel-head"><div><h3>روند بازدید ۱۴ روز اخیر</h3><small>بازدید صفحات و محصولات · ۳۰ روز اخیر</small></div><button class="am-link-btn" onclick="window.amootAdminNavigate(\'reports\')">گزارش کامل ←</button></div><div class="am-chart">'+(bars||'<p class="am-empty">داده بازدید کافی نیست.</p>')+'</div><div class="am-chart-legend"><span><i></i> بازدید ثبت‌شده</span></div></section>'+
+  '<section class="am-panel"><div class="am-panel-head"><h3>پربازدیدترین قطعات</h3></div>'+list(d.topProducts,'name','views')+'</section>'+
+  '<section class="am-panel"><div class="am-panel-head"><h3>جستجوهای پرتکرار</h3></div>'+list(d.topSearches,'query','count')+'</section>'+
+  '<section class="am-panel"><div class="am-panel-head"><h3>دسته‌بندی‌های برتر</h3></div>'+list(d.productCategories,'name','count')+'</section></div>'+
+  '<section class="am-panel am-quick-tools"><div class="am-panel-head"><div><h3>ابزارهای سریع مدیریت</h3><small>دسترسی مستقیم به عملیات روزانه</small></div></div><div class="am-tool-grid"><button onclick="window.amootAdminNavigate(\'products\')"><b>▦</b><span>مدیریت محصولات</span><small>ویرایش، قیمت و ورود Excel</small></button><button onclick="window.amootAdminNavigate(\'orders\')"><b>▤</b><span>مدیریت سفارش‌ها</span><small>وضعیت و رهگیری ارسال</small></button><button onclick="window.amootAdminNavigate(\'customers\')"><b>♙</b><span>مدیریت مشتریان</span><small>حساب‌ها و اطلاعات کاربران</small></button><button onclick="window.amootAdminNavigate(\'quotes\')"><b>▧</b><span>استعلام‌ها</span><small>پیگیری درخواست‌های قیمت</small></button><button onclick="window.amootAdminNavigate(\'inventory\')"><b>▥</b><span>گردش انبار</span><small>سوابق ورود و خروج</small></button><button onclick="window.amootAdminNavigate(\'receipts\')"><b>＋</b><span>ثبت رسید انبار</span><small>افزایش موجودی با سند</small></button><button onclick="window.amootAdminNavigate(\'lowstock\')"><b>⚠</b><span>هشدار موجودی</span><small>کالاهای زیر حد مجاز</small></button><button onclick="window.amootAdminNavigate(\'reports\')"><b>◫</b><span>گزارش‌های تحلیلی</span><small>عملکرد فروشگاه و جستجو</small></button></div></section>';
+ };
+ window.renderAdminReports=async(range='30d')=>{
+  const host=document.getElementById('amootAdminContent');if(!host)return;
+  host.innerHTML='<div class="am-admin-loading"><span></span> در حال دریافت گزارش‌ها…</div>';
+  const d=await window.amootApi('/api/admin/analytics?range='+encodeURIComponent(range)),t=d.totals||{},fmt=n=>Number(n||0).toLocaleString('fa-IR');
+  host.innerHTML='<div class="am-dashboard-intro"><div><span class="am-eyebrow">BUSINESS INTELLIGENCE</span><h2>گزارش‌ها و تحلیل عملکرد</h2><p>آمار مستخرج از رویدادها و داده‌های واقعی سامانه</p></div><select class="am-range-select" onchange="window.renderAdminReports(this.value)"><option value="7d" '+(range==='7d'?'selected':'')+'>۷ روز اخیر</option><option value="30d" '+(range==='30d'?'selected':'')+'>۳۰ روز اخیر</option><option value="90d" '+(range==='90d'?'selected':'')+'>۹۰ روز اخیر</option><option value="365d" '+(range==='365d'?'selected':'')+'>یک سال اخیر</option></select></div>'+
+  '<div class="am-kpi-grid">'+[['بازدید صفحات',t.pageViews],['بازدید قطعات',t.productViews],['جستجوها',t.searches],['بازدیدکنندگان یکتا',t.uniqueVisitors],['سفارش‌ها',t.orders],['استعلام‌ها',t.quotes],['کل محصولات',t.products],['قطعات کاتالوگ',t.partNumbers]].map(x=>'<article class="am-kpi"><div><small>'+x[0]+'</small><strong>'+fmt(x[1])+'</strong></div></article>').join('')+'</div>'+
+  '<div class="am-dashboard-grid"><section class="am-panel"><div class="am-panel-head"><h3>پربازدیدترین قطعات</h3></div>'+((d.topProducts||[]).map(x=>'<div class="am-rank-row"><span>'+esc(x.name)+' <small dir="ltr">'+esc(x.sku)+'</small></span><b>'+fmt(x.views)+'</b></div>').join('')||'<p class="am-empty">داده‌ای وجود ندارد.</p>')+'</section><section class="am-panel"><div class="am-panel-head"><h3>عبارت‌های جستجوی پرتکرار</h3></div>'+((d.topSearches||[]).map(x=>'<div class="am-rank-row"><span>'+esc(x.query)+'</span><b>'+fmt(x.count)+'</b></div>').join('')||'<p class="am-empty">داده‌ای وجود ندارد.</p>')+'</section><section class="am-panel"><div class="am-panel-head"><h3>وضعیت سفارش‌ها</h3></div>'+Object.entries(d.orderStatus||{}).map(([k,v])=>'<div class="am-rank-row"><span>'+esc(k)+'</span><b>'+fmt(v)+'</b></div>').join('')+'</section><section class="am-panel"><div class="am-panel-head"><h3>گروه‌های کاتالوگ</h3></div>'+((d.partGroups||[]).map(x=>'<div class="am-rank-row"><span>'+esc(x.name)+'</span><b>'+fmt(x.count)+'</b></div>').join('')||'<p class="am-empty">داده‌ای وجود ندارد.</p>')+'</section></div>'+
+  (d.cappedEvents?'<p class="am-report-note">توجه: برای این بازه، تعداد رویدادهای نمایش‌داده‌شده به سقف ۱۰٬۰۰۰ رسیده است.</p>':'');
+ };
+
  window.amootAdminNavigate=navigate;
- window.openAdmin=()=>{
+ window.openAdmin=async()=>{
   const token=localStorage.getItem(TOKEN);
   if(token&&['ADMIN','OPERATOR'].includes(user().role)){
    try{
