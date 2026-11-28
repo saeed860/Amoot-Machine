@@ -45,11 +45,19 @@
    if(tab==='receipts')await window.renderAdminReceipts();
    if(tab==='lowstock')await window.renderAdminLowStock();
   }catch(e){host.innerHTML='<div class="am-admin-error"><b>بارگذاری این بخش ناموفق بود</b><p>'+esc(e.message)+'</p><button onclick="window.amootAdminNavigate(\''+tab+'\')">تلاش مجدد</button></div>'}
+  finally{if(host.querySelector('.am-admin-loading'))host.innerHTML='<div class="am-admin-error"><b>دریافت اطلاعات تکمیل نشد</b><p>این بخش نتیجه‌ای از سرور دریافت نکرد. نشست را بررسی کنید و دوباره تلاش کنید.</p><button onclick="window.amootAdminNavigate(\''+tab+'\')">تلاش مجدد</button></div>'}
  }
  window.amootAdminNavigate=navigate;
  window.openAdmin=()=>{
   const token=localStorage.getItem(TOKEN);
-  if(token&&['ADMIN','OPERATOR'].includes(user().role)){shell();return}
+  if(token&&['ADMIN','OPERATOR'].includes(user().role)){
+   try{
+    const verified=await window.amootApi('/api/me');
+    if(!['ADMIN','OPERATOR'].includes(verified.role))throw new Error('این حساب مجوز مدیریت ندارد.');
+    localStorage.setItem(USER,JSON.stringify(verified));
+    shell();return;
+   }catch(error){localStorage.removeItem(TOKEN);localStorage.removeItem(USER)}
+  }
   originalShowModal('<div class="auth-box"><div class="auth-brand"><b>AMOOT MACHINE</b><small>ورود امن به مرکز مدیریت</small></div><div class="notice">دسترسی مدیریت فقط برای حساب‌های دارای نقش ADMIN یا OPERATOR فعال است.</div><form id="amootFullAdminLogin"><div class="field"><label>ایمیل یا شناسه مدیر</label><input name="identifier" autocomplete="username" required></div><div class="field"><label>رمز عبور</label><input name="password" type="password" autocomplete="current-password" required></div><button class="btn yellow" type="submit">ورود به مرکز مدیریت</button><p id="amAdminLoginError" class="auth-foot"></p></form></div>');
   document.querySelector('#amootFullAdminLogin').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button'),msg=form.querySelector('#amAdminLoginError'),d=Object.fromEntries(new FormData(form));btn.disabled=true;msg.textContent='در حال احراز هویت…';try{const r=await window.amootApi('/api/auth/login',{method:'POST',auth:false,body:d});if(!['ADMIN','OPERATOR'].includes(r.user.role))throw Error('این حساب مجوز مدیریت ندارد.');localStorage.setItem(TOKEN,r.token);localStorage.setItem(USER,JSON.stringify(r.user));document.getElementById('modal')?.classList.remove('open');shell()}catch(err){msg.textContent=err.message;btn.disabled=false}}
  };
