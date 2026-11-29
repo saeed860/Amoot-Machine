@@ -1,0 +1,910 @@
+{
+  "batch_id": "input-batch-001",
+  "generated_at": "2026-11-29",
+  "source": "Supabase public.products snapshot; status ACTIVE; sorted by SKU ascending; first 100",
+  "policy": "Research only. No database import. Preserve existing SKU, price, stock, fitment and images unless independently verified from authoritative evidence.",
+  "expected_count": 100,
+  "actual_count": 100,
+  "items": [
+    {
+      "sku": "000-5242",
+      "name": "Screw",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals, & Consumables",
+      "image_url": null,
+      "description": "Cat hex-head screw; 2.625 in bolt length, 1/2-13 coarse thread.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5251",
+      "name": "Washer",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals, & Consumables",
+      "image_url": null,
+      "description": "Cat spring-conical washer; 0.06 in thickness, 0.877 in inside diameter.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5252",
+      "name": "Rivet",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals, & Consumables",
+      "image_url": null,
+      "description": "Cat rivet; alloy metal.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5253",
+      "name": "Stud",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals, & Consumables",
+      "image_url": null,
+      "description": "Cat stud.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5265",
+      "name": "Dowel",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals & Consumables",
+      "image_url": null,
+      "description": "Cat dowel; alloy metal.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5562",
+      "name": "Guide",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals & Consumables",
+      "image_url": null,
+      "description": "Cat guide; alloy metal.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5564",
+      "name": "Engine Pin",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals & Consumables",
+      "image_url": null,
+      "description": "Cat pin; alloy metal.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5571",
+      "name": "Nut",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals & Consumables",
+      "image_url": null,
+      "description": "Cat nut; alloy metal.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5585",
+      "name": "Gasket",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals & Consumables",
+      "image_url": null,
+      "description": "Cat gasket.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5595",
+      "name": "Nut",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals & Consumables",
+      "image_url": null,
+      "description": "Hex nut; RH thread.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5596",
+      "name": "Stud",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals & Consumables",
+      "image_url": null,
+      "description": "Cat stud.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5677",
+      "name": "Retainer",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals & Consumables",
+      "image_url": null,
+      "description": "Cat retainer.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5678",
+      "name": "Spring",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals, & Consumables",
+      "image_url": null,
+      "description": "Cat spring; Cat Parts Store lists alloy mixed-metal material.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5683",
+      "name": "Bushing",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals, & Consumables",
+      "image_url": null,
+      "description": "Cat bushing; 1.22 in sleeve inside diameter, 1.502 in sleeve outside diameter, 1.203 in overall length.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5710",
+      "name": "Stud",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals, & Consumables",
+      "image_url": null,
+      "description": "Cat stud; Cat Parts Store lists alloy zinc and low-alloy steel material.",
+      "machine_model": null
+    },
+    {
+      "sku": "000-5732",
+      "name": "Gasket",
+      "brand": "Caterpillar",
+      "category": "Hardware, Seals, & Consumables",
+      "image_url": null,
+      "description": "Cat gasket; Cat Parts Store lists alloy mixed-metal material.",
+      "machine_model": null
+    },
+    {
+      "sku": "001-5481",
+      "name": "تیرک سازه‌ای CAT 001-5481",
+      "brand": "Caterpillar",
+      "category": "ENGINE ROTATING COMPONENT",
+      "image_url": null,
+      "description": "Beam در گروه Rear Supports؛ قطعه سازه‌ای برای انتقال بار و پشتیبانی اجزای عقب ماشین؛ ابعاد و محل نصب نیازمند تطبیق است.",
+      "machine_model": null
+    },
+    {
+      "sku": "002-1534",
+      "name": "میل‌بادامک CAT 002-1534",
+      "brand": "Caterpillar",
+      "category": "ENGINE INTERNAL / ROTATING COMPONENT",
+      "image_url": null,
+      "description": "Camshaft A در دسته Camshafts رسمی CAT؛ مدل موتور، تعداد لوب و ابعاد در داده دسته‌بندی فعلی کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "006-7750",
+      "name": "کلید فشار Cat 006-7750",
+      "brand": "Caterpillar",
+      "category": "موتورهای دریایی - برق و کنترل - کلید فشار",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-32341-8e165?fmt=webp&hei=162&wid=162",
+      "description": "Pressure Switch; Compatible Models lists Marine Engine 3516/3512/3508 and Generator, Gen Set Engine, Generator Set, Industrial Engine, Gas Engine and Wheel Loader applications.",
+      "machine_model": "3508, 3512, 3516, 3516B, G3508, G3512, G3516B, G3520B, G3606, G3608"
+    },
+    {
+      "sku": "030-7935",
+      "name": "آداپتور مستقیم 1-5/16 اینچ Cat 030-7935",
+      "brand": "Caterpillar",
+      "category": "موتورهای دریایی - اتصالات خطوط سیال - آداپتور",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-912ed-13208",
+      "description": "آداپتور مستقیم با اتصال 1-5/16 اینچ برای خطوط سیال و اتصالات موتور؛ فهرست Cat مدل C32 MARINE را در گروه Marine Engine نشان می‌دهد.",
+      "machine_model": "C32"
+    },
+    {
+      "sku": "030-7946",
+      "name": "90 Degree Elbow Adapter",
+      "brand": "Caterpillar",
+      "category": "Repair Kits & General Parts",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-a4aa4-5d685",
+      "description": "Cat 90-degree fluid-carrying elbow adapter with a 7/16-20 threaded connection. The manufacturer describes this adapter family as connecting fluid-carrying hoses and tubes to system components; selection of hose and coupling combinations must follow Cat service guidance.",
+      "machine_model": "3508, 3512, 3516, C9"
+    },
+    {
+      "sku": "030-8193",
+      "name": "آداپتور مستقیم فولادی Cat 030-8193",
+      "brand": "Caterpillar",
+      "category": "موتورهای دریایی - اتصالات خطوط سیال - آداپتور مستقیم",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180404-34726-48178",
+      "description": "آداپتور مستقیم از فولاد آبکاری‌شده برای اتصال خطوط و مجموعه‌های سیال؛ فهرست Cat مدل C32 MARINE را در گروه Marine Engine نشان می‌دهد.",
+      "machine_model": "C32"
+    },
+    {
+      "sku": "033-6031",
+      "name": "Crankcase Breather Seal",
+      "brand": "Caterpillar",
+      "category": "Engine Seals",
+      "image_url": "https://conso-shop.com/1018-large_default/033-6031-caterpillar-o-ring.jpg",
+      "description": "Listed by Unitech Parts in its independent Caterpillar 3508B public parts directory; reference candidate only, not a confirmed universal fitment.",
+      "machine_model": "3508B"
+    },
+    {
+      "sku": "033-6033",
+      "name": "اورینگ FKM با ابعاد ۱٫۷۸ × ۱۲٫۴۲ میلی‌متر CAT 033-6033",
+      "brand": "Caterpillar",
+      "category": "Seals and O-rings",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210629-27917-aa567",
+      "description": "1.78 x 12.42mm 75A FKM O-Ring",
+      "machine_model": "C18"
+    },
+    {
+      "sku": "035-1858",
+      "name": "تکیه‌گاه گروهی CAT 035-1858",
+      "brand": "Caterpillar",
+      "category": "MOUNT / SUPPORT",
+      "image_url": null,
+      "description": "Support Group در دسته Rear Supports؛ مجموعه نگهدارنده برای پشتیبانی سازه‌ای؛ fitment و اجزای مجموعه در داده فعلی کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "036-1865",
+      "name": "Zinc Plated Heat Exchanger Radiator Cap",
+      "brand": "Caterpillar",
+      "category": "Hoses & Tubes",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220426-c30b0-8521b?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat cap for radiators and hydraulic oil coolers; direct OEM replacement.",
+      "machine_model": "3114, 3116, 3126, 3126B, 3176B, 3208, 3304, 3306, 3306B, 3406E, 3412E, C18, C2.2, C3.4, C3.4B, D330C, D333C, G3304"
+    },
+    {
+      "sku": "054-1719",
+      "name": "فیلتر روغن هیدرولیک/گیربکس CAT 054-1719",
+      "brand": "Caterpillar",
+      "category": "فیلتر و مصرفی - فیلتر هیدرولیک",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-c3c2d-47c6d?fmt=WebP&hei=960&wid=960",
+      "description": "فیلتر روغن هیدرولیک/گیربکس؛ در فهرست قطعات مرتبط رسمی CAT کنار 123-2873 آمده است؛ مشخصات و fitment مستقل در این واکشی کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "055-1990",
+      "name": "هواکش محور عقب CAT 055-1990",
+      "brand": "Caterpillar",
+      "category": "BREATHER / VENT",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200414-a218c-d3bf7?fmt=WebP&hei=960&wid=960",
+      "description": "هواکش محور عقب/انتقال قدرت با رزوه M10×1؛ fitment کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "061-9455",
+      "name": "اورینگ FKM با ابعاد ۳٫۵۳ × ۴۷٫۲۲ میلی‌متر CAT 061-9455",
+      "brand": "Caterpillar",
+      "category": "Seals and O-rings",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210629-635ff-c8d28",
+      "description": "3.53 x 47.22mm 75A FKM O-Ring",
+      "machine_model": "C18"
+    },
+    {
+      "sku": "061-9458",
+      "name": "اورینگ فلوئوروکربن با قطر داخلی ۲۸ میلی‌متر CAT 061-9458",
+      "brand": "Caterpillar",
+      "category": "Seals and O-rings",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210629-52f73-c083e",
+      "description": "28mm Inner Diameter Fluorocarbon O-Ring Seal",
+      "machine_model": "C18"
+    },
+    {
+      "sku": "067-6987",
+      "name": "فیلتر سوخت CAT 067-6987",
+      "brand": "Caterpillar",
+      "category": "فیلتر و مصرفی - فیلتر سوخت",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-3e463-5cc9f?fmt=WebP&hei=960&wid=960",
+      "description": "فیلتر سوخت CAT؛ در داده بازیابی‌شده فقط نوع محصول تأیید شد و fitment و ابعاد کامل در دسترس نبود.",
+      "machine_model": null
+    },
+    {
+      "sku": "068-0005",
+      "name": "لوله موتور Cat 068-0005",
+      "brand": "Caterpillar",
+      "category": "موتورهای دریایی - لوله و انتقال سیال",
+      "image_url": null,
+      "description": "Cat Parts Store lists Tube 068-0005 compatible with Marine Engine 3516 and Industrial Engine 3516; Generator Set Engine 3516 is also listed.",
+      "machine_model": "3516"
+    },
+    {
+      "sku": "068-7744",
+      "name": "المنت اولیه فیلتر هوای موتور CAT 068-7744",
+      "brand": "Caterpillar",
+      "category": "فیلتر و مصرفی - فیلتر هوای موتور",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C766116?fmt=WebP&hei=960&wid=960",
+      "description": "Standard Efficiency Engine Air Filter Primary Element برای کاربردهای normal duty.",
+      "machine_model": null
+    },
+    {
+      "sku": "069-3734",
+      "name": "فیلتر هیدرولیک/گیربکس CAT 069-3734",
+      "brand": "CAT",
+      "category": "فیلتر و مصرفی - فیلتر هیدرولیک و گیربکس",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231114-2616a-ca06d",
+      "description": "فیلتر Standard Efficiency هیدرولیک و انتقال قدرت؛ مشخصات رسمی قطر 0.78 اینچ، طول 1.453 اینچ و جنس آلیاژ مس. مدل‌های سازگار از صفحه رسمی CAT استخراج شده‌اند.",
+      "machine_model": "65, 65B, 65E, 75, 75E, 770, 770G, 770G OEM, 772, 772G, 772G OEM, 773, 773F, 773G, 773G LRC, 773G OEM, 773GC, 775, 775F, 775G, 775G LRC, 775G OEM, 777, 777E, 777F, 777G, 785, 785G, 789, 789G, 793, 85E, 95E, D10R, R1700, R2900 XE, RC20"
+    },
+    {
+      "sku": "072-9601",
+      "name": "کاهنده فلر فیلتر روغن گریز از مرکز CAT 072-9601",
+      "brand": "Caterpillar",
+      "category": "FILTER SYSTEM COMPONENT",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-e9098-2a873?fmt=WebP&hei=960&wid=960",
+      "description": "Flared Reducer برای مجموعه فیلتر گریز از مرکز.",
+      "machine_model": null
+    },
+    {
+      "sku": "077-3492",
+      "name": "فیلتر روغن هیدرولیک/گیربکس CAT 077-3492",
+      "brand": "Caterpillar",
+      "category": "فیلتر و مصرفی - فیلتر هیدرولیک",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-a719e-b6b48?fmt=WebP&hei=960&wid=960",
+      "description": "فیلتر روغن هیدرولیک/گیربکس CAT؛ در صفحه رسمی 123-2873 به‌عنوان قطعه مرتبط معرفی شده؛ اطلاعات مستقل ابعاد و سازگاری تکمیل نشده است.",
+      "machine_model": null
+    },
+    {
+      "sku": "077-4517",
+      "name": "فیلتر هوای اولیه موتور CAT 077-4517",
+      "brand": "Caterpillar",
+      "category": "فیلتر و مصرفی - فیلتر هیدرولیک",
+      "image_url": null,
+      "description": "فیلتر هوای اولیه Standard Efficiency؛ در دسته رسمی Other Hydraulic Pump & Motor Components به‌عنوان Engine Air Filter آمده؛ مشخصات و fitment مستقل نیازمند واکشی تکمیلی است.",
+      "machine_model": null
+    },
+    {
+      "sku": "077-5232",
+      "name": "هواکش مخزن هیدرولیک CAT 077-5232",
+      "brand": "Caterpillar",
+      "category": "BREATHER / VENT",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-14630-b153c?fmt=WebP&hei=960&wid=960",
+      "description": "هواکش فیلتر‌دار برای تبادل هوا و متعادل‌سازی فشار مخزن؛ مشخصات و مدل‌های سازگار کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "077-5479",
+      "name": "فیلتر هیدرولیک/انتقال قدرت CAT 077-5479",
+      "brand": "Caterpillar",
+      "category": "فیلتر و مصرفی - فیلتر هیدرولیک",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-4015b-5b1af?fmt=WebP&hei=960&wid=960",
+      "description": "فیلتر Ultra High Efficiency هیدرولیک/انتقال قدرت.",
+      "machine_model": null
+    },
+    {
+      "sku": "077-5795",
+      "name": "فیلتر روغن هیدرولیک CAT 077-5795",
+      "brand": "Caterpillar",
+      "category": "فیلتر و مصرفی - فیلتر هیدرولیک",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-38738-59705?fmt=WebP&hei=960&wid=960",
+      "description": "فیلتر روغن هیدرولیک Standard Efficiency؛ صفحه رسمی محصول و دسته‌بندی تأیید شده اما fitment و ابعاد در داده فعلی کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "077-8813",
+      "name": "FILTER-OIL",
+      "brand": "Caterpillar",
+      "category": "Oil Filters",
+      "image_url": null,
+      "description": "عنوان رسمی Cat Parts Store: FILTER-OIL. شرح عملکرد، مشخصات ابعادی، جنس و مدل‌های سازگار در صفحه عمومی رسمی منتشر نشده است؛ کاربرد دقیق باید با شماره سریال و نقشه قطعات تأیید شود.",
+      "machine_model": null
+    },
+    {
+      "sku": "077-9028",
+      "name": "کوپلینگ چرخان CAT 077-9028",
+      "brand": "Caterpillar",
+      "category": "ENGINE INTERNAL / ROTATING COMPONENT",
+      "image_url": null,
+      "description": "ROTATING COUPLING در گروه Cooling Jets؛ عنوان کاتالوگی ثبت شد اما نوع اتصال، فشار و fitment مستقل نیازمند واکشی تکمیلی است.",
+      "machine_model": null
+    },
+    {
+      "sku": "081-3967",
+      "name": "یاتاقان آب‌بندی درام کمپکتور با قطر داخلی 230 میلی‌متر CAT 081-3967",
+      "brand": "Caterpillar",
+      "category": "TRANSMISSION / PLANETARY / BEARING",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-4e182-e8896?fmt=WebP&hei=960&wid=960",
+      "description": "Compactor Drum Seal Bearing با قطر داخلی 230mm برای پشتیبانی و آب‌بندی درام کمپکتور؛ جنس آب‌بند و قطر خارجی باید با درام تطبیق شود.",
+      "machine_model": null
+    },
+    {
+      "sku": "081-4172",
+      "name": "المنت فیلتر آب CAT 081-4172",
+      "brand": "Caterpillar",
+      "category": "فیلتر و مصرفی - فیلتر آب و سیستم پاشش",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220426-0f209-f4351?fmt=WebP&hei=960&wid=960",
+      "description": "المنت فیلتر آب برای نازل‌های آب و spraybar کمپکتورها؛ پلی‌پروپیلن، طول 0.787in، قطر فلنج 0.591in، قطر توری 0.39in، Out-to-In؛ سازگار با Asphalt/Paving/Utility/Pneumatic/Vibratory Compactorهای فهرست‌شده.",
+      "machine_model": null
+    },
+    {
+      "sku": "081-4661",
+      "name": "مجموعه فیلتر روغن CAT 081-4661",
+      "brand": "Caterpillar",
+      "category": "OIL FILTER COMPONENT",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-7ea65-5b18d?fmt=WebP&hei=960&wid=960",
+      "description": "مجموعه فیلتر Standard Efficiency؛ صفحه رسمی CAT آن را در گروه Engine Oil Filters & Components فهرست می‌کند؛ مشخصات و fitment مستقل نیازمند تکمیل است.",
+      "machine_model": null
+    },
+    {
+      "sku": "081-4662",
+      "name": "فیلتر سوخت استاندارد موتور Cat 081-4662",
+      "brand": "Caterpillar",
+      "category": "فیلتر و مصرفی - فیلتر سوخت",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260911-1c913-1a79f",
+      "description": "Cat Standard Efficiency Engine Fuel Filter. Official compatible model classes: PS-300 and PF-300 pneumatic compactors; CB-524, CB-523, CB-522, CB-521, CB-525B, CB-523B and CB-525 vibratory compactors. Cat page states specifications are not yet available.",
+      "machine_model": "CB-521, CB-522, CB-523, CB-523B, CB-524, CB-525, CB-525B, PF-300, PS-300"
+    },
+    {
+      "sku": "081-5100",
+      "name": "فیلتر هیدرولیک CAT 081-5100",
+      "brand": "CAT",
+      "category": "فیلتر و مصرفی - فیلتر هیدرولیک",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C750988",
+      "description": "فیلتر هیدرولیک کارتریجی با جریان In-to-Out؛ سازگاری رسمی برای Pneumatic Compactor مدل‌های PF-300B، PS-300B و PS-500.",
+      "machine_model": "PF-300B, PS-300B, PS-500"
+    },
+    {
+      "sku": "081-5622",
+      "name": "9/16in x 3/8in Straight Adapter",
+      "brand": "Caterpillar",
+      "category": "Marine Engine / Connections / Straight Adapter",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250811-7ee34-dec1e",
+      "description": "Straight hydraulic adapter with 9/16in × 3/8in connection, material Carbon Steel. Compatible with C32 generator set, C32 Marine/C32B Marine engines, C175-16 petroleum engine, off-highway truck 777, wheel dozers 854G/854K and several other Cat equipment families.",
+      "machine_model": "C175-16, C32, C32B"
+    },
+    {
+      "sku": "093-7521",
+      "name": "فیلتر روغن هیدرولیک و گیربکس کاترپیلار 093-7521",
+      "brand": "Caterpillar",
+      "category": "HYDRAULIC_TRANSMISSION_FILTER",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240516-0e748-0a944",
+      "description": "فیلتر استاندارد سیستم هیدرولیک و انتقال قدرت برای ماشین‌آلات جنگلی، بیل مکانیکی، material handler و تجهیزات CAT.",
+      "machine_model": "320D, 330D, 336E, 345C, 349F, 3512, 3512B, M325C, M325D, M330D, MH3260, W345C"
+    },
+    {
+      "sku": "094-4412",
+      "name": "فیلتر روغن هیدرولیک/گیربکس CAT 094-4412",
+      "brand": "Caterpillar",
+      "category": "فیلتر و مصرفی - فیلتر هیدرولیک",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-405fe-484c9?fmt=WebP&hei=960&wid=960",
+      "description": "فیلتر Standard Efficiency با رسانه ترکیبی فلز/غیرفلز؛ سازگار با Front Shovel 5080 و بیل‌های زنجیری قدیمی شامل 330-A، 320، 325-A، 350-A، E240 و E300.",
+      "machine_model": null
+    },
+    {
+      "sku": "094-7207",
+      "name": "گروه فیلتر روغن موتور CAT 094-7207",
+      "brand": "Caterpillar",
+      "category": "OIL FILTER COMPONENT",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-48f03-687a8?fmt=WebP&hei=960&wid=960",
+      "description": "گروه فیلتر روغن موتور CAT؛ صفحه رسمی Engine Oil Filters & Components آن را به‌عنوان Engine Oil Filter Group فهرست می‌کند؛ fitment و ابعاد مستقل در واکشی فعلی کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "094-7276",
+      "name": "جت موتور 4D3CT-SA CAT 094-7276",
+      "brand": "Caterpillar",
+      "category": "ENGINE INTERNAL / ROTATING COMPONENT",
+      "image_url": null,
+      "description": "JET 4D3CT-SA در گروه Cooling Jets؛ کد قطعه رسمی ثبت شد؛ کاربرد و ابعاد مستقل در صفحه دسته‌بندی منتشر نشده است.",
+      "machine_model": null
+    },
+    {
+      "sku": "094-9131",
+      "name": "مجموعه یاتاقان اصلی موتور CAT 094-9131",
+      "brand": "Caterpillar",
+      "category": "PISTON / BEARING / CYLINDER PACK",
+      "image_url": null,
+      "description": "Main Bearing Set در کاتالوگ رسمی Ring Half؛ مجموعه یاتاقان اصلی برای نگهداری میل‌لنگ؛ ابعاد و کلاس ژورنال در صفحه دسته‌بندی فعلی کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "094-9132",
+      "name": "مجموعه یاتاقان اصلی موتور CAT 094-9132",
+      "brand": "Caterpillar",
+      "category": "PISTON / BEARING / CYLINDER PACK",
+      "image_url": null,
+      "description": "Main Bearing Set در کاتالوگ رسمی CAT؛ کلاس و سایز یاتاقان باید با ژورنال میل‌لنگ و شماره موتور تطبیق داده شود.",
+      "machine_model": null
+    },
+    {
+      "sku": "094-9133",
+      "name": "مجموعه یاتاقان اصلی موتور CAT 094-9133",
+      "brand": "Caterpillar",
+      "category": "PISTON / BEARING / CYLINDER PACK",
+      "image_url": null,
+      "description": "Main Bearing Set در گروه Ring Half؛ مشخصات ابعاد و undersize در واکشی فعلی منتشر نشده است؛ پیش از سفارش اندازه ژورنال بررسی شود.",
+      "machine_model": null
+    },
+    {
+      "sku": "095-0670",
+      "name": "M12-1.75 x 45mm Hex Socket Head Bolt",
+      "brand": "Caterpillar",
+      "category": "General Parts",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C822837?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Hex socket head bolt. Cat states that its bolts and matching hardened washers and nuts form a matched system designed to produce consistently high clamp loads.",
+      "machine_model": "C15, C18, C9, C9.3"
+    },
+    {
+      "sku": "095-3411",
+      "name": "جت روغن موتور CAT 095-3411",
+      "brand": "Caterpillar",
+      "category": "ENGINE INTERNAL / ROTATING COMPONENT",
+      "image_url": null,
+      "description": "قطعه JET در دسته Cooling Jets رسمی CAT؛ ابعاد، فشار روغن و مدل‌های سازگار در واکشی فعلی کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "095-3793",
+      "name": "مجموعه جت موتور CAT 095-3793",
+      "brand": "Caterpillar",
+      "category": "ENGINE INTERNAL / ROTATING COMPONENT",
+      "image_url": null,
+      "description": "JET ASSY در دسته Cooling Jets رسمی CAT؛ مجموعه جت برای هدایت سیال/روغن در مدار موتور؛ fitment و اجزای مجموعه نیازمند بررسی است.",
+      "machine_model": null
+    },
+    {
+      "sku": "095-4109",
+      "name": "محفظه فیلتر سوخت CAT 095-4109",
+      "brand": "Caterpillar",
+      "category": "COMPONENT",
+      "image_url": null,
+      "description": "Case Fuel Filter در کاتالوگ رسمی CAT؛ صفحه دسته‌بندی عنوان را نشان می‌دهد اما مشخصات و fitment مستقل نیازمند واکشی تکمیلی است.",
+      "machine_model": null
+    },
+    {
+      "sku": "096-5028",
+      "name": "نشانگر سرویس فیلتر هوای Cat 096-5028",
+      "brand": "Caterpillar",
+      "category": "Filters & Fluids - Air Filter Service Indicator",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-b659b-c841f?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat Air Filter Service Indicator؛ بدنه پلاستیک قالب‌گیری‌شده/پلی‌کربنات، رزوه 1/8-27 NPT، ریست دستی و نمایش مقاومت جریان هوا.",
+      "machine_model": null
+    },
+    {
+      "sku": "096-6663",
+      "name": "پایه لاستیکی موتور با قطر خارجی 95 میلی‌متر CAT 096-6663",
+      "brand": "Caterpillar",
+      "category": "MOUNT / SUPPORT",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20170508-76204-57647?fmt=webp&hei=384&wid=384",
+      "description": "پایه لاستیکی عایق ارتعاش موتور Cat با قطر خارجی 95 میلی‌متر؛ کاتالوگ رسمی Cat آن را برای نصب موتور بیل مکانیکی معرفی می‌کند و گشتاور پیچ 330 نیوتن‌متر را ذکر کرده است. ابعاد کامل، سختی لاستیک و الگوی نصب باید با قطعه بازشده و شماره سریال دستگاه تطبیق داده شود.",
+      "machine_model": null
+    },
+    {
+      "sku": "096-6664",
+      "name": "پایه لاستیکی موتور با قطر خارجی 95 میلی‌متر CAT 096-6664",
+      "brand": "Caterpillar",
+      "category": "MOUNT / SUPPORT",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250618-556cb-ec192?fmt=WebP&hei=960&wid=960",
+      "description": "Rubber Engine Mount با قطر خارجی 95mm؛ تحمل گشتاور پیچ 330Nm برای نصب موتور Excavator؛ با 096-6663 فقط پس از تطبیق سختی و هندسه قابل مقایسه است.",
+      "machine_model": null
+    },
+    {
+      "sku": "096-8468",
+      "name": "مجموعه یاتاقان اصلی CAT 096-8468",
+      "brand": "Caterpillar",
+      "category": "PISTON / BEARING / CYLINDER PACK",
+      "image_url": null,
+      "description": "Main Bearing Set برای پشتیبانی میل‌لنگ؛ ابعاد، کلاس و اندازه استاندارد/undersize در داده دسته‌بندی فعلی کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "097-7404",
+      "name": "DM Bulk Tube",
+      "brand": "Caterpillar",
+      "category": "موتورهای دریایی - خطوط و اتصالات",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210504-adad3-4a40e",
+      "description": "Cat DM bulk tube. Cat identifies the material as Other Hose and publishes compatible equipment and engine models.",
+      "machine_model": "3508, 3508B, 3512, 3512B, 3512C, 3512PETROL, 3516B, 3516B GEN, 3516C, 3516E, 3516PETROLEUM, 3606, 3608, 3612, C175-16, C175-20, C280-12, C280-16, C280-6, C280-8, G3406, G3508, G3512, G3512E, G3516C, G3516E, G3520C, G3520E, LD700E"
+    },
+    {
+      "sku": "098-0255",
+      "name": "هواکش شیر اطمینان مخزن هیدرولیک CAT 098-0255",
+      "brand": "Caterpillar",
+      "category": "BREATHER / VENT",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-81027-c540d?fmt=WebP&hei=960&wid=960",
+      "description": "هواکش مخزن هیدرولیک با تهویه فیلتر‌دار برای تبادل هوا و متعادل‌سازی فشار؛ fitment کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "098-0272",
+      "name": "فیلتر هوای کابین CAT 098-0272",
+      "brand": "Caterpillar",
+      "category": "فیلتر و مصرفی - فیلتر هوای کابین",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-40211-62094?fmt=WebP&hei=960&wid=960",
+      "description": "Cabin Air Filter Standard Efficiency؛ سازگار با Vibratory Compactor CB-314.",
+      "machine_model": null
+    },
+    {
+      "sku": "098-1897",
+      "name": "درام تمیزکننده فیلتر CAT 098-1897",
+      "brand": "Caterpillar",
+      "category": "COMPONENT",
+      "image_url": null,
+      "description": "قطعه Cleaner Drum در گروه Other Hydraulic Pump & Motor Components؛ ارتباط با مجموعه تمیزکننده/فیلتراسیون ثبت شد اما شرح و fitment مستقل کامل نیست.",
+      "machine_model": null
+    },
+    {
+      "sku": "099-6145",
+      "name": "Pilot Control Valve Camshaft",
+      "brand": "Caterpillar",
+      "category": "Cylinder & Power Pack",
+      "image_url": "https://s.alicdn.com/@sc04/kf/H1fba3523262a4192acf57e5cb4501a0ct.jpg_960x960q80.jpg",
+      "description": "Cat pilot control valve camshaft used in a hydraulic unit. Cat lists hardened steel construction, a 40 mm length and 10 mm diameter, and describes an application in air-compressor system service. Confirm the exact assembly and serial-number applicability before ordering.",
+      "machine_model": "3508, 3512, 3516"
+    },
+    {
+      "sku": "0R-0705",
+      "name": "واترپمپ بازسازی‌شده CAT 0R-0705",
+      "brand": "Caterpillar",
+      "category": "سیستم خنک‌کاری",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240417-f2d70-22489?fmt=WebP&hei=960&wid=960",
+      "description": "واترپمپ Cat Reman برای موتورهای 3176/C10/C12؛ سازگاری با موتورهای دریایی 3176C، 3176B، 3196 و C12 و موتورهای ژنراتوری/صنعتی. پمپ بازسازی‌شده با شفت استنلس‌استیل و آب‌بندهای به‌روزشده؛ شرایط هسته برگشتی و گارانتی باید از نمایندگی تأیید شود.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-0803",
+      "name": "واترپمپ بازسازی‌شده CAT 0R-0803",
+      "brand": "Caterpillar",
+      "category": "سیستم خنک‌کاری",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220523-7eff2-b944e?fmt=WebP&hei=960&wid=960",
+      "description": "واترپمپ Cat Reman با طول 15.1 اینچ و ارتفاع 15.9 اینچ برای موتور D399؛ سازگاری با موتور دریایی D399، ژنراتور D399 و موتورهای صنعتی/گازی. پمپ با شفت استنلس‌استیل، پروانه بادوام و آب‌بندهای به‌روزشده عرضه می‌شود؛ شرایط هسته برگشتی و گارانتی باید تأیید شود.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-0804",
+      "name": "واترپمپ موتور بازسازی‌شده CAT 0R-0804",
+      "brand": "Caterpillar",
+      "category": "سیستم خنک‌کاری",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220523-7eff2-b944e?fmt=WebP&hei=960&wid=960",
+      "description": "واترپمپ موتور بازسازی‌شده؛ طول 15.1 اینچ، ارتفاع 15.9 اینچ و جنس پلاستیک/چسب آب‌بندی. سازگاری با موتورهای دریایی D379A، D379B، D398A و D398B و نیز ژنراتوری/صنعتی/گازی خانواده D379/D398/D399.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-0805",
+      "name": "واترپمپ بازسازی‌شده CAT 0R-0805",
+      "brand": "Caterpillar",
+      "category": "سیستم خنک‌کاری",
+      "image_url": "https://adrenalinedieselusa.store/cdn/shop/files/2n5649_water_pump_25b1bb94-9146-4640-aed5-bae90e1ea5c2.jpg?v=1772477539&width=1946",
+      "description": "واترپمپ Cat Reman برای موتورهای D353؛ طول 15.1 اینچ و ارتفاع 15.9 اینچ، شفت استنلس‌استیل، پروانه بادوام و آب‌بندهای به‌روزشده. سازگاری با موتورهای دریایی D353E/C/D و موتورهای صنعتی و گازی. هسته واجد شرایط برگشتی و شرایط گارانتی باید از نمایندگی تأیید شود.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-0916",
+      "name": "Cat 3408 Reman Connecting Rod",
+      "brand": "Cat Reman",
+      "category": "Engine Components",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10680131",
+      "description": "Cat Reman 3408 connecting rod (wide taper). Cat states that Reman connecting rods are serviced as a system with the engine; returned cores are cleaned, inspected, fitted with new rod bushings and load-tested.",
+      "machine_model": "3408, 3408B, 3408C, 3408E, 3412, 3412C, 3412E, CG137-08, CG137-12, G3408, G3408B, G3408C, G3412, G3412C"
+    },
+    {
+      "sku": "0R-0921",
+      "name": "Cat Reman Connecting Rod",
+      "brand": "Cat Reman",
+      "category": "Engine Components",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230414-eea25-6b90c",
+      "description": "Cat Reman connecting rod for D379/D398/D399 engines. Cat describes core inspection, replacement of rod bushings, load testing and finish processing to original Cat design specifications.",
+      "machine_model": "D379, D379A, D379B, D398, D398A, D398B, D399, G379, G379A, G398, G399"
+    },
+    {
+      "sku": "0R-0999",
+      "name": "پمپ آب بازسازی‌شده موتور CAT 0R-0999",
+      "brand": "Cat Reman",
+      "category": "COOLING SYSTEM / WATER PUMP",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220427-d8d76-44cfe?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat Reman Water Pump برای خانواده موتور 3300؛ طول 13.1in و ارتفاع 8.0in؛ قطعه بازسازی‌شده است و شرایط هسته/ضمانت باید جداگانه تأیید شود.",
+      "machine_model": "G3304, G3306, G3306B"
+    },
+    {
+      "sku": "0R-1000",
+      "name": "واترپمپ موتور بازسازی‌شده CAT 0R-1000",
+      "brand": "Caterpillar",
+      "category": "سیستم خنک‌کاری",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10533257?fmt=WebP&hei=960&wid=960",
+      "description": "واترپمپ بازسازی‌شده Cat Reman برای خانواده 3300؛ طول 13.1 اینچ و ارتفاع 8 اینچ. سازگاری دریایی با 3306B و 3304B و همچنین موتورهای ژنراتوری و صنعتی 3304/3306 اعلام شده است.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-1003",
+      "name": "Cat Reman Water Pump",
+      "brand": "Cat Reman",
+      "category": "Reman Water Pumps",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10533255?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat Reman water pump for 3300 applications. Features a corrosion-resistant stainless-steel shaft, durable impeller, hardened bearing retainers, replaced bearings and improved oil/coolant seals.",
+      "machine_model": "3304, 3304B, 3306, 3306B, D330C, D333C, G3304B, G3306B"
+    },
+    {
+      "sku": "0R-1006",
+      "name": "واترپمپ موتور بازسازی‌شده CAT 0R-1006",
+      "brand": "Caterpillar",
+      "category": "سیستم خنک‌کاری",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220113-09b13-61cba?fmt=WebP&hei=960&wid=960",
+      "description": "واترپمپ بازسازی‌شده Cat Reman؛ طول 13.1 اینچ و ارتفاع 8 اینچ. سازگاری با موتورهای دریایی 3306B، 3304B، 3304 و 3306 و کاربردهای ژنراتوری/صنعتی و ماشین‌آلات درج شده است.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-1012",
+      "name": "واترپمپ موتور بازسازی‌شده CAT 0R-1012",
+      "brand": "Caterpillar",
+      "category": "سیستم خنک‌کاری",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220427-825aa-8add9?fmt=WebP&hei=960&wid=960",
+      "description": "واترپمپ بازسازی‌شده Cat Reman همراه با کیت گسکت نصب؛ طول 13.3 اینچ و ارتفاع 6.6 اینچ. سازگاری دریایی با موتور 3116 و کاربردهای ماشین‌آلات/موتورهای صنعتی 3114 و 3116.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-1039",
+      "name": "Cat Reman Fan Drive Group",
+      "brand": "Cat Reman",
+      "category": "Fan Clutches",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20150622-29704-34232?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat Reman fan drive group for 3512/3516. Provides mounting for a belt-driven fan in the engine cooling system; Reman cores are disassembled, cleaned and inspected.",
+      "machine_model": "3512E, 3516B"
+    },
+    {
+      "sku": "0R-1571",
+      "name": "Cat Reman Cylinder Pack Assembly",
+      "brand": "Cat Reman",
+      "category": "Engine Overhaul",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211216-61157-0b790?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat Reman cylinder pack for 3408/3412 applications with 14.5:1 compression ratio. Preassembled overhaul unit containing liner, piston, rings, pin, retainers, connecting rod and seals.",
+      "machine_model": "3406, 3412"
+    },
+    {
+      "sku": "0R-1572",
+      "name": "مجموعه پک سیلندر بازسازی‌شده موتورهای 3408/3412 CAT 0R-1572",
+      "brand": "Cat Reman",
+      "category": "PISTON / BEARING / CYLINDER PACK",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220113-17e98-8927d?fit=fit%2C1&fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cylinder Pack Assembly برای موتورهای 3408/3412 با نسبت تراکم 14.3:1؛ پک بازسازی‌شده؛ bore، piston crown و serial range باید بررسی شود.",
+      "machine_model": "3406B, 3408, 3408B, 3408C, 3412, 3412C"
+    },
+    {
+      "sku": "0R-1756",
+      "name": "Reman Fuel Nozzles & Injectors",
+      "brand": "Caterpillar",
+      "category": "Fuel System",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10869416",
+      "description": "Cat® Reman Fuel Injector. Cat states that its injectors meter the required fuel quantity and timing for diesel combustion. The reman unit uses coated plungers for wear resistance, incorporates engineering updates and is tested for reliability with current low-sulfur, low-lubricity fuels. Official Cat specifications: 12.3 in length, 4.8 in height. Cat lists Marine Engine 3508/3512/3516 and corresponding generator-set and industrial-engine applications. Confirm exact engine serial number, arrangement and injector calibration.",
+      "machine_model": "3508, 3512, 3516"
+    },
+    {
+      "sku": "0R-1759",
+      "name": "Reman Fuel Injector Assembly",
+      "brand": "Caterpillar",
+      "category": "Fuel System",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10869416",
+      "description": "Cat® Reman Fuel Injector Assembly. Fuel injectors meter the required fuel quantity and timing for diesel combustion. Cat Reman injectors use coated plungers for wear resistance, include engineering updates and undergo reliability testing. Official Cat specifications: 12.3 in length, 4.8 in height. Compatible-model categories include Marine Engine 3508/3512/3516, generator-set engines, industrial engines, D11N track-type tractor, 777B truck and 776B tractor. Confirm serial number, arrangement and injector calibration.",
+      "machine_model": "3508, 3512, 3516"
+    },
+    {
+      "sku": "0R-2235",
+      "name": "Cat C9 Reman UTN Crankshaft",
+      "brand": "Cat Reman",
+      "category": "Engine Components",
+      "image_url": "https://shop.geartechsol.com/catalog-images/0R2235/e961e2180893c4e7.webp?v=20260713-watermark-all-v1&wm=1&wm_lang=en",
+      "description": "Cat C9 Reman Upgrade-to-New crankshaft (ACERT). Cat states UTN crankshafts are new crankshafts and may be ground undersize for a second life; qualifying core return is required for the stated program.",
+      "machine_model": "C-9, C9, POWER SYS"
+    },
+    {
+      "sku": "0R-2657",
+      "name": "Cat 3408 Reman UTN Crankshaft",
+      "brand": "Cat Reman",
+      "category": "Engine Components",
+      "image_url": null,
+      "description": "Cat 3408 Reman Upgrade-to-New crankshaft. Cat describes a heat-treated crankshaft with a hardened surface process; UTN units are new crankshafts that may be ground undersize for a second life.",
+      "machine_model": "3408, 3408B, 3408C, 3408E, CG137-08, G3408, G3408B, G3408C, G3412"
+    },
+    {
+      "sku": "0R-2741",
+      "name": "شاتون بازسازی‌شده Cat Reman 0R-2741",
+      "brand": "Caterpillar",
+      "category": "ENGINE INTERNAL / ROTATING COMPONENT",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220427-6a2c6-0addb",
+      "description": "Cat Reman Connecting Rod برای خانواده موتورهای 3100/C7؛ صفحه رسمی آن را به‌عنوان شاتون بازسازی‌شده معرفی می‌کند.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-2763",
+      "name": "پمپ روغن موتور بازسازی‌شده CAT 0R-2763",
+      "brand": "Caterpillar",
+      "category": "سیستم روغن‌کاری",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211209-94923-528af",
+      "description": "پمپ روغن موتور Cat Reman برای خانواده 3600؛ گزینه بازسازی‌شده برای سامانه روانکاری. صفحه رسمی سازگاری با موتور دریایی C280-8 و موتور کمکی دریایی 3608 را اعلام می‌کند.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-2767",
+      "name": "پمپ روغن موتور بازسازی‌شده CAT 0R-2767",
+      "brand": "Caterpillar",
+      "category": "سیستم روغن‌کاری",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10527171?fmt=WebP&hei=960&wid=960",
+      "description": "پمپ روغن موتور بازسازی‌شده Cat Reman برای خانواده 3600؛ صفحه رسمی سازگاری با موتور دریایی 3612 و C280-12 و موتور کمکی دریایی 3608 را اعلام می‌کند.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-2897",
+      "name": "Cat Reman Air Compressor",
+      "brand": "Cat Reman",
+      "category": "Air Systems",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10542493?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat Reman air compressor (Basic), TU FLO 501. Cat describes reconditioned crankshaft/journal surfaces, rehoned cylinder bores and new rings, rubber parts, springs, seals, gaskets and washers.",
+      "machine_model": "3114, 3116, 3126"
+    },
+    {
+      "sku": "0R-2922",
+      "name": "Reman Fuel Nozzles & Injectors",
+      "brand": "Caterpillar",
+      "category": "Fuel System",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10869416",
+      "description": "Cat® Reman Fuel Injector. Cat injectors meter the required fuel quantity and timing for diesel combustion. The reman unit features coated plungers for wear resistance, engineering updates and extensive testing. Official Cat specifications: 12.3 in length, 4.8 in height. Compatible-model categories include Marine Engine 3508/3512/3516, Generator Set Engine and Industrial Engine in the 3500 family. Confirm serial number and injector calibration.",
+      "machine_model": "3508, 3512, 3516"
+    },
+    {
+      "sku": "0R-3021",
+      "name": "Camshaft Kit",
+      "brand": "Cat Reman",
+      "category": "Engine Components",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220523-686e4-a7e4a?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat camshaft kit. The official Cat page states that no parts are currently associated with this kit and directs customers to contact a dealer for additional information.",
+      "machine_model": "3208"
+    },
+    {
+      "sku": "0R-3025",
+      "name": "Cat Reman Camshaft Kit",
+      "brand": "Cat Reman",
+      "category": "Engine Components",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220523-686e4-a7e4a",
+      "description": "Cat Reman camshaft kit for 3204 applications. Includes the camshaft and Cat Reman valve lifters as a matched kit; high-grade steel camshaft is precision balanced and heat treated.",
+      "machine_model": "3204"
+    },
+    {
+      "sku": "0R-3026",
+      "name": "Cat Reman Camshaft Kit",
+      "brand": "Cat Reman",
+      "category": "Engine Components",
+      "image_url": null,
+      "description": "Cat Reman camshaft kit. Includes the camshaft and Cat Reman valve lifters as a matched kit; Cat states that incompatible or reused lifters can shorten camshaft life.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-3270",
+      "name": "Cat Reman Valve Lifter",
+      "brand": "Cat Reman",
+      "category": "Engine Components",
+      "image_url": "https://i.ebayimg.com/thumbs/images/g/wCUAAeSwusdrCZV7/s-l500.jpg",
+      "description": "Cat Reman valve lifter (tappet) for G353D/D353C applications. Follows the engine camshaft lobes to operate intake and exhaust valves; qualifying core return applies.",
+      "machine_model": "D353C, D353D, D353E, G353D"
+    },
+    {
+      "sku": "0R-3271",
+      "name": "Cat Reman Valve Lifter",
+      "brand": "Cat Reman",
+      "category": "Engine Components",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20151012-51459-18968?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat Reman valve lifter (tappet) for D379/D398/D399C applications. Follows the engine camshaft lobes to operate intake and exhaust valves; qualifying core return applies.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-3361",
+      "name": "Cat Reman Oil Cooler Core",
+      "brand": "Cat Reman",
+      "category": "موتور - خنک‌کاری و روغن‌کاری - مغزی خنک‌کن",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230310-3acb4-ca2b2?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat Reman oil cooler core. Cat states that Reman components are remanufactured to Caterpillar specifications with critical design updates; purchase includes a refundable core deposit subject to acceptance criteria.",
+      "machine_model": "3406, 3406B, 3406C, 3406E, 3456, C-12, C-15, C-16, C15, C18"
+    },
+    {
+      "sku": "0R-3418",
+      "name": "نازل انژکتور بازسازی‌شده موتور 3300 CAT 0R-3418",
+      "brand": "Caterpillar",
+      "category": "ENGINE / TURBO / FUEL INJECTION",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211216-8d59d-a2402?fmt=WebP&hei=960&wid=960",
+      "description": "Cat Reman Fuel Injection Nozzle برای موتورهای سری 3300 با Fuel Valve مستقیم؛ نازل بازسازی‌شده؛ شماره موتور و کد نازل باید تطبیق داده شود.",
+      "machine_model": null
+    },
+    {
+      "sku": "0R-3422",
+      "name": "Cat Reman Fuel Injector Nozzle",
+      "brand": "Cat Reman",
+      "category": "Fuel System",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10870074?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat Reman fuel injector nozzle (3406, DI Fuel Valve). Produces a specific fuel spray pattern; Cat describes specialized metallurgy, extensive testing and engineering updates for fuel economy and performance.",
+      "machine_model": "3406B, 3406C, 3408, 3408B, 3408C, 3412, 3412C"
+    },
+    {
+      "sku": "0R-3425",
+      "name": "Cat 3406 Reman Fuel Injector Nozzle",
+      "brand": "Cat Reman",
+      "category": "Fuel System",
+      "image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10870074?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960",
+      "description": "Cat 3406 Reman fuel injector nozzle (DI Fuel Valve). Designed to produce specific fuel spray patterns for diesel combustion, emissions and fuel economy.",
+      "machine_model": "3406B, 3406C, 3412, 3412C"
+    }
+  ]
+}
