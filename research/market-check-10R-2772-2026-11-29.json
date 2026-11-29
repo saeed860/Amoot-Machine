@@ -1,0 +1,83 @@
+{
+  "batch_id": "regional-price-image-check-2026-11-29",
+  "generated_at": "2026-11-29",
+  "exact_sku": "10R-2772",
+  "part_name": "Cat Reman Fuel Injector",
+  "records": [
+    {
+      "region": "China",
+      "supplier": "Guangzhou Senrui Machine Co., Ltd. / SUNORO",
+      "source_url": "https://www.ecer.com/corp/details-uuufb4w-p1mb0ft-sunoro-good-quality-excavator-parts-diesel-fuel-injector-2530616-253-0616-253-0618-10r-2772-for-c15-c16-c18-c27-c32.html",
+      "price": {
+        "min": 239.59,
+        "max": 261.37,
+        "currency": "EUR",
+        "type": "listed range"
+      },
+      "moq": 6,
+      "listed_part_numbers": [
+        "253-0616",
+        "253-0618",
+        "10R-2772"
+      ],
+      "image_available_on_page": true,
+      "condition": "Aftermarket SUNORO replacement",
+      "notes": "Exact 10R-2772 appears in supplier listing. Do not represent as genuine Cat; confirm interchangeability, calibration and engine arrangement."
+    },
+    {
+      "region": "USA",
+      "supplier": "DP Equipment LLC",
+      "source_url": "https://dpequip.net/shop/military-vehicle-parts/oem-caterpillar-fuel-injector-10r-2772-2815-01-590-7891-253-0618-10r2772/",
+      "price": {
+        "value": 464.46,
+        "currency": "USD",
+        "type": "listed price"
+      },
+      "availability": "Out of stock",
+      "condition": "Advertised OEM remanufactured",
+      "image_available_on_page": true,
+      "notes": "Page also mentions current genuine CAT price $584.78 but links/availability need seller confirmation. Listed $464.46 is out-of-stock price, not a current buyable quote."
+    },
+    {
+      "region": "USA official manufacturer",
+      "supplier": "Cat Parts Store",
+      "source_url": "https://parts.cat.com/en/catcorp/product/10R-2772",
+      "price": {
+        "value": null,
+        "currency": "USD",
+        "type": "dealer price lookup / no public price"
+      },
+      "availability": "Dealer availability lookup",
+      "condition": "Cat Reman genuine",
+      "image_available_on_page": true,
+      "notes": "Official identity and compatible model information; Cat page describes 12-month warranty subject to limitations. Confirm machine serial and arrangement."
+    },
+    {
+      "region": "Russian-language market (Kazakhstan supplier)",
+      "supplier": "TNVD Service",
+      "source_url": "https://tnvd-service.kz/spare-parts/20-toplivnye-forsunki-cat/",
+      "price": {
+        "value": 337000,
+        "currency": "KZT",
+        "type": "listed price"
+      },
+      "availability": "Not independently confirmed",
+      "condition": "Condition not clearly stated in indexed listing",
+      "image_available_on_page": false,
+      "notes": "Exact 10R-2772 listed at 337,000 tenge. Domain is Kazakhstan (.kz), so do not classify as Russia."
+    }
+  ],
+  "european_supplier_status": "No exact-SKU European-origin supplier price was confirmed in this search. A German-language storefront previously found lists 622.95 EUR but is unavailable and identifies a Hong Kong headquarters; not treated as EU-origin supply.",
+  "caution": [
+    "Do not blend genuine, remanufactured, aftermarket and used parts.",
+    "Separate core charges, taxes, shipping and MOQ from item price.",
+    "Out-of-stock and quote-only prices are not live purchasable offers.",
+    "Confirm full engine serial number, arrangement and interchangeability before fitment approval."
+  ],
+  "references": [
+    "turn419115search0",
+    "turn419115search2",
+    "turn419115search4",
+    "turn419115search7"
+  ]
+}
