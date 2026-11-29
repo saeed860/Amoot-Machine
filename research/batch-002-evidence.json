@@ -1330,7 +1330,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-4999",
         "source_note": "Public catalog reference; verify exact engine serial number and arrangement before fitment.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.\nPrior review marker withdrawn: no matching official Cat source evidence retained for this SKU.\nOfficial Cat product page reviewed 2026-11-28. Cat model listings and engine-family references are not serial-number fitment confirmation.",
-        "source_accessed_at": null
+        "source_accessed_at": null,
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-4999: Cat® Reman Engine Oil Pump"
       },
       "verification_status": "NEEDS_SERIAL_CHECK",
       "specifications": {
@@ -1366,7 +1368,8 @@
       "source_document_ref": null,
       "application_type": "BOTH",
       "application_evidence": "Official Cat listing identifies Marine Auxiliary 3608 and Marine Engine 3412/3508/3412C/3412D applications, as well as generator sets and industrial engines. Confirm serial number and exact pump configuration.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-4999"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-4999",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240417-4f2c5-addf8?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-5511",
@@ -1383,7 +1386,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-5511",
         "source_note": "Batch AN; official CAT compatible-model evidence captured; verify serial number and arrangement before ordering.\nSafety sweep 2026-11-26: active C18 cooling-family reference quarantined pending serial/arrangement verification.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T17:32:05.523203+00:00"
+        "source_accessed_at": "2026-11-25T17:32:05.523203+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-5511: Cat® Reman Oil Cooler"
       },
       "verification_status": "NEEDS_SERIAL_CHECK",
       "specifications": {
@@ -1454,7 +1459,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": "CAT MARINE ENGINE را همراه با TRUCK ENGINE، GENERATOR SET، PETROLEUM و ماشین‌آلات فهرست می‌کند.\nCat Reman Oil Cooler؛ طول 16.3 in، ارتفاع 6.8 in؛ باندل خنک‌کننده 100٪ نو و به‌روزرسانی‌های مهندسی؛ qualifying core return لازم؛ ضمانت هم‌سطح قطعه نو تا 12 ماه با محدودیت‌های کاربردی. مدل‌های نمونه رسمی: C18/C15، 3406B/C/E، 3408B/C، G3406، AD40، R2900، D8R/D9R، 375-A، RM-350B، RR-250 و SS-250.\nOfficial Cat Reman page; serial/arrangement and core-return conditions require confirmation.\nC18 cooling-family candidate only. Cat SIS verification against complete engine serial number and arrangement is required before confirming marine fitment.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-5511"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-5511",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240417-6aa19-56410?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-5513",
@@ -1471,7 +1477,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-5513",
         "source_note": "Public catalog reference; verify exact engine serial number and arrangement before fitment.\nSafety sweep 2026-11-26: active C18 cooling-family reference quarantined pending serial/arrangement verification.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T17:32:05.523203+00:00"
+        "source_accessed_at": "2026-11-25T17:32:05.523203+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-5513: Cat® Reman Oil Cooler"
       },
       "verification_status": "NEEDS_SERIAL_CHECK",
       "specifications": {
@@ -1541,7 +1549,8 @@
       "source_document_ref": null,
       "application_type": "BOTH",
       "application_evidence": "Official Cat Reman page lists Marine Auxiliary C32 and Marine Engine C18/C30/C32/3412-family applications, alongside generator sets, industrial/petroleum engines and non-marine equipment. Confirm serial number, arrangement and core-return conditions.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-5513"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-5513",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20181218-33669-17872?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-5544",
@@ -1558,7 +1567,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-5544",
         "source_note": "Batch CP; official CAT compatible-model evidence captured; alternate-only cooler references remain REFERENCE pending independent fitment verification.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.\\n\\nPRICE AUDIT 2026-11-28: GearTechSolutions lists this exact Cat Reman part at the CNY reference price shown in the audit batch. Source-declared condition: New original part / Cat Reman listing; authenticity is not independently authenticated. FX reference: 1 CNY = 0.1502 USD (WaveRate, 2026-11-28, https://waverate.app/rates/cny-to-usd). Amoot formula: source CNY × 0.1502 × 1.65; final USD price rounded to cents. Public storefront receives only final price; source price, FX and multiplier remain internal.",
-        "source_accessed_at": "2026-11-25T17:32:05.523203+00:00"
+        "source_accessed_at": "2026-11-25T17:32:05.523203+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-5544: Cat® Reman Oil Cooler"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -1616,7 +1627,8 @@
       "source_document_ref": null,
       "application_type": "BOTH",
       "application_evidence": "CAT Reman Oil Cooler Compatible Models شامل MARINE ENGINE و MARINE AUXILIARY را همراه با GENERATOR، INDUSTRIAL و PETROLEUM فهرست می‌کند.\nCat Reman Oil Cooler برای خانواده موتور 3516؛ شامل به‌روزرسانی‌های مهندسی و باندل خنک‌کننده نو؛ qualifying core return لازم؛ ضمانت 12 ماهه Cat Reman با محدودیت‌های نمایندگی. مدل‌های رسمی شاخص: 3516/3516B/3516C، G3516/G3516B، G3520C، PM3516، 994، 789 و 793.\nOfficial Cat Reman page; serial/arrangement and core-return conditions require confirmation.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-5544"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-5544",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220113-8adfe-9e921?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-5739",
@@ -1633,7 +1645,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-5739",
         "source_note": "Manually verified against official Cat Parts Store page. Cat Reman 24V A/C refrigerant compressor; Cat compatible-model list captured; no structured specifications. Official Cat product image linked.\nEnriched from exact matching Caterpillar Parts Store page; model families are manufacturer-listed only and are not serial-number fitment confirmation.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00"
+        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-5739: Cat® Reman A/C Refrigerant Compressor"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -1766,7 +1780,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": null,
-      "application_source_url": null
+      "application_source_url": null,
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220425-e1c0b-0bff7?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-6364",
@@ -1783,7 +1798,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-6364",
         "source_note": "Manually verified against official Cat Parts Store page. Cat Reman turbocharger; 20.5 x 18.0 in; compatible models and exact official Cat image captured.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00"
+        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-6364: Cat® Reman Turbocharger"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -1846,7 +1863,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": null,
-      "application_source_url": null
+      "application_source_url": null,
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10534446?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-6756",
@@ -1863,7 +1881,9 @@
         "source_name": "Cat Parts Store (official)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-6756",
         "source_note": "Manually verified against official Cat Parts Store page. Cat Reman 24V A/C refrigerant compressor; Cat explicitly says part is no longer available and directs customer to dealer for replacement options. Record deactivated (is_active=false); do not offer as available.\\nOfficial Caterpillar Parts Store product/category listing reviewed 2026-11-28. Model listings are not serial-number fitment confirmation. No prices, inventory, SKUs or existing images changed.",
-        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00"
+        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-6756: Cat® Reman A/C Refrigerant Compressor"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -1959,7 +1979,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": null,
-      "application_source_url": null
+      "application_source_url": null,
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220425-01c47-c1d0d?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-7164",
@@ -1976,7 +1997,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-7164",
         "source_note": "Manually verified against official Cat Parts Store page. Cat Reman turbocharger; 17.6 x 18.7 in; compatible models and exact official Cat image captured.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00"
+        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-7164: Cat® Reman Turbocharger"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -2026,7 +2049,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": null,
-      "application_source_url": null
+      "application_source_url": null,
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10530631?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-7165",
