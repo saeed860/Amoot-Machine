@@ -543,7 +543,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-4093",
         "source_note": "Batch AM1; official CAT powertrain listing; match transmission serial and friction/bearing dimensions.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T23:26:31.21436+00:00"
+        "source_accessed_at": "2026-11-25T23:26:31.21436+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-4093: Cat® Reman Torque Converter"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -566,7 +568,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": "Official Cat Parts Store lists 0R-4093 as Cat Reman Torque Converter (W/HSG), material Acrylic Adhesive, compatible models D8R, 583R and 587R.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-4093"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-4093",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260128-34e06-49278?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-4115",
@@ -653,7 +656,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-4285",
         "source_note": "Official Cat Parts Store page manually reviewed. Cat 3406A Reman cylinder pack rated 460 HP; compatible models captured; no structured specifications published.\nEnriched from exact matching Caterpillar Parts Store page; model families are manufacturer-listed only and are not serial-number fitment confirmation.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-24T17:43:00.995951+00:00"
+        "source_accessed_at": "2026-11-24T17:43:00.995951+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-4285: Cat® 3406A Reman Cylinder Pack"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -738,7 +743,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": null,
-      "application_source_url": null
+      "application_source_url": null,
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211216-2ac06-118c5?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-4345",
@@ -755,7 +761,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-4345",
         "source_note": "Batch W; official CAT fitment captured; validate engine serial number and arrangement before order.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T23:26:47.571433+00:00"
+        "source_accessed_at": "2026-11-25T23:26:47.571433+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-4345: Cat® Reman Engine Oil Pump"
       },
       "verification_status": "NEEDS_SERIAL_CHECK",
       "specifications": {
@@ -842,7 +850,8 @@
       "source_document_ref": null,
       "application_type": "BOTH",
       "application_evidence": "Official Cat Parts Store lists 0R-4345 as Cat Reman Engine Oil Pump (3516), compatible with multiple 3516/3512 engine, marine auxiliary, generator, mining excavator and truck models. Manufacturer specifications are not published.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-4345"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-4345",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211216-19d3f-51918?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-4446",
@@ -859,7 +868,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-4446",
         "source_note": "Batch AJ1; official CAT engine-internals listing; match bore, stroke, journal and engine serial. | Official Cat product page; exact image URL matched to 0R-4446; compatibility and 13.5:1 ratio checked.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T23:30:34.566146+00:00"
+        "source_accessed_at": "2026-11-25T23:30:34.566146+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-4446: Cat® Reman Cylinder Pack"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -916,7 +927,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": "Official CAT Pistons / Engine Bearings / Cylinder Packs / Ring Half listings. Match bore, stroke, journal size, bearing class and engine serial before order. Cat Reman Cylinder Pack برای خانواده موتور 3500 با نسبت تراکم 13.5:1؛ شرایط core return و پیکربندی موتور باید تأیید شود.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-4446"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-4446",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220113-c77de-ed49e?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-4449",
@@ -933,7 +945,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-4449",
         "source_note": "Batch AI1; official CAT engine-components listing; confirm engine serial, bore/stroke and arrangement.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T23:28:36.983949+00:00"
+        "source_accessed_at": "2026-11-25T23:28:36.983949+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-4449: Cat® Reman Cylinder Pack"
       },
       "verification_status": "NEEDS_SERIAL_CHECK",
       "specifications": {
@@ -984,7 +998,8 @@
       "source_document_ref": null,
       "application_type": "LAND",
       "application_evidence": "Official Cat Parts Store 0R-4449 page identifies G3500 SI cylinder pack, 8.0:1 compression ratio, included components and compatible generator/gas engine models G3508/G3512/G3516.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-4449"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-4449",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220113-45d6e-c479f?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-4657",
@@ -1001,7 +1016,9 @@
         "source_name": "Cat Parts Store (official)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-4657",
         "source_note": "Manually verified against official Cat Parts Store page. Cat Reman valve lifter/tappet; compatible engine families G379/G398/D399/D398. Page supplied fallback image only; no image assigned. Qualifying core return and application-dependent warranty.\nOfficial Cat product page reviewed 2026-11-28. Cat-listed models are not serial-number fitment confirmation.\\n\\nPRICE AUDIT 2026-11-28: GearTechSolutions lists this exact Cat Reman part at the CNY reference price shown in the audit batch. Source-declared condition: New original part / Cat Reman listing; authenticity is not independently authenticated. FX reference: 1 CNY = 0.1502 USD (WaveRate, 2026-11-28, https://waverate.app/rates/cny-to-usd). Amoot formula: source CNY × 0.1502 × 1.65; final USD price rounded to cents. Public storefront receives only final price; source price, FX and multiplier remain internal.",
-        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00"
+        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-4657: Cat® Reman Valve Lifter"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -1039,7 +1056,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": null,
-      "application_source_url": null
+      "application_source_url": null,
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20170508-76204-57647?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-4680",
@@ -1056,7 +1074,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-4680",
         "source_note": "Manually verified against official Cat Parts Store page. Cat Reman water pump B, dimensions 13.1 x 8.0 in, model list captured. Exact official Cat product image linked. Qualifying core return.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00"
+        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-4680: Cat® Reman Water Pump"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -1129,7 +1149,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": null,
-      "application_source_url": null
+      "application_source_url": null,
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220428-44024-c5d9a?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-4812",
@@ -1146,7 +1167,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-4812",
         "source_note": "Manually verified against official Cat Parts Store page. Cat 3406B Reman short block, wide rod journal crank; compatible model list captured; no structured specs published. Official Cat image linked. U.S. replacement-engine core-return/destruction requirements apply.\nEnriched from exact matching Caterpillar Parts Store page; model families are manufacturer-listed only and are not serial-number fitment confirmation.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00"
+        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-4812: Cat® 3406B Reman Short Block"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -1244,7 +1267,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": null,
-      "application_source_url": null
+      "application_source_url": null,
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10538791?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-4835",
