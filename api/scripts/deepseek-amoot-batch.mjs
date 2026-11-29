@@ -38,8 +38,8 @@ async function withRetry(fn, label) {
 function imageUrls(markdown) {
   const found = new Set();
   const patterns = [
-    /!\\[[^\\]]*\\]\\((https?:\\/\\/[^)\\s]+)(?:\\s+"[^"]*")?\\)/gi,
-    /<img\\b[^>]*?\\bsrc=["'](https?:\\/\\/[^"']+)["']/gi
+    /!\[[^\]]*\]\((https?:\/\/[^)\s]+)(?:\s+"[^"]*")?\)/gi,
+    /<img\b[^>]*?\bsrc=["'](https?:\/\/[^"']+)["']/gi
   ];
   for (const pattern of patterns) {
     for (const match of String(markdown || "").matchAll(pattern)) {
@@ -57,10 +57,10 @@ async function main() {
   if (!process.env.DEEPSEEK_API_KEY) throw new Error("DEEPSEEK_API_KEY is missing in api/.env.");
 
   await mkdir(dirname(outputPath), { recursive: true });
-  let completed = new Set();
+  const completed = new Set();
   try {
     const old = await readFile(outputPath, "utf8");
-    for (const line of old.split(/\\r?\\n/)) {
+    for (const line of old.split(/\r?\n/)) {
       if (!line.trim()) continue;
       try {
         const row = JSON.parse(line);
@@ -70,10 +70,7 @@ async function main() {
   } catch {}
 
   const products = await prisma.product.findMany({
-    where: {
-      status: "ACTIVE",
-      OR: [{ imageUrl: null }, { priceIrr: null }]
-    },
+    where: { status: "ACTIVE", OR: [{ imageUrl: null }, { priceIrr: null }] },
     orderBy: { sku: "asc" },
     skip: offset,
     take: limit,
@@ -155,7 +152,7 @@ async function main() {
           "Product: " + JSON.stringify(product),
           "Direct image candidates extracted from fetched pages: " + JSON.stringify(candidates),
           "Source evidence: " + JSON.stringify(evidence)
-        ].join("\\n")
+        ].join("\n")
       }];
       for (const url of candidates.slice(0, 3)) content.push({ type: "image_url", image_url: { url, detail: "low" } });
 
@@ -187,7 +184,7 @@ async function main() {
         })),
         imageUrlsFoundInFetchedPages: candidates
       };
-      await appendFile(outputPath, JSON.stringify(result) + "\\n", "utf8");
+      await appendFile(outputPath, JSON.stringify(result) + "\n", "utf8");
       completed.add(product.sku);
       done++;
       console.log("PASS " + product.sku + " | price offers=" + (analysis.price_offers?.length || 0) + " | image candidates=" + (analysis.image_candidates?.length || 0));
@@ -200,7 +197,7 @@ async function main() {
         product,
         error: String(error.message || error).slice(0, 500)
       };
-      await appendFile(outputPath, JSON.stringify(failure) + "\\n", "utf8");
+      await appendFile(outputPath, JSON.stringify(failure) + "\n", "utf8");
       console.log("FAIL-CONTINUE " + product.sku + " | " + failure.error);
     }
   }
