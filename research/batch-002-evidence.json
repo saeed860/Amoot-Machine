@@ -2067,7 +2067,9 @@
         "source_name": "Cat Parts Store",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-7165",
         "source_note": "Batch AV; official CAT compatible-model data captured; verify engine serial number and arrangement before ordering.\nOfficial Cat product page reviewed 2026-11-28. Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T17:32:05.523203+00:00"
+        "source_accessed_at": "2026-11-25T17:32:05.523203+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-7165: Cat® Reman Turbocharger Cartridge"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -2108,7 +2110,8 @@
       "source_document_ref": null,
       "application_type": "BOTH",
       "application_evidence": "CAT MARINE ENGINE را همراه با GEN SET، GENERATOR و INDUSTRIAL ENGINE فهرست می‌کند.\nCat Reman Turbocharger Cartridge؛ طول 13.6 in، ارتفاع 13.1 in؛ شامل چرخ توربین/کمپرسور، شفت مرکزی، یاتاقان‌ها و housing مرکزی؛ مونتاژ و بالانس دینامیکی کامل؛ qualifying core return لازم؛ ضمانت هم‌سطح قطعه نو تا 12 ماه. مدل‌های رسمی شاخص: 3512، 3516، G3516، 3512B و 3516B.\nOfficial Cat Reman page; serial/arrangement and core-return conditions require confirmation.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7165"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7165",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10530585?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-7189",
@@ -2125,7 +2128,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-7189",
         "source_note": "Batch AU; official CAT compatible-model data captured; reman core and warranty terms require dealer confirmation; serial-number check required.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T17:32:05.523203+00:00"
+        "source_accessed_at": "2026-11-25T17:32:05.523203+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-7189: Cat® Reman Turbocharger Cartridge"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -2185,7 +2190,8 @@
       "source_document_ref": null,
       "application_type": "BOTH",
       "application_evidence": "CAT MARINE ENGINE و MARINE AUXILIARY را همراه با TRUCK، LOCOMOTIVE، TRACTOR و PETROLEUM ENGINE فهرست می‌کند.\nCat Reman Turbocharger Cartridge؛ طول 15.9 in، ارتفاع 14.6 in؛ جایگزین چرخ‌های توربین/کمپرسور، شفت مرکزی، یاتاقان‌ها و housing؛ مونتاژ و بالانس دینامیکی کامل؛ qualifying core return لازم؛ ضمانت 12 ماهه با محدودیت‌های کاربردی. مدل‌های رسمی شاخص: 3516B، 3512B، 785/785C، 777D و 784C.\nOfficial Cat Reman page; serial/arrangement and core-return conditions require confirmation.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7189"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7189",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10536489?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-7700",
@@ -2263,7 +2269,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-7720",
         "source_note": "Batch BQ; official CAT compatible-model evidence captured; Reman core and warranty terms require dealer confirmation.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T17:33:30.750519+00:00"
+        "source_accessed_at": "2026-11-25T17:33:30.750519+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-7720: Cat® 3408/3412 Reman Auxiliary Water Pump"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -2301,7 +2309,8 @@
       "source_document_ref": null,
       "application_type": "BOTH",
       "application_evidence": "CAT Reman Auxiliary Water Pump را برای مدار آب دریا معرفی می‌کند و Compatible Models شامل MARINE ENGINE، GENERATOR و INDUSTRIAL است.\nپمپ آب کمکی Cat Reman برای گردش آب بیرونی در مدار خنک‌کاری؛ طول 16 in، ارتفاع 11 in، شفت استنلس‌استیل مقاوم به خوردگی و نگهدارنده یاتاقان سخت‌کاری‌شده. مدل‌های رسمی: 3408، 3408B/C، 3412، 3412C و ژنراتور SR4؛ ضمانت 12 ماهه Cat.\nOfficial Cat Reman page; serial/arrangement and core-return conditions require confirmation.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7720"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7720",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10540972?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-7721",
@@ -2318,7 +2327,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-7721",
         "source_note": "Manually verified against official Cat Parts Store page. Cat 3400/3500 Reman auxiliary water pump; 16.0 x 11.0 in; compatible models and official product image captured. Qualifying core return.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00"
+        "source_accessed_at": "2026-11-24T17:44:39.710913+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-7721: Cat® 3400/3500 Reman Auxiliary Water Pump"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -2366,7 +2377,8 @@
       "source_document_ref": null,
       "application_type": "UNVERIFIED",
       "application_evidence": null,
-      "application_source_url": null
+      "application_source_url": null,
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230414-08255-54e00?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-7722",
@@ -2383,7 +2395,9 @@
         "source_name": "Cat Parts Store",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-7722",
         "source_note": "Batch AG1; official CAT water-pump/cooling category; verify engine serial and pump rotation. | Official Cat Reman sea-water pump details verified; direct image asset URL not captured, image_url remains unset.\nOfficial Cat product page reviewed 2026-11-28. Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T23:36:16.203646+00:00"
+        "source_accessed_at": "2026-11-25T23:36:16.203646+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-7722: PUMP GP AUX"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -2431,7 +2445,8 @@
       "source_document_ref": null,
       "application_type": "MARINE",
       "application_evidence": "Official Cat Parts Store 0R-7722 page lists reman sea water pump, dimensions 15.8 x 13.3 in, bronze housing, stainless shaft, redesigned impeller, new bearings/seals and compatible marine engines 3412D/3412.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7722"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7722",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20170508-76204-57647?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-7724",
@@ -2448,7 +2463,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-7724",
         "source_note": "Batch AG1; official CAT water-pump/cooling category; verify engine serial and pump rotation.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T10:31:47.019024+00:00"
+        "source_accessed_at": "2026-11-25T10:31:47.019024+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-7724: Cat® Reman Auxiliary Water Pump"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -2478,7 +2495,8 @@
       "source_document_ref": null,
       "application_type": "MARINE",
       "application_evidence": "Official CAT Water Pumps / Sea Water Pumps / Water Pump Components listings; marine classification only for CAT sea-water pump family. Cat Reman Auxiliary Water Pump (Sea Water) از نوع Basic؛ برای گردش آب دریا در مدار خنک‌کاری موتورهای دریایی؛ محفظه برنزی و اجزای مقاوم به خوردگی طبق معرفی رسمی خانواده Reman Sea Water Pumps.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7724"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7724",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10527337?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-7725",
@@ -2495,7 +2513,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-7725",
         "source_note": "Batch AG1; official CAT water-pump/cooling category; verify engine serial and pump rotation.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T10:31:47.019024+00:00"
+        "source_accessed_at": "2026-11-25T10:31:47.019024+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-7725: Cat® Reman Auxiliary Water Pump"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -2549,7 +2569,8 @@
       "source_document_ref": null,
       "application_type": "MARINE",
       "application_evidence": "Official CAT Water Pumps / Sea Water Pumps / Water Pump Components listings; marine classification only for CAT sea-water pump family. Cat Reman Auxiliary Water Pump (Sea Water) برای گردش آب دریا و دفع حرارت موتور دریایی؛ محصول بازسازی‌شده است و باید شرایط هسته و شماره سریال تأیید شود.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7725"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7725",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10532244?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-7726",
@@ -2566,7 +2587,9 @@
         "source_name": "Caterpillar Parts Store (official OEM source)",
         "source_url": "https://parts.cat.com/en/catcorp/product/0R-7726",
         "source_note": "Batch AG1; official CAT water-pump/cooling category; verify engine serial and pump rotation.\nOfficial Cat Parts Store page reviewed on 2026-11-28. Technical attributes and Cat-listed model families are transcribed only where published; Cat-listed models are not serial-number fitment confirmation.",
-        "source_accessed_at": "2026-11-25T17:33:30.750519+00:00"
+        "source_accessed_at": "2026-11-25T17:33:30.750519+00:00",
+        "direct_official_cat_scrape_2026_11_29": true,
+        "direct_page_title": "0R-7726: Cat® Reman Auxiliary Water Pump"
       },
       "verification_status": "REFERENCE",
       "specifications": {
@@ -2602,7 +2625,8 @@
       "source_document_ref": null,
       "application_type": "MARINE",
       "application_evidence": "Official CAT Water Pumps / Sea Water Pumps / Water Pump Components listings; marine classification only for CAT sea-water pump family. Cat Reman Auxiliary Water Pump (Sea Water) از نوع Basic برای مدار خنک‌کاری آب دریا؛ بازسازی‌شده و مشمول شرایط بازگشت هسته.\nپمپ آب دریای کمکی Cat Reman؛ طول 17 in، ارتفاع 10.2 in، شفت و ساختار استنلس‌استیل، housing برنزی، پروانه SMX انعطاف‌پذیر، یاتاقان و آب‌بند نو؛ سازگاری رسمی با 3176C، 3196 و C12/C-12.\nOfficial Cat Reman page; serial/arrangement and core-return conditions require confirmation.",
-      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7726"
+      "application_source_url": "https://parts.cat.com/en/catcorp/product/0R-7726",
+      "direct_official_image_url": "https://caterpillar.scene7.com/is/image/Caterpillar/C10540178?fmt=WebP&hei=960&iccembed=0&layer=COMP&op_sharpen=0&op_usm=1%2C1%2C6%2C0&printres=72&qlt=88%2C1&resmode=sharp2&wid=960"
     },
     {
       "sku": "0R-7728",
