@@ -1,0 +1,142 @@
+{
+  "batch_id": "batch-003-market-evidence",
+  "generated_at": "2026-11-29",
+  "scope": "Verified market research examples for exact SKUs present in batch 003. This is a small source-validation sample, not a 1,000-SKU live-price completion. No Supabase product prices, images, stock or catalog rows were changed.",
+  "records": [
+    {
+      "sku": "10R-2772",
+      "name": "Cat Reman Fuel Injector",
+      "machine_model": "C15/C18 family; serial/configuration check required",
+      "sources": [
+        {
+          "region": "China",
+          "source_market": "Ecer / Chinese supplier listing",
+          "url": "https://www.ecer.com/corp/details-uuu5av0-p1crs42-for-cat-diesel-engine-c15-c18-fuel-injector-assy-10r2772-10r-2772-nozzle.html",
+          "price": {
+            "value": "400-550",
+            "currency": "USD",
+            "type": "published range",
+            "moq": "1"
+          },
+          "seller": "Pan Asia Diesel System Parts Co., Ltd.",
+          "seller_country": "China",
+          "image": "Product images shown on source page; direct image URL not exposed in indexed result.",
+          "notes": "Exact 10R-2772 appears in title. Listing says Place of Origin USA despite Chinese supplier; treat origin claim as unverified and request origin certificate."
+        },
+        {
+          "region": "Russia",
+          "source_market": "FuelParts Russia",
+          "url": "https://fuelparts.ru/catalog/forsunki/forsunka_caterpillar_10r_2772_10r2772/",
+          "price": {
+            "value": null,
+            "currency": "RUB",
+            "type": "quote required"
+          },
+          "availability": "Page states in stock; price must be confirmed with manager.",
+          "image": "Photos offered on request, not publicly exposed.",
+          "notes": "Exact 10R2772, cross-reference 253-0618; page states delivery across Russia and Kazakhstan."
+        },
+        {
+          "region": "USA",
+          "source_market": "MyLittleSalesman / US listing",
+          "url": "https://www.mylittlesalesman.com/caterpillar-other-truck-fuel-system-parts-for-sale-i4c3265f5m386883",
+          "price": {
+            "value": "450",
+            "currency": "USD",
+            "type": "published total"
+          },
+          "breakdown": "$250 injector + $200 core charge",
+          "condition": "Remanufactured",
+          "location": "Sacramento, California, USA",
+          "last_updated": "2025-04-15",
+          "image": "Product photos/listing page; direct image URL not exposed in search result.",
+          "notes": "Exact 10R3261 listing, not 10R2772; included separately below."
+        },
+        {
+          "region": "Europe",
+          "source_market": "Fab Heavy Parts German-language storefront",
+          "url": "https://www.fabheavyparts.com/de-de/products/fuel-injector-10r-2772-fits-for-caterpillar-cat-engine-c13-c18-c15-c32-tractor-657e-657g",
+          "price": {
+            "value": "622.95",
+            "currency": "EUR",
+            "type": "published list price"
+          },
+          "availability": "Unavailable / out of stock",
+          "seller_country": "Headquarters stated as Hong Kong",
+          "image": "Two product images shown on source page; direct image URL not exposed.",
+          "notes": "Exact 10R-2772; storefront is EU-localized but company address is Hong Kong, so not classified as EU-origin supplier."
+        },
+        {
+          "region": "Europe marketplace",
+          "source_market": "eBay UK marketplace, seller located in China",
+          "url": "https://www.ebay.co.uk/itm/396738583249",
+          "price": {
+            "value": "518.47",
+            "currency": "GBP",
+            "type": "published marketplace price"
+          },
+          "availability": "Listing page showed Buy It Now; item location Shenzhen, China",
+          "image": "Three gallery images shown on listing.",
+          "notes": "Exact 10R-2772; marketplace is UK but seller/item origin is China. Do not classify as EU-origin supply."
+        },
+        {
+          "region": "Official reference",
+          "source_market": "Cat Parts Store (Russia)",
+          "url": "https://parts.cat.com/ru/catcorp/product/10R-2772",
+          "price": {
+            "value": null,
+            "currency": null,
+            "type": "dealer login required"
+          },
+          "image": "Official Cat product image shown.",
+          "notes": "Manufacturer reference confirms product identity and technical dimensions; buyer price requires login."
+        }
+      ]
+    },
+    {
+      "sku": "10R-3261",
+      "name": "Cat C15 Reman Fuel Injector",
+      "machine_model": "C15",
+      "sources": [
+        {
+          "region": "USA",
+          "source_market": "MyLittleSalesman / DTIS Fuel Systems",
+          "url": "https://www.mylittlesalesman.com/caterpillar-other-truck-fuel-system-parts-for-sale-i4c3265f5m386883",
+          "price": {
+            "value": "450",
+            "currency": "USD",
+            "type": "published total"
+          },
+          "breakdown": "$250 injector + $200 core charge",
+          "condition": "Remanufactured",
+          "quantity": "12",
+          "location": "Sacramento, California, USA",
+          "last_updated": "2025-04-15",
+          "notes": "Exact 10R3261. Price is historical listing data and requires fresh seller confirmation."
+        },
+        {
+          "region": "USA marketplace",
+          "source_market": "Truck Parts Inventory / River City Truck Parts",
+          "url": "https://truckpartsinventory.com/parts/caterpillar-miscellaneous-for-sale?f-condition=Used&f-country=United+States&lat=32.7355556&lng=-97.1077778&rt=nf&size=100",
+          "price": {
+            "value": "699.99",
+            "currency": "USD",
+            "type": "published used listing"
+          },
+          "core_charge": "$150",
+          "condition": "Used",
+          "location": "Louisville, Kentucky, USA",
+          "notes": "Exact 10R-3261; used item. Price and core charge require current confirmation."
+        }
+      ]
+    }
+  ],
+  "source_policy": [
+    "Only exact SKU matches are attached to a product.",
+    "Keep OEM genuine, remanufactured, aftermarket and used conditions separate.",
+    "Keep core deposits, shipping, taxes, MOQ and availability separate from item price.",
+    "Quote-only listings are not assigned a numeric price.",
+    "Do not classify a marketplace as supplier-country origin unless the seller/item location confirms it.",
+    "Do not change live catalog price/image/stock until source, condition, SKU, and current availability are verified."
+  ]
+}
