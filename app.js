@@ -65,7 +65,7 @@ function categoryInfo(p){
  if(/پنوماتیک|pneumatic|smc|norgren|frl/.test(t))return {parent:'قطعات پنوماتیک',sub:'جک، شیر و واحد مراقبت'};
  if(/زیربندی|undercarriage|رولیک|track|idler|sprocket/.test(t))return {parent:'قطعات زیربندی',sub:'زنجیر، رولیک و چرخ'};
  if(/هیدرولیک|hydraulic|pump|valve|سیلندر|پمپ/.test(t))return {parent:'قطعات هیدرولیک',sub:/پمپ/.test(t)?'پمپ‌ها':/شیر|valve/.test(t)?'شیرآلات':'سیلندر و متعلقات'};
- if(/انتقال قدرت|transmission|gear|bearing|shaft|coupling|دنده|بلبرینگ/.test(t))return {parent:'انتقال قدرت',sub:'گیربکس، دنده و یاتاقان'};
+ if(/بلبرینگ|یاتاقان|bearing|ball.?bearing|roller.?bearing|needle.?bearing|thrust.?bearing|spherical.?bearing/.test(t))return {parent:'بلبرینگ و یاتاقان',sub:/needle/.test(t)?'بلبرینگ سوزنی':/roller/.test(t)?'رولبرینگ':/thrust/.test(t)?'بلبرینگ کف‌گرد':/spherical/.test(t)?'بلبرینگ خودتنظیم':'بلبرینگ و یاتاقان صنعتی'};\n if(/انتقال قدرت|transmission|gear|shaft|coupling|دنده/.test(t))return {parent:'انتقال قدرت',sub:'گیربکس، دنده و یاتاقان'};
  if(/دریایی|marine|خنک.?کاری|آب دریا|ژنراتور دریایی/.test(t))return {parent:'تجهیزات دریایی',sub:/خنک|آب دریا/.test(t)?'خنک‌کاری و آب دریا':/ژنراتور/.test(t)?'ژنراتور دریایی':'موتور و پیشران دریایی'};
  if(/موتور|engine|ژنراتور|turbo|crankshaft|camshaft|injector|پیستون|خنک.?کاری/.test(t))return {parent:'موتور و ژنراتور',sub:/ژنراتور/.test(t)?'ژنراتورها':/سوخت|injector/.test(t)?'سوخت‌رسانی':/خنک|radiator/.test(t)?'خنک‌کاری موتور':'قطعات داخلی و سرویس موتور'};
  if(/ماشین.?آلات|لودر|بولدوزر|بیل مکانیکی/.test(t))return {parent:'ماشین‌آلات سنگین',sub:'ماشین‌آلات و تجهیزات'};
@@ -87,7 +87,7 @@ function renderProducts(){
  const hasSearch=Boolean(normalizeSearch($('#search')?.value||'')),hasFilters=Boolean(activeSubcategory||$('#brandFilter')?.value||$('#modelFilter')?.value||$('#availabilityFilter')?.value||hasSearch);
  if(hasFilters){grid.classList.remove('product-category-groups');grid.innerHTML=products.map(productCardHtml).join('');return}
  const parents=activeCategory?[activeCategory]:[...new Set(products.map(p=>categoryInfo(p).parent))];
- const preferred=['فیلترها','موتور و ژنراتور','قطعات برقی','قطعات هیدرولیک','قطعات پنوماتیک','قطعات زیربندی','انتقال قدرت','تجهیزات دریایی','ماشین‌آلات سنگین','قطعات عمومی'];
+ const preferred=['فیلترها','موتور و ژنراتور','قطعات برقی','قطعات هیدرولیک','قطعات پنوماتیک','قطعات زیربندی','بلبرینگ و یاتاقان','انتقال قدرت','تجهیزات دریایی','ماشین‌آلات سنگین','قطعات عمومی'];
  parents.sort((a,b)=>preferred.indexOf(a)-preferred.indexOf(b));
  grid.classList.add('product-category-groups');
  grid.innerHTML=parents.map((parent,index)=>{
