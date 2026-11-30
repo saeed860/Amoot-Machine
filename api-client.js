@@ -136,7 +136,7 @@
    window.amootTrack?.("session_identified",{});
    const u={id:result.user.id,name:result.user.displayName||session.user?.user_metadata?.full_name||session.user?.email||'کاربر آموت',contact:result.user.identifier||session.user?.email||'',profile:result.user.profile||{},addresses:[],favorites:[],orders:[]};
    if(typeof window.persistUser==='function')window.persistUser(u);
-   await client.auth.signOut();
+   // Do not globally sign out here: it revokes the JWT that Amoot just saved for API requests.
    history.replaceState(null,'',location.pathname+location.hash);
    window.refreshAccountButton?.();
    window.toast('با حساب گوگل وارد شدید.');
