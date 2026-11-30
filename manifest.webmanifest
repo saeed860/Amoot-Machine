@@ -13,7 +13,7 @@
   "theme_color": "#202326",
   "icons": [
     {
-      "src": "./assets/logo.png",
+      "src": "./assets/logo.png?v=20261130logo2",
       "sizes": "654x643",
       "type": "image/png",
       "purpose": "any"
