@@ -65,7 +65,8 @@ function categoryInfo(p){
  if(/پنوماتیک|pneumatic|smc|norgren|frl/.test(t))return {parent:'قطعات پنوماتیک',sub:'جک، شیر و واحد مراقبت'};
  if(/زیربندی|undercarriage|رولیک|track|idler|sprocket/.test(t))return {parent:'قطعات زیربندی',sub:'زنجیر، رولیک و چرخ'};
  if(/هیدرولیک|hydraulic|pump|valve|سیلندر|پمپ/.test(t))return {parent:'قطعات هیدرولیک',sub:/پمپ/.test(t)?'پمپ‌ها':/شیر|valve/.test(t)?'شیرآلات':'سیلندر و متعلقات'};
- if(/بلبرینگ|یاتاقان|bearing|ball.?bearing|roller.?bearing|needle.?bearing|thrust.?bearing|spherical.?bearing/.test(t))return {parent:'بلبرینگ و یاتاقان',sub:/needle/.test(t)?'بلبرینگ سوزنی':/roller/.test(t)?'رولبرینگ':/thrust/.test(t)?'بلبرینگ کف‌گرد':/spherical/.test(t)?'بلبرینگ خودتنظیم':'بلبرینگ و یاتاقان صنعتی'};\n if(/انتقال قدرت|transmission|gear|shaft|coupling|دنده/.test(t))return {parent:'انتقال قدرت',sub:'گیربکس، دنده و یاتاقان'};
+ if(/بلبرینگ|یاتاقان|bearing|ball.?bearing|roller.?bearing|needle.?bearing|thrust.?bearing|spherical.?bearing/.test(t))return {parent:'بلبرینگ و یاتاقان',sub:/needle/.test(t)?'بلبرینگ سوزنی':/roller/.test(t)?'رولبرینگ':/thrust/.test(t)?'بلبرینگ کف‌گرد':/spherical/.test(t)?'بلبرینگ خودتنظیم':'بلبرینگ و یاتاقان صنعتی'};
+ if(/انتقال قدرت|transmission|gear|shaft|coupling|دنده/.test(t))return {parent:'انتقال قدرت',sub:'گیربکس، دنده و یاتاقان'};
  if(/دریایی|marine|خنک.?کاری|آب دریا|ژنراتور دریایی/.test(t))return {parent:'تجهیزات دریایی',sub:/خنک|آب دریا/.test(t)?'خنک‌کاری و آب دریا':/ژنراتور/.test(t)?'ژنراتور دریایی':'موتور و پیشران دریایی'};
  if(/موتور|engine|ژنراتور|turbo|crankshaft|camshaft|injector|پیستون|خنک.?کاری/.test(t))return {parent:'موتور و ژنراتور',sub:/ژنراتور/.test(t)?'ژنراتورها':/سوخت|injector/.test(t)?'سوخت‌رسانی':/خنک|radiator/.test(t)?'خنک‌کاری موتور':'قطعات داخلی و سرویس موتور'};
  if(/ماشین.?آلات|لودر|بولدوزر|بیل مکانیکی/.test(t))return {parent:'ماشین‌آلات سنگین',sub:'ماشین‌آلات و تجهیزات'};
