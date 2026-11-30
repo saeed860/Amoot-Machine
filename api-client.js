@@ -139,13 +139,7 @@
   form.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(form)),button=form.querySelector('button'),message=document.querySelector('#apiResetMessage');if(d.password!==d.confirm){message.textContent='تکرار رمز عبور مطابقت ندارد.';return}button.disabled=true;message.textContent='در حال ذخیره رمز جدید...';try{const result=await authRequest('user',{method:'PUT',headers:{Authorization:'Bearer '+accessToken},body:JSON.stringify({password:d.password})});localStorage.removeItem(TOKEN_KEY);localStorage.removeItem(USER_KEY);history.replaceState(null,'',location.pathname+location.search);message.textContent='رمز عبور با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید.';form.remove();const back=document.createElement('button');back.className='btn yellow';back.textContent='ورود به حساب';back.onclick=()=>window.openAuth('login');document.querySelector('#modalBody .auth-box').append(back)}catch(err){message.textContent=err.message;button.disabled=false}};
  };
  const googleRedirectUrl='https://saeed860.github.io/Amoot-Machine/?auth=google-callback';
- let googleClient=null;
- const getGoogleClient=()=>{
-  if(!window.supabase?.createClient)throw new Error('کتابخانه ورود گوگل بارگذاری نشده است. صفحه را تازه‌سازی کنید.');
-   if(!publicKey)throw new Error('کلید عمومی Supabase برای ورود گوگل تنظیم نشده است.');
-  if(!googleClient)googleClient=window.supabase.createClient('https://mzcvmgxfcbspkyfqtjry.supabase.co',publicKey,{auth:{flowType:'pkce',autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,storageKey:'amoot_google_auth_v1'}});
-  return googleClient;
- };
+
  const completeGoogleCallback=async()=>{
   const params=new URLSearchParams(location.search);
   if(params.get('auth')!=='google-callback')return;
