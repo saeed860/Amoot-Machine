@@ -583,3 +583,6 @@
 
 /* Keep Persian contact layout RTL while preserving each phone number's digit order. */
 .phone-numbers{direction:rtl;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.phone-numbers a{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* Preserve white phone-number links on the dark header/footer backgrounds. */
+.topline .phone-numbers,.topline .phone-numbers a,.site-footer .phone-numbers,.site-footer .phone-numbers a{color:#fff!important}
