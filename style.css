@@ -586,3 +586,22 @@
 
 /* Preserve white phone-number links on the dark header/footer backgrounds. */
 .topline .phone-numbers,.topline .phone-numbers a,.site-footer .phone-numbers,.site-footer .phone-numbers a{color:#fff!important}
+
+
+/* Force contact phone hyperlinks to remain white in every browser link state. */
+.topline .top-left .phone-numbers,
+.topline .top-left .phone-numbers a,
+.topline .top-left .phone-numbers a:link,
+.topline .top-left .phone-numbers a:visited,
+.topline .top-left .phone-numbers a:hover,
+.topline .top-left .phone-numbers a:active,
+.site-footer .footer-contact-row .phone-numbers,
+.site-footer .footer-contact-row .phone-numbers a,
+.site-footer .footer-contact-row .phone-numbers a:link,
+.site-footer .footer-contact-row .phone-numbers a:visited,
+.site-footer .footer-contact-row .phone-numbers a:hover,
+.site-footer .footer-contact-row .phone-numbers a:active {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-decoration: none !important;
+}
