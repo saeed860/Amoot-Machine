@@ -1,6 +1,6 @@
 /* Amoot Machine service worker - deliberately excludes account/API data */
 'use strict';
-const CACHE_NAME = 'amoot-shell-v3';
+const CACHE_NAME = 'amoot-shell-v4';
 const SHELL_URL = new URL('./index.html', self.registration.scope).toString();
 const CORE_URLS = [
   SHELL_URL,
