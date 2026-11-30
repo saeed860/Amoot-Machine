@@ -88,7 +88,13 @@
     if (!promptEl) return;
     promptEl.hidden = false;
     window.requestAnimationFrame(function(){ promptEl.classList.add('is-visible'); });
-    installBtn.textContent = deferredPrompt ? 'نصب' : (isIOS ? 'راهنمای نصب' : 'نصب');
+    if (isIOS) {
+      showHelp();
+      helpEl.innerHTML = 'برای نصب آموت روی آیفون:<br><strong>۱.</strong> اگر با مرورگری غیر از Safari وارد شده‌اید، همین صفحه را در <strong>Safari</strong> باز کنید.<br><strong>۲.</strong> دکمه <strong>اشتراک‌گذاری</strong> (مربع با فلش رو به بالا) را در نوار Safari بزنید.<br><strong>۳.</strong> گزینه <strong>Add to Home Screen</strong> یا «افزودن به صفحه اصلی» را انتخاب کنید و سپس <strong>Add</strong> را بزنید.<br><span>بعد از نصب، آیکون آموت ماشین روی صفحه اصلی آیفون شما قرار می‌گیرد.</span>';
+      installBtn.textContent = 'متوجه شدم';
+    } else {
+      installBtn.textContent = deferredPrompt ? 'نصب' : 'نصب';
+    }
   }
 
   window.addEventListener('beforeinstallprompt', function(event){
