@@ -5,10 +5,49 @@
  const publicKey=String(window.AMOOT_SUPABASE_ANON_KEY||'');
  const escHtml=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const token=()=>localStorage.getItem(TOKEN_KEY)||'';
+ const GOOGLE_SESSION_KEY='amoot_google_auth_v1';
+ let googleClient=null;
+ const getGoogleClient=()=>{
+  if(!window.supabase?.createClient)throw new Error('کتابخانه ورود گوگل بارگذاری نشده است.');
+  if(!publicKey)throw new Error('کلید عمومی Supabase تنظیم نشده است.');
+  if(!googleClient)googleClient=window.supabase.createClient('https://mzcvmgxfcbspkyfqtjry.supabase.co',publicKey,{auth:{flowType:'pkce',autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,storageKey:GOOGLE_SESSION_KEY}});
+  return googleClient;
+ };
+ async function refreshGoogleApiToken(){
+  if(!localStorage.getItem(GOOGLE_SESSION_KEY))return token();
+  try{
+   const client=getGoogleClient();
+   let result=await client.auth.getSession();
+   if(result.error)throw result.error;
+   let session=result.data?.session;
+   if(!session?.refresh_token)throw new Error('نشست گوگل نیازمند ورود مجدد است.');
+   if(!session.expires_at||session.expires_at*1000<Date.now()+90000){
+    const refreshed=await client.auth.refreshSession({refresh_token:session.refresh_token});
+    if(refreshed.error)throw refreshed.error;
+    session=refreshed.data?.session;
+   }
+   if(!session?.access_token)throw new Error('تمدید نشست گوگل ناموفق بود.');
+   localStorage.setItem(TOKEN_KEY,session.access_token);
+   return session.access_token;
+  }catch(error){
+   console.warn('[Amoot auth] Google session refresh failed',error);
+   throw new Error('نشست گوگل منقضی شده است؛ یک‌بار خارج شوید و دوباره با گوگل وارد شوید.');
+  }
+ }
  async function api(path,{method='GET',body,auth=true,headers={}}={}){
   if(!base)throw new Error('API_NOT_CONFIGURED');
-  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),9000);
-  let r;try{r=await fetch(base+path,{method,headers:{...(body?{'Content-Type':'application/json'}:{}),...(publicKey?{apikey:publicKey}:{}),...(auth&&token()?{Authorization:'Bearer '+token()}:{}),...headers},body:body?JSON.stringify(body):undefined,signal:controller.signal})}finally{clearTimeout(timeout)}
+  const payload=body?JSON.stringify(body):undefined;
+  const send=async accessToken=>{
+   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),9000);
+   try{return await fetch(base+path,{method,headers:{...(body?{'Content-Type':'application/json'}:{}),...(publicKey?{apikey:publicKey}:{}),...(auth&&accessToken?{Authorization:'Bearer '+accessToken}:{}),...headers},body:payload,signal:controller.signal})}
+   finally{clearTimeout(timeout)}
+  };
+  let accessToken=auth?await refreshGoogleApiToken():token();
+  let r=await send(accessToken);
+  if(auth&&r.status===401&&localStorage.getItem(GOOGLE_SESSION_KEY)){
+   accessToken=await refreshGoogleApiToken();
+   r=await send(accessToken);
+  }
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(data.error?.message||'خطا در ارتباط با سرور');
   return data;
