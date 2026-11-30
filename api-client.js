@@ -54,7 +54,7 @@
  }
  window.amootApi=api;
  window.amootApiConfigured=()=>Boolean(base);
- if(!base)return;
+ // Keep authentication UI available even if the API endpoint is temporarily unconfigured.
  const legacyAccountDashboard=window.accountDashboard;
  window.accountDashboard=(tab='overview')=>{
   legacyAccountDashboard?.(tab);
