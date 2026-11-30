@@ -103,6 +103,7 @@
  let googleClient=null;
  const getGoogleClient=()=>{
   if(!window.supabase?.createClient)throw new Error('کتابخانه ورود گوگل بارگذاری نشده است. صفحه را تازه‌سازی کنید.');
+   if(!publicKey)throw new Error('کلید عمومی Supabase برای ورود گوگل تنظیم نشده است.');
   if(!googleClient)googleClient=window.supabase.createClient('https://mzcvmgxfcbspkyfqtjry.supabase.co',publicKey,{auth:{flowType:'pkce',autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,storageKey:'amoot_google_auth_v1'}});
   return googleClient;
  };
@@ -110,6 +111,7 @@
   const params=new URLSearchParams(location.search);
   if(params.get('auth')!=='google-callback')return;
   let message=document.querySelector('#apiAuthMessage');
+  if(params.has('error')){const description=params.get('error_description')||params.get('error');window.setTimeout(()=>{window.openAuth?.('login');const target=document.querySelector('#apiAuthMessage');if(target)target.textContent=description;else window.toast(description)},0);return;}
   try{
    const client=getGoogleClient();
    let session=null;
@@ -165,7 +167,7 @@
     if(error)throw error;
    }catch(err){message.textContent=err.message||'شروع ورود گوگل ناموفق بود.';googleButton.disabled=false}
   };
-  const setMode=v=>{register=v;nameField.hidden=!v;nameField.querySelector('input').required=v;submit.textContent=v?'ایجاد حساب':'ورود';document.querySelector('#apiLoginTab').classList.toggle('active',!v);document.querySelector('#apiRegisterTab').classList.toggle('active',v)};
+  const setMode=v=>{register=v;nameField.hidden=!v;nameField.style.display=v?'flex':'none';nameField.querySelector('input').required=v;submit.textContent=v?'ایجاد حساب':'ورود';document.querySelector('#apiLoginTab').classList.toggle('active',!v);document.querySelector('#apiRegisterTab').classList.toggle('active',v)};
   document.querySelector('#apiLoginTab').onclick=()=>setMode(false);document.querySelector('#apiRegisterTab').onclick=()=>setMode(true);setMode(register);
   form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;message.textContent='در حال ارتباط با سرور...';const d=Object.fromEntries(new FormData(form));try{
    const result=await api(register?'/api/auth/register':'/api/auth/login',{method:'POST',auth:false,body:register?d:{identifier:d.identifier,password:d.password}});
