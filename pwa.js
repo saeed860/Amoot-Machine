@@ -53,7 +53,7 @@
     promptEl.setAttribute('aria-label', 'نصب اپلیکیشن آموت ماشین');
     promptEl.innerHTML =
       '<button type="button" class="amoot-pwa-close" aria-label="بستن">×</button>' +
-      '<img class="amoot-pwa-icon" src="./assets/amoot-logo.png" alt="آموت ماشین" width="44" height="44">' +
+      '<img class="amoot-pwa-icon" src="./assets/logo.png?v=20261130logo2" alt="آموت ماشین" width="44" height="44">' +
       '<div class="amoot-pwa-copy"><span class="amoot-pwa-title">نصب اپلیکیشن آموت ماشین</span>' +
       '<span class="amoot-pwa-subtitle">دسترسی سریع‌تر؛ مانند یک اپلیکیشن</span><div class="amoot-pwa-help"></div></div>' +
       '<button type="button" class="amoot-pwa-install">نصب</button>';
