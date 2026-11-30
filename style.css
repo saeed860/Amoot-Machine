@@ -580,3 +580,6 @@
 
 /* 2026-11-26: keep management access visible at every responsive breakpoint */
 .top-left button.admin-entry{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;visibility:visible!important;opacity:1!important;position:relative;z-index:8}
+
+/* Keep Persian contact layout RTL while preserving each phone number's digit order. */
+.phone-numbers{direction:rtl;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.phone-numbers a{direction:ltr;unicode-bidi:isolate;display:inline-block}
