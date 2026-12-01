@@ -1,4 +1,4 @@
-import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
+import { readdir, readFile, mkdir, writeFile, access } from "node:fs/promises";
 import { join, basename } from "node:path";
 
 const root=process.cwd();
@@ -7,6 +7,9 @@ const out=join(root,"research","seo-audit");
 const files=(await readdir(dir)).filter(x=>x.endsWith(".html")).sort();
 const rows=[];
 const titles=new Map();
+const internalPathChecks=new Map();
+const sitemapText=await readFile(join(root,"sitemap.xml"),"utf8").catch(()=>"");
+const sitemapUrls=new Set([...sitemapText.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(m=>m[1]));
 const descriptions=new Map();
 const strip=s=>String(s??"").replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
 const csv=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\r\n]+/g," ").trim()+'"';
@@ -23,6 +26,25 @@ for(const file of files){
  const words=strip(body).split(/\s+/).filter(Boolean);
  const sku=basename(file,".html");
  const reasons=[];
+ const localLinks=[...html.matchAll(/<a\\b[^>]*href=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
+ const relatedProductLinks=localLinks.filter(href=>href.startsWith("/parts/items/")&&!href.endsWith("/"+file));
+ const hasCategoryLink=localLinks.some(href=>href.startsWith("/parts/categories/"));
+ const hasEngineGuideLink=localLinks.some(href=>href.startsWith("/guides/cat-")&&href.endsWith("-engine-parts.html"));
+ const brokenInternalLinks=[];
+ for(const href of localLinks){
+  let target;
+  try{
+   const parsed=new URL(href,"https://amootmachine.ir");
+   if(parsed.origin!=="https://amootmachine.ir")continue;
+   let pathname=decodeURIComponent(parsed.pathname);
+   if(pathname==="/")pathname="/index.html";
+   target=join(root,pathname.replace(/^\\/+/, ""));
+  }catch{continue;}
+  if(!internalPathChecks.has(target))internalPathChecks.set(target,access(target).then(()=>true).catch(()=>false));
+  if(!await internalPathChecks.get(target))brokenInternalLinks.push(href);
+ }
+ if(brokenInternalLinks.length)reasons.push("broken_internal_link");
+ if(canonical&&!sitemapUrls.has(canonical))reasons.push("missing_from_sitemap");
  const factLabels=[...html.matchAll(/<div class="fact"><b>([\s\S]*?)<\/b>/gi)].map(m=>strip(m[1]).normalize("NFKC").toLocaleLowerCase("fa").replace(/[\s_-]+/g," ").trim()).filter(Boolean);
  if(new Set(factLabels).size!==factLabels.length)reasons.push("duplicate_spec_label");
  if(!title)reasons.push("missing_title");
@@ -50,7 +72,7 @@ for(const file of files){
  if(!/[\u0600-\u06FF]/.test(title))reasons.push("title_not_persian");
  if(title){const list=titles.get(title)||[];list.push(sku);titles.set(title,list);}
  if(description){const list=descriptions.get(description)||[];list.push(sku);descriptions.set(description,list);}
- rows.push({sku,title,titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasPrimaryImage:!!hero,imageCount:imageMatches.length,reasons});
+ rows.push({sku,title,titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasPrimaryImage:!!hero,imageCount:imageMatches.length,relatedProductLinks:relatedProductLinks.length,hasCategoryLink,hasEngineGuideLink,brokenInternalLinks,reasons});
 }
 for(const [title,skus] of titles)if(skus.length>1)for(const sku of skus){const row=rows.find(x=>x.sku===sku);if(row&&!row.reasons.includes("duplicate_title"))row.reasons.push("duplicate_title");}
 for(const [description,skus] of descriptions)if(skus.length>1)for(const sku of skus){const row=rows.find(x=>x.sku===sku);if(row&&!row.reasons.includes("duplicate_meta_description"))row.reasons.push("duplicate_meta_description");}
@@ -62,6 +84,6 @@ await mkdir(out,{recursive:true});
 const headers=["sku","title","title_length","description_length","visible_words","has_h1","has_canonical","has_schema","has_primary_image","image_count","issues"];
 const csvRows=[headers,...issues.map(x=>[x.sku,x.title,x.titleLength,x.descriptionLength,x.visibleWords,x.hasH1,x.hasCanonical,x.hasSchema,x.hasPrimaryImage,x.imageCount,x.reasons.filter(reason=>!imageOnlyReasons.has(reason)).join(";")])];
 await writeFile(join(out,"product-page-quality-issues.csv"),"\uFEFF"+csvRows.map(r=>r.map(csv).join(",")).join("\n")+"\n","utf8");
-const summary={generatedAt:new Date().toISOString(),totalProductPages:rows.length,pagesWithAnyFlag:issues.length,cleanByChecks:rows.length-issues.length,issueCounts:counts,imageChecksExcluded:true,limitations:"Automated HTML/content checks only. Image coverage and image validation are handled separately and excluded from SEO issue counts. This report does not establish factual correctness, search rankings, indexation, product fitment, price, or inventory."};
+const summary={generatedAt:new Date().toISOString(),totalProductPages:rows.length,pagesWithAnyFlag:issues.length,cleanByChecks:rows.length-issues.length,issueCounts:counts,internalLinkAudit:{uniqueLocalTargetsChecked:internalPathChecks.size,brokenLocalLinks:rows.reduce((n,x)=>n+x.brokenInternalLinks.length,0),pagesWithRelatedProductLinks:rows.filter(x=>x.relatedProductLinks>0).length,pagesWithCategoryLinks:rows.filter(x=>x.hasCategoryLink).length,pagesWithEngineGuideLinks:rows.filter(x=>x.hasEngineGuideLink).length,productsMissingFromSitemap:rows.filter(x=>x.reasons.includes("missing_from_sitemap")).length},imageChecksExcluded:true,limitations:"Automated HTML/content checks only. Image coverage and image validation are handled separately and excluded from SEO issue counts. This report does not establish factual correctness, search rankings, indexation, product fitment, price, or inventory."};
 await writeFile(join(out,"summary.json"),JSON.stringify(summary,null,2)+"\n","utf8");
 console.log(JSON.stringify(summary,null,2));
