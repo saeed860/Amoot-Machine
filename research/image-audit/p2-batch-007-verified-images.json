@@ -424,6 +424,42 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210716-d7bd3-a42d4"
       ],
       "evidence": "Three official Cat Product Images assets from the Ukrainian locale of the exact kit page; opened views show the gasket and seal kit contents."
+    },
+    {
+      "sku": "202-8058",
+      "name": "Oil Filter Element Retainer",
+      "sourceUrl": "https://parts.cat.com/ar/catcorp/product/202-8058",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-f18ed-a7982",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-a10a2-60869",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-fd4c8-4b6a7",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-fd9e8-973a1"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Arabic locale; the first opened image visibly carries the 202-8058 casting mark."
+    },
+    {
+      "sku": "202-9710",
+      "name": "Hydraulic Oil Filter Housing",
+      "sourceUrl": "https://parts.cat.com/ar/catcorp/product/202-9710",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-42b6d-4108",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-1d663-c8011",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-481b9-eff6a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-00148-e361e"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Arabic locale; opened views show the yellow cast-iron hydraulic filter housing."
+    },
+    {
+      "sku": "209-6632",
+      "name": "Hydraulic Filter Bypass Valve",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/209-6632",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-950a5-734cd",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-15aa9-7e3cc",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-0806d-8ae25",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-2e8ba-7f6ec"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow hydraulic-filter bypass valve assembly."
     }
   ],
   "notApplied": [
@@ -466,6 +502,16 @@
       "sku": "202-2710",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/202-2710",
       "reason": "The exact Cat page displays fallback-image rather than a product photograph; excluded."
+    },
+    {
+      "sku": "206-1809",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/206-1809",
+      "reason": "The exact official page has no Product Images gallery; existing database image was left untouched and no new gallery was added."
+    },
+    {
+      "sku": "207-3819",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/207-3819",
+      "reason": "The exact official Cat page displays fallback-image; excluded."
     }
   ]
 }
