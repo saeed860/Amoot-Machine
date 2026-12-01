@@ -93,6 +93,50 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250919-b0af4-65fe0"
       ],
       "evidence": "Two exact Cat Product Images gallery links; the first opened image visibly bears the 525-6206 part number."
+    },
+    {
+      "sku": "526-6376",
+      "name": "Oil Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/526-6376",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-300b9-35cdc",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-8540c-713c9",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-ec5c9-119e8",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-8ca92-6f7f5"
+      ],
+      "evidence": "Four official Product Images gallery links from exact Cat SKU page; opened views show the oil filter base."
+    },
+    {
+      "sku": "527-2038",
+      "name": "Element-Filter (SEM)",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/527-2038",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-7bc31-d5e39",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-35790-e4013"
+      ],
+      "evidence": "Two official Product Images gallery links from exact Cat SKU page; opened views show the SEM filter element."
+    },
+    {
+      "sku": "528-0585",
+      "name": "Engine Air Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/528-0585",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250916-8e06b-98262",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250916-5c6f5-d3645"
+      ],
+      "evidence": "Two official Product Images gallery links from exact Cat SKU page; opened views show the non-round primary engine air filter."
+    },
+    {
+      "sku": "528-9669",
+      "name": "Fuel Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/528-9669",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-8540c-713c9",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-ec5c9-119e8",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-8ca92-6f7f5",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-08c79-7f23d"
+      ],
+      "evidence": "Four official Product Images gallery links from exact Cat SKU page; opened views show the fuel filter base."
     }
   ],
   "notApplied": [
@@ -100,6 +144,11 @@
       "sku": "500-5645",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/500-5645",
       "reason": "The exact Cat page has a Product Images section, but the opened asset depicts a large black air-cleaner housing, not the listed oil-filter element; excluded to avoid a false match."
+    },
+    {
+      "sku": "528-6003",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/528-6003",
+      "reason": "The exact Cat product page displays fallback-image instead of a product photograph; excluded."
     }
   ]
 }
