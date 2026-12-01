@@ -8,9 +8,9 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let lastQuery="";
 function prepareSearchOnly(){
   const batch=$(".batch-head"),batchPanel=$("#batchPanel"),filters=$(".filter-area");
-  if(batch)batch.hidden=true;
-  if(batchPanel)batchPanel.hidden=true;
-  if(filters)filters.hidden=true;
+  if(batch){batch.hidden=true;batch.style.display="none";}
+  if(batchPanel){batchPanel.hidden=true;batchPanel.style.display="none";}
+  if(filters){filters.hidden=true;filters.style.display="none";}
   const label=document.querySelector('label[for="partQuery"]');
   if(label)label.textContent="پارت‌نامبر کاترپیلار";
   const input=$("#partQuery");
