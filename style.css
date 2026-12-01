@@ -610,3 +610,18 @@
 /* AMOOT GLOBAL TYPOGRAPHY LOCK — keep Estedad across storefront, search and admin UI. */
 html,body,body *{font-family:"Estedad",Tahoma,sans-serif!important}
 input,button,select,textarea{font-family:"Estedad",Tahoma,sans-serif!important}
+
+
+/* Professional email contact panel in storefront footers */
+.footer-email-panel{margin:4px 0 18px;padding:20px 22px;border:1px solid #ffffff24;border-radius:12px;background:linear-gradient(135deg,#292e32,#24282b)}
+.footer-email-heading{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.footer-email-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:#ffc400;color:#202326;font-size:22px}
+.footer-email-heading h3{margin:0 0 4px;color:#fff;font-size:14px}
+.footer-email-heading p{margin:0;color:#aeb5b9;font-size:10px;line-height:1.8}
+.footer-email-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.footer-email-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:12px 13px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff08;text-decoration:none;transition:border-color .2s,background .2s}
+.footer-email-card:hover{border-color:#ffc400;background:#ffc40012}
+.footer-email-card span{color:#aeb5b9;font-size:9px}
+.footer-email-card b{color:#fff;font-size:11px;font-weight:700;direction:ltr;text-align:right;overflow-wrap:anywhere}
+@media(max-width:850px){.footer-email-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.footer-email-panel{padding:15px 12px}.footer-email-heading{align-items:flex-start}.footer-email-heading p{font-size:9px}.footer-email-grid{gap:7px}.footer-email-card{padding:10px 8px}.footer-email-card b{font-size:9px}}
