@@ -1,0 +1,46 @@
+{
+  "batch": "p2-batch-011",
+  "sourceCsv": "research/image-audit/p2-batch-011.csv",
+  "generatedAt": "2026-12-01",
+  "source": "Caterpillar Official Parts Store / Caterpillar Scene7",
+  "verifiedImages": [
+    {
+      "sku": "453-1608",
+      "name": "DEF Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/453-1608",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-39690-49607"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the tall cylindrical DEF filter element."
+    },
+    {
+      "sku": "459-7105",
+      "name": "Swing Drive Breather",
+      "sourceUrl": "https://parts.cat.com/te/catcorp/product/459-7105",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210426-ed55f-ec8e2",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210426-d9b01-5d79e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210426-a7a0c-1d0c3",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210426-147de-cc51f"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Telugu locale; opened views show the gray metal swing-drive breather connector."
+    }
+  ],
+  "notApplied": [
+    {
+      "sku": "448-6761",
+      "sourceUrl": "https://parts.cat.com/uk/catcorp/product/448-6761",
+      "reason": "The exact Cat page exposes no Product Images gallery; related fuel-filter thumbnails were not substituted."
+    },
+    {
+      "sku": "449-3091",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/449-3091",
+      "reason": "The exact Cat page displays fallback-image rather than a verified heat-exchanger photograph."
+    },
+    {
+      "sku": "452-1777",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/452-1777",
+      "reason": "The exact Cat page exposes specifications but no product-image gallery."
+    }
+  ]
+}
