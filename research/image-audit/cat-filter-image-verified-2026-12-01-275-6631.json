@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-01T14:51:30Z",
+  "source": "Caterpillar Official Parts Store product gallery",
+  "verifiedImages": [
+    {
+      "sku": "275-6631",
+      "name": "Base-Oil Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/275-6631",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-37bc3-7f0c0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-16320-b614d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-91753-ff2b4",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-aed42-72800"
+      ],
+      "verificationNote": "All four Scene7 assets are linked directly from the exact Caterpillar Parts Store page for 275-6631. The first asset was visually inspected and depicts the yellow cast oil-filter base; the remaining three are alternate views from the same exact-SKU gallery."
+    }
+  ]
+}
