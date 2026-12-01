@@ -134,7 +134,7 @@ for(const priority of ["P1","P2","P3"]){
  for(let offset=0;offset<selected.length;offset+=100){
   const batchNo=String(Math.floor(offset/100)+1).padStart(3,"0");
   const rows=[auditHeader,...selected.slice(offset,offset+100).map(p=>[p.priority,p.reason,p.sku,p.name,p.brand,p.category,p.machineModel||(p.compatibleModels||[]).join(" / "),p.kind,clean(p.description).slice(0,420)])];
-  await writeFile(join(auditDir,priority.toLowerCase()+"-batch-"+batchNo+".csv"),"\\uFEFF"+rows.map(row=>row.map(csvCell).join(",")).join("\\n")+"\\n","utf8");
+  await writeFile(join(auditDir,priority.toLowerCase()+"-batch-"+batchNo+".csv"),"\uFEFF"+rows.map(row=>row.map(csvCell).join(",")).join("\n")+"\n","utf8");
  }
 }
 await writeFile(join(auditDir,"summary.json"),JSON.stringify({generatedAt:new Date().toISOString(),totalEligibleProductPages:items.length,withImageUrl:items.length-missingImageItems.length,withoutImageUrl:missingImageItems.length,coveragePercent:Number(((items.length-missingImageItems.length)*100/items.length).toFixed(1)),priorityCounts:missingImageItems.reduce((a,p)=>(a[p.priority]=(a[p.priority]||0)+1,a),{}),note:"Missing image URL only; this report does not validate remote image availability or product identity."},null,2)+"\n","utf8");
