@@ -1,5 +1,6 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { createHash } from "node:crypto";
 const root=process.cwd(), config=await readFile(join(root,"api-config.js"),"utf8");
 const extract=n=>config.split(n)[1]?.match(/['"]([^'"]+)['"]/)?.[1];
 const base=extract("AMOOT_API_BASE_URL"), key=extract("AMOOT_SUPABASE_ANON_KEY");
@@ -45,7 +46,7 @@ for(const p of items){
 const categoryCards=[];
 for(const [cat,list] of groups){
  if(list.length<5)continue;
- const id=categorySlug(cat),canonical="/parts/categories/"+id+".html";
+ const id=categorySlug(cat)+"-"+createHash("sha1").update(cat).digest("hex").slice(0,6),canonical="/parts/categories/"+id+".html";
  const body='<main class="seo-part"><p><a href="/">خانه</a> ← <a href="/parts/index.html">کاتالوگ قطعات</a></p><h1>قطعات '+esc(cat)+' | کاتالوگ آموت ماشین</h1><p>مرور شماره‌فنی‌ها و اطلاعات ثبت‌شده در گروه '+esc(cat)+'. سازگاری نهایی باید بر اساس شماره سریال و مشخصات دستگاه بررسی شود.</p><p>'+list.length+' مدخل واجد شرایط انتشار در این گروه</p><div class="seo-list">'+list.map(p=>'<a href="/parts/items/'+slug(p.sku)+'.html"><b>'+esc(p.name)+'</b><small>شماره فنی: '+esc(p.sku)+'</small></a>').join("")+'</div><p><a href="/search.html">جستجوی پیشرفته قطعات</a></p></main>';
  await writeFile(join(dir,"categories",id+".html"),shell("قطعات "+cat+" ماشین‌آلات سنگین | آموت ماشین","کاتالوگ "+cat+" و شماره‌فنی‌های ثبت‌شده؛ مشاهده مشخصات و استعلام از آموت ماشین.",canonical,body),"utf8");
  categoryCards.push('<a href="/parts/categories/'+id+'.html"><b>'+esc(cat)+'</b><small>'+list.length+' مدخل</small></a>');urls.add("https://amootmachine.ir"+canonical);
