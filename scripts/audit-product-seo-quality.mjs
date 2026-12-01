@@ -59,9 +59,11 @@ for(const file of files){
  const parsedSchema=[];let schemaValid=true;
  for(const entry of schema){try{const parsed=JSON.parse(entry[1]);parsedSchema.push(...(Array.isArray(parsed)?parsed:[parsed]));}catch{schemaValid=false;}}
  const schemaTypes=parsedSchema.map(x=>x["@type"]);
+ const hasProductSchema=parsedSchema.some(x=>x["@type"]==="Product");
+ const hasReferenceSchema=parsedSchema.some(x=>x["@type"]==="WebPage"&&x.about?.["@type"]==="Thing"&&String(x.about.identifier||"").toUpperCase()===sku.toUpperCase());
  if(!schema.length)reasons.push("missing_json_ld");
  else if(!schemaValid)reasons.push("invalid_json_ld");
- else if(!schemaTypes.includes("Product"))reasons.push("missing_product_schema");
+ else if(!hasProductSchema&&!hasReferenceSchema)reasons.push("missing_catalog_item_schema");
  if(schema.length&&schemaValid&&!schemaTypes.includes("BreadcrumbList"))reasons.push("missing_breadcrumb_schema");
  if(/noindex/i.test(html.match(/<meta\s+name=["']robots["']\s+content=["']([^"']*)/i)?.[1]||""))reasons.push("product_noindex");
  if(!/<meta\s+property=["']og:title["']\s+content=/i.test(html))reasons.push("missing_og_title");
@@ -72,7 +74,7 @@ for(const file of files){
  if(!/[\u0600-\u06FF]/.test(title))reasons.push("title_not_persian");
  if(title){const list=titles.get(title)||[];list.push(sku);titles.set(title,list);}
  if(description){const list=descriptions.get(description)||[];list.push(sku);descriptions.set(description,list);}
- rows.push({sku,title,titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasPrimaryImage:!!hero,imageCount:imageMatches.length,relatedProductLinks:relatedProductLinks.length,hasCategoryLink,hasEngineGuideLink,brokenInternalLinks,reasons});
+ rows.push({sku,title,titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasProductSchema,hasReferenceSchema,hasPrimaryImage:!!hero,imageCount:imageMatches.length,relatedProductLinks:relatedProductLinks.length,hasCategoryLink,hasEngineGuideLink,brokenInternalLinks,reasons});
 }
 for(const [title,skus] of titles)if(skus.length>1)for(const sku of skus){const row=rows.find(x=>x.sku===sku);if(row&&!row.reasons.includes("duplicate_title"))row.reasons.push("duplicate_title");}
 for(const [description,skus] of descriptions)if(skus.length>1)for(const sku of skus){const row=rows.find(x=>x.sku===sku);if(row&&!row.reasons.includes("duplicate_meta_description"))row.reasons.push("duplicate_meta_description");}
@@ -84,6 +86,6 @@ await mkdir(out,{recursive:true});
 const headers=["sku","title","title_length","description_length","visible_words","has_h1","has_canonical","has_schema","has_primary_image","image_count","related_product_links","has_category_link","has_engine_guide_link","broken_internal_links","issues"];
 const csvRows=[headers,...issues.map(x=>[x.sku,x.title,x.titleLength,x.descriptionLength,x.visibleWords,x.hasH1,x.hasCanonical,x.hasSchema,x.hasPrimaryImage,x.imageCount,x.relatedProductLinks,x.hasCategoryLink,x.hasEngineGuideLink,x.brokenInternalLinks.join(" | "),x.reasons.filter(reason=>!imageOnlyReasons.has(reason)).join(";")])];
 await writeFile(join(out,"product-page-quality-issues.csv"),"\uFEFF"+csvRows.map(r=>r.map(csv).join(",")).join("\n")+"\n","utf8");
-const summary={generatedAt:new Date().toISOString(),totalProductPages:rows.length,pagesWithAnyFlag:issues.length,cleanByChecks:rows.length-issues.length,issueCounts:counts,internalLinkAudit:{uniqueLocalTargetsChecked:internalPathChecks.size,brokenLocalLinks:rows.reduce((n,x)=>n+x.brokenInternalLinks.length,0),pagesWithRelatedProductLinks:rows.filter(x=>x.relatedProductLinks>0).length,pagesWithCategoryLinks:rows.filter(x=>x.hasCategoryLink).length,pagesWithEngineGuideLinks:rows.filter(x=>x.hasEngineGuideLink).length,productsMissingFromSitemap:rows.filter(x=>x.reasons.includes("missing_from_sitemap")).length},imageChecksExcluded:true,limitations:"Automated HTML/content checks only. Image coverage and image validation are handled separately and excluded from SEO issue counts. This report does not establish factual correctness, search rankings, indexation, product fitment, price, or inventory."};
+const summary={generatedAt:new Date().toISOString(),totalProductPages:rows.length,pagesWithAnyFlag:issues.length,cleanByChecks:rows.length-issues.length,issueCounts:counts,internalLinkAudit:{uniqueLocalTargetsChecked:internalPathChecks.size,brokenLocalLinks:rows.reduce((n,x)=>n+x.brokenInternalLinks.length,0),pagesWithRelatedProductLinks:rows.filter(x=>x.relatedProductLinks>0).length,pagesWithCategoryLinks:rows.filter(x=>x.hasCategoryLink).length,pagesWithEngineGuideLinks:rows.filter(x=>x.hasEngineGuideLink).length,productsMissingFromSitemap:rows.filter(x=>x.reasons.includes("missing_from_sitemap")).length},schemaAudit:{productSchemaPages:rows.filter(x=>x.hasProductSchema).length,catalogReferenceSchemaPages:rows.filter(x=>x.hasReferenceSchema).length},imageChecksExcluded:true,limitations:"Automated HTML/content checks only. Image coverage and image validation are handled separately and excluded from SEO issue counts. This report does not establish factual correctness, search rankings, indexation, product fitment, price, or inventory."};
 await writeFile(join(out,"summary.json"),JSON.stringify(summary,null,2)+"\n","utf8");
 console.log(JSON.stringify(summary,null,2));
