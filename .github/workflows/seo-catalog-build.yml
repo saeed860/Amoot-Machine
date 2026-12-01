@@ -42,7 +42,7 @@ jobs:
             node scripts/build-seo-catalog.mjs
             node --check scripts/audit-product-image-urls.mjs
             node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
-            git add parts sitemap.xml research/image-audit scripts/audit-product-image-urls.mjs
+            git add parts sitemap.xml sitemap-images.xml research/image-audit scripts/audit-product-image-urls.mjs
             if git diff --cached --quiet; then
               echo "No SEO catalog changes"
               exit 0
