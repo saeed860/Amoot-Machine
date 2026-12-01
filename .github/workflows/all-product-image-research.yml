@@ -1,0 +1,42 @@
+name: Research images for all Amoot products
+on:
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: "Starting record in the full missing-image queue"
+        required: true
+        default: "0"
+        type: string
+      limit:
+        description: "Records per batch (max 100)"
+        required: true
+        default: "50"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: amoot-all-product-image-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build complete missing-image queue from live catalog
+        run: node scripts/build-all-product-image-queue.mjs
+      - name: Validate and research exact Caterpillar SKUs
+        run: |
+          node --check scripts/research-all-product-images.mjs
+          node scripts/research-all-product-images.mjs --offset="${{ inputs.offset }}" --limit="${{ inputs.limit }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-products-image-candidates-${{ inputs.offset }}-${{ inputs.limit }}
+          path: all-products-image-candidates-*.json
+          if-no-files-found: error
+          retention-days: 30
