@@ -1364,7 +1364,15 @@
   const allOffRoad=[...priceReferences.map(r=>{const [category,technicalGroup,image]=classifyOffRoadPart(r.name);return {...r,category,technicalGroup,image}}),...offRoadCatalogProducts];
   const offRoadUnique=[...new Map(allOffRoad.map(r=>[String(r.sku).toUpperCase().replace(/[^A-Z0-9]/g,''),r])).values()];
   const combined=[...supplierMapped,...offRoadUnique.filter(r=>!supplierMapped.some(p=>String(p.sku).toUpperCase().replace(/[^A-Z0-9]/g,'')===r.sku.toUpperCase().replace(/[^A-Z0-9]/g,'')))];
-  if(typeof window.setApiProducts==='function'){window.setApiProducts(combined);oldLoadProducts?.();}
+  // Homepage filter-group priority: direct image assets linked from each exact Cat part page.
+  const verifiedHomepageCatImages={
+   '2S4078':'https://caterpillar.scene7.com/is/image/Caterpillar/CM20210628-e18fa-b62a8',
+   '1J6472':'https://caterpillar.scene7.com/is/image/Caterpillar/C823316',
+   '1P3703':'https://caterpillar.scene7.com/is/image/Caterpillar/CM20210622-14cc3-e5df9',
+   '2J3506':'https://caterpillar.scene7.com/is/image/Caterpillar/CM20220308-06f20-8033d'
+  };
+  const homepageReady=combined.map(p=>{const key=String(p.sku||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const image=verifiedHomepageCatImages[key];return image?{...p,image,imageUrl:image}:p});
+  if(typeof window.setApiProducts==='function'){window.setApiProducts(homepageReady);oldLoadProducts?.();}
   else oldLoadProducts?.();
  }catch(e){
   const cached=(()=>{try{return JSON.parse(localStorage.getItem('amoot_github_pages_v1')||'{}')}catch{return {}}})();
