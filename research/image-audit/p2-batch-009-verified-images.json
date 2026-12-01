@@ -1,0 +1,41 @@
+{
+  "batch": "p2-batch-009",
+  "generatedAt": "2026-12-01",
+  "source": "Caterpillar Official Parts Store / Caterpillar Scene7",
+  "verifiedImages": [
+    {
+      "sku": "6E-2377",
+      "name": "Hydraulic Relief Valve",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6E-2377",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210524-dc9a0-1df84",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210524-cea81-6d7fa",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210524-e7617-673e1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210524-768c6-fbe0e"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the steel hydraulic relief valve with seals and cross holes."
+    }
+  ],
+  "notApplied": [
+    {
+      "sku": "660-0357",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/660-0357",
+      "reason": "The official Cat page exposes product specifications but no product-image gallery."
+    },
+    {
+      "sku": "6B-7042",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6B-7042",
+      "reason": "The official Cat page exposes product specifications but no product-image gallery."
+    },
+    {
+      "sku": "6E-5066",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6E-5066",
+      "reason": "Although the page exposes four Product Images links, all opened assets depict threaded screws/bolts rather than the hydraulic screen; excluded as a confirmed mismatch."
+    },
+    {
+      "sku": "6E-5596",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6E-5596",
+      "reason": "The official Cat page exposes specifications but no product-image gallery."
+    }
+  ]
+}
