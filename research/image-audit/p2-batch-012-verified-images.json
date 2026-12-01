@@ -1,0 +1,48 @@
+{
+  "batch": "p2-batch-012",
+  "generatedAt": "2026-12-01",
+  "source": "Caterpillar Parts Store official Product Images gallery / Caterpillar Scene7",
+  "verifiedImages": [
+    {
+      "sku": "291-4311",
+      "name": "PUMP GP-AUX / Water Pump",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/291-4311",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/C10681444"
+      ],
+      "evidence": "Exact official Cat SKU page labels 291-4311 as PUMP GP-AUX / Water Pump and exposes this Scene7 asset in its Product Images gallery; opened image shows the yellow Cat water pump assembly."
+    },
+    {
+      "sku": "627-1304",
+      "name": "Main Hydraulic Piston Pump",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/627-1304",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-b115a-f9f04",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-b922d-b8045",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-dca28-8d22f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-50368-4951a"
+      ],
+      "evidence": "Four official Cat Product Images gallery assets on the exact 627-1304 page; opened thumbnails show multiple views of the black hydraulic piston pump assembly."
+    },
+    {
+      "sku": "170-6115",
+      "name": "3.8mm Thick Exhaust Elbow Gasket",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/170-6115",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180221-41385-15270",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180221-41385-09883",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180221-41385-65087",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180221-41385-23983"
+      ],
+      "evidence": "Four official Cat Product Images gallery assets on the exact 170-6115 page; opened views show the gasket and its different profiles."
+    }
+  ],
+  "notApplied": [],
+  "batchStatus": "complete",
+  "batchRows": 3,
+  "summary": {
+    "verifiedSkuEntries": 3,
+    "officialImageAssets": 9,
+    "notAppliedSkuEntries": 0
+  }
+}
