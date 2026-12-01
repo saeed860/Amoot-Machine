@@ -47,6 +47,36 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/C725015"
       ],
       "evidence": "Single official Cat Product Images asset; opened view shows the Cat Reman water-pump group kit. Cat marks this SKU discontinued; retained for historical identification."
+    },
+    {
+      "sku": "7L-2130",
+      "name": "Water Pump Seal Assembly",
+      "sourceUrl": "https://parts.cat.com/he/catcorp/product/7L-2130",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210126-b1b49-0a157"
+      ],
+      "evidence": "Single official Cat Product Images asset from the Hebrew locale; opened view shows the water-pump mechanical seal assembly."
+    },
+    {
+      "sku": "7M-6844",
+      "name": "Engine Oil Filter Gasket",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7M-6844",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180329-41660-13037"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view visibly carries the 7M6844 part marking on the engine-oil-filter gasket."
+    },
+    {
+      "sku": "7N-4758",
+      "name": "8.5mm Thick Bronze Thrust Washer",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7N-4758",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210719-38b66-352d6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210719-3e1bc-6399f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210719-1d74c-edfcc",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210719-3ffb7-b22d1"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the bronze thrust washer from multiple angles and edge profiles."
     }
   ],
   "notApplied": [
@@ -79,6 +109,16 @@
       "sku": "6N-6252",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/6N-6252",
       "reason": "The exact official Cat page exposes specifications but no product-image gallery; related-part thumbnails were not substituted."
+    },
+    {
+      "sku": "7L-2041",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7L-2041",
+      "reason": "The exact Cat page exposes no product-image gallery."
+    },
+    {
+      "sku": "7L-7451",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7L-7451",
+      "reason": "The part is discontinued and the exact page exposes no verified product photograph."
     }
   ]
 }
