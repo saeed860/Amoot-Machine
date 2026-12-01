@@ -69,7 +69,20 @@ const categoryProfiles=[
 ];
 const assigned=new Set();
 for(const profile of categoryProfiles){
- const list=items.filter(p=>!assigned.has(p.sku)&&profile.patterns.some(rx=>rx.test(clean(p.category))));
+ const list=items.filter(p=>{
+  if(assigned.has(p.sku))return false;
+  const name=clean(p.name),category=clean(p.category),both=name+" "+category;
+  if(profile.id==="bearings")return /bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(name)||(/bearing/i.test(category)&&!/piston|cylinder pack/i.test(category));
+  if(profile.id==="cooling")return /water pump|oil cooler|heat exchanger|radiator|thermostat|coolant|cooling fan|واترپمپ|رادیاتور|خنک.?کن/i.test(name)||/water pump|oil cooler|heat exchanger|radiator|thermostat|coolant system/i.test(category);
+  if(profile.id==="engine-internals")return /piston|cylinder liner|cylinder pack|camshaft|crankshaft|valve|gasket|engine seal|oil line|lubrication|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|واشر|رینگ موتور|یاتاقان/i.test(name)||/piston|cylinder liner|cylinder pack|camshaft|crankshaft|valve train|engine gasket|lubrication system/i.test(category);
+  if(profile.id==="turbo")return /turbocharger|turbo assembly|turbo|توربوشارژ|توربو/i.test(both);
+  if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel line|fuel system|انژکتور|پمپ سوخت|سوخت.?رسانی/i.test(both);
+  if(profile.id==="filters")return /filter|filtration|فیلتر/i.test(both);
+  if(profile.id==="hydraulic")return /hydraulic|هیدرولیک/i.test(both);
+  if(profile.id==="drivetrain")return /transmission|gearbox|torque converter|final drive|planetary gear|گیربکس|انتقال قدرت/i.test(both);
+  if(profile.id==="undercarriage")return /undercarriage|track roller|track chain|track shoe|sprocket|idler|زیربندی|رولیک|زنجیر|کفشک|اسپراکت/i.test(both);
+  return profile.patterns.some(rx=>rx.test(both));
+ });
  if(list.length<8)continue;
  for(const p of list)assigned.add(p.sku);
  const canonical="/parts/categories/"+profile.id+".html";
