@@ -421,6 +421,40 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230514-c2f77-a6908"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the hybrid flexible-hose and rigid-tube assembly."
+    },
+    {
+      "sku": "494-6431",
+      "name": "193mm Outer Diameter Centrifugal Filter Rotor Liner",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/494-6431",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-6866e-b5a9c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-529af-16c22",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-2086d-0f65d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-caadb-b35bd"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the white paper rotor liner used in the centrifugal filter."
+    },
+    {
+      "sku": "494-6993",
+      "name": "Left Hand Basic Air Cleaner",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/494-6993",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260204-5963e-c0c99",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260204-cc74b-516e4",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260204-81db8-355d2",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260204-cad06-684c8"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black left-hand air-cleaner assembly."
+    },
+    {
+      "sku": "495-1028",
+      "name": "Diesel Exhaust Fluid Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/495-1028",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250905-3b775-4ceab",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250905-47a7d-aafeb"
+      ],
+      "evidence": "Two official Cat Product Images assets; opened views show the white DEF filter element with 495-1028 printed on the filter media."
     }
   ],
   "notApplied": [
@@ -463,6 +497,16 @@
       "sku": "488-6446",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/488-6446",
       "reason": "The official Cat page exposes specifications but no product-image gallery."
+    },
+    {
+      "sku": "493-5341",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/493-5341",
+      "reason": "The official Cat page lists 17 gasket/O-ring kit components but provides no image of the complete kit; individual component images were not substituted."
+    },
+    {
+      "sku": "495-5303",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/495-5303",
+      "reason": "The official Cat page shows only the equipment placeholder and no product-image gallery."
     }
   ]
 }
