@@ -115,6 +115,66 @@ Deno.serve(async (req) => {
       })) });
     }
 
+
+    if (req.method === "GET" && path === "/api/catalog/parts") {
+      const u = new URL(req.url);
+      const rawQuery = clean(u.searchParams.get("q"), 80);
+      const normalized = rawQuery.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (normalized.length < 2) return fail(400, "INVALID_PART_NUMBER", "پارت‌نامبر معتبر وارد کنید.");
+      const fields = "id,brand,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,verification_status,image_url,specifications,compatible_models,application_type,application_evidence,application_source_url";
+      const exactResult = await adminDb.from("part_catalog").select(fields)
+        .eq("is_active", true).eq("part_number_normalized", normalized).limit(1).maybeSingle();
+      if (exactResult.error) {
+        console.error("[store-api/catalog-parts] exact lookup failed", exactResult.error.code, exactResult.error.message);
+        return fail(500, "PART_CATALOG_FAILED", "جستجوی کاتالوگ پارت‌نامبر ناموفق بود.");
+      }
+      let records:any[] = exactResult.data ? [exactResult.data] : [];
+      if (!records.length) {
+        const prefixResult = await adminDb.from("part_catalog").select(fields)
+          .eq("is_active", true).ilike("part_number_normalized", normalized + "%")
+          .order("part_number", { ascending: true }).limit(30);
+        if (prefixResult.error) {
+          console.error("[store-api/catalog-parts] prefix lookup failed", prefixResult.error.code, prefixResult.error.message);
+          return fail(500, "PART_CATALOG_FAILED", "جستجوی کاتالوگ پارت‌نامبر ناموفق بود.");
+        }
+        records = prefixResult.data ?? [];
+      }
+      const resolved = await Promise.all(records.slice(0, 24).map(async (part:any) => {
+        let imageUrl = part.image_url ?? null;
+        const sourceUrl = String(part.source_url ?? "");
+        if (!imageUrl && /^https:\/\/parts\.cat\.com\//i.test(sourceUrl) && /\/product\/[^/?#]+$/i.test(sourceUrl)) {
+          try {
+            const response = await fetch(sourceUrl, {
+              headers: { "user-agent": "Mozilla/5.0 AmootMachinePartsFinder/1.0", "accept": "text/html" },
+              signal: AbortSignal.timeout(5000)
+            });
+            if (response.ok) {
+              const html = await response.text();
+              const match = html.match(/https?:\/\/caterpillar\.scene7\.com\/is\/image\/Caterpillar\/[^"'\\s<>]+/i);
+              if (match?.[0]) {
+                imageUrl = match[0].replace(/&amp;/g, "&");
+                await adminDb.from("part_catalog").update({ image_url: imageUrl }).eq("id", part.id);
+              }
+            }
+          } catch (_) {}
+        }
+        const engineModels = [...new Set((part.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
+        const compatibleModels = [...new Set((part.compatible_models?.length ? part.compatible_models : part.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
+        return {
+          id: part.id, kind: "PART_REFERENCE", sku: part.part_number, name: part.name,
+          brand: part.brand ?? "Caterpillar", category: part.technical_group ?? "قطعات موتور",
+          machineModel: engineModels.join(" / "), compatibleModels, technicalGroup: part.technical_group ?? null,
+          applicationType: part.application_type ?? "UNVERIFIED",
+          applicationEvidence: part.application_evidence ?? null,
+          applicationSourceUrl: part.application_source_url ?? null,
+          specifications: part.specifications ?? {},
+          description: [part.description, "مدل‌های ثبت‌شده: " + (compatibleModels.join("، ") || "نیازمند بررسی"), part.source_note, "مرجع: " + part.source_name, "وضعیت مرجع: " + part.verification_status].filter(Boolean).join(" · "),
+          imageUrl, priceIrr: null, stock: 0, sourceUrl
+        };
+      }));
+      return json({ items: resolved, exactMatch: Boolean(exactResult.data), catalogOnly: true });
+    }
+
     if (req.method === "GET" && path === "/api/products") {
       const u = new URL(req.url), includeImages = u.searchParams.get("includeImages") !== "false", q = clean(u.searchParams.get("q"), 100).replace(/[,%()_*\\\\]/g, " ").replace(/\\s+/g, " ").trim(), category = clean(u.searchParams.get("category"), 100), brand = clean(u.searchParams.get("brand"), 100), model = clean(u.searchParams.get("model"), 120);
       const baseProductQuery = () => {
