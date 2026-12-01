@@ -460,6 +460,27 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-2e8ba-7f6ec"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the yellow hydraulic-filter bypass valve assembly."
+    },
+    {
+      "sku": "209-7291",
+      "name": "Oil Filter Base Assembly",
+      "sourceUrl": "https://parts.cat.com/uk/catcorp/product/209-7291",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59757-31077",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59757-35628",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59757-26248",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59757-30524"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Ukrainian locale; opened views show the yellow cast oil-filter base assembly."
+    },
+    {
+      "sku": "20R-0260",
+      "name": "Cat C9 Reman Water Pump",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/20R-0260",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/C10539037"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened image clearly shows the C9 water-pump assembly."
     }
   ],
   "notApplied": [
@@ -512,6 +533,21 @@
       "sku": "207-3819",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/207-3819",
       "reason": "The exact official Cat page displays fallback-image; excluded."
+    },
+    {
+      "sku": "20R-3510",
+      "sourceUrl": "https://parts.cat.com/cs/catcorp/product/20R-3510",
+      "reason": "The exact Cat page exposes a gallery, but its images depict unrelated engine/fuel filter cartridges rather than the DPF kit; excluded as a confirmed gallery mismatch."
+    },
+    {
+      "sku": "20R-6079",
+      "sourceUrl": "https://parts.cat.com/cs/catcorp/product/20R-6079",
+      "reason": "The exact Cat page displays fallback-image; excluded."
+    },
+    {
+      "sku": "20R-6080",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/20R-6080",
+      "reason": "The exact Cat page displays fallback-image; excluded."
     }
   ]
 }
