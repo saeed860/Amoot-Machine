@@ -24,7 +24,7 @@ function card(p){
   const image=p.imageUrl
     ?'<img class="part-image" src="'+esc(p.imageUrl)+'" alt="تصویر مرجع '+esc(p.sku)+'" loading="lazy" referrerpolicy="no-referrer">'
     :'<div class="part-image-placeholder">تصویر رسمی Cat<br>در دسترس نیست</div>';
-  const models=(p.compatibleModels||[]).length?(p.compatibleModels||[]).join("، "):(p.machineModel||"نیازمند بررسی سریال");
+  const modelList=p.compatibleModels||[];const models=modelList.length?modelList.slice(0,8).join("، ")+(modelList.length>8?" و "+faNum(modelList.length-8)+" مدل دیگر":""):(p.machineModel||"نیازمند بررسی سریال");
   const specs=Object.entries(p.specifications||{})
     .filter(([k,v])=>v!=null&&!/^cat_/i.test(k)&&!/(source|status|reviewed|evidence|compatibility_status)/i.test(k))
     .map(([k,v])=>{
