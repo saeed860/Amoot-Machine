@@ -157,3 +157,16 @@ The Cat product page's image links identify the exact image as part of the 145-2
 ### Remove non-Cat image — 112-6521
 
 Cat's exact product page for 112-6521 returns a fallback image rather than a product photo. The previously displayed All Parts Machinery image was therefore removed from all normalized 112-6521 product/catalog rows; the item remains without a photo until Cat publishes an official image. This avoids presenting a third-party photo as a Cat image.
+
+
+### Exact Cat image URLs recovered — 11R-2025, 11R-2108, 120-8838
+
+The first-page gaps for these three SKUs are now filled from image links explicitly labelled with the exact part number in Cat Parts Store pages:
+
+| SKU | Official Cat image |
+|---|---|
+| 11R-2025 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20170508-76204-57647?fmt=webp&hei=384&wid=384 |
+| 11R-2108 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20190701-01910-5f23a |
+| 120-8838 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-d4c9e-9d581 |
+
+The images were linked into both `products` and normalized `part_catalog` rows. The 11R-2025 image was taken from Cat's compare-alternate image link explicitly labelled 11R-2025; 11R-2108 and 120-8838 were taken from their exact Cat product galleries. After removing the non-Cat 112-6521 image, the first 50 now have 42 Cat Scene7 images and 8 entries still lacking an official Cat photo/usable image. The remaining gaps are 077-4517, 077-8813, 095-4109, 098-1897, 117-1205, 119-2978, 120-8758, and 112-6521.
