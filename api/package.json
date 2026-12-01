@@ -13,7 +13,8 @@
     "prisma:migrate": "prisma migrate deploy",
     "prisma:dev": "prisma migrate dev",
     "test": "node --test",
-    "db:seed": "node prisma/seed.js"
+    "db:seed": "node prisma/seed.js",
+    "research:groq": "node scripts/groq-amoot-pilot.mjs"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",
