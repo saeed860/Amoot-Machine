@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-12-01",
+  "source": "Caterpillar Official Parts Store / Caterpillar Scene7",
+  "note": "Only product-gallery links explicitly surfaced on the matching official Cat part page are included. No third-party or inferred images.",
+  "verifiedImages": [
+    {
+      "sku": "179-2503",
+      "name": "Engine Oil Filter Tube",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/179-2503",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201214-0ddce-403f6"
+      ],
+      "evidence": "Official Cat product page lists the image under Product Images; the opened Scene7 asset visibly shows the matching metal oil-filter tube."
+    },
+    {
+      "sku": "195-3758",
+      "name": "Fuel Filter Lines Tube Assembly",
+      "sourceUrl": "https://parts.cat.com/ar/catcorp/product/195-3758",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-70278-bb0a0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-089a8-37c71",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-f2b99-d9d12",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-952fb-bc8ba"
+      ],
+      "evidence": "Four separate product-gallery image links on the exact Arabic Cat SKU page; all four opened as Caterpillar Scene7 product photographs."
+    }
+  ],
+  "notApplied": [
+    {
+      "sku": "162-9754",
+      "reason": "The exact official page resolves, but the available image link currently opens a generic Cat marketing banner, not a verified product photo."
+    },
+    {
+      "sku": "173-0417",
+      "reason": "The exact official page resolves, but the surfaced image links currently open a generic Cat marketing banner, not a verified product photo."
+    }
+  ]
+}
