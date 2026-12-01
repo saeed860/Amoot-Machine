@@ -4,27 +4,20 @@ const url = Deno.env.get("SUPABASE_URL")!;
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const adminDb = createClient(url, serviceKey, { auth: { persistSession: false } });
-const allowedOrigins = new Set([
-  "https://saeed860.github.io",
-  "https://amootmachine.ir",
-  "https://www.amootmachine.ir",
-]);
-const corsForOrigin = (origin: string | null) => ({
-  "Access-Control-Allow-Origin": allowedOrigins.has(origin ?? "") ? origin! : "https://saeed860.github.io",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, idempotency-key, x-retry-count, traceparent, tracestate, baggage",
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, idempotency-key, x-retry-count, traceparent, tracestate, baggage, x-supabase-api-version",
   "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
-  "Vary": "Origin",
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store, max-age=0",
   "Pragma": "no-cache",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
-});
+};
 const clean = (v: unknown, max = 200) => String(v ?? "").trim().slice(0, max);
 const userDto = (u: any) => ({ id: u.id, identifier: u.identifier, displayName: u.display_name, role: u.role, profile: { company: u.company ?? "", nationalId: u.national_id ?? "", phone: u.phone ?? "", birth: u.birth_date ?? "" } });
 
 Deno.serve(async (req) => {
-  const cors = corsForOrigin(req.headers.get("origin"));
   const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: cors });
   const fail = (status: number, code: string, message: string) => json({ error: { code, message } }, status);
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
