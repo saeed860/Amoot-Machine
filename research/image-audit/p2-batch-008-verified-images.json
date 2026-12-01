@@ -148,6 +148,63 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250917-658fe-67c52"
       ],
       "evidence": "Two official Cat Product Images assets; opened views show the black plastic air-filter housing."
+    },
+    {
+      "sku": "263-9102",
+      "name": "Hydraulic Oil Filter Housing",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/263-9102",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-d988a-97b04",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-3f258-080f9",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-44246-8b15a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-9842e-f24b0"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the steel cylindrical hydraulic-oil-filter housing."
+    },
+    {
+      "sku": "264-6257",
+      "name": "Strainer",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/264-6257",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260204-c1d9e-cb410",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260204-53fa0-dfa68",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260204-ef768-46e7c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260204-2cfda-2b9bd"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black cylindrical strainer body from multiple orientations."
+    },
+    {
+      "sku": "264-7727",
+      "name": "Ultra High Efficiency Fuel Filter",
+      "sourceUrl": "https://parts.cat.com/pl/catcorp/product/264-7727",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-40956-61875"
+      ],
+      "evidence": "Single official Cat Product Images asset from the Polish locale; opened image shows the yellow pleated Cat fuel-filter element."
+    },
+    {
+      "sku": "264-8859",
+      "name": "Secondary Fuel Filter Lines Tube Assembly",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/264-8859",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210720-45463-95e5e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210720-b0b41-c29ae",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210720-bb80a-94cce",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210720-07e47-03172"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow secondary fuel-filter tube assembly."
+    },
+    {
+      "sku": "265-8632",
+      "name": "Hydraulic Oil Filter Element Cover",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/265-8632",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-29446-0f883",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-291cd-38e4f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-93f07-7a2a4",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-7ac99-9e55a"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the flat steel hydraulic-oil-filter element cover."
     }
   ],
   "notApplied": [
