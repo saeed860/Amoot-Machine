@@ -116,3 +116,8 @@ Images were not assigned to 094-9131, 094-9132, 094-9133, 096-8468, 107-3669, 10
 | 131-7123 | Sleeve bearing, 63.70mm ID | https://parts.cat.com/en/catcorp/product/131-7123 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20240506-489ac-e80ac |
 
 The matching Cat page identifies the part as a sleeve bearing and the linked image preview shows the corresponding cylindrical sleeve. The blank unprefixed product/catalog record was filled. The existing image on the separate CAT-131-7123 legacy row was preserved rather than overwritten.
+
+
+## Remote image URL health audit
+
+The SEO catalog build now checks each unique product hero-image URL using HTTP HEAD and a one-byte ranged GET fallback. It records the HTTP result, content type, redirect target, and all SKUs using that URL in research/image-audit/remote-image-health.csv, with aggregate counts in research/image-audit/remote-image-health-summary.json. This verifies network availability and image MIME type only; visual part identity and fitment still require separate review.
