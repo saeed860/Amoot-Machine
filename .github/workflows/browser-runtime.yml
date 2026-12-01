@@ -80,8 +80,8 @@ jobs:
 
             // Verify that the homepage search bar routes to the full parts catalog.
             const homeSearchPage = await browser.newPage();
-            await homeSearchPage.route('**/functions/v1/store-api/api/products*', async route => {
-              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[{id:'p1',kind:'PART_REFERENCE',sku:'392-0217',name:'Fuel injector',brand:'Caterpillar',category:'قطعات موتور',machineModel:'3512B / 3516B',compatibleModels:['3508B','3512B','3516B'],technicalGroup:'Fuel system · Injector group',specifications:{length:{value:14.8,unit:'in'},height:{value:3,unit:'in'}},imageUrl:'https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-59fa0-8c001?fmt=WebP&wid=960',priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/en/catcorp/product/392-0217'}]})});
+            await homeSearchPage.route('**/functions/v1/store-api/api/catalog/parts*', async route => {
+              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({catalogOnly:true,exactMatch:true,items:[{id:'p1',kind:'PART_REFERENCE',sku:'392-0217',name:'Fuel injector',brand:'Caterpillar',category:'قطعات موتور',machineModel:'3512B / 3516B',compatibleModels:['3508B','3512B','3516B'],technicalGroup:'Fuel system · Injector group',specifications:{length:{value:14.8,unit:'in'},height:{value:3,unit:'in'}},imageUrl:'https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-59fa0-8c001?fmt=WebP&wid=960',priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/en/catcorp/product/392-0217'}]})});
             });
             await homeSearchPage.goto('http://127.0.0.1:4173/', {waitUntil:'domcontentloaded',timeout:8000});
             await homeSearchPage.locator('#search').fill('392-0217');
@@ -101,58 +101,32 @@ jobs:
             const searchPage = await browser.newPage();
             const searchErrors = [], searched = [];
             searchPage.on('pageerror', e => searchErrors.push(e.message));
-            await searchPage.route('**/functions/v1/store-api/api/products*', async route => {
+            await searchPage.route('**/functions/v1/store-api/api/catalog/parts*', async route => {
               const url = new URL(route.request().url());
               searched.push(url.searchParams.get('q'));
-              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[{id:'p1',kind:'PART_REFERENCE',sku:'392-0217',name:'Fuel injector',brand:'Caterpillar',category:'قطعات موتور',machineModel:'3512B / 3516B',compatibleModels:['3508B','3512B','3516B'],technicalGroup:'Fuel system · Injector group',specifications:{length:{value:14.8,unit:'in'},height:{value:3,unit:'in'}},imageUrl:'https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-59fa0-8c001?fmt=WebP&wid=960',priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/en/catcorp/product/392-0217'}]})});
+              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({catalogOnly:true,exactMatch:true,items:[{id:'p1',kind:'PART_REFERENCE',sku:'392-0217',name:'Fuel injector',brand:'Caterpillar',category:'قطعات موتور',machineModel:'3512B / 3516B',compatibleModels:['3508B','3512B','3516B'],technicalGroup:'Fuel system · Injector group',specifications:{length:{value:14.8,unit:'in'},height:{value:3,unit:'in'}},imageUrl:'https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-59fa0-8c001?fmt=WebP&wid=960',priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/en/catcorp/product/392-0217'}]})});
             });
             await searchPage.goto('http://127.0.0.1:4173/search.html',{waitUntil:'domcontentloaded',timeout:8000});
-            await searchPage.locator('#partQuery').fill('3512CB');
+            await searchPage.locator('#partQuery').fill('392-0217');
             await searchPage.locator('#partsSearchForm button[type=submit]').click();
             await searchPage.waitForSelector('.part-detail-card',{timeout:5000});
-            const searchState = await searchPage.evaluate(() => ({title:document.title,results:document.querySelectorAll('.part-detail-card').length,shown:document.querySelector('.part-number')?.textContent,availability:document.querySelector('.stock-state')?.textContent,hasInquiry:!!document.querySelector('[data-open-quote]'),image:document.querySelector('.part-image')?.src,dimensions:document.querySelector('.part-spec-grid')?.textContent||''}));
+            const searchState = await searchPage.evaluate(() => ({title:document.title,results:document.querySelectorAll('.part-detail-card').length,shown:document.querySelector('.part-number')?.textContent,catalogStatus:document.querySelector('.part-spec-grid')?.textContent||'',hasInquiry:!!document.querySelector('[data-open-quote]'),image:document.querySelector('.part-image')?.src,dimensions:document.querySelector('.part-spec-grid')?.textContent||''}));
             checks.push({mode:'parts-search',state:searchState,queries:searched,errors:searchErrors});
             console.log('Parts search diagnostic',JSON.stringify({searchState,queries:searched,errors:searchErrors}));
-            if (searchState.results!==1 || !searchState.shown.includes('392-0217') || !searchState.availability.includes('کاتالوگ') || !searchState.hasInquiry || !searchState.image.includes('caterpillar.scene7.com') || !searchState.dimensions.includes('14.8') || searched[0]!=='3512CB' || searchErrors.length) throw new Error('Parts search inventory card failed runtime test');
-            let quotePayload=null;
-            await searchPage.route('**/functions/v1/store-api/api/quotes',async route=>{
-              quotePayload=JSON.parse(route.request().postData()||'{}');
-              await route.fulfill({status:201,contentType:'application/json',body:JSON.stringify({quote:{quoteNumber:'AQ-TEST123'}})});
-            });
-            await searchPage.locator('[data-open-quote]').click();
-            await searchPage.locator('input[name="name"]').fill('Test Customer');
-            await searchPage.locator('input[name="phone"]').fill('09120000000');
-            await searchPage.locator('button[type="submit"]').filter({hasText:'ثبت درخواست استعلام'}).click();
-            await searchPage.waitForFunction(()=>document.querySelector('.quote-feedback')?.textContent.includes('AQ-TEST123'));
-            if(quotePayload?.productSku!=='392-0217'||!quotePayload?.message?.includes('392-0217')) throw new Error('Supplier inquiry payload failed');
-            checks.push({mode:'supplier-inquiry',submitted:true,productSku:quotePayload.productSku});
+            if (searchState.results!==1 || !searchState.shown.includes('392-0217') || !searchState.catalogStatus.includes('مرجع کاتالوگ') || searchState.hasInquiry || !searchState.image.includes('caterpillar.scene7.com') || !searchState.dimensions.includes('14.8') || searched[0]!=='392-0217' || searchErrors.length) throw new Error('Catalog-only part number search failed runtime test');
             await searchPage.close();
 
-            // Off Road detail enrichment must merge with Cat Parts records and be searchable by listed alternate part numbers.
-            const offRoadMergePage = await browser.newPage();
-            await offRoadMergePage.route('**/functions/v1/store-api/api/products*', async route => {
-              const q = new URL(route.request().url()).searchParams.get('q');
-              const items = q === '1003259' ? [{id:'cat-offroad-1003259',kind:'PART_REFERENCE',sku:'1003259',name:'Cat official reference 1003259',brand:'Caterpillar',category:'قطعات موتور',machineModel:'',compatibleModels:[],technicalGroup:'Fuel system',specifications:{},imageUrl:null,priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/en/catcorp/product/1003259'}] : [];
-              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items})});
+            // Unknown part numbers must stay out of the catalog and must not create store products.
+            const unknownPage = await browser.newPage();
+            await unknownPage.route('**/functions/v1/store-api/api/catalog/parts*', async route => {
+              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[],catalogOnly:true,exactMatch:false})});
             });
-            await offRoadMergePage.goto('http://127.0.0.1:4173/search.html?q=1003259',{waitUntil:'domcontentloaded',timeout:8000});
-            await offRoadMergePage.waitForSelector('.part-detail-card .part-number',{timeout:8000});
-            const mergedOffRoad = await offRoadMergePage.locator('.part-detail-card').innerText();
-            const offRoadDiag = await offRoadMergePage.evaluate(() => ({catalogCount:window.AMOOT_OFFROAD_CATALOG?.length,entry:window.AMOOT_OFFROAD_CATALOG?.find(x=>x.sku==='1003259'),card:document.querySelector('.part-detail-card')?.innerText}));
-            console.log('Off Road merge diagnostic',JSON.stringify(offRoadDiag));
-            if (!mergedOffRoad.includes('1003259') || !mergedOffRoad.includes('6E5280') || !mergedOffRoad.includes('lb') || !mergedOffRoad.includes('دلار آمریکا')) throw new Error('Off Road pricing/weight/alternate references did not merge into Cat search result: '+JSON.stringify(offRoadDiag));
-            await offRoadMergePage.close();
-
-            const offRoadAltPage = await browser.newPage();
-            await offRoadAltPage.route('**/functions/v1/store-api/api/products*', async route => {
-              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[]})});
-            });
-            await offRoadAltPage.goto('http://127.0.0.1:4173/search.html?q=6E5280',{waitUntil:'domcontentloaded',timeout:8000});
-            await offRoadAltPage.waitForSelector('.part-detail-card .part-number',{timeout:8000});
-            const alternateOffRoad = await offRoadAltPage.locator('.part-detail-card').innerText();
-            if (!alternateOffRoad.includes('1003259') || !alternateOffRoad.includes('6E5280') || !alternateOffRoad.includes('دلار آمریکا')) throw new Error('Off Road alternate part number did not resolve to its source part record');
-            checks.push({mode:'offroad-catalog-enrichment',mergedCatReference:true,alternatePartSearch:true});
-            await offRoadAltPage.close();
+            await unknownPage.goto('http://127.0.0.1:4173/search.html?q=UNKNOWN-TEST',{waitUntil:'domcontentloaded',timeout:8000});
+            await unknownPage.waitForSelector('.search-empty',{timeout:8000});
+            const unknownState = await unknownPage.evaluate(() => ({cards:document.querySelectorAll('.part-detail-card').length,message:document.querySelector('.search-empty')?.textContent||''}));
+            checks.push({mode:'unknown-part-number',state:unknownState});
+            if (unknownState.cards!==0 || !unknownState.message.includes('هیچ محصولی ساخته')) throw new Error('Unknown part number was not kept catalog-only');
+            await unknownPage.close();
 
             // Verify the actual GitHub Pages site against the deployed Supabase API.
             // This deliberately has no route mocks: browser origin, CORS, scripts and live data are exercised.
@@ -165,12 +139,12 @@ jobs:
               title: document.title,
               cards: document.querySelectorAll('.part-detail-card').length,
               partNumbers: [...document.querySelectorAll('.part-detail-card .part-number')].map(x => x.textContent.trim()),
-              sourceLinks: document.querySelectorAll('.part-detail-card .part-source a').length,
+              sourceLinks: document.querySelectorAll('.part-detail-card .catalog-source a').length,
               inquiryButtons: document.querySelectorAll('.part-detail-card [data-open-quote]').length,
               partImages:[...document.querySelectorAll('.part-detail-card .part-image')].map(img=>img.src)
             }));
             checks.push({mode:'live-production-search',http:liveResponse?.status(),state:liveState,errors:liveErrors});
-            if (liveResponse?.status()!==200 || liveState.cards<1 || !liveState.partNumbers.some(x=>x.includes('392-0217')) || !liveState.partImages.some(x=>x.includes('caterpillar.scene7.com')) || liveErrors.length) {
+            if (liveResponse?.status()!==200 || liveState.cards<1 || !liveState.partNumbers.some(x=>x.includes('392-0217')) || !liveState.partImages.some(x=>x.includes('caterpillar.scene7.com')) || liveState.inquiryButtons!==0 || liveErrors.length) {
               throw new Error('Live production search did not render the 392-0217 part card');
             }
             await livePage.close();
