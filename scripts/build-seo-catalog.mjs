@@ -124,11 +124,11 @@ const imagePriority=p=>{
  return {priority:"P3",reason:"سایر قطعات؛ نیازمند بازبینی دسته"};
 };
 const missingImageItems=items.filter(p=>!p.imageUrl).map(p=>({...p,...imagePriority(p)})).sort((a,b)=>a.priority.localeCompare(b.priority)||a.sku.localeCompare(b.sku,"en"));
-const csvCell=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\\r\\n]+/g," ").trim()+'"';
+const csvCell=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\r\n]+/g," ").trim()+'"';
 const auditDir=join(root,"research","image-audit");await mkdir(auditDir,{recursive:true});
 const auditHeader=["priority","priority_reason","sku","name","brand","category","model","kind","description"];
 const auditRows=[auditHeader,...missingImageItems.map(p=>[p.priority,p.reason,p.sku,p.name,p.brand,p.category,p.machineModel||(p.compatibleModels||[]).join(" / "),p.kind,clean(p.description).slice(0,420)])];
-await writeFile(join(auditDir,"missing-product-images.csv"),"\\uFEFF"+auditRows.map(row=>row.map(csvCell).join(",")).join("\\n")+"\\n","utf8");
-await writeFile(join(auditDir,"summary.json"),JSON.stringify({generatedAt:new Date().toISOString(),totalEligibleProductPages:items.length,withImageUrl:items.length-missingImageItems.length,withoutImageUrl:missingImageItems.length,coveragePercent:Number(((items.length-missingImageItems.length)*100/items.length).toFixed(1)),priorityCounts:missingImageItems.reduce((a,p)=>(a[p.priority]=(a[p.priority]||0)+1,a),{}),note:"Missing image URL only; this report does not validate remote image availability or product identity."},null,2)+"\\n","utf8");
+await writeFile(join(auditDir,"missing-product-images.csv"),"\uFEFF"+auditRows.map(row=>row.map(csvCell).join(",")).join("\n")+"\n","utf8");
+await writeFile(join(auditDir,"summary.json"),JSON.stringify({generatedAt:new Date().toISOString(),totalEligibleProductPages:items.length,withImageUrl:items.length-missingImageItems.length,withoutImageUrl:missingImageItems.length,coveragePercent:Number(((items.length-missingImageItems.length)*100/items.length).toFixed(1)),priorityCounts:missingImageItems.reduce((a,p)=>(a[p.priority]=(a[p.priority]||0)+1,a),{}),note:"Missing image URL only; this report does not validate remote image availability or product identity."},null,2)+"\n","utf8");
 const imageUrlPages=items.filter(p=>Boolean(p.imageUrl)).length;
 console.log(JSON.stringify({apiProducts:products.length,apiReferenceParts:parts.length,publishedPages:items.length,productPagesWithImageUrl:imageUrlPages,productPagesWithoutImageUrl:items.length-imageUrlPages,imageUrlCoveragePercent:items.length?Number((imageUrlPages*100/items.length).toFixed(1)):0,categoryPages:categoryCards.length,categoryBreakdown:categoryAudit,indexPages:count,sitemapUrls:urls.size},null,2));
