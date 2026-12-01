@@ -28,7 +28,7 @@ const args = Object.fromEntries(process.argv.slice(2).map(arg => {
   const [key, ...value] = arg.replace(/^--/, "").split("=");
   return [key, value.join("=")];
 }));
-const inputPath = resolve(process.cwd(), args.input || "../research/image-audit/p1-batch-012.csv");
+const inputPath = resolve(process.cwd(), args.input || "../research/image-audit/p1-batch-001.csv");
 const offset = Math.max(0, Number(args.offset || 0));
 const limit = Math.min(Math.max(Number(args.limit || 50), 1), 100);
 const pages = Math.min(Math.max(Number(args.pages || 6), 1), 12);
