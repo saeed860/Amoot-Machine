@@ -203,7 +203,29 @@ Deno.serve(async (req) => {
           return {id:p.id,kind:"PART_REFERENCE",sku:p.part_number,name:p.name,brand:p.brand??"Caterpillar",category:p.technical_group??"قطعات موتور",machineModel:models.join(" / "),compatibleModels,technicalGroup:p.technical_group??null,applicationType:p.application_type??"UNVERIFIED",applicationEvidence:p.application_evidence??null,applicationSourceUrl:p.application_source_url??null,specifications:p.specifications??{},description:[p.description,"مدل‌های ثبت‌شده: "+(compatibleModels.join("، ")||"نیازمند بررسی"),p.source_note,"مرجع: "+p.source_name,"وضعیت مرجع: "+p.verification_status].filter(Boolean).join(" · "),imageUrl:partImageUrl,priceIrr:null,stock:0,sourceUrl:partPageUrl};
         });
       }
-      const merged=[...productItems,...partItems].filter((item,index,all)=>all.findIndex(x=>String(x.sku).toUpperCase().replace(/[^A-Z0-9]/g,"")===String(item.sku).toUpperCase().replace(/[^A-Z0-9]/g,""))===index);
+      const mergedBySku = new Map<string,any>();
+      for (const item of [...productItems, ...partItems]) {
+        const key = String(item.sku).toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (!key) continue;
+        const existing = mergedBySku.get(key);
+        if (!existing) { mergedBySku.set(key, item); continue; }
+        const primary = existing.kind === "PRODUCT" ? existing : item.kind === "PRODUCT" ? item : existing;
+        const secondary = primary === existing ? item : existing;
+        mergedBySku.set(key, {
+          ...secondary, ...primary,
+          sourceUrl: primary.sourceUrl ?? secondary.sourceUrl ?? null,
+          technicalGroup: primary.technicalGroup ?? secondary.technicalGroup ?? null,
+          specifications: primary.specifications ?? secondary.specifications ?? {},
+          compatibleModels: primary.compatibleModels?.length ? primary.compatibleModels : secondary.compatibleModels ?? [],
+          verificationStatus: primary.verificationStatus ?? secondary.verificationStatus ?? null,
+          applicationType: primary.applicationType && primary.applicationType !== "UNVERIFIED" ? primary.applicationType : secondary.applicationType ?? "UNVERIFIED",
+          applicationEvidence: primary.applicationEvidence || secondary.applicationEvidence || null,
+          applicationSourceUrl: primary.applicationSourceUrl || secondary.applicationSourceUrl || null,
+          imageUrl: primary.imageUrl || secondary.imageUrl || null,
+          imageGallery: primary.imageGallery?.length ? primary.imageGallery : secondary.imageGallery ?? []
+        });
+      }
+      const merged = [...mergedBySku.values()];
       return json({items:merged.slice(0,150),partReferenceCount:partItems.length});
     }
 
