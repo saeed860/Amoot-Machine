@@ -12,7 +12,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate deploy",
     "prisma:dev": "prisma migrate dev",
-    "test": "node --test",
+    "test": "node --test test/*.test.js",
     "db:seed": "node prisma/seed.js",
     "research:groq": "node scripts/groq-amoot-pilot.mjs",
     "research:groq:batch": "node scripts/groq-amoot-batch.mjs"
