@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://amootmachine.ir/sitemap.xml
+Sitemap: https://amootmachine.ir/sitemap-images.xml
