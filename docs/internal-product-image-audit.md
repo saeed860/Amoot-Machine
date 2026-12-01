@@ -143,3 +143,12 @@ A part-number-by-part-number review was completed for the first 50 entries in th
 - 077-4517, 077-8813, 095-4109, 098-1897, 117-1205, 119-2978 and 120-8758 require a Cat image to become available or a further official source path; no replacement was fabricated.
 
 Official Cat pages were checked by exact part number. Product fitment is not inferred from the image; Cat itself requires equipment/serial matching for fitment confirmation. This pass is an image-source audit only and does not alter stock, price, or interchangeability.
+
+
+### Official Cat image replacement — 145-2513
+
+| Part number | Product | Cat product page | Exact linked Scene7 image |
+|---|---|---|---|
+| 145-2513 | Oil Filter Bypass Valve | https://parts.cat.com/en/catcorp/product/145-2513 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-5c37c-3dbc8 |
+
+The Cat product page's image links identify the exact image as part of the 145-2513 product gallery. The prior MechSC third-party image was replaced on all normalized 145-2513 product/catalog rows with this Cat-hosted asset. The image mapping does not establish machine fitment; confirm serial number and arrangement.
