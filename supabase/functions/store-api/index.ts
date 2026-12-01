@@ -201,7 +201,7 @@ Deno.serve(async (req) => {
           applicationEvidence: part.application_evidence ?? null,
           applicationSourceUrl: part.application_source_url ?? null,
           specifications: part.specifications ?? {},
-          description: [part.description, "مدل‌های ثبت‌شده: " + (compatibleModels.join("، ") || "نیازمند بررسی"), part.source_note, "مرجع: " + part.source_name, "وضعیت مرجع: " + part.verification_status].filter(Boolean).join(" · "),
+          description: [part.description, part.source_note, "مرجع: " + part.source_name, "وضعیت مرجع: " + part.verification_status].filter(Boolean).join(" · "),
           imageUrl, priceIrr: null, stock: 0, sourceUrl
         };
       }));
