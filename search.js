@@ -63,12 +63,12 @@ async function searchPartNumber(value){
   $("#searchStatus").hidden=false;$("#searchStatus").textContent="در حال جستجوی کاتالوگ پارت‌نامبرهای آموت...";
   $("#resultsList").innerHTML="";$("#resultCount").textContent="…";
   try{
-    const url=new URL(apiBase+"/api/products");url.searchParams.set("q",query);url.searchParams.set("includeImages","true");
+    const url=new URL(apiBase+"/api/catalog/parts");url.searchParams.set("q",query);url.searchParams.set("includeImages","true");
     const response=await fetch(url,{headers:{apikey:anon}});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error?.message||"جستجوی کاتالوگ ناموفق بود.");
     const rows=(data.items||[])
-      .filter(p=>p.kind==="PART_REFERENCE"&&norm(p.sku).startsWith(needle))
+      .filter(p=>norm(p.sku).startsWith(needle))
       .sort((a,b)=>(norm(a.sku)===needle?-1:0)-(norm(b.sku)===needle?-1:0)||norm(a.sku).localeCompare(norm(b.sku)));
     const unique=[...new Map(rows.map(p=>[norm(p.sku),p])).values()];
     $("#searchStatus").hidden=true;render(unique);
