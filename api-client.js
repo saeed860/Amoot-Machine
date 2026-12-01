@@ -6,17 +6,32 @@
  const escHtml=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const token=()=>localStorage.getItem(TOKEN_KEY)||'';
  const GOOGLE_SESSION_KEY='amoot_google_auth_v1';
- let googleClient=null;
- const getGoogleClient=()=>{
-  if(!window.supabase?.createClient)throw new Error('کتابخانه ورود گوگل بارگذاری نشده است.');
+ let googleClient=null,supabaseSdkPromise=null;
+ const loadSupabaseSdk=()=>{
+  if(window.supabase?.createClient)return Promise.resolve();
+  if(!supabaseSdkPromise)supabaseSdkPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   let settled=false;
+   const finish=(error)=>{if(settled)return;settled=true;clearTimeout(timer);error?reject(error):resolve()};
+   const timer=setTimeout(()=>finish(new Error('بارگذاری سرویس ورود گوگل زمان‌بر شد؛ اتصال اینترنت را بررسی کنید.')),10000);
+   script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+   script.async=true;
+   script.onload=()=>window.supabase?.createClient?finish():finish(new Error('کتابخانه ورود گوگل بارگذاری نشد.'));
+   script.onerror=()=>finish(new Error('اتصال به کتابخانه ورود گوگل برقرار نشد.'));
+   document.head.appendChild(script);
+  }).catch(error=>{supabaseSdkPromise=null;throw error});
+  return supabaseSdkPromise;
+ };
+ const getGoogleClient=async()=>{
   if(!publicKey)throw new Error('کلید عمومی Supabase تنظیم نشده است.');
+  await loadSupabaseSdk();
   if(!googleClient)googleClient=window.supabase.createClient('https://mzcvmgxfcbspkyfqtjry.supabase.co',publicKey,{auth:{flowType:'pkce',autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,storageKey:GOOGLE_SESSION_KEY}});
   return googleClient;
  };
  async function refreshGoogleApiToken(){
   if(!localStorage.getItem(GOOGLE_SESSION_KEY))return token();
   try{
-   const client=getGoogleClient();
+   const client=await getGoogleClient();
    let result=await client.auth.getSession();
    if(result.error)throw result.error;
    let session=result.data?.session;
@@ -146,7 +161,7 @@
   let message=document.querySelector('#apiAuthMessage');
   if(params.has('error')){const description=params.get('error_description')||params.get('error');window.setTimeout(()=>{window.openAuth?.('login');const target=document.querySelector('#apiAuthMessage');if(target)target.textContent=description;else window.toast(description)},0);return;}
   try{
-   const client=getGoogleClient();
+   const client=await getGoogleClient();
    let session=null;
    const code=params.get('code');
    if(code){
@@ -195,7 +210,7 @@
   if(googleButton)googleButton.onclick=async()=>{
    googleButton.disabled=true;message.textContent='در حال انتقال امن به گوگل...';
    try{
-    const client=getGoogleClient();
+    const client=await getGoogleClient();
     const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:googleRedirectUrl,scopes:'openid email profile',queryParams:{prompt:'select_account'}}});
     if(error)throw error;
    }catch(err){message.textContent=err.message||'شروع ورود گوگل ناموفق بود.';googleButton.disabled=false}
