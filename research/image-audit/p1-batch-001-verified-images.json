@@ -66,6 +66,30 @@
       "source": "Caterpillar Official Parts Store",
       "product": "Oil Filter Bypass Valve",
       "evidence": "Exact Scene7 asset linked from the official product gallery (link 6); replaced previous MechSC image."
+    },
+    {
+      "sku": "11R-2025",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20170508-76204-57647?fmt=webp&hei=384&wid=384",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/11R-2025",
+      "source": "Caterpillar Official Parts Store",
+      "product": "Cat Reman NWC DPF Filter Kit",
+      "evidence": "Exact image link labelled 11R-2025 in Cat's 574-8209 compare-alternate section."
+    },
+    {
+      "sku": "11R-2108",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190701-01910-5f23a",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/11R-2108",
+      "source": "Caterpillar Official Parts Store",
+      "product": "Cat Reman NWC DPF Filter Kit",
+      "evidence": "Exact product gallery link labelled 11R-2108 on its Cat page."
+    },
+    {
+      "sku": "120-8838",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-d4c9e-9d581",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/120-8838",
+      "source": "Caterpillar Official Parts Store",
+      "product": "Fuel Filter Cap",
+      "evidence": "Exact product gallery link labelled 120-8838 on Cat page."
     }
   ],
   "rejected": [
