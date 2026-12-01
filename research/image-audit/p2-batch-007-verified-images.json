@@ -97,6 +97,54 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210525-151aa-8a92e"
       ],
       "evidence": "Four official Cat Product Images gallery assets; opened views show the steel hydraulic relief valve."
+    },
+    {
+      "sku": "180-3730",
+      "name": "Fuel Tank Strainer",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/180-3730",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200609-99c94-5ab74",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200609-08d86-016ba",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200609-8b54e-60166",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200609-6659c-e3fb3"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the long stainless-steel fuel tank strainer."
+    },
+    {
+      "sku": "183-3873",
+      "name": "Breather Assembly",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/183-3873",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240411-9e8ae-cdc0a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240507-53276-b83ab",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240507-66363-31ef0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240507-6af37-ee65d"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black hydraulic tank breather assembly."
+    },
+    {
+      "sku": "183-2264",
+      "name": "93.835mm Inner Diameter Planetary Transmission Housing",
+      "sourceUrl": "https://parts.cat.com/ar/catcorp/product/183-2264",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-0970d-cde61",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-316eb-691dc",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-89cd8-5714b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-92bb2-0c328"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Arabic locale of the exact part page; opened views show the planetary transmission housing."
+    },
+    {
+      "sku": "185-2793",
+      "name": "Engine Oil Filter Cover Elbow",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/185-2793",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210504-a4600-29d62",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210504-e3ad6-f791e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210504-8f85b-e7c3a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210504-ad59c-14fa0"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the steel oil-filter cover elbow."
     }
   ],
   "notApplied": [
@@ -109,6 +157,11 @@
       "sku": "175-7571",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/175-7571",
       "reason": "The official Cat product page does not expose a Product Images gallery; no image was inferred from the parts diagram or related-product thumbnails."
+    },
+    {
+      "sku": "180-8468",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/180-8468",
+      "reason": "The official Cat page shows specifications but exposes no product photo gallery; no substitute image was used."
     }
   ]
 }
