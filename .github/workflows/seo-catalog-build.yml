@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/build-seo-catalog.mjs'
+      - 'supabase/migrations/**'
       - '.github/workflows/seo-catalog-build.yml'
   workflow_run:
     workflows: ["Deploy Amoot Store API Function"]
