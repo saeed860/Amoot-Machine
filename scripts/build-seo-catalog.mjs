@@ -57,7 +57,14 @@ for(const p of items){
  for(const suffix of [" CAT "+p.sku," Caterpillar "+p.sku," "+p.sku])if(displayName.toLowerCase().endsWith(suffix.toLowerCase())){displayName=displayName.slice(0,-suffix.length).trim();break;}
  const model=clean(p.machineModel||(p.compatibleModels||[]).join("، "));
  const intro=[displayName,"شماره فنی "+p.sku,brand?"برند "+brand:"",category?"گروه قطعه "+category:"",model?"مدل یا خانواده سازگار ثبت‌شده "+model:"","برای بررسی قیمت روز، موجودی و تطبیق سریال از آموت ماشین استعلام بگیرید"].filter(Boolean).join("؛ ")+".";
- const title=displayName+" | "+p.sku+" | آموت ماشین";
+ const titleSuffix=" | "+p.sku+" | آموت ماشین";
+ const titleBudget=Math.max(12,65-[...titleSuffix].length);
+ let titleName=[...displayName].slice(0,titleBudget).join("").trim();
+ if(titleName.length<displayName.length){
+  const boundary=titleName.lastIndexOf(" ");
+  if(boundary>=Math.floor(titleBudget*0.65))titleName=titleName.slice(0,boundary).trim();
+ }
+ const title=titleName+titleSuffix;
  const specValue=v=>Array.isArray(v)?v.map(clean).filter(Boolean).join("، "):(v&&typeof v==="object"?"":clean(v));
  const specLabels={type:"نوع قطعه",part_type:"رده فنی",material:"جنس",dimensions:"ابعاد",weight:"وزن",length:"طول",width:"عرض",height:"ارتفاع",inner_diameter:"قطر داخلی",outer_diameter:"قطر خارجی",thread_size:"اندازه رزوه",voltage:"ولتاژ",power:"توان",flow_rate:"دبی",pressure:"فشار کاری",engine_model:"مدل موتور",application:"کاربرد",position:"محل نصب"};
  const specEntries=Object.entries(p.specifications&&typeof p.specifications==="object"?p.specifications:{}).map(([k,v])=>[clean(k),specValue(v)]).filter(([k,v])=>k&&v&&!/^(source|source_evidence|source_url|source_review|cat_source|cat_source_reviewed_on|cat_source_review_status|confidence|verification_status|internal_notes|last_checked|evidence)$/i.test(k)).slice(0,12).map(([k,v])=>[specLabels[k.toLowerCase()]||k.replace(/[_-]+/g," "),v]);
