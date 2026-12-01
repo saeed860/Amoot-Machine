@@ -29,16 +29,27 @@ jobs:
           node-version: 22
       - name: Validate SEO generator syntax
         run: node --check scripts/build-seo-catalog.mjs
-      - name: Generate crawlable catalog pages from verified live data
-        run: node scripts/build-seo-catalog.mjs
-      - name: Publish generated pages and sitemap
+      - name: Generate and publish SEO catalog safely
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add parts sitemap.xml
-          if git diff --cached --quiet; then
-            echo "No SEO catalog changes"
-            exit 0
-          fi
-          git commit -m "Build verified SEO catalog pages"
-          git push origin HEAD:main
+          set -euo pipefail
+          for attempt in 1 2 3 4; do
+            echo "SEO catalog publish attempt $attempt/4"
+            git fetch origin main
+            git reset --hard origin/main
+            node --check scripts/build-seo-catalog.mjs
+            node scripts/build-seo-catalog.mjs
+            git add parts sitemap.xml
+            if git diff --cached --quiet; then
+              echo "No SEO catalog changes"
+              exit 0
+            fi
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Build verified SEO catalog pages"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Main advanced during publish; fetching latest main and rebuilding."
+            sleep 2
+          done
+          echo "Could not publish SEO catalog after 4 attempts."
+          exit 1
