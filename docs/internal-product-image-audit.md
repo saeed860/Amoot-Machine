@@ -152,3 +152,8 @@ Official Cat pages were checked by exact part number. Product fitment is not inf
 | 145-2513 | Oil Filter Bypass Valve | https://parts.cat.com/en/catcorp/product/145-2513 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-5c37c-3dbc8 |
 
 The Cat product page's image links identify the exact image as part of the 145-2513 product gallery. The prior MechSC third-party image was replaced on all normalized 145-2513 product/catalog rows with this Cat-hosted asset. The image mapping does not establish machine fitment; confirm serial number and arrangement.
+
+
+### Remove non-Cat image — 112-6521
+
+Cat's exact product page for 112-6521 returns a fallback image rather than a product photo. The previously displayed All Parts Machinery image was therefore removed from all normalized 112-6521 product/catalog rows; the item remains without a photo until Cat publishes an official image. This avoids presenting a third-party photo as a Cat image.

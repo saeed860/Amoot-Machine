@@ -102,5 +102,12 @@
       "reason": "Aftermarket supplier explicitly states its reference image may differ from delivered product."
     }
   ],
-  "note": "Only exact official Cat Scene7 images linked from matching SKU pages were applied. No stock, price, condition, or fitment inference."
+  "note": "Only exact official Cat Scene7 images linked from matching SKU pages were applied. No stock, price, condition, or fitment inference.",
+  "noOfficialCatImage": [
+    {
+      "sku": "112-6521",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/112-6521",
+      "reason": "Official Cat page returns fallback-image; removed previous third-party All Parts Machinery photo from storefront."
+    }
+  ]
 }
