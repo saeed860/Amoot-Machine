@@ -868,6 +868,39 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-a0a81-2fa06"
       ],
       "evidence": "Four official Cat Product Images assets from the Ukrainian locale; opened views show the large steel friction disc with internal splines."
+    },
+    {
+      "sku": "243-6350",
+      "name": "Standard Efficiency Primary Engine Air Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/243-6350",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-41468-15257"
+      ],
+      "evidence": "Single official Cat product-image asset; opened view shows the round pleated primary engine air-filter element."
+    },
+    {
+      "sku": "244-4094",
+      "name": "Hydraulic Tank Filter Base",
+      "sourceUrl": "https://parts.cat.com/ro/catcorp/product/244-4094",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230504-ecd8d-550b1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230504-ad541-30a20",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230504-611c1-fdf48",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230504-8a4a5-e9d42"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Romanian locale; opened views show the yellow hydraulic-tank filter base."
+    },
+    {
+      "sku": "247-7095",
+      "name": "1.5mm Thickness Radiator Header Gasket",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/247-7095",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230518-39276-91edd",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230518-11c9f-434e3",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230518-442e6-366f0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230518-a53d5-612eb"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the long radiator-header gasket."
     }
   ],
   "notApplied": [
@@ -965,6 +998,21 @@
       "sku": "242-8660",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/242-8660",
       "reason": "The only image link on the exact official Cat page resolves to a generic Cat promotional banner rather than the engine oil-filter head; excluded."
+    },
+    {
+      "sku": "245-4781",
+      "reason": "No exact official Cat product page or verifiable product-image gallery was accessible for this SKU."
+    },
+    {
+      "sku": "246-1126",
+      "reason": "No exact official Cat product page or verifiable product-image gallery was accessible for this SKU."
     }
-  ]
+  ],
+  "batchStatus": "complete",
+  "batchRows": 100,
+  "summary": {
+    "verifiedSkuEntries": 80,
+    "officialImageAssets": 259,
+    "notAppliedSkuEntries": 21
+  }
 }
