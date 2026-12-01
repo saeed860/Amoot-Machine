@@ -208,6 +208,7 @@ for(const profile of categoryProfiles){
   return profile.patterns.some(rx=>rx.test(both));
  });
  if(list.length<8)continue;
+ if(profile.id==="turbo"){const falsePositives=list.filter(p=>/injector|fuel pump|fuel filter|fuel rail|fuel line|نازل انژکتور|انژکتور|پمپ سوخت/i.test(clean(p.name)));if(falsePositives.length)throw new Error("Turbo category contains fuel-system false positives: "+falsePositives.slice(0,8).map(p=>p.sku).join(", "));}
  for(const p of list){assigned.add(p.sku);productCategoryLinks.set(p.sku,{id:profile.id,title:profile.title,canonical:"/parts/categories/"+profile.id+".html"});}
  categoryAudit.push({category:profile.id,items:list.length});
  const canonical="/parts/categories/"+profile.id+".html";
