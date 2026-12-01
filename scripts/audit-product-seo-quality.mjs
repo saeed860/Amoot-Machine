@@ -1,0 +1,51 @@
+import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
+import { join, basename } from "node:path";
+
+const root=process.cwd();
+const dir=join(root,"parts","items");
+const out=join(root,"research","seo-audit");
+const files=(await readdir(dir)).filter(x=>x.endsWith(".html")).sort();
+const rows=[];
+const titles=new Map();
+const strip=s=>String(s??"").replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+const csv=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\r\n]+/g," ").trim()+'"';
+for(const file of files){
+ const html=await readFile(join(dir,file),"utf8");
+ const title=strip(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]||"");
+ const description=strip(html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1]||"");
+ const canonical=html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i)?.[1]||"";
+ const h1=strip(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||"");
+ const imageMatches=[...html.matchAll(/<img\b([^>]*)>/gi)];
+ const hero=html.match(/<img\s+class=["']hero-img["']\s+src=["']([^"']+)["']/i)?.[1]||"";
+ const schema=[...html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+ const body=html.replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<style\b[\s\S]*?<\/style>/gi," ").replace(/<header\b[\s\S]*?<\/header>/gi," ").replace(/<footer\b[\s\S]*?<\/footer>/gi," ");
+ const words=strip(body).split(/\s+/).filter(Boolean);
+ const sku=basename(file,".html");
+ const reasons=[];
+ if(!title)reasons.push("missing_title");
+ else if(title.length<25)reasons.push("short_title");
+ else if(title.length>65)reasons.push("long_title");
+ if(!description)reasons.push("missing_meta_description");
+ else if(description.length<100)reasons.push("short_meta_description");
+ else if(description.length>160)reasons.push("long_meta_description");
+ if(!h1)reasons.push("missing_h1");
+ if(!canonical)reasons.push("missing_canonical");
+ if(!schema.length)reasons.push("missing_json_ld");
+ if(!hero)reasons.push("missing_primary_image");
+ if(imageMatches.some(m=>!/\balt=["'][^"']+["']/i.test(m[1])))reasons.push("image_missing_alt");
+ if(words.length<100)reasons.push("thin_visible_content");
+ if(!/[\u0600-\u06FF]/.test(title))reasons.push("title_not_persian");
+ if(title){const list=titles.get(title)||[];list.push(sku);titles.set(title,list);}
+ rows.push({sku,title,titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasPrimaryImage:!!hero,imageCount:imageMatches.length,reasons});
+}
+for(const [title,skus] of titles)if(skus.length>1)for(const sku of skus){const row=rows.find(x=>x.sku===sku);if(row&&!row.reasons.includes("duplicate_title"))row.reasons.push("duplicate_title");}
+const issues=rows.filter(x=>x.reasons.length);
+const counts={};
+for(const row of rows)for(const reason of row.reasons)counts[reason]=(counts[reason]||0)+1;
+await mkdir(out,{recursive:true});
+const headers=["sku","title","title_length","description_length","visible_words","has_h1","has_canonical","has_schema","has_primary_image","image_count","issues"];
+const csvRows=[headers,...issues.map(x=>[x.sku,x.title,x.titleLength,x.descriptionLength,x.visibleWords,x.hasH1,x.hasCanonical,x.hasSchema,x.hasPrimaryImage,x.imageCount,x.reasons.join(";")])];
+await writeFile(join(out,"product-page-quality-issues.csv"),"\uFEFF"+csvRows.map(r=>r.map(csv).join(",")).join("\n")+"\n","utf8");
+const summary={generatedAt:new Date().toISOString(),totalProductPages:rows.length,pagesWithAnyFlag:issues.length,cleanByChecks:rows.length-issues.length,issueCounts:counts,limitations:"Automated HTML/content checks only. This report does not establish factual correctness, search rankings, indexation, image visual accuracy, product fitment, price, or inventory."};
+await writeFile(join(out,"summary.json"),JSON.stringify(summary,null,2)+"\n","utf8");
+console.log(JSON.stringify(summary,null,2));
