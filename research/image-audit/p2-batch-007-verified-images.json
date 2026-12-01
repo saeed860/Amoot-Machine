@@ -211,6 +211,63 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220308-2a3d9-be0ed"
       ],
       "evidence": "Four exact Cat Product Images assets; opened views show the yellow engine-oil-filter tube from multiple orientations."
+    },
+    {
+      "sku": "193-0930",
+      "name": "Oil Filter Cover",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/193-0930",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-ee527-07ef0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-6fe9f-59e23",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-8d51a-070ec",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-ea321-26822"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the cast hydraulic-oil-filter cover."
+    },
+    {
+      "sku": "194-3812",
+      "name": "Transmission Planetary Center Plate",
+      "sourceUrl": "https://parts.cat.com/cs/catcorp/product/194-3812",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230506-f0d92-d4381",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230506-3db44-c4ce8",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230506-48a37-bebaf",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230506-753e3-4b9bf"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Czech locale of the exact SKU page; opened views show the center plate."
+    },
+    {
+      "sku": "194-4164",
+      "name": "Water Spray Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/194-4164",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230111-3c420-29e8a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230111-b871d-786cb",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230111-4d324-fd241",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230111-9658d-55dc0"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the water-spray filter assembly."
+    },
+    {
+      "sku": "194-7986",
+      "name": "O-Ring Kit",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/194-7986",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180404-39513-57463"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened image shows the black replacement oil-filter O-ring seals."
+    },
+    {
+      "sku": "195-3758",
+      "name": "Fuel Filter Lines Tube Assembly",
+      "sourceUrl": "https://parts.cat.com/ar/catcorp/product/195-3758",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-70278-bb0a0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-089a8-37c71",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-f2b99-d9d12",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-952fb-bc8ba"
+      ],
+      "evidence": "Four official Cat Product Images assets; synchronized the CAT-prefixed duplicate using the same verified gallery as normalized SKU 195-3758."
     }
   ],
   "notApplied": [
