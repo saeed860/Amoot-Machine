@@ -150,7 +150,7 @@ Deno.serve(async (req) => {
             });
             if (response.ok) {
               const html = await response.text();
-              const match = html.match(/https?:\/\/caterpillar\.scene7\.com\/is\/image\/Caterpillar\/[^"'\\s<>]+/i);
+              const match = html.match(/https?:\/\/caterpillar\.scene7\.com\/is\/image\/Caterpillar\/[^"'\s<>]+/i);
               if (match?.[0]) {
                 imageUrl = match[0].replace(/&amp;/g, "&");
                 await adminDb.from("part_catalog").update({ image_url: imageUrl }).eq("id", part.id);
