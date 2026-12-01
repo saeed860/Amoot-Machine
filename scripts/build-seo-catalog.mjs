@@ -44,6 +44,7 @@ for(const p of items){
 }
 const categoryCards=[];
 for(const [cat,list] of groups){
+ if(list.length<5)continue;
  const id=categorySlug(cat),canonical="/parts/categories/"+id+".html";
  const body='<main class="seo-part"><p><a href="/">خانه</a> ← <a href="/parts/index.html">کاتالوگ قطعات</a></p><h1>قطعات '+esc(cat)+' | کاتالوگ آموت ماشین</h1><p>مرور شماره‌فنی‌ها و اطلاعات ثبت‌شده در گروه '+esc(cat)+'. سازگاری نهایی باید بر اساس شماره سریال و مشخصات دستگاه بررسی شود.</p><p>'+list.length+' مدخل واجد شرایط انتشار در این گروه</p><div class="seo-list">'+list.map(p=>'<a href="/parts/items/'+slug(p.sku)+'.html"><b>'+esc(p.name)+'</b><small>شماره فنی: '+esc(p.sku)+'</small></a>').join("")+'</div><p><a href="/search.html">جستجوی پیشرفته قطعات</a></p></main>';
  await writeFile(join(dir,"categories",id+".html"),shell("قطعات "+cat+" ماشین‌آلات سنگین | آموت ماشین","کاتالوگ "+cat+" و شماره‌فنی‌های ثبت‌شده؛ مشاهده مشخصات و استعلام از آموت ماشین.",canonical,body),"utf8");
@@ -59,4 +60,4 @@ for(let page=0;page<count;page++){
 }
 const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'  <url><loc>'+u+'</loc><lastmod>'+date+'</lastmod></url>').join("\n")+'\n</urlset>\n';
 await writeFile(join(root,"sitemap.xml"),xml,"utf8");
-console.log(JSON.stringify({apiProducts:products.length,apiVerifiedParts:parts.length,publishedPages:items.length,categoryPages:groups.size,indexPages:count,sitemapUrls:urls.size},null,2));
+console.log(JSON.stringify({apiProducts:products.length,apiReferenceParts:parts.length,publishedPages:items.length,categoryPages:groups.size,indexPages:count,sitemapUrls:urls.size},null,2));
