@@ -1,34 +1,85 @@
 (()=> {
-const $=s=>document.querySelector(s),apiBase=String(window.AMOOT_API_BASE_URL||"").replace(/\/$/,""),anon=String(window.AMOOT_SUPABASE_ANON_KEY||"");
-let allRows=[],lastQueries=[];
+const $=s=>document.querySelector(s);
+const apiBase=String(window.AMOOT_API_BASE_URL||"").replace(/\/$/,"");
+const anon=String(window.AMOOT_SUPABASE_ANON_KEY||"");
 const norm=v=>String(v??"").toUpperCase().replace(/[^A-Z0-9]/g,"");
-const family=v=>String(v??"").toUpperCase().replace(/\s+/g,"").replace(/CB$/,"");
 const faNum=n=>Number(n||0).toLocaleString("fa-IR");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=v=>Number(v)>0?faNum(Math.round(Number(v)/10))+" تومان":"استعلام قیمت";
-const offRoadLocal=(window.AMOOT_OFFROAD_CATALOG||[]).map((p,i)=>({id:"oreq-"+i,kind:"PRODUCT",sku:p.sku,name:(p.description==="(see details)"?"قطعه کاترپیلار":p.description)+" · "+p.sku,brand:"Caterpillar",category:p.category,technicalGroup:p.technicalGroup,machineModel:"نیازمند تطبیق شماره سریال و Arrangement",description:p.description||"این کالا در کاتالوگ محصولات آموت ماشین ثبت شده و برای تأمین عرضه می‌شود. موجودی، وضعیت کالا و زمان تحویل هنگام ثبت سفارش تأیید می‌شود.",imageUrl:p.image,priceIrr:null,stock:0,applicationType:"UNVERIFIED",offRoadCatalog:true,priceReference:p.priceReference,alternativePartNumbers:p.alternativePartNumbers||[],specifications:p.weightPerUnitLbs?{weight:{value:p.weightPerUnitLbs,unit:"lb"}}:{}}));
-function activeChips(){const vals=[["برند",$("#brandFilter").value],["مدل",$("#engineFilter").value],["نوع",$("#typeFilter").selectedOptions[0]?.textContent],["کاربری",$("#applicationFilter").selectedOptions[0]?.textContent],["گروه فنی",$("#groupFilter").value],["مرتب‌سازی",$("#sortFilter").selectedOptions[0]?.textContent]];const active=vals.filter((x,i)=>i===3?$("#sortFilter").value!=="relevance":x[1]);$("#activeFilters").innerHTML="<b>فیلترهای فعال:</b>"+(active.length?active.map(x=>'<span class="active-chip">'+esc(x[0])+": "+esc(x[1])+"</span>").join(""):"<span>هیچ فیلتری انتخاب نشده است</span>")}
-function filtered(){let rows=[...allRows],brand=$("#brandFilter").value,model=$("#engineFilter").value,type=$("#typeFilter").value;if(brand)rows=rows.filter(x=>x.brand===brand);if(type)rows=rows.filter(x=>(x.kind||"PRODUCT")===type);const application=$("#applicationFilter").value,group=$("#groupFilter").value;if(application)rows=rows.filter(x=>String(x.applicationType||"UNVERIFIED").toUpperCase()===application);if(group)rows=rows.filter(x=>(x.technicalGroup||x.category||"قطعات موتور")===group);if(model){const m=family(model);rows=rows.filter(x=>String(x.machineModel||"").toUpperCase().split(/[,/|،]+/).some(y=>family(y)===m)||norm(x.description).includes(m))}const sort=$("#sortFilter").value;if(sort==="sku")rows.sort((a,b)=>String(a.sku).localeCompare(String(b.sku),"en"));if(sort==="name")rows.sort((a,b)=>String(a.name).localeCompare(String(b.name),"fa"));return rows}
-function quoteForm(p,key){return '<form class="quote-inline" data-quote-form="'+key+'"><div class="quote-inline-head"><b>استعلام از فروشنده</b><small>درخواست شما مستقیماً برای واحد فروش ثبت می‌شود.</small></div><input type="hidden" name="sku" value="'+esc(p.sku||"")+'"><input type="hidden" name="model" value="'+esc(p.machineModel||"")+'"><label>نام و نام خانوادگی<input name="name" required minlength="2" autocomplete="name" placeholder="نام شما"></label><label>شماره تماس<input name="phone" required minlength="8" autocomplete="tel" inputmode="tel" placeholder="شماره تماس"></label><label class="quote-message">توضیحات تکمیلی<textarea name="message" rows="2" placeholder="تعداد، مدل موتور، شماره سریال یا توضیحات دیگر (اختیاری)"></textarea></label><button class="part-action" type="submit">ثبت درخواست استعلام</button><span class="quote-feedback" aria-live="polite"></span></form>'}
-function card(p,index){
- const stocked=p.kind==="PRODUCT"&&Number(p.stock)>0,hasStoreProduct=p.kind==="PRODUCT";
- const status=p.offRoadCatalog?'<span class="stock-state catalog-only">● تأمین از فروشنده؛ موجودی نیازمند تأیید</span>':stocked?'<span class="stock-state in-stock">● موجود در انبار آموت</span>':hasStoreProduct?'<span class="stock-state out-stock">● در حال حاضر ناموجود</span>':'<span class="stock-state catalog-only">● مرجع کاتالوگ؛ موجودی فروشگاه نیازمند استعلام</span>';
- const image=p.imageUrl?'<img class="part-image" src="'+esc(p.imageUrl)+'" alt="'+esc("تصویر رسمی مرجع "+(p.name||p.sku))+'" loading="lazy" referrerpolicy="no-referrer">':'<div class="part-image-placeholder">تصویر مرجع<br>در دسترس نیست</div>';
- const application=String(p.applicationType||"UNVERIFIED").toUpperCase(),applicationLabel=application==="MARINE"?"دریایی":application==="LAND"?"خشکی":application==="BOTH"?"دریایی و خشکی":"";
- const description=esc(p.description||"اطلاعات تکمیلی این قطعه در کاتالوگ ثبت نشده است.");
- const modelList=(p.compatibleModels||[]).length?p.compatibleModels.join("، "):(p.machineModel||"ثبت نشده");
- const specLabels={length:"طول",height:"ارتفاع",width:"عرض",weight:"وزن هر واحد",diameter:"قطر",thread:"رزوه",voltage:"ولتاژ",material:"جنس"};
- const specs=Object.entries(p.specifications||{}).filter(([k,v])=>v&&typeof v==="object"&&v.value!=null).map(([k,v])=>'<div><small>'+esc(specLabels[k]||k)+'</small><b>'+esc(v.value+" "+(v.unit||""))+'</b></div>').join("")+(p.alternativePartNumbers?.length?'<div class="part-alternatives"><small>شماره‌های جایگزین ثبت‌شده در منبع (نیازمند تأیید فنی)</small><b>'+p.alternativePartNumbers.map(x=>esc(Array.isArray(x)?x[0]:x.sku)).join("، ")+'</b></div>':"");
- return '<article class="part-detail-card" data-card="'+index+'"><div class="part-detail-top">'+image+'<div class="part-detail-title"><div class="part-brand">'+esc(p.brand||"Caterpillar")+' · '+esc(p.kind==="PART_REFERENCE"?"مرجع کاتالوگ":"محصول فروشگاه")+'</div><h3>'+esc(p.name||"قطعه کاترپیلار")+'</h3><div class="part-number">PART NO: '+esc(p.sku||"—")+'</div>'+(applicationLabel?'<span class="application-badge application-'+esc(application)+'">کاربری: '+esc(applicationLabel)+'</span>':'')+'<p>'+description+'</p></div></div><div class="part-spec-grid"><div><small>مدل موتور / کاربرد ثبت‌شده</small><b>'+esc(modelList)+'</b></div><div><small>گروه فنی</small><b>'+esc(p.technicalGroup||p.category||"قطعات موتور")+'</b></div>'+specs+'<div><small>قیمت فروشگاه</small><b>'+(p.priceReference?"قیمت: "+faNum(p.priceReference.amootAmount)+" دلار آمریکا":(hasStoreProduct?money(p.priceIrr):"ثبت نشده · استعلام"))+'</b></div><div><small>وضعیت موجودی</small><b>'+status+'</b></div></div><div class="part-stock-check"><div><b>بررسی موجودی آموت ماشین</b><p>'+(stocked?"این پارت‌نامبر در فهرست کالاهای فروشگاه موجودی مثبت دارد.":hasStoreProduct?"کالا در فروشگاه ثبت شده، اما موجودی فعلی آن صفر است.":"این شماره در مرجع قطعات پیدا شده، ولی کالای قابل فروش با همین پارت‌نامبر در موجودی فروشگاه ثبت نشده است.")+'</p></div>'+(stocked?'<span class="stock-qty">موجودی: '+faNum(p.stock)+' عدد</span>':'<button class="part-action" type="button" data-open-quote="'+index+'">استعلام از فروشنده</button>')+'</div><div class="quote-slot" id="quote-slot-'+index+'" hidden>'+quoteForm(p,index)+'</div></article>'
+let lastQuery="";
+function prepareSearchOnly(){
+  const batch=$(".batch-head"),batchPanel=$("#batchPanel"),filters=$(".filter-area");
+  if(batch)batch.hidden=true;
+  if(batchPanel)batchPanel.hidden=true;
+  if(filters)filters.hidden=true;
+  const label=document.querySelector('label[for="partQuery"]');
+  if(label)label.textContent="پارت‌نامبر کاترپیلار";
+  const input=$("#partQuery");
+  if(input){input.placeholder="مثلاً 119-2104 یا 1R-1808";input.setAttribute("aria-label","جستجو فقط با پارت‌نامبر");}
+  const intro=document.querySelector(".search-intro p");
+  if(intro)intro.textContent="شماره فنی قطعه را وارد کنید. جستجو فقط در کاتالوگ پارت‌نامبرهای آموت انجام می‌شود.";
+  const status=$("#searchStatus");
+  if(status)status.hidden=true;
 }
-function populateCatalogFilters(){const groups=[...new Set(allRows.map(x=>x.technicalGroup||x.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fa"));const select=$("#groupFilter"),current=select.value;select.innerHTML='<option value="">همه گروه‌های فنی</option>'+groups.map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join("");if(groups.includes(current))select.value=current}
-function render(){populateCatalogFilters();const rows=filtered();$("#resultCount").textContent=faNum(rows.length)+" نتیجه";$("#resultsMeta").textContent=lastQueries.length?"جستجو برای: "+lastQueries.join("، "):"برای مشاهده نتایج، شماره فنی یا مدل موتور را جستجو کنید.";activeChips();if(rows.length){$("#resultsList").innerHTML=rows.map(card).join("");$("#resultsList").querySelectorAll("img.part-image").forEach(img=>img.addEventListener("error",()=>{const fallback=document.createElement("div");fallback.className="part-image-placeholder";fallback.textContent="تصویر مرجع در دسترس نیست";img.replaceWith(fallback)},{once:true}));$("#resultsList").querySelectorAll("[data-open-quote]").forEach(b=>b.addEventListener("click",()=>{const slot=$("#quote-slot-"+b.dataset.openQuote);slot.hidden=!slot.hidden;if(!slot.hidden)slot.querySelector('input[name="name"]').focus()}));$("#resultsList").querySelectorAll("[data-quote-form]").forEach(form=>form.addEventListener("submit",submitQuote))}else{const q=lastQueries[0]||$("#partQuery").value.trim();const p={sku:q,name:"قطعه موردنظر",machineModel:$("#engineFilter").value};$("#resultsList").innerHTML='<div class="search-empty">این پارت‌نامبر در کاتالوگ و موجودی فعلی فروشگاه پیدا نشد.</div><article class="part-detail-card unknown-part"><h3>قطعه درخواستی: <span class="part-number">'+esc(q)+'</span></h3><div class="part-stock-check"><div><b>بررسی موجودی آموت ماشین</b><p>نتیجه‌ای در کاتالوگ یا انبار ثبت نشده است؛ می‌توانید درخواست تأمین آن را ارسال کنید.</p></div><button class="part-action" type="button" id="unknownQuoteButton">استعلام از فروشنده</button></div><div class="quote-slot" id="unknownQuoteSlot" hidden>'+quoteForm(p,"unknown")+'</div></article>';$("#unknownQuoteButton").addEventListener("click",()=>{$("#unknownQuoteSlot").hidden=!$("#unknownQuoteSlot").hidden;if(!$("#unknownQuoteSlot").hidden)$("#unknownQuoteSlot").querySelector('input[name="name"]').focus()});$("#unknownQuoteSlot").querySelector("form").addEventListener("submit",submitQuote)}}
-async function submitQuote(e){e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button[type="submit"]'),feedback=form.querySelector(".quote-feedback"),fd=new FormData(form),sku=String(fd.get("sku")||"").trim(),notes=String(fd.get("message")||"").trim();btn.disabled=true;feedback.textContent="در حال ثبت درخواست...";try{const r=await fetch(apiBase+"/api/quotes",{method:"POST",headers:{apikey:anon,"Content-Type":"application/json"},body:JSON.stringify({name:String(fd.get("name")||"").trim(),phone:String(fd.get("phone")||"").trim(),productSku:sku,machineModel:String(fd.get("model")||"").trim(),message:"استعلام تأمین پارت‌نامبر "+sku+(notes?" | توضیحات: "+notes:"")})});const data=await r.json();if(!r.ok)throw new Error(data.error?.message||"ثبت درخواست انجام نشد.");feedback.textContent="درخواست شما با شماره "+(data.quote?.quoteNumber||"")+" ثبت شد.";window.amootTrack?.("quote_submitted",{productSku:sku});form.reset()}catch(err){feedback.textContent=err.message;btn.disabled=false}}
-async function searchQueries(queries){if(!apiBase){$("#searchStatus").hidden=false;$("#searchStatus").textContent="اتصال جستجو تنظیم نشده است.";return}lastQueries=queries;allRows=[];$("#searchStatus").hidden=false;$("#searchStatus").textContent="در حال جستجوی کاتالوگ و بررسی موجودی...";$("#resultsList").innerHTML="";try{for(const q of queries){const u=new URL(apiBase+"/api/products");u.searchParams.set("q",q);const r=await fetch(u,{headers:{apikey:anon}});const data=await r.json();if(!r.ok)throw new Error(data.error?.message||"خطا در جستجو");for(const p of data.items||[]){if(!allRows.some(x=>norm(x.sku)===norm(p.sku)))allRows.push(p)}}const local=offRoadLocal.filter(p=>queries.some(q=>norm(p.sku)===norm(q)||p.alternativePartNumbers.some(x=>norm(Array.isArray(x)?x[0]:x.sku)===norm(q))||norm(p.description).includes(norm(q))||norm(p.name).includes(norm(q))));for(const p of local){const existing=allRows.find(x=>norm(x.sku)===norm(p.sku));if(existing){existing.offRoadCatalog=true;existing.priceReference=p.priceReference;existing.alternativePartNumbers=p.alternativePartNumbers||[];existing.specifications={...(existing.specifications||{}),...(!existing.specifications?.weight&&p.specifications?.weight?{weight:p.specifications.weight}:{})};if(!existing.imageUrl)existing.imageUrl=p.imageUrl;if(!existing.description)existing.description=p.description;if(!existing.technicalGroup)existing.technicalGroup=p.technicalGroup}else allRows.push(p)}$("#searchStatus").hidden=true;render();queries.forEach(q=>window.amootTrack?.("search",{searchQuery:q,resultCount:allRows.length}));}catch(e){$("#searchStatus").textContent=e.message;$("#searchStatus").hidden=false}}
-$("#partsSearchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("#partQuery").value.trim();if(!q)return;searchQueries([q])});
-$("#batchToggle").addEventListener("click",()=>{$("#batchPanel").hidden=!$("#batchPanel").hidden;$("#batchToggle").textContent=$("#batchPanel").hidden?"＋ ورود گروهی پارت‌نامبرها":"− بستن ورود گروهی"});
-$("#batchSearch").addEventListener("click",()=>{const q=[...new Set($("#batchNumbers").value.split(/[\n,;\t]+/).map(x=>x.trim()).filter(Boolean))].slice(0,20);if(!q.length)return;$("#partQuery").value=q.join(", ");searchQueries(q)});
-["brandFilter","engineFilter","typeFilter","applicationFilter","groupFilter","sortFilter"].forEach(id=>$("#"+id).addEventListener("change",render));
-$("#clearFilters").addEventListener("click",()=>{["brandFilter","engineFilter","typeFilter","applicationFilter","groupFilter"].forEach(id=>$("#"+id).value="");$("#sortFilter").value="relevance";render()});
-const initial=new URLSearchParams(location.search).get("q");if(initial){$("#partQuery").value=initial;searchQueries([initial])}
+function card(p){
+  const image=p.imageUrl
+    ?'<img class="part-image" src="'+esc(p.imageUrl)+'" alt="تصویر مرجع '+esc(p.sku)+'" loading="lazy" referrerpolicy="no-referrer">'
+    :'<div class="part-image-placeholder">تصویر رسمی Cat<br>در دسترس نیست</div>';
+  const models=(p.compatibleModels||[]).length?(p.compatibleModels||[]).join("، "):(p.machineModel||"نیازمند بررسی سریال");
+  const specs=Object.entries(p.specifications||{})
+    .filter(([k,v])=>v&&typeof v==="object"&&v.value!=null)
+    .map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v.value+" "+(v.unit||""))+'</b></div>').join("");
+  const source=p.sourceUrl?'<a class="text-button" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده مرجع قطعه در Cat / منبع ثبت‌شده ↗</a>':"";
+  return '<article class="part-detail-card catalog-reference-card"><div class="part-detail-top">'+image+
+    '<div class="part-detail-title"><div class="part-brand">'+esc(p.brand||"Caterpillar")+' · مرجع کاتالوگ آموت</div>'+
+    '<h3>'+esc(p.name||"قطعه کاترپیلار")+'</h3><div class="part-number">PART NO: '+esc(p.sku||"—")+'</div>'+
+    '<p>'+esc(p.description||"اطلاعات تکمیلی این پارت‌نامبر هنوز در کاتالوگ تکمیل نشده است.")+'</p></div></div>'+
+    '<div class="part-spec-grid"><div><small>مدل‌ها / کاربردهای ثبت‌شده</small><b>'+esc(models)+'</b></div>'+
+    '<div><small>گروه فنی</small><b>'+esc(p.technicalGroup||p.category||"ثبت نشده")+'</b></div>'+specs+
+    '<div><small>وضعیت</small><b>مرجع کاتالوگ؛ هنوز محصول فروشگاه نیست</b></div></div>'+
+    '<div class="part-stock-check"><div><b>وضعیت کاتالوگ</b><p>این نتیجه فقط یک مرجع فنی از کاتالوگ آموت است؛ به محصولات فروشگاه یا موجودی انبار اضافه نمی‌شود.</p></div></div>'+
+    (source?'<div class="catalog-source">'+source+'</div>':"")+'</article>';
+}
+function render(rows){
+  $("#resultCount").textContent=faNum(rows.length)+" نتیجه";
+  $("#resultsMeta").textContent=lastQuery?"پارت‌نامبر جستجوشده: "+lastQuery:"برای مشاهده نتایج، پارت‌نامبر را وارد کنید.";
+  if(rows.length){
+    $("#resultsList").innerHTML=rows.map(card).join("");
+    $("#resultsList").querySelectorAll("img.part-image").forEach(img=>img.addEventListener("error",()=>{
+      const fallback=document.createElement("div");fallback.className="part-image-placeholder";
+      fallback.textContent="تصویر مرجع در دسترس نیست";img.replaceWith(fallback);
+    },{once:true}));
+  }else{
+    $("#resultsList").innerHTML='<div class="search-empty">این پارت‌نامبر در کاتالوگ آموت پیدا نشد. هیچ محصولی ساخته یا به فروشگاه اضافه نشده است.</div>';
+  }
+}
+async function searchPartNumber(value){
+  const query=String(value||"").trim(),needle=norm(query);
+  lastQuery=query;
+  if(needle.length<2){
+    $("#searchStatus").hidden=false;$("#searchStatus").textContent="حداقل دو نویسه از پارت‌نامبر را وارد کنید.";
+    $("#resultsList").innerHTML="";$("#resultCount").textContent="۰ نتیجه";return;
+  }
+  if(!apiBase){$("#searchStatus").hidden=false;$("#searchStatus").textContent="اتصال جستجوی کاتالوگ تنظیم نشده است.";return;}
+  $("#searchStatus").hidden=false;$("#searchStatus").textContent="در حال جستجوی کاتالوگ پارت‌نامبرهای آموت...";
+  $("#resultsList").innerHTML="";$("#resultCount").textContent="…";
+  try{
+    const url=new URL(apiBase+"/api/products");url.searchParams.set("q",query);url.searchParams.set("includeImages","true");
+    const response=await fetch(url,{headers:{apikey:anon}});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error?.message||"جستجوی کاتالوگ ناموفق بود.");
+    const rows=(data.items||[])
+      .filter(p=>p.kind==="PART_REFERENCE"&&norm(p.sku).startsWith(needle))
+      .sort((a,b)=>(norm(a.sku)===needle?-1:0)-(norm(b.sku)===needle?-1:0)||norm(a.sku).localeCompare(norm(b.sku)));
+    const unique=[...new Map(rows.map(p=>[norm(p.sku),p])).values()];
+    $("#searchStatus").hidden=true;render(unique);
+    window.amootTrack?.("part_number_search",{searchQuery:query,resultCount:unique.length});
+  }catch(error){
+    $("#searchStatus").hidden=false;$("#searchStatus").textContent=error.message||"خطا در جستجوی کاتالوگ.";
+    $("#resultsList").innerHTML="";$("#resultCount").textContent="۰ نتیجه";
+  }
+}
+$("#partsSearchForm").addEventListener("submit",e=>{e.preventDefault();searchPartNumber($("#partQuery").value);});
+const initial=new URLSearchParams(location.search).get("q");
+prepareSearchOnly();
+if(initial){$("#partQuery").value=initial;searchPartNumber(initial);}
 })();
