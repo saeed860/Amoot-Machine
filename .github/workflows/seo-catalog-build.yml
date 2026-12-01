@@ -1,7 +1,7 @@
 name: Build SEO catalog pages
 on:
   workflow_run:
-    workflows: ["Deploy Amoot Machine to Supabase"]
+    workflows: ["Deploy Amoot Store API Function"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
