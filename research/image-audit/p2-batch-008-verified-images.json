@@ -398,6 +398,29 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-efe5e-94356"
       ],
       "evidence": "Four official Cat Product Images assets from the Arabic locale; opened views show the yellow cast oil-filter base."
+    },
+    {
+      "sku": "485-4705",
+      "name": "Engine Oil Filter Lube Element",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/485-4705",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250806-b89ec-7c3b4",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250806-7b666-fb501",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250806-ecfdb-88962"
+      ],
+      "evidence": "Three official Cat Product Images assets; opened views show the 485-4705 engine oil-filter element, with the part number visible on the canister."
+    },
+    {
+      "sku": "485-4902",
+      "name": "Hybrid Hydraulic Lines Assembly",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/485-4902",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230514-2e991-25a3c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230514-605f4-c9221",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230514-15a98-f57ba",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230514-c2f77-a6908"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the hybrid flexible-hose and rigid-tube assembly."
     }
   ],
   "notApplied": [
@@ -425,6 +448,21 @@
       "sku": "395-8634",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/395-8634",
       "reason": "The exact official Cat page explicitly serves fallback-image instead of a product photograph; excluded."
+    },
+    {
+      "sku": "486-8898",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/486-8898",
+      "reason": "The official Cat page lists kit components but exposes no image of the complete installation kit; individual component images were not substituted."
+    },
+    {
+      "sku": "488-4577",
+      "sourceUrl": "https://parts.cat.com/uk/catcorp/product/488-4577",
+      "reason": "The official page exposes no product-image gallery for this hydraulic pump; the only image belongs to an alternative Reman part."
+    },
+    {
+      "sku": "488-6446",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/488-6446",
+      "reason": "The official Cat page exposes specifications but no product-image gallery."
     }
   ]
 }
