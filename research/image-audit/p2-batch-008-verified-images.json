@@ -1000,8 +1000,10 @@
     }
   ],
   "summary": {
-    "verifiedSkuEntries": 58,
-    "officialImageAssets": 185,
-    "notAppliedSkuEntries": 12
-  }
+    "verifiedSkuEntries": 78,
+    "officialImageAssets": 259,
+    "notAppliedSkuEntries": 22
+  },
+  "batchStatus": "complete",
+  "batchRows": 100
 }
