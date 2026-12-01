@@ -24,6 +24,42 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210426-147de-cc51f"
       ],
       "evidence": "Four official Cat Product Images assets from the Telugu locale; opened views show the gray metal swing-drive breather connector."
+    },
+    {
+      "sku": "460-1908",
+      "name": "Gear Hoist Mounting Group Air Filter",
+      "sourceUrl": "https://parts.cat.com/vi/catcorp/product/460-1908",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20221205-e0f77-abd0d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20221205-4a607-0e203",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20221205-d1599-ee2d4",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20221205-af39c-20bd6"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Vietnamese locale; opened views show the compact steel gear-hoist air-filter assembly."
+    },
+    {
+      "sku": "463-9169",
+      "name": "Diesel Particulate Filter Catalyst",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/463-9169",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-cebd8-95464",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-68d26-6d0b9",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-8e95d-c9932",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-e0fa2-f56bf"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the stainless diesel particulate filter catalyst housing."
+    },
+    {
+      "sku": "466-0105",
+      "name": "Hydraulic Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/466-0105",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-08190-af176",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-4a663-165b5",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-e4438-97694",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-8d3aa-d5511"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the steel hydraulic filter base and its ports/mounting faces."
     }
   ],
   "notApplied": [
@@ -40,6 +76,16 @@
     {
       "sku": "452-1777",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/452-1777",
+      "reason": "The exact Cat page exposes specifications but no product-image gallery."
+    },
+    {
+      "sku": "461-8759",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/461-8759",
+      "reason": "The exact Cat page exposes specifications but no product-image gallery."
+    },
+    {
+      "sku": "464-2086",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/464-2086",
       "reason": "The exact Cat page exposes specifications but no product-image gallery."
     }
   ]
