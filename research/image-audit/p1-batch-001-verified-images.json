@@ -114,6 +114,14 @@
       "source": "Caterpillar Official Parts Store",
       "product": "Fuel Filter Tube Assembly",
       "evidence": "Exact Cat product gallery link labelled 164-0302."
+    },
+    {
+      "sku": "1N-3132",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230308-4b0c3-92c81",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/141-1567",
+      "source": "Caterpillar Official Parts Store",
+      "product": "0.8mm Thick Engine Oil Filter Gasket",
+      "evidence": "Exact image link labelled 1N-3132 in Cat's 141-1567 kit contents list."
     }
   ],
   "rejected": [
@@ -176,6 +184,10 @@
       "sku": "160-4372",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/160-4372",
       "reason": "Exact Cat page has no product gallery image; removed prior third-party A&S image."
+    },
+    {
+      "sku": "197-6007",
+      "reason": "No exact Cat product page or product image surfaced in official search."
     }
   ],
   "unresolvedCatImageAsset": [
@@ -183,6 +195,11 @@
       "sku": "162-9754",
       "sourceUrl": "https://parts.cat.com/he/catcorp/product/162-9754",
       "reason": "Localized Cat page surfaces an exact-SKU image, but direct Scene7 asset URL is not yet extractable."
+    },
+    {
+      "sku": "195-3758",
+      "sourceUrl": "https://parts.cat.com/ar/catcorp/product/195-3758",
+      "reason": "Arabic Cat product page lists four exact-SKU product images; direct Scene7 asset URLs not yet extractable."
     }
   ]
 }
