@@ -90,6 +90,14 @@
       "source": "Caterpillar Official Parts Store",
       "product": "Fuel Filter Cap",
       "evidence": "Exact product gallery link labelled 120-8838 on Cat page."
+    },
+    {
+      "sku": "151-7735",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230504-edd87-f4c07",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/151-7735",
+      "source": "Caterpillar Official Parts Store",
+      "product": "Air Cleaner Element and Cover",
+      "evidence": "Exact product gallery image link labelled 151-7735."
     }
   ],
   "rejected": [
@@ -132,6 +140,16 @@
       "sku": "112-6521",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/112-6521",
       "reason": "Official Cat page returns fallback-image; removed previous third-party All Parts Machinery photo from storefront."
+    },
+    {
+      "sku": "149-7880",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/149-7880",
+      "reason": "Official Cat page explicitly displays fallback-image."
+    },
+    {
+      "sku": "148-8281",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/148-8281",
+      "reason": "Official Cat product page exposes no product-image gallery."
     }
   ]
 }

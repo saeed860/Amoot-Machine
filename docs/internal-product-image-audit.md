@@ -177,3 +177,17 @@ The images were linked into both `products` and normalized `part_catalog` rows. 
 The next 50 filter category entries (ranks 51–100) were checked against exact Cat part-number pages. 49 already display Cat Scene7 imagery; 145-2513 was corrected by replacing the third-party MechSC photo with the exact Cat gallery asset; 147-3314 has no product photo on the official Cat page and remains without a fabricated image. The detailed ledger is `research/image-audit/filter-homepage-priority-051-100.csv`.
 
 Across the first 100 filter entries, 91 now have Cat-hosted Scene7 image URLs and 9 remain without an official Cat photo: 077-4517, 077-8813, 095-4109, 098-1897, 112-6521, 117-1205, 119-2978, 120-8758, and 147-3314. The Cat page for 112-6521 returns fallback-image, so the previous third-party photo was removed rather than misrepresented as a Cat image.
+
+
+### Official Cat image — 151-7735
+
+Cat's exact product page identifies 151-7735 as Air Cleaner Element and Cover and provides a product gallery. The image link labelled 151-7735 resolves to:
+
+https://caterpillar.scene7.com/is/image/Caterpillar/CM20230504-edd87-f4c07
+
+This image was applied to the normalized product/catalog rows. Two nearby missing-photo items were also checked: 148-8281 has no product image exposed on its Cat page; 149-7880 explicitly returns fallback-image and remains without a fabricated photo.
+
+
+## Filter priority batch 101–110
+
+The next ten filter records were checked one by one against Cat. Seven already had Cat Scene7 images; 151-7735 now has its exact official Cat gallery image; 148-8281 has no product gallery image; and 149-7880 explicitly returns Cat's fallback-image. See `research/image-audit/filter-homepage-priority-101-110.csv`.
