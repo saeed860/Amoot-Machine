@@ -644,6 +644,39 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230506-9e9e1-64381"
       ],
       "evidence": "Four official Cat Product Images assets from the Arabic locale; opened views show the yellow hydraulic-oil-filter case."
+    },
+    {
+      "sku": "225-7941",
+      "name": "Oil Filter Housing Plug",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/225-7941",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180404-35470-25603"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the threaded metal oil-filter housing plug."
+    },
+    {
+      "sku": "225-7944",
+      "name": "Engine Oil Filter Head Gasket",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/225-7944",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210505-cf73c-d740e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210505-3efe7-2c6f1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210505-780db-6f56d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210505-6bd2c-dc7f7"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the metal engine-oil-filter head gasket."
+    },
+    {
+      "sku": "226-2869",
+      "name": "Transmission Oil Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/226-2869",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-4b9d4-60fc1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-fdecb-224b1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-fea01-0a044",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-4b1db-59a3b"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow transmission oil-filter assembly and its mounting head."
     }
   ],
   "notApplied": [
@@ -716,6 +749,16 @@
       "sku": "210-6712",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/210-6712",
       "reason": "The exact official Cat page displays fallback-image instead of a product photograph; excluded."
+    },
+    {
+      "sku": "220-7162",
+      "sourceUrl": "https://parts.cat.com/he/catcorp/product/220-7162",
+      "reason": "The exact Cat page's only image opens as a generic Cat promotional banner, not the fuel-filter tube assembly; excluded."
+    },
+    {
+      "sku": "229-2604",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/229-2604",
+      "reason": "The exact Cat page displays fallback-image; excluded."
     }
   ]
 }
