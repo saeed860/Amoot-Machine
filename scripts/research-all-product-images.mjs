@@ -29,6 +29,16 @@ async function fetchOne(url){
  try{const r=await fetch(url,{redirect:"follow",headers:{"user-agent":"Mozilla/5.0 (compatible; AmootMachineImageAudit/1.0)","accept":"text/html,application/xhtml+xml"},signal:AbortSignal.timeout(timeoutMs)});const type=r.headers.get("content-type")||"",html=type.includes("text/html")?await r.text():"";return {status:r.status,finalUrl:r.url,contentType:type,html};}
  catch(e){return {status:0,finalUrl:"",contentType:"",html:"",error:String(e?.name||"Error")+": "+String(e?.message||e)};}
 }
+if (queue.length) {
+ const probe=await fetchOne(queue[0].urls[0]);
+ if (probe.status===403 || probe.status===429) {
+  const name="all-products-image-candidates-"+String(offset).padStart(5,"0")+"-"+String(limit).padStart(3,"0")+".json";
+  const report={generatedAt:new Date().toISOString(),offset,limit,requestedSkus:targets.length,attempts:1,summary:{},raw:[{sku:queue[0].sku,locale:queue[0].locale,requestedUrl:queue[0].urls[0],finalUrl:probe.finalUrl,httpStatus:probe.status,contentType:probe.contentType,assets:[],error:probe.error||"",reason:queue[0].reason}]};
+  await writeFile(name,JSON.stringify(report,null,2)+"\n","utf8");
+  console.log(JSON.stringify({generatedAt:report.generatedAt,offset,requestedSkus:targets.length,attempts:1,withCandidates:0,blocked:1,unattempted:targets.length,stoppedAtPreflight:true,httpStatus:probe.status,artifact:name},null,2));
+  process.exit(0);
+ }
+}
 async function worker(){while(true){const i=cursor++;if(i>=queue.length)return;const item=queue[i];for(const url of item.urls){const r=await fetchOne(url),assets=r.html?extract(r.html,item.sku):[];results.push({sku:item.sku,locale:item.locale,requestedUrl:url,finalUrl:r.finalUrl,httpStatus:r.status,contentType:r.contentType,assets,error:r.error||"",reason:item.reason});if(assets.length||r.status===403||r.status===429)break;}if((i+1)%10===0||i+1===queue.length)console.log("Part lookups: "+(i+1)+"/"+queue.length);}}
 await Promise.all(Array.from({length:concurrency},()=>worker()));
 const bySku={};for(const r of results)(bySku[r.sku]||=[]).push(r);
