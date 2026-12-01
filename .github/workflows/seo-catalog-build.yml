@@ -47,6 +47,9 @@ jobs:
             node scripts/build-seo-catalog.mjs
             node --check scripts/audit-product-image-urls.mjs
             node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
+            # Rebuild once using the fresh health report to exclude confirmed broken/non-image URLs.
+            node scripts/build-seo-catalog.mjs
+            node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
             node --check scripts/audit-product-seo-quality.mjs
             node scripts/audit-product-seo-quality.mjs
             git add parts sitemap.xml sitemap-images.xml research/image-audit research/seo-audit scripts/audit-product-image-urls.mjs scripts/audit-product-seo-quality.mjs

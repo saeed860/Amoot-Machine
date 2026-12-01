@@ -56,8 +56,9 @@ jobs:
           node --check scripts/build-seo-catalog.mjs
           grep -Fq 'path === "/api/seo-catalog"' supabase/functions/store-api/index.ts
           grep -q 'machine_model: clean(body.machineModel,120)' supabase/functions/store-api/index.ts
-          grep -q 'data-open-quote' search.js
-          grep -q 'stock-state' search.js
+          grep -Fq 'if (req.method === "GET" && path === "/api/catalog/parts")' supabase/functions/store-api/index.ts
+          grep -q 'part-stock-check' search.js
+          grep -q 'catalog-reference-card' search.js
       - name: Verify secure account password flow
         run: |
           grep -Fq 'path === "/api/me/password"' supabase/functions/store-api/index.ts
