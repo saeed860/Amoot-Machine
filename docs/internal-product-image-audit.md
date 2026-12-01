@@ -121,3 +121,12 @@ The matching Cat page identifies the part as a sleeve bearing and the linked ima
 ## Remote image URL health audit
 
 The SEO catalog build now checks each unique product hero-image URL using HTTP HEAD and a one-byte ranged GET fallback. It records the HTTP result, content type, redirect target, and all SKUs using that URL in research/image-audit/remote-image-health.csv, with aggregate counts in research/image-audit/remote-image-health-summary.json. This verifies network availability and image MIME type only; visual part identity and fitment still require separate review.
+
+
+### Independent supplier image — 166-0149
+
+| Part number | Product | Source page | Image evidence |
+|---|---|---|---|
+| 166-0149 | Fuel injector group | https://www.heavyequipmentcorporation.com/Caterpillar-Genuine-166-0149-p.html | https://www.heavyequipmentcorporation.com/Uploads/pro/Caterpillar-Genuine-166-0149.771.3-1.jpg |
+
+The displayed photograph shows the injector assembly together with a carton label carrying the exact 166-0149 part number. This is an independent supplier reference image, not a Caterpillar-hosted asset. Only empty product/catalog image fields were filled; the existing A&S Machinery image record was preserved. The image does not verify condition, stock, or machine fitment.
