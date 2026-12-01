@@ -1,0 +1,62 @@
+{
+  "batch": "p2-batch-008",
+  "generatedAt": "2026-12-01",
+  "source": "Caterpillar Official Parts Store / Caterpillar Scene7",
+  "verifiedImages": [
+    {
+      "sku": "247-7169",
+      "name": "Crankcase Breather",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/247-7169",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-8cb8a-1863e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-0e51f-e1447",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-66c12-ddd76",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-127c3-13f78"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black crankcase breather assembly."
+    },
+    {
+      "sku": "248-2946",
+      "name": "Cabin HVAC Cover Mounting Plate",
+      "sourceUrl": "https://parts.cat.com/zh-TW/catcorp/product/248-2946",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230112-4dd64-8aa2f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230112-7ce21-e7d39",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230112-93946-2645e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230112-e3a66-74564"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Traditional Chinese locale; opened views show the steel mounting plate/bracket."
+    },
+    {
+      "sku": "248-2947",
+      "name": "20mm Thick Cabin Air Filter Lines Gasket",
+      "sourceUrl": "https://parts.cat.com/hi/catcorp/product/248-2947",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180405-50916-42767",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180221-47604-57222",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180221-47604-39863",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180221-47604-63656"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Hindi locale; opened views show the long cabin-air-filter gasket."
+    },
+    {
+      "sku": "249-0974",
+      "name": "Engine Oil Filter Head",
+      "sourceUrl": "https://parts.cat.com/hi/catcorp/product/249-0974",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-f9250-2f154",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-3bb45-01f8a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-9bea3-605b2",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-44338-35405"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Hindi locale; opened views show the black cast engine-oil-filter head."
+    }
+  ],
+  "notApplied": [
+    {
+      "sku": "249-0975",
+      "sourceUrl": "https://parts.cat.com/cs/catcorp/product/249-0975",
+      "reason": "The only image exposed on the exact Cat page resolves to a generic Cat promotional banner, not the oil-filter head; excluded."
+    }
+  ]
+}
