@@ -587,6 +587,63 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210706-190a7-df1b4"
       ],
       "evidence": "Four exact Cat Product Images assets; opened views show the yellow Cat Reman transfer-gear assembly from multiple orientations."
+    },
+    {
+      "sku": "211-2048",
+      "name": "Oil Filter Base Cover",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/211-2048",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201224-bc3c4-851b5",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201224-fdbf2-0c578",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201224-d6aad-01e7a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201224-08d6f-cc849"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the cast oil-filter base cover from multiple orientations."
+    },
+    {
+      "sku": "211-5897",
+      "name": "Crankcase Breather",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/211-5897",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190215-41701-41458"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened image shows the yellow crankcase breather assembly."
+    },
+    {
+      "sku": "212-8180",
+      "name": "Water Pump Drive Shaft (14 External Splines)",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/212-8180",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210716-8a227-60d37",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210716-ff363-fe029",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210716-5b836-4f1c1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210716-8ca69-9fbb5"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the splined steel water-pump drive shaft."
+    },
+    {
+      "sku": "212-8184",
+      "name": "6-Vane Water Pump Impeller",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/212-8184",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-712ad-6a611",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-e2266-f0fcc",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-840ef-1db1e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-50e01-82492"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black six-vane impeller."
+    },
+    {
+      "sku": "216-6678",
+      "name": "Hydraulic Oil Filter Case",
+      "sourceUrl": "https://parts.cat.com/ar/catcorp/product/216-6678",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230506-a276f-3a8eb",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230506-de092-056a4",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230506-30c3b-d052d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230506-9e9e1-64381"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Arabic locale; opened views show the yellow hydraulic-oil-filter case."
     }
   ],
   "notApplied": [
