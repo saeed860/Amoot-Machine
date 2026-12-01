@@ -1,3 +1,4 @@
+// Re-run exact-SKU official Caterpillar filter image recovery for the unresolved priority list.
 import { readFile, writeFile } from "node:fs/promises";
 
 const input = (await readFile("research/image-audit/cat-filter-image-unresolved.csv", "utf8")).replace(/^\uFEFF/, "");
