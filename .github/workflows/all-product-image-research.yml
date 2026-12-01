@@ -1,5 +1,11 @@
 name: Research images for all Amoot products
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-all-product-image-queue.mjs'
+      - 'scripts/research-all-product-images.mjs'
+      - '.github/workflows/all-product-image-research.yml'
   workflow_dispatch:
     inputs:
       offset:
