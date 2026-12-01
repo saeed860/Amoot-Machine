@@ -137,6 +137,18 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-08c79-7f23d"
       ],
       "evidence": "Four official Product Images gallery links from exact Cat SKU page; opened views show the fuel filter base."
+    },
+    {
+      "sku": "530-2298",
+      "name": "Base-Oil Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/530-2298",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-e9570-83b67",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-92aa4-660ba",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-2a5b2-c82c6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-e9f13-c417d"
+      ],
+      "evidence": "Four official Cat Product Images gallery links from the exact SKU page; opened views show four orientations of the cast oil-filter base."
     }
   ],
   "notApplied": [
@@ -149,6 +161,25 @@
       "sku": "528-6003",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/528-6003",
       "reason": "The exact Cat product page displays fallback-image instead of a product photograph; excluded."
+    },
+    {
+      "sku": "530-2299",
+      "reason": "No matching official Cat product page or product-image gallery verified in this pass."
+    },
+    {
+      "sku": "530-2548",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/530-2548",
+      "reason": "Official Cat page surfaced no product photo, only the equipment placeholder."
+    },
+    {
+      "sku": "532-4636",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/532-4636",
+      "reason": "Official Cat page did not expose a product image gallery."
+    },
+    {
+      "sku": "532-8902",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/532-8902",
+      "reason": "Official Cat page did not expose a product image gallery."
     }
   ]
 }
