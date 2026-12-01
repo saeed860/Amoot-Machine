@@ -1,0 +1,33 @@
+name: Research official Cat filter image assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/image-audit/cat-filter-image-unresolved.csv'
+      - 'scripts/research-cat-filter-image-assets.mjs'
+      - '.github/workflows/cat-filter-image-research.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Extract exact-SKU Cat Scene7 image links
+        run: |
+          node --check scripts/research-cat-filter-image-assets.mjs
+          node scripts/research-cat-filter-image-assets.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cat-filter-image-candidates
+          path: cat-filter-image-candidates.json
+          if-no-files-found: error
+          retention-days: 14
