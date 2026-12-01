@@ -57,10 +57,10 @@ for(const [description,skus] of descriptions)if(skus.length>1)for(const sku of s
 const imageOnlyReasons=new Set(["missing_primary_image","image_missing_alt"]);
 const issues=rows.filter(x=>x.reasons.some(reason=>!imageOnlyReasons.has(reason)));
 const counts={};
-for(const row of rows)for(const reason of row.reasons)counts[reason]=(counts[reason]||0)+1;
+for(const row of issues)for(const reason of row.reasons)if(!imageOnlyReasons.has(reason))counts[reason]=(counts[reason]||0)+1;
 await mkdir(out,{recursive:true});
 const headers=["sku","title","title_length","description_length","visible_words","has_h1","has_canonical","has_schema","has_primary_image","image_count","issues"];
-const csvRows=[headers,...issues.map(x=>[x.sku,x.title,x.titleLength,x.descriptionLength,x.visibleWords,x.hasH1,x.hasCanonical,x.hasSchema,x.hasPrimaryImage,x.imageCount,x.reasons.join(";")])];
+const csvRows=[headers,...issues.map(x=>[x.sku,x.title,x.titleLength,x.descriptionLength,x.visibleWords,x.hasH1,x.hasCanonical,x.hasSchema,x.hasPrimaryImage,x.imageCount,x.reasons.filter(reason=>!imageOnlyReasons.has(reason)).join(";")])];
 await writeFile(join(out,"product-page-quality-issues.csv"),"\uFEFF"+csvRows.map(r=>r.map(csv).join(",")).join("\n")+"\n","utf8");
 const summary={generatedAt:new Date().toISOString(),totalProductPages:rows.length,pagesWithAnyFlag:issues.length,cleanByChecks:rows.length-issues.length,issueCounts:counts,imageChecksExcluded:true,limitations:"Automated HTML/content checks only. Image coverage and image validation are handled separately and excluded from SEO issue counts. This report does not establish factual correctness, search rankings, indexation, product fitment, price, or inventory."};
 await writeFile(join(out,"summary.json"),JSON.stringify(summary,null,2)+"\n","utf8");
