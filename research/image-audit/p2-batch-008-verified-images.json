@@ -556,6 +556,63 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-f7f38-15dc8"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the round steel water-pump wear plate and its thickness/profile."
+    },
+    {
+      "sku": "4L-8800",
+      "name": "Water Pump Group",
+      "sourceUrl": "https://parts.cat.com/uk/catcorp/product/4L-8800",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/C725015"
+      ],
+      "evidence": "Single official Cat product-image asset; opened view shows the water-pump group. Cat marks this SKU discontinued; image retained for historical identification."
+    },
+    {
+      "sku": "4N-0827",
+      "name": "Oil Filter Adapter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4N-0827",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59180-12296",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59180-39466",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59180-13082",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59180-38103"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the steel oil-filter adapter."
+    },
+    {
+      "sku": "4N-0865",
+      "name": "Engine Oil Filter Housing Gasket",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4N-0865",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210628-a0a29-8f2b2",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210628-c6031-8c40a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210628-426e7-0c684",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210628-bacf9-6393c"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black engine-oil-filter housing gasket."
+    },
+    {
+      "sku": "4N-5834",
+      "name": "Foam Air Filter Element",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4N-5834",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210406-97d43-ed2dd",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210406-f86de-6a933",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210406-324aa-52b23",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210406-09eb4-48de6"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black foam air-filter element."
+    },
+    {
+      "sku": "4N-7526",
+      "name": "5.4mm Thick O-Ring Seal",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4N-7526",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-3d624-99829",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-a99db-1b59b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-e6565-97e86",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-8ba55-e6fc2"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black O-ring seal from multiple orientations."
     }
   ],
   "notApplied": [
