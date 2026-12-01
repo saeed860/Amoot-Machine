@@ -122,27 +122,60 @@ Deno.serve(async (req) => {
       const normalized = rawQuery.toUpperCase().replace(/[^A-Z0-9]/g, "");
       if (normalized.length < 2) return fail(400, "INVALID_PART_NUMBER", "پارت‌نامبر معتبر وارد کنید.");
       const fields = "id,brand,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,verification_status,image_url,specifications,compatible_models,application_type,application_evidence,application_source_url";
-      const exactResult = await adminDb.from("part_catalog").select(fields)
-        .eq("is_active", true).eq("part_number_normalized", normalized).limit(1).maybeSingle();
-      if (exactResult.error) {
-        console.error("[store-api/catalog-parts] exact lookup failed", exactResult.error.code, exactResult.error.message);
+      const exactActual = await adminDb.from("part_catalog").select(fields)
+        .eq("is_active", true).eq("part_number_normalized", normalized)
+        .not("part_number", "ilike", "CAT-%").limit(1).maybeSingle();
+      if (exactActual.error) {
+        console.error("[store-api/catalog-parts] exact lookup failed", exactActual.error.code, exactActual.error.message);
         return fail(500, "PART_CATALOG_FAILED", "جستجوی کاتالوگ پارت‌نامبر ناموفق بود.");
       }
-      let records:any[] = exactResult.data ? [exactResult.data] : [];
+      let records:any[] = exactActual.data ? [exactActual.data] : [];
       if (!records.length) {
-        const prefixResult = await adminDb.from("part_catalog").select(fields)
-          .eq("is_active", true).ilike("part_number_normalized", normalized + "%")
-          .order("part_number", { ascending: true }).limit(30);
-        if (prefixResult.error) {
-          console.error("[store-api/catalog-parts] prefix lookup failed", prefixResult.error.code, prefixResult.error.message);
+        const exactAlias = await adminDb.from("part_catalog").select(fields)
+          .eq("is_active", true).eq("part_number_normalized", "CAT" + normalized)
+          .ilike("part_number", "CAT-%").limit(1).maybeSingle();
+        if (exactAlias.error) {
+          console.error("[store-api/catalog-parts] alias lookup failed", exactAlias.error.code, exactAlias.error.message);
           return fail(500, "PART_CATALOG_FAILED", "جستجوی کاتالوگ پارت‌نامبر ناموفق بود.");
         }
-        records = prefixResult.data ?? [];
+        if (exactAlias.data) records = [exactAlias.data];
       }
+      if (!records.length) {
+        const [actualPrefix, aliasPrefix] = await Promise.all([
+          adminDb.from("part_catalog").select(fields).eq("is_active", true)
+            .not("part_number", "ilike", "CAT-%").ilike("part_number_normalized", normalized + "%")
+            .order("part_number", { ascending: true }).limit(30),
+          adminDb.from("part_catalog").select(fields).eq("is_active", true)
+            .ilike("part_number", "CAT-%").ilike("part_number_normalized", "CAT" + normalized + "%")
+            .order("part_number", { ascending: true }).limit(30)
+        ]);
+        const failed = actualPrefix.error || aliasPrefix.error;
+        if (failed) {
+          console.error("[store-api/catalog-parts] prefix lookup failed", failed.code, failed.message);
+          return fail(500, "PART_CATALOG_FAILED", "جستجوی کاتالوگ پارت‌نامبر ناموفق بود.");
+        }
+        const byPartNumber = new Map<string,any>();
+        for (const part of [...(actualPrefix.data ?? []), ...(aliasPrefix.data ?? [])]) {
+          const displayPartNumber = String(part.part_number).toUpperCase().startsWith("CAT-")
+            ? String(part.part_number).slice(4) : String(part.part_number);
+          const key = displayPartNumber.toUpperCase().replace(/[^A-Z0-9]/g, "");
+          if (!byPartNumber.has(key)) byPartNumber.set(key, { ...part, display_part_number: displayPartNumber });
+        }
+        records = [...byPartNumber.values()].sort((a,b) => String(a.display_part_number).localeCompare(String(b.display_part_number))).slice(0,30);
+      }
+      records = records.map((part:any) => ({
+        ...part,
+        display_part_number: part.display_part_number ?? (String(part.part_number).toUpperCase().startsWith("CAT-") ? String(part.part_number).slice(4) : part.part_number)
+      }));
       const resolved = await Promise.all(records.slice(0, 24).map(async (part:any) => {
         let imageUrl = part.image_url ?? null;
         const sourceUrl = String(part.source_url ?? "");
-        if (!imageUrl && /^https:\/\/parts\.cat\.com\//i.test(sourceUrl) && /\/product\/[^/?#]+$/i.test(sourceUrl)) {
+        const sourcePartNumber = sourceUrl.match(/\/product\/([^/?#]+)$/i)?.[1] ?? "";
+        const sourceNormalized = sourcePartNumber.toUpperCase().replace(/[^A-Z0-9]/g, "");
+        const expectedNormalized = String(part.display_part_number).toUpperCase().replace(/[^A-Z0-9]/g, "");
+        const exactCatProductPage = /^https:\/\/parts\.cat\.com\//i.test(sourceUrl) &&
+          /\/product\/[^/?#]+$/i.test(sourceUrl) && sourceNormalized === expectedNormalized;
+        if (!imageUrl && exactCatProductPage) {
           try {
             const response = await fetch(sourceUrl, {
               headers: { "user-agent": "Mozilla/5.0 AmootMachinePartsFinder/1.0", "accept": "text/html" },
@@ -161,7 +194,7 @@ Deno.serve(async (req) => {
         const engineModels = [...new Set((part.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
         const compatibleModels = [...new Set((part.compatible_models?.length ? part.compatible_models : part.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
         return {
-          id: part.id, kind: "PART_REFERENCE", sku: part.part_number, name: part.name,
+          id: part.id, kind: "PART_REFERENCE", sku: part.display_part_number, name: part.name,
           brand: part.brand ?? "Caterpillar", category: part.technical_group ?? "قطعات موتور",
           machineModel: engineModels.join(" / "), compatibleModels, technicalGroup: part.technical_group ?? null,
           applicationType: part.application_type ?? "UNVERIFIED",
@@ -172,7 +205,7 @@ Deno.serve(async (req) => {
           imageUrl, priceIrr: null, stock: 0, sourceUrl
         };
       }));
-      return json({ items: resolved, exactMatch: Boolean(exactResult.data), catalogOnly: true });
+      return json({ items: resolved, exactMatch: Boolean(exactActual.data || (records.length === 1 && normalized === String(records[0].display_part_number).toUpperCase().replace(/[^A-Z0-9]/g, ""))), catalogOnly: true });
     }
 
     if (req.method === "GET" && path === "/api/products") {
