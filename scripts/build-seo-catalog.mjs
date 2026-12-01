@@ -120,7 +120,15 @@ for(const p of items){
  const specValue=v=>Array.isArray(v)?v.map(clean).filter(Boolean).join("، "):(v&&typeof v==="object"?"":clean(v));
  const specLabels={type:"نوع قطعه",part_type:"رده فنی",material:"جنس",dimensions:"ابعاد",weight:"وزن",length:"طول",width:"عرض",height:"ارتفاع",inner_diameter:"قطر داخلی",outer_diameter:"قطر خارجی",thread_size:"اندازه رزوه",voltage:"ولتاژ",power:"توان",flow_rate:"دبی",pressure:"فشار کاری",engine_model:"مدل موتور",application:"کاربرد",position:"محل نصب"};
  const specEntries=Object.entries(p.specifications&&typeof p.specifications==="object"?p.specifications:{}).map(([k,v])=>[clean(k),specValue(v)]).filter(([k,v])=>k&&v&&!/^(source|source_evidence|source_url|source_review|cat_source|cat_source_reviewed_on|cat_source_review_status|confidence|verification_status|internal_notes|last_checked|evidence)$/i.test(k)).slice(0,12).map(([k,v])=>[specLabels[k.toLowerCase()]||k.replace(/[_-]+/g," "),v]);
- const relatedItems=(groups.get(category)||[]).filter(x=>x.sku!==p.sku).slice(0,6);
+ const modelTokens=model.toUpperCase().split(/[^A-Z0-9]+/).filter(token=>token.length>1);
+ const relatedItems=(groups.get(category)||[]).filter(x=>x.sku!==p.sku).map(item=>{
+  const otherModel=clean(item.machineModel||(item.compatibleModels||[]).join(" ")).toUpperCase();
+  let score=0;
+  if(modelTokens.some(token=>otherModel.includes(token)))score+=5;
+  if(p.technicalGroup&&item.technicalGroup&&clean(item.technicalGroup).toLowerCase()===clean(p.technicalGroup).toLowerCase())score+=3;
+  if(brand&&clean(item.brand)===brand)score+=1;
+  return {item,score};
+ }).sort((a,b)=>b.score-a.score||a.item.sku.localeCompare(b.item.sku,"en")).slice(0,6).map(x=>x.item);
  const relatedHtml=relatedItems.length?'<h2>شماره‌فنی‌های مرتبط در همین گروه</h2><div class="seo-list">'+relatedItems.map(x=>'<a href="/parts/items/'+slug(x.sku)+'.html"><b>'+esc(x.name)+'</b><small>شماره فنی: '+esc(x.sku)+'</small></a>').join("")+'</div>':"";
  const modelSearch=[model,p.name,p.category].join(" ");
  const modelGuides=[
