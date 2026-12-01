@@ -20,7 +20,7 @@ npm run research:groq -- --sku=195-0329 --name="LINES GP-ENGINE OIL" --pages=8
 
 ## Checkpointed P1 batch
 
-The default input is `research/image-audit/p1-batch-012.csv`. To process up to 50 products:
+The default input is `research/image-audit/p1-batch-001.csv`. To process up to 50 products:
 
 ```bash
 npm run research:groq:batch -- --input=../research/image-audit/p1-batch-012.csv --limit=50 --offset=0 --pages=6
