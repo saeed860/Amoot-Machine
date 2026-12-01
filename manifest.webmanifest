@@ -13,10 +13,10 @@
   "theme_color": "#202326",
   "icons": [
     {
-      "src": "./assets/logo.png?v=20261130logo2",
-      "sizes": "654x643",
+      "src": "./assets/logo.png?v=20261201transparent1",
+      "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
