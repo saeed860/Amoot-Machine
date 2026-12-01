@@ -677,6 +677,48 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-4b1db-59a3b"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the yellow transmission oil-filter assembly and its mounting head."
+    },
+    {
+      "sku": "231-9483",
+      "name": "Transmission Oil Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/231-9483",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-13159-f06d2",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-dbaad-35c68",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-bc58b-e9f73",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231006-17c23-f4c02"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow cast transmission oil-filter base with the 231-9483 part number visible on the housing."
+    },
+    {
+      "sku": "233-5185",
+      "name": "Secondary Standard Efficiency Engine Air Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/233-5185",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-40956-16610"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the cylindrical secondary engine air-filter element."
+    },
+    {
+      "sku": "233-7850",
+      "name": "3/8-inch Thread Oil Hose Breather",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/233-7850",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180329-40924-01818"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the black threaded oil-hose breather."
+    },
+    {
+      "sku": "233-9748",
+      "name": "5.61mm Steel Friction Disc (80 Internal Splines)",
+      "sourceUrl": "https://parts.cat.com/he/catcorp/product/233-9748",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-c4c96-9a0ca",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-228e2-0e4d8",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-56dde-3c723",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-e08d1-43117"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Hebrew locale; opened views show the steel friction disc and its 80 internal splines."
     }
   ],
   "notApplied": [
@@ -759,6 +801,11 @@
       "sku": "229-2604",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/229-2604",
       "reason": "The exact Cat page displays fallback-image; excluded."
+    },
+    {
+      "sku": "231-6182",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/231-6182",
+      "reason": "The exact Cat product page displays fallback-image instead of a product photograph; excluded."
     }
   ]
 }
