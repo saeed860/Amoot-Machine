@@ -50,6 +50,49 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-d6011-d4a43"
       ],
       "evidence": "Four images from the Product Images gallery on the exact Cat SKU page; opened views show the yellow transmission filter assembly."
+    },
+    {
+      "sku": "509-4244",
+      "name": "Fuel Filter Housing",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/509-4244",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231114-d55a1-b1663",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231114-8d38e-9a48b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231114-714cf-25a2e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231114-afafd-6a5c1"
+      ],
+      "evidence": "Four Product Images gallery links from the exact Cat page; opened assets show the fuel filter housing."
+    },
+    {
+      "sku": "513-4493",
+      "name": "Water Separator and Fuel Element",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/513-4493",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250919-03277-317ea",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250919-5f784-1db45"
+      ],
+      "evidence": "Two exact Cat Product Images gallery links; opened assets show the cylindrical fuel-water separator element."
+    },
+    {
+      "sku": "518-8099",
+      "name": "Element-Filter (Aftermarket)(SEM)",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/518-8099",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-9c009-ca14f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-d13f6-e55fb",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-47318-444fb"
+      ],
+      "evidence": "Three exact Cat Product Images gallery links; opened assets show the blue SEM oil-filter element. Note Cat identifies this as aftermarket/SEM."
+    },
+    {
+      "sku": "525-6206",
+      "name": "Standard Efficiency Fuel Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/525-6206",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250919-1dc22-8cebf",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250919-b0af4-65fe0"
+      ],
+      "evidence": "Two exact Cat Product Images gallery links; the first opened image visibly bears the 525-6206 part number."
     }
   ],
   "notApplied": [
