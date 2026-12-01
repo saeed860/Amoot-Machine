@@ -351,6 +351,53 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-57dd8-c0d9c"
       ],
       "evidence": "Three official Cat Product Images assets; first and third opened views visibly show the 395-1815 filter part number on the yellow canister."
+    },
+    {
+      "sku": "396-1253",
+      "name": "Lubrication Oil Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/396-1253",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-f9879-5e470",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-5ab2b-fe8e1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-91d9b-bac1b"
+      ],
+      "evidence": "Three official Cat Product Images assets; opened views show the yellow spin-on lubrication filter with the 396-1253 part number."
+    },
+    {
+      "sku": "396-1258",
+      "name": "Advanced Efficiency Fuel Water Separator",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/396-1258",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220505-5b046-9818b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220505-59396-153bf",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220505-f5cbd-147b3",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220505-3f6de-0a294"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow fuel-water separator canister from multiple angles."
+    },
+    {
+      "sku": "396-4604",
+      "name": "Lubrication Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/396-4604",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-4abcb-14d2e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-3fa01-2afd1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-1cc6d-d8027",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-d723f-d9c05"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black lubrication filter canister."
+    },
+    {
+      "sku": "397-1179",
+      "name": "Oil Filter Base",
+      "sourceUrl": "https://parts.cat.com/ar/catcorp/product/397-1179",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-ddce6-e203e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-91fe8-6bfd9",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-42bee-7ab98",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-efe5e-94356"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Arabic locale; opened views show the yellow cast oil-filter base."
     }
   ],
   "notApplied": [
@@ -373,6 +420,11 @@
       "sku": "394-8678",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/394-8678",
       "reason": "The exact official Cat page currently shows fallback-image rather than a product photograph; excluded."
+    },
+    {
+      "sku": "395-8634",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/395-8634",
+      "reason": "The exact official Cat page explicitly serves fallback-image instead of a product photograph; excluded."
     }
   ]
 }
