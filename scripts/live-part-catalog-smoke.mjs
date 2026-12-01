@@ -846,5 +846,28 @@ for (const [sku, expected] of [["CAT-10R-9954","MARINE"],["CAT-20R-0043","MARINE
   if (!ok) failed = true;
 }
 
+
+const catalogOnlyChecks = [
+  { q: "20R-4900", sku: "20R-4900", exact: true },
+  { q: "142-1340", sku: "142-1340", exact: true },
+  { q: "0R-7720", sku: "0R-7720", exact: true },
+  { q: "20R-49", prefix: "20R-49" }
+];
+for (const test of catalogOnlyChecks) {
+  const url = new URL(base + "/api/catalog/parts");
+  url.searchParams.set("q", test.q);
+  const response = await fetch(url, { headers: { apikey: key }, signal: AbortSignal.timeout(15000) });
+  const body = await response.json().catch(() => ({}));
+  const items = Array.isArray(body.items) ? body.items : [];
+  const normSku = value => String(value || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
+  const matching = items.find(item => normSku(item.sku) === normSku(test.sku || test.q));
+  const catalogOnly = body.catalogOnly === true && items.every(item => item.kind === "PART_REFERENCE");
+  const pass = response.ok && catalogOnly && (test.exact
+    ? Boolean(matching) && body.exactMatch === true && items.length === 1
+    : items.length > 0 && items.every(item => normSku(item.sku).startsWith(normSku(test.prefix))) && body.exactMatch === false);
+  process.stdout.write(JSON.stringify({ query: test.q, http: response.status, count: items.length, catalogOnly, exactMatch: body.exactMatch, pass, apiError: body.error?.code || null }) + "\n");
+  if (!pass) failed = true;
+}
+
 process.stdout.write(JSON.stringify({ selectedCatalogChecks: selectedTests.length, fullReferenceChecks: tests.length }) + "\n");
 if (failed) process.exit(1);
