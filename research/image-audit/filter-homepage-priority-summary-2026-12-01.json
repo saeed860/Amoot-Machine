@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-01",
+  "categoryPage": "https://amootmachine.ir/parts/categories/filters.html",
+  "totalCatalogEntriesOnCategoryPage": 2055,
+  "auditedPriorityRanks": {
+    "from": 1,
+    "to": 200,
+    "records": 200
+  },
+  "statusCounts": {
+    "CAT_SCENE7": 129,
+    "CAT_SCENE7_REPLACED": 1,
+    "CAT_SCENE7_ADDED": 4,
+    "CAT_SCENE7_MATCH": 32,
+    "CAT_SCENE7_CORRECTED": 1,
+    "CAT_SCENE7_GALLERY_MATCH": 1,
+    "CAT_SCENE7_UNVERIFIED": 12,
+    "WRONG_SHARED_IMAGE_REMOVED_PENDING_CAT_ASSET": 1,
+    "NO_CAT_PRODUCT_IMAGE_FOUND": 4,
+    "CAT_FALLBACK_IMAGE": 3,
+    "NO_CAT_PRODUCT_IMAGE": 8,
+    "CAT_PAGE_THUMBNAIL_ONLY": 1,
+    "CAT_GALLERY_ASSET_UNRESOLVED": 2,
+    "NO_IMAGE_PENDING_CHECK": 1
+  },
+  "totals": {
+    "verifiedOfficialCatImage": 168,
+    "existingScene7NeedsExactPageRecheck": 12,
+    "noVerifiedCatProductImageOrUnresolved": 19,
+    "wrongImageRemovedPendingExactCatAsset": 1
+  },
+  "latestBatch": {
+    "ranks": "131-170 and 191-200",
+    "records": 50,
+    "verifiedOfficialCatImage": 34,
+    "scene7NeedsRecheck": 12,
+    "noImageOrPending": 3,
+    "wrongImageRemoved": 1
+  },
+  "databaseCorrections": [
+    {
+      "sku": "CAT-189-0202",
+      "action": "replaced wrong 7W-2326 image with exact official Cat Scene7 asset CM20260505-92b74-13be3"
+    },
+    {
+      "sku": "184-3931",
+      "action": "replaced old image URL with the exact official Cat product-gallery asset C750983"
+    },
+    {
+      "sku": "1R-0720",
+      "action": "removed shared 1R-0719 image from products and part_catalog; exact 1R-0720 image URL remains pending"
+    }
+  ],
+  "policy": "Only exact-SKU Cat product-gallery assets are treated as verified. Existing Scene7 URLs without exact page confirmation remain unverified; fallback, thumbnail-only, and missing images are not promoted as product photos."
+}
