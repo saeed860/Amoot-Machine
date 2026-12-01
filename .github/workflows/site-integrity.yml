@@ -15,6 +15,8 @@ on:
       - "search.css"
       - "prices.html"
       - "assets/**"
+      - "guides/**"
+      - "sitemap.xml"
       - ".github/workflows/site-integrity.yml"
   pull_request:
     paths:
@@ -30,6 +32,8 @@ on:
       - "search.css"
       - "prices.html"
       - "assets/**"
+      - "guides/**"
+      - "sitemap.xml"
       - ".github/workflows/site-integrity.yml"
 jobs:
   verify:
@@ -104,6 +108,37 @@ jobs:
             if (Math.abs(row.base * 1.65 - row.final) > 0.0051) throw new Error('Incorrect live Off Road 1.65x price formula: ' + row.sku);
           }
           console.log('Verified', rows.length, 'public USD prices,', audited.length, 'independent references and', liveRows.length, 'current Off Road OEM references.');
+          NODE
+      - name: Validate technical SEO guides and sitemap
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const dir='guides';
+          const files=fs.readdirSync(dir).filter(f=>f.endsWith('.html'));
+          const titles=new Set(), canonicals=new Set();
+          for (const file of files) {
+            const html=fs.readFileSync(path.join(dir,file),'utf8');
+            const title=html.match(/<title>(.*?)<\\/title>/i)?.[1];
+            const description=html.match(/<meta name="description" content="([^"]+)"/i)?.[1];
+            const canonical=html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+            if(!title||!description||!canonical)throw new Error('Missing SEO metadata: '+file);
+            if(titles.has(title))throw new Error('Duplicate title: '+title);
+            if(canonicals.has(canonical))throw new Error('Duplicate canonical: '+canonical);
+            titles.add(title);canonicals.add(canonical);
+            if(!/lang="fa" dir="rtl"/.test(html))throw new Error('Missing Persian RTL document declaration: '+file);
+            const scripts=[...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)];
+            if(!scripts.length)throw new Error('Missing JSON-LD: '+file);
+            for(const m of scripts)JSON.parse(m[1]);
+          }
+          const sitemap=fs.readFileSync('sitemap.xml','utf8');
+          const urls=[...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map(m=>m[1]);
+          if(new Set(urls).size!==urls.length)throw new Error('Duplicate sitemap URLs');
+          for(const file of files){
+            const expected='https://amootmachine.ir/guides/'+file;
+            if(!urls.includes(expected))throw new Error('Guide missing from sitemap: '+file);
+          }
+          console.log('Validated',files.length,'Persian SEO guide pages and',urls.length,'unique sitemap URLs.');
           NODE
       - name: Verify local page assets
         run: |
