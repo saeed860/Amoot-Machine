@@ -117,4 +117,5 @@ for(let page=0;page<count;page++){
 }
 const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'  <url><loc>'+u+'</loc><lastmod>'+date+'</lastmod></url>').join("\n")+'\n</urlset>\n';
 await writeFile(join(root,"sitemap.xml"),xml,"utf8");
-const imageUrlPages=items.filter(p=>Boolean(p.imageUrl)).length;\nconsole.log(JSON.stringify({apiProducts:products.length,apiReferenceParts:parts.length,publishedPages:items.length,productPagesWithImageUrl:imageUrlPages,productPagesWithoutImageUrl:items.length-imageUrlPages,imageUrlCoveragePercent:items.length?Number((imageUrlPages*100/items.length).toFixed(1)):0,categoryPages:categoryCards.length,categoryBreakdown:categoryAudit,indexPages:count,sitemapUrls:urls.size},null,2));
+const imageUrlPages=items.filter(p=>Boolean(p.imageUrl)).length;
+console.log(JSON.stringify({apiProducts:products.length,apiReferenceParts:parts.length,publishedPages:items.length,productPagesWithImageUrl:imageUrlPages,productPagesWithoutImageUrl:items.length-imageUrlPages,imageUrlCoveragePercent:items.length?Number((imageUrlPages*100/items.length).toFixed(1)):0,categoryPages:categoryCards.length,categoryBreakdown:categoryAudit,indexPages:count,sitemapUrls:urls.size},null,2));
