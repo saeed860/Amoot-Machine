@@ -26,8 +26,11 @@ function card(p){
     :'<div class="part-image-placeholder">تصویر رسمی Cat<br>در دسترس نیست</div>';
   const models=(p.compatibleModels||[]).length?(p.compatibleModels||[]).join("، "):(p.machineModel||"نیازمند بررسی سریال");
   const specs=Object.entries(p.specifications||{})
-    .filter(([k,v])=>v&&typeof v==="object"&&v.value!=null)
-    .map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v.value+" "+(v.unit||""))+'</b></div>').join("");
+    .filter(([k,v])=>v!=null&&!/^cat_/i.test(k)&&!/(source|status|reviewed|evidence|compatibility_status)/i.test(k))
+    .map(([k,v])=>{
+      const value=Array.isArray(v)?v.map(x=>typeof x==="object"?(x.part_number||"")+(x.quantity?" × "+x.quantity:""):String(x)).join("، "):typeof v==="object"?JSON.stringify(v):typeof v==="boolean"?(v?"بله":"خیر"):String(v);
+      return '<div><small>'+esc(k.replace(/_/g," "))+'</small><b>'+esc(value)+'</b></div>';
+    }).join("");
   const source=p.sourceUrl?'<a class="text-button" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده مرجع قطعه در Cat / منبع ثبت‌شده ↗</a>':"";
   return '<article class="part-detail-card catalog-reference-card"><div class="part-detail-top">'+image+
     '<div class="part-detail-title"><div class="part-brand">'+esc(p.brand||"Caterpillar")+' · مرجع کاتالوگ آموت</div>'+
