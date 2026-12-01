@@ -125,6 +125,40 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241210-0ed0e-bc04c"
       ],
       "evidence": "Four official Cat Product Images assets from the Ukrainian locale; opened views show the yellow gray-iron planetary transmission case."
+    },
+    {
+      "sku": "8H-2810",
+      "name": "Case-Primary Fuel Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/8H-2810",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250819-f1e3b-4a69f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250819-79e0b-bc1b2"
+      ],
+      "evidence": "Two official Cat Product Images assets; opened views show the yellow bolt-on primary fuel-filter case."
+    },
+    {
+      "sku": "8M-7160",
+      "name": "Transmission Pan Magnet",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/8M-7160",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-8e2f4-727b6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-018ce-2059a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-6a838-99940",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-ac58c-da800"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the ceramic/metal transmission-pan magnet ring."
+    },
+    {
+      "sku": "8N-0453",
+      "name": "Retaining Ring",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/8N-0453",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211110-2def5-383f7",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211110-32a69-afde2",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211110-2e258-bce91",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211110-e1eec-e4543"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the plastic retaining ring for the engine-oil-filter housing."
     }
   ],
   "notApplied": [
@@ -172,6 +206,16 @@
       "sku": "8E-7253",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/8E-7253",
       "reason": "The exact Cat product URL was not accessible and no alternate locale exposed a verifiable product-image gallery."
+    },
+    {
+      "sku": "8E-8366",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/8E-8366",
+      "reason": "The exact Cat page exposes specifications and diagram information but no product-image gallery."
+    },
+    {
+      "sku": "8G-0844",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/8G-0844",
+      "reason": "The exact Cat page exposes specifications but no product-image gallery; related filter thumbnails were not substituted."
     }
   ]
 }
