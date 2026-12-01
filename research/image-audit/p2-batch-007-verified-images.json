@@ -1,0 +1,65 @@
+{
+  "batch": "p2-batch-007",
+  "generatedAt": "2026-12-01",
+  "source": "Caterpillar Official Parts Store / Caterpillar Scene7",
+  "verifiedImages": [
+    {
+      "sku": "172-7767",
+      "name": "Water Pump used in Engine",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/172-7767",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/C10533255"
+      ],
+      "evidence": "Single image from the exact official Cat product page; opened asset visibly shows the yellow engine water pump."
+    },
+    {
+      "sku": "173-1832",
+      "name": "Marine Transmission Gear Oil Cooler Housing",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/173-1832",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-96c0d-86186",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-98870-49351",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-5ebf0-7dd97",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-e883e-a3556"
+      ],
+      "evidence": "Four official Cat Product Images gallery assets; opened views show the metal marine transmission oil-cooler housing."
+    },
+    {
+      "sku": "173-3270",
+      "name": "431.9mm Outer Diameter Clutch Friction Disc",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/173-3270",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-8fce9-08dcd",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-6b32e-243cb",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-1ad9c-e66c8",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-a0400-38513"
+      ],
+      "evidence": "Four official Cat Product Images gallery assets; opened views show the friction disc with its internal spline."
+    },
+    {
+      "sku": "174-6836",
+      "name": "Transmission Oil Filter Kit",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/174-6836",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210716-134be-a0023"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened image shows the O-ring assortment for the transmission oil filter gasket kit."
+    },
+    {
+      "sku": "CAT-179-2503",
+      "name": "Engine Oil Filter Tube",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/179-2503",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201214-0ddce-403f6"
+      ],
+      "evidence": "Exact Cat gallery asset already verified for the same normalized SKU; synchronized the CAT-prefixed duplicate record."
+    }
+  ],
+  "notApplied": [
+    {
+      "sku": "173-0417",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/173-0417",
+      "reason": "The only image exposed on the exact Cat page opens as a generic Cat promotional banner, not the oil-filter hose; excluded."
+    }
+  ]
+}
