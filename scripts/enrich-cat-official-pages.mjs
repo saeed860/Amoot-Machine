@@ -78,9 +78,10 @@ function extract(pageText, html, sku, title) {
     ))].slice(0, 250);
   }
   const engineModels = compatibleModels.filter(engineLike);
-  const imageMatch = html.match(/https?:\\?\/\\?\/(?:caterpillar|s\\d+d\\d*)\\.scene7\\.com\\?\/is\\?\/image\\?\/Caterpillar\\?\/[^"'\\s<>]+/i)
-    || html.match(/https?:\/\/(?:caterpillar|s\d+d\d*)\.scene7\.com\/is\/image\/Caterpillar\/[^"'\s<>]+/i);
-  const imageUrl = imageMatch ? imageMatch[0].replace(/\\u0026|&amp;/g, "&").replace(/\\\//g, "/") : null;
+  // Cat storefront HTML may include shared promotional Scene7 assets before the product photo.
+  // Never infer a part image from the first Scene7 URL. Exact-SKU image evidence is handled
+  // by the separate verified-image pipeline; leave this metadata-only extraction image-neutral.
+  const imageUrl = null;
   let name = "";
   const titleMatch = String(title || "").match(/^\s*([A-Z0-9-]+):\s*(.*?)\s*(?:\||$)/i);
   if (titleMatch && titleMatch[1].replace(/[^A-Z0-9]/gi, "") === sku.replace(/[^A-Z0-9]/gi, "")) name = clean(titleMatch[2]);
@@ -200,7 +201,8 @@ if (enriched.length < 1) throw new Error(`No official Cat pages yielded metadata
 const stamp = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0,14);
 const migrationPath = `supabase/migrations/${stamp}_enrich_cat_official_page_metadata_batch_${batchStart}.sql`;
 const migration = [
-  "-- Enrich official Cat Parts Store references with publicly visible descriptions, specs, models and product images.",
+  "-- Enrich official Cat Parts Store references with publicly visible descriptions, specs and model associations.",
+  "-- Images are intentionally excluded here; only exact-SKU verified-image evidence may populate image URLs.",
   "-- No price or guaranteed fitment is inferred; compatible models are manufacturer page associations.",
   "BEGIN;",
   ...statements,
