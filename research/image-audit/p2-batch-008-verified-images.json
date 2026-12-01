@@ -106,6 +106,48 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230520-b6ac8-0ee47"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the steel straight orifice adapter from multiple orientations."
+    },
+    {
+      "sku": "258-2829",
+      "name": "83mm Outer Diameter Cap Breather",
+      "sourceUrl": "https://parts.cat.com/cs/catcorp/product/258-2829",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-8ee8d-8b2f5",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-d3c8b-63c8e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-70cd0-a0928"
+      ],
+      "evidence": "Three official Cat Product Images assets from the Czech locale; opened views show the black cap-style breather."
+    },
+    {
+      "sku": "259-2023",
+      "name": "Standard Efficiency Secondary Engine Air Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/259-2023",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-38928-47667"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened image shows the cylindrical pleated secondary engine air-filter element."
+    },
+    {
+      "sku": "259-8357",
+      "name": "Oil Filter Adapter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/259-8357",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59921-45685",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59921-37214",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59921-31582",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190108-59921-47466"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the cast-iron oil-filter adapter."
+    },
+    {
+      "sku": "262-9786",
+      "name": "Air Filter Housing",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/262-9786",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250917-a6e80-4d708",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250917-658fe-67c52"
+      ],
+      "evidence": "Two official Cat Product Images assets; opened views show the black plastic air-filter housing."
     }
   ],
   "notApplied": [
@@ -113,6 +155,11 @@
       "sku": "249-0975",
       "sourceUrl": "https://parts.cat.com/cs/catcorp/product/249-0975",
       "reason": "The only image exposed on the exact Cat page resolves to a generic Cat promotional banner, not the oil-filter head; excluded."
+    },
+    {
+      "sku": "259-2550",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/259-2550",
+      "reason": "The official Cat page displays fallback-image and no associated kit components; excluded."
     }
   ]
 }
