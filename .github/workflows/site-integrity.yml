@@ -17,6 +17,7 @@ on:
       - "assets/**"
       - "guides/**"
       - "sitemap.xml"
+      - "scripts/build-seo-catalog.mjs"
       - ".github/workflows/site-integrity.yml"
   pull_request:
     paths:
@@ -34,6 +35,7 @@ on:
       - "assets/**"
       - "guides/**"
       - "sitemap.xml"
+      - "scripts/build-seo-catalog.mjs"
       - ".github/workflows/site-integrity.yml"
 jobs:
   verify:
