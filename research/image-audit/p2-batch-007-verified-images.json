@@ -820,6 +820,54 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-ef101-968a3"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the yellow aluminum fuel-filter base assembly."
+    },
+    {
+      "sku": "237-9323",
+      "name": "Hollow Fuel Filter Stud",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/237-9323",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-c3dcc-6c0ca",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-2356c-a51cb",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-4bba1-9f351",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-32e8f-8348a"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the steel hollow stud from multiple angles."
+    },
+    {
+      "sku": "238-6770",
+      "name": "Fuel Filter Base Assembly",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/238-6770",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-df2a3-ce03c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-af9aa-7d642",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-03cc4-a58f9",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-a2e17-47f04"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow fuel-filter base assembly."
+    },
+    {
+      "sku": "238-9935",
+      "name": "7.62mm Thick Water Pump Spacer",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/238-9935",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-a8fb2-1d515",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-7251d-8dd69",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-8991e-79fc0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-a9355-f9e34"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black flat spacer ring and its profile."
+    },
+    {
+      "sku": "241-4890",
+      "name": "533.4mm Outer Diameter Clutch Friction Disc",
+      "sourceUrl": "https://parts.cat.com/uk/catcorp/product/241-4890",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-e69af-d118a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-8ce8a-1e855",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-cd22e-0d1ea",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-a0a81-2fa06"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Ukrainian locale; opened views show the large steel friction disc with internal splines."
     }
   ],
   "notApplied": [
@@ -912,6 +960,11 @@
       "sku": "235-0907",
       "sourceUrl": "https://parts.cat.com/cs/catcorp/product/235-0907",
       "reason": "The official Cat page exposes no Product Images gallery; no image was inferred from its parts diagram."
+    },
+    {
+      "sku": "242-8660",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/242-8660",
+      "reason": "The only image link on the exact official Cat page resolves to a generic Cat promotional banner rather than the engine oil-filter head; excluded."
     }
   ]
 }
