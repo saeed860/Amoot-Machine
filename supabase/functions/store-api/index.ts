@@ -489,7 +489,11 @@ Deno.serve(async (req) => {
           return fail(400, "INVALID_IMPORT_ROW", "کد کالا، نام، دسته‌بندی، قیمت یا موجودی در فایل معتبر نیست.");
         seen.add(sku);
         const status = ["ACTIVE","INACTIVE","ARCHIVED"].includes(clean(raw.status,20).toUpperCase()) ? clean(raw.status,20).toUpperCase() : "ACTIVE";
-        rows.push({ sku, name, brand:clean(raw.brand,100)||null, category, machine_model:clean(raw.machineModel,120)||null, description:clean(raw.description,2000)||null, image_url:clean(raw.imageUrl,1000)||null, price_irr:price, stock, status, is_featured:raw.isFeatured === true || ["true","1","yes","بله"].includes(String(raw.isFeatured ?? "").trim().toLowerCase()) });
+        const row:any = { sku, name, brand:clean(raw.brand,100)||null, category, machine_model:clean(raw.machineModel,120)||null, description:clean(raw.description,2000)||null, image_url:clean(raw.imageUrl,1000)||null, price_irr:price, stock, status };
+        if (raw.isFeatured !== undefined && raw.isFeatured !== null && raw.isFeatured !== "") {
+          row.is_featured = raw.isFeatured === true || ["true","1","yes","بله"].includes(String(raw.isFeatured).trim().toLowerCase());
+        }
+        rows.push(row);
       }
       const { data, error } = await adminDb.from("products").upsert(rows, { onConflict:"sku" }).select("sku");
       if (error) return fail(500, "IMPORT_FAILED", "ذخیره گروهی کالاها ناموفق بود.");
@@ -585,6 +589,17 @@ Deno.serve(async (req) => {
         .eq("sku",decodeURIComponent(productMatch[1])).select("sku,name,stock,status,is_featured").single();
       if (error || !data) return fail(404, "NOT_FOUND", "کالا پیدا نشد یا ذخیره آن ناموفق بود.");
       return json({ product:{sku:data.sku,name:data.name,stock:data.stock,status:data.status,isFeatured:data.is_featured === true} });
+    }
+
+    const productFeaturedMatch = path.match(/^\/api\/admin\/products\/([^/]+)\/featured$/);
+    if (req.method === "PATCH" && productFeaturedMatch) {
+      if (!isAdmin) return fail(403, "FORBIDDEN", "دسترسی مدیریت مجاز نیست.");
+      const isFeatured = (await req.json()).isFeatured;
+      if (typeof isFeatured !== "boolean") return fail(400, "VALIDATION_ERROR", "وضعیت نمایش در صفحه اول معتبر نیست.");
+      const { data, error } = await adminDb.from("products").update({is_featured:isFeatured})
+        .eq("sku",decodeURIComponent(productFeaturedMatch[1])).select("sku,is_featured").single();
+      if (error || !data) return fail(404, "NOT_FOUND", "کالا پیدا نشد یا وضعیت صفحه اول ذخیره نشد.");
+      return json({ product:{sku:data.sku,isFeatured:data.is_featured === true} });
     }
 
     const productStatusMatch = path.match(/^\/api\/admin\/products\/([^/]+)\/status$/);
