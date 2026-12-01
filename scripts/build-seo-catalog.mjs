@@ -45,7 +45,7 @@ const map=new Map();
 for(const p of products){
  const sku=clean(p.sku),desc=clean(p.description),rawImg=url(p.imageUrl),img=knownInvalidImageUrls.has(rawImg)?"":rawImg,imgs=gallery(p.imageGallery).filter(src=>!knownInvalidImageUrls.has(src)),k=slug(sku),existing=map.get(k);
  if(img&&!imgs.includes(img))imgs.unshift(img);
- if(sku&&clean(p.name)&&(desc.length>=120||(img&&clean(p.machineModel).length>=2&&clean(p.brand).length>=2&&clean(p.category).length>=3))){
+ if(sku&&clean(p.name)&&(desc.length>=120||(rawImg&&clean(p.machineModel).length>=2&&clean(p.brand).length>=2&&clean(p.category).length>=3))){
   map.set(k,{...existing,...p,sku,description:desc,imageUrl:img||existing?.imageUrl||"",imageGallery:[...new Set([...(existing?.imageGallery||[]),...imgs])],kind:"PRODUCT"});
  }
 }
