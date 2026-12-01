@@ -1,10 +1,11 @@
 /* Amoot Machine service worker - deliberately excludes account/API data */
 'use strict';
-const CACHE_NAME = 'amoot-shell-v14';
+const CACHE_NAME = 'amoot-shell-v15';
 const SHELL_URL = new URL('./index.html', self.registration.scope).toString();
 const CORE_URLS = [
   SHELL_URL,
   new URL('./manifest.webmanifest', self.registration.scope).toString(),
+  new URL('./favicon.svg', self.registration.scope).toString(),
   new URL('./assets/pwa-icon-192.svg', self.registration.scope).toString(),
   new URL('./assets/pwa-icon-512.svg', self.registration.scope).toString(),
   new URL('./assets/logo.png', self.registration.scope).toString(),
