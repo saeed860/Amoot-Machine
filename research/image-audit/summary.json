@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T11:45:20.768Z",
+  "generatedAt": "2026-12-01T11:46:57.261Z",
   "totalEligibleProductPages": 8152,
   "withImageUrl": 4290,
   "withoutImageUrl": 3862,
@@ -10,4 +10,4 @@
     "P3": 1829
   },
   "note": "Missing image URL only; this report does not validate remote image availability or product identity."
-}\n
+}
