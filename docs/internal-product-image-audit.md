@@ -186,3 +186,8 @@ Cat's exact product page identifies 151-7735 as Air Cleaner Element and Cover an
 https://caterpillar.scene7.com/is/image/Caterpillar/CM20230504-edd87-f4c07
 
 This image was applied to the normalized product/catalog rows. Two nearby missing-photo items were also checked: 148-8281 has no product image exposed on its Cat page; 149-7880 explicitly returns fallback-image and remains without a fabricated photo.
+
+
+## Filter priority batch 101–110
+
+The next ten filter records were checked one by one against Cat. Seven already had Cat Scene7 images; 151-7735 now has its exact official Cat gallery image; 148-8281 has no product gallery image; and 149-7880 explicitly returns Cat's fallback-image. See `research/image-audit/filter-homepage-priority-101-110.csv`.
