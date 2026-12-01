@@ -765,6 +765,61 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-fdac0-701c6"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the yellow fuel-filter base casting."
+    },
+    {
+      "sku": "237-9310",
+      "name": "Fuel Filter Base Assembly",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/237-9310",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180329-40924-33409",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180329-42844-25631"
+      ],
+      "evidence": "Two official Cat Product Images assets; opened views show the gray cast-aluminum fuel-filter base."
+    },
+    {
+      "sku": "237-9311",
+      "name": "Fuel Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/237-9311",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-9cc9f-8c227",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-881e6-01568",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-ab6c1-7b1fb",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-08a68-fd175"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black fuel-filter base with multiple port orientations."
+    },
+    {
+      "sku": "237-9312",
+      "name": "Fuel Filter Base Assembly",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/237-9312",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20190215-41777-25801"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened image shows the yellow fuel-filter base assembly."
+    },
+    {
+      "sku": "237-9313",
+      "name": "Fuel Filter Base",
+      "sourceUrl": "https://parts.cat.com/te/catcorp/product/237-9313",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-9e81f-d7f79",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-e9cc6-92622",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-839f3-fa8df",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-925c8-75d7e"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Telugu locale; opened views show the yellow fuel-filter base."
+    },
+    {
+      "sku": "237-9314",
+      "name": "Fuel Filter Base Assembly",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/237-9314",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-86c94-b26d8",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-facc2-10d93",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-3629d-a9636",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-ef101-968a3"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow aluminum fuel-filter base assembly."
     }
   ],
   "notApplied": [
