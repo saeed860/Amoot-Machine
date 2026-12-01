@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-01T11:45:20.768Z",
+  "totalEligibleProductPages": 8152,
+  "withImageUrl": 4290,
+  "withoutImageUrl": 3862,
+  "coveragePercent": 52.6,
+  "priorityCounts": {
+    "P1": 602,
+    "P2": 1431,
+    "P3": 1829
+  },
+  "note": "Missing image URL only; this report does not validate remote image availability or product identity."
+}\n
