@@ -14,6 +14,39 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210524-768c6-fbe0e"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the steel hydraulic relief valve with seals and cross holes."
+    },
+    {
+      "sku": "6L-4714",
+      "name": "High Efficiency Cabin Air Filter Panel Element",
+      "sourceUrl": "https://parts.cat.com/es/catcorp/product/6L-4714",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-40102-36053",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-41468-39040",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-41064-08441",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-41468-26042"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Spanish locale; opened views show the rectangular mesh panel air-filter element."
+    },
+    {
+      "sku": "6L-4964",
+      "name": "Radiator Outlet Elbow",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6L-4964",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230913-e9f81-43d68",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230913-3da99-bc325",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230913-be357-58460",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230913-e74eb-ac83d"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the gray-iron 90-degree radiator outlet elbow."
+    },
+    {
+      "sku": "6L-8983",
+      "name": "Water Pump Group Kit",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6L-8983",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/C725015"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the Cat Reman water-pump group kit. Cat marks this SKU discontinued; retained for historical identification."
     }
   ],
   "notApplied": [
@@ -36,6 +69,16 @@
       "sku": "6E-5596",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/6E-5596",
       "reason": "The official Cat page exposes specifications but no product-image gallery."
+    },
+    {
+      "sku": "6N-2180",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6N-2180",
+      "reason": "The exact official Cat page exposes specifications but no product-image gallery."
+    },
+    {
+      "sku": "6N-6252",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6N-6252",
+      "reason": "The exact official Cat page exposes specifications but no product-image gallery; related-part thumbnails were not substituted."
     }
   ]
 }
