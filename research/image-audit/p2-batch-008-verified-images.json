@@ -613,6 +613,44 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-8ba55-e6fc2"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the black O-ring seal from multiple orientations."
+    },
+    {
+      "sku": "4P-0710",
+      "name": "Standard Efficiency Primary Engine Air Filter",
+      "sourceUrl": "https://parts.cat.com/ru/catcorp/product/4P-0710",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-63aad-8af32",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-2e0b5-3a966",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-cf0db-04ad8"
+      ],
+      "evidence": "Three official Cat Product Images assets from the Russian locale; opened views show the round orange primary engine air-filter element."
+    },
+    {
+      "sku": "4P-6587",
+      "name": "Water Pump Cover",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4P-6587",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180404-39146-28430"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the metal two-bolt cover. Note: the page's long-form description text conflicts with its title; the image matches the titled cover part."
+    },
+    {
+      "sku": "4P-7384",
+      "name": "Advanced Efficiency Fuel Water Separator",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4P-7384",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-39690-49220"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the cylindrical fuel-water separator cartridge."
+    },
+    {
+      "sku": "4S-5348",
+      "name": "Standard Efficiency Primary Engine Air Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4S-5348",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-41732-52332"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the cylindrical mesh-wrapped primary engine air-filter element."
     }
   ],
   "notApplied": [
@@ -669,6 +707,11 @@
     {
       "sku": "4H-1790",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/4H-1790",
+      "reason": "The official Cat page explicitly serves fallback-image; excluded."
+    },
+    {
+      "sku": "4S-7647",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4S-7647",
       "reason": "The official Cat page explicitly serves fallback-image; excluded."
     }
   ]
