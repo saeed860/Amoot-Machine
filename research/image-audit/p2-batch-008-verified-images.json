@@ -304,6 +304,53 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220607-81d67-07542"
       ],
       "evidence": "Four official Cat Product Images assets from the Czech locale; opened views show the steel oil-filter element cup."
+    },
+    {
+      "sku": "395-0218",
+      "name": "Diesel Particulate Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/395-0218",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260618-aca9d-138d1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260618-772b5-2265d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260618-9a11c-b0f06",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260618-37c29-2f7b2"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black diesel particulate filter canister."
+    },
+    {
+      "sku": "395-1774",
+      "name": "184.2mm Outer Diameter Engine Oil Filter Bottom Cover",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/395-1774",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230504-6f6fd-f775b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230504-0a440-6b645",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230504-dee4e-4977f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230504-aa455-6158b"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow ductile-iron lower oil-filter cover."
+    },
+    {
+      "sku": "395-1775",
+      "name": "Engine Oil Filter Retainer Kit",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/395-1775",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-52f5d-86abb",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-8ca9c-3d46c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-9baba-67ebb",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-9c55f-f9288"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black steel retainer ring and related kit components."
+    },
+    {
+      "sku": "395-1815",
+      "name": "Advanced Efficiency Engine Oil Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/395-1815",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-c974f-7d800",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-0821b-70c83",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-57dd8-c0d9c"
+      ],
+      "evidence": "Three official Cat Product Images assets; first and third opened views visibly show the 395-1815 filter part number on the yellow canister."
     }
   ],
   "notApplied": [
@@ -321,6 +368,11 @@
       "sku": "393-2878",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/393-2878",
       "reason": "The only official Cat Scene7 image resolves to the Cat logo, not the O-ring; excluded."
+    },
+    {
+      "sku": "394-8678",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/394-8678",
+      "reason": "The exact official Cat page currently shows fallback-image rather than a product photograph; excluded."
     }
   ]
 }
