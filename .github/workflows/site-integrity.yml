@@ -18,6 +18,7 @@ on:
       - "guides/**"
       - "sitemap.xml"
       - "scripts/build-seo-catalog.mjs"
+      - "scripts/enrich-cat-official-pages.mjs"
       - ".github/workflows/site-integrity.yml"
   pull_request:
     paths:
@@ -36,6 +37,7 @@ on:
       - "guides/**"
       - "sitemap.xml"
       - "scripts/build-seo-catalog.mjs"
+      - "scripts/enrich-cat-official-pages.mjs"
       - ".github/workflows/site-integrity.yml"
 jobs:
   verify:
@@ -54,6 +56,9 @@ jobs:
           node --check offroad-catalog.js
           node --check search.js
           node --check scripts/build-seo-catalog.mjs
+          node --check scripts/enrich-cat-official-pages.mjs
+          grep -Fq "const imageUrl = null;" scripts/enrich-cat-official-pages.mjs
+          ! grep -Fq "const imageMatch = html.match" scripts/enrich-cat-official-pages.mjs
           grep -Fq 'path === "/api/seo-catalog"' supabase/functions/store-api/index.ts
           grep -q 'machine_model: clean(body.machineModel,120)' supabase/functions/store-api/index.ts
           grep -Fq 'if (req.method === "GET" && path === "/api/catalog/parts")' supabase/functions/store-api/index.ts
