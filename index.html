@@ -5,7 +5,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@100..900&display=swap" rel="stylesheet"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202326">
-<title>آموت ماشین | تأمین قطعات و ماشین‌آلات صنعتی</title>
+<title>قطعات یدکی ماشین‌آلات سنگین و کاترپیلار | آموت ماشین</title>
+<meta name="description" content="آموت ماشین؛ جستجو و تأمین قطعات یدکی ماشین‌آلات سنگین، قطعات موتور و ژنراتور، بلبرینگ و یاتاقان، هیدرولیک و تجهیزات صنعتی. جستجوی پارت‌نامبر و استعلام قیمت.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://amootmachine.ir/">
+<meta name="application-name" content="آموت ماشین">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="آموت ماشین | AMOOT MACHINE">
+<meta property="og:title" content="قطعات یدکی ماشین‌آلات سنگین و کاترپیلار | آموت ماشین">
+<meta property="og:description" content="جستجو و تأمین قطعات یدکی ماشین‌آلات سنگین، موتور و ژنراتور، بلبرینگ، هیدرولیک و تجهیزات صنعتی.">
+<meta property="og:url" content="https://amootmachine.ir/">
+<meta property="og:image" content="https://amootmachine.ir/assets/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="آموت ماشین | تأمین قطعات ماشین‌آلات سنگین">
+<meta name="twitter:description" content="جستجوی پارت‌نامبر و استعلام قطعات یدکی ماشین‌آلات سنگین و صنعتی.">
 
 <link rel="icon" type="image/png" href="./assets/logo.png?v=20261130logo2">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -16,12 +30,62 @@
 <meta name="apple-mobile-web-app-title" content="آموت ماشین">
 <link rel="stylesheet" href="./style.css?v=20261201estedadfix1">
 <link rel="stylesheet" href="./admin-panel.css?v=20261128visitor2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://amootmachine.ir/#organization",
+      "name": "آموت ماشین",
+      "alternateName": "AMOOT MACHINE",
+      "url": "https://amootmachine.ir/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://amootmachine.ir/assets/logo.png"
+      },
+      "email": "info@amootmachine.ir",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+989900800893",
+          "contactType": "sales",
+          "availableLanguage": ["Persian", "English"]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+989120730331",
+          "contactType": "customer service",
+          "availableLanguage": ["Persian", "English"]
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://amootmachine.ir/#website",
+      "url": "https://amootmachine.ir/",
+      "name": "آموت ماشین",
+      "alternateName": "AMOOT MACHINE",
+      "inLanguage": ["fa-IR", "en"],
+      "publisher": {"@id": "https://amootmachine.ir/#organization"},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://amootmachine.ir/search.html?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="topline"><div class="wrap top-inner"><div class="top-left"><button type="button" class="account-entry" id="accountEntry" onclick="openAuth('login')">♙ ورود / ثبت‌نام</button><button type="button" class="admin-entry" onclick="openAdmin()">ورود مدیریت</button><button type="button" class="cart-entry" onclick="openCart()">▣ سبد خرید <b id="cartCount">۰</b></button><span class="phone-numbers" dir="rtl">☎ <a href="tel:+989900800893" dir="ltr">099 008 008 93</a> <span aria-hidden="true">|</span> <a href="tel:+989120730331" dir="ltr">0912 073 0331</a></span></div><div class="top-right">تأمین تخصصی قطعات و ماشین‌آلات صنعتی <b></b></div></div></div>
 <header class="header"><div class="wrap header-main"><a class="brand" href="#home"><span class="brand-mark"><img src="./assets/logo.png?v=20261130logo2" alt="نشان آموت ماشین"></span><span class="brand-name">آموت ماشین<small>AMOOT MACHINE</small></span></a><nav class="main-nav"><a class="selected" href="#home">خانه</a><a href="#products">محصولات⌄</a><a href="./search.html">جستجوی قطعات</a><a href="#catalog">دسته‌بندی‌ها</a><a href="#about">درباره ما</a><a href="#contact">تماس با ما</a></nav><form class="header-search" id="quickSearchForm" action="./search.html" method="get" role="search"><input id="search" name="q" type="search" autocomplete="off" placeholder="پارت‌نامبر، نام قطعه یا مدل موتور را جستجو کنید..." required><button type="submit" aria-label="جستجو در کاتالوگ قطعات">⌕</button></form><button class="category-entry" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">☰ دسته‌بندی محصولات</button><button class="hamb" aria-label="باز کردن منو" onclick="document.querySelector('.main-nav').classList.toggle('show')">☰</button></div></header>
 <main id="home">
-<section class="hero"><div class="hero-photo" id="heroPhoto" role="img" aria-label="ماشین‌آلات سنگین"></div><div class="hero-shade"></div><div class="wrap hero-content"><div class="hero-copy"><div class="eyebrow"><i></i> مرجع تخصصی قطعات ماشین‌آلات سنگین</div><h1>قدرت ماشین‌آلات شما،<br><em>با قطعات مطمئن</em></h1><p>مرجع تخصصی جستجو و تأمین قطعات یدکی، ماشین‌آلات سنگین و تجهیزات صنعتی از برندهای معتبر جهانی.</p><div class="hero-points"><span>◆ ضمانت اصالت کالا</span><span>◆ ارسال سریع</span><span>◆ مشاوره تخصصی</span></div><a class="hero-cta" href="#products">مشاهده محصولات <b>←</b></a></div></div><div class="hero-stripe"></div></section>
+<section class="hero"><div class="hero-photo" id="heroPhoto" role="img" aria-label="ماشین‌آلات سنگین"></div><div class="hero-shade"></div><div class="wrap hero-content"><div class="hero-copy"><div class="eyebrow"><i></i> مرجع تخصصی قطعات ماشین‌آلات سنگین</div><h1>قدرت ماشین‌آلات شما،<br><em>با قطعات مطمئن</em></h1><p>جستجو و تأمین قطعات یدکی ماشین‌آلات سنگین و راه‌سازی، موتورهای صنعتی و دریایی، ژنراتورها و تجهیزات صنعتی؛ با امکان جستجو بر اساس پارت‌نامبر، نام قطعه و مدل موتور.</p><div class="hero-points"><span>◆ ضمانت اصالت کالا</span><span>◆ ارسال سریع</span><span>◆ مشاوره تخصصی</span></div><a class="hero-cta" href="#products">مشاهده محصولات <b>←</b></a></div></div><div class="hero-stripe"></div></section>
 <section class="category-section" id="catalog"><div class="wrap categories">
 <button class="cat" data-cat="فیلترها"><img src="./assets/cat-filters.jpg" alt="فیلترها"><span><b>فیلترها</b><small>هوا، روغن، سوخت، کابین و هیدرولیک</small></span><i>←</i></button>
 <button class="cat" data-cat="موتور و ژنراتور"><img src="./assets/cat-engine.jpg" alt="موتور و ژنراتور"><span><b>موتور و ژنراتور</b><small>قطعات داخلی، سوخت‌رسانی و سرویس</small></span><i>←</i></button>
@@ -36,7 +100,7 @@
 </div></section>
 <section class="products-section" id="products"><div class="wrap"><div class="section-head"><h2>محصولات بر اساس دسته‌بندی</h2><a href="#products" class="more">مشاهده همه محصولات ←</a></div><div class="filters"><select id="brandFilter" onchange="loadProducts()"><option value="">همه برندها</option><option>Caterpillar</option><option>Komatsu</option><option>Volvo</option><option>Cummins</option><option>JCB</option><option>Parker</option><option>Danfoss</option><option>SMC</option><option>Norgren</option></select><select id="modelFilter" onchange="loadProducts()"><option value="">همه مدل‌های دستگاه</option></select><select id="availabilityFilter" onchange="loadProducts()"><option value="">همه وضعیت‌ها</option><option value="available">موجود</option><option value="quote">نیازمند استعلام</option></select><select id="sortFilter" onchange="loadProducts()"><option value="new">جدیدترین</option><option value="price">ارزان‌ترین</option></select><button type="button" class="mini" onclick="resetProductFilters()">پاک‌کردن فیلترها</button></div><div class="catalog-meta" id="catalogMeta" aria-live="polite"></div><div id="productGrid" class="product-grid"><div class="empty">در حال دریافت محصولات معتبر از کاتالوگ‌ها...</div></div></div></section>
 <section class="trust-strip"><div class="wrap trust-grid"><div><b>⬟ ضمانت اصالت کالا</b><small>با تضمین کیفیت</small></div><div><b>▰ ارسال سریع</b><small>به سراسر کشور</small></div><div><b>◉ مشاوره تخصصی</b><small>پیش از خرید</small></div><div><b>⚙ پشتیبانی حرفه‌ای</b><small>در تمام مراحل خرید</small></div><div><b>♧ تأمین قطعات کمیاب</b><small>از معتبرترین برندها</small></div><button class="btn yellow" onclick="openQuote()">درخواست استعلام قیمت ←</button></div></section>
-<section class="about-section" id="about"><div class="about-photo"></div><div class="wrap about-copy"><div><h2>درباره آموت ماشین</h2><p>آموت ماشین، با سال‌ها تجربه در تأمین و فروش قطعات یدکی و تجهیزات صنعتی، همراه مطمئن شما در پروژه‌های بزرگ و کسب‌وکارهای صنعتی است.</p><button class="btn dark" onclick="openQuote()">اطلاعات بیشتر ←</button></div></div></section>
+<section class="about-section" id="about"><div class="about-photo"></div><div class="wrap about-copy"><div><h2>درباره آموت ماشین</h2><p>آموت ماشین در زمینه جستجو، شناسایی و تأمین قطعات یدکی ماشین‌آلات سنگین و تجهیزات صنعتی فعالیت می‌کند. در کاتالوگ می‌توانید قطعات موتور و ژنراتور، فیلترها، قطعات برقی و هیدرولیک، بلبرینگ و یاتاقان و قطعات زیربندی را بر اساس شماره فنی یا مدل دستگاه جستجو کنید و برای موجودی و قیمت استعلام بگیرید.</p><button class="btn dark" onclick="openQuote()">اطلاعات بیشتر ←</button></div></div></section>
 </main>
 <footer id="contact" class="site-footer"><div class="wrap footer">
  <div class="footer-main">
