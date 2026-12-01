@@ -481,6 +481,64 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/C10539037"
       ],
       "evidence": "Single official Cat Product Images asset; opened image clearly shows the C9 water-pump assembly."
+    },
+    {
+      "sku": "20R-8018",
+      "name": "Cat Reman Diesel Particulate Filter Kit (12 x 14 in)",
+      "sourceUrl": "https://parts.cat.com/zh-CN/catcorp/product/20R-8018",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211208-ea630-e57c0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211208-f0423-5234c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211208-3ce11-71cc1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211208-8459c-2f48e"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Chinese locale; opened views show the DPF canister and its sealing rings."
+    },
+    {
+      "sku": "20R-8022",
+      "name": "Cat Reman Diesel Particulate Filter Kit (9.5 x 11 in)",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/20R-8022",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211208-bbc73-dc3d8",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211208-78a5d-26f0b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211208-aa126-7b197",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211208-8143d-4ff07"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the DPF canister and seals. Cat marks this part discontinued; retained as historical identification."
+    },
+    {
+      "sku": "20R-8028",
+      "name": "Cat Reman Diesel Particulate Filter Kit",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/20R-8028",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220113-e9a81-bea14",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220113-45587-5d413",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220113-556cb-2ef6b"
+      ],
+      "evidence": "Three official Cat Product Images assets; opened views show the yellow DPF canister."
+    },
+    {
+      "sku": "20R-8031",
+      "name": "Cat Reman Diesel Particulate Filter Kit",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/20R-8031",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211209-052ad-a5f42",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211209-83270-1dba0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211209-eae9a-0563e"
+      ],
+      "evidence": "Three official Cat Product Images assets; opened views show the large DPF canister."
+    },
+    {
+      "sku": "20R-8032",
+      "name": "Cat Reman Diesel Particulate Filter Kit",
+      "sourceUrl": "https://parts.cat.com/ar/catcorp/product/20R-8032",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211005-8e823-87ce0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240417-44940-929c8",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240417-a4578-8531f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240417-dec7f-f2d73"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Arabic locale; opened views show the DPF canister and its clamps."
     }
   ],
   "notApplied": [
