@@ -98,6 +98,22 @@
       "source": "Caterpillar Official Parts Store",
       "product": "Air Cleaner Element and Cover",
       "evidence": "Exact product gallery image link labelled 151-7735."
+    },
+    {
+      "sku": "163-7833",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201218-4f724-8d8a7",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/163-7833",
+      "source": "Caterpillar Official Parts Store",
+      "product": "Indicator Assembly",
+      "evidence": "Exact Cat product gallery link labelled 163-7833."
+    },
+    {
+      "sku": "164-0302",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-b6972-c3c94",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/164-0302",
+      "source": "Caterpillar Official Parts Store",
+      "product": "Fuel Filter Tube Assembly",
+      "evidence": "Exact Cat product gallery link labelled 164-0302."
     }
   ],
   "rejected": [
@@ -150,6 +166,23 @@
       "sku": "148-8281",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/148-8281",
       "reason": "Official Cat product page exposes no product-image gallery."
+    },
+    {
+      "sku": "159-2967",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/159-2967",
+      "reason": "Exact Cat page has no product gallery image."
+    },
+    {
+      "sku": "160-4372",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/160-4372",
+      "reason": "Exact Cat page has no product gallery image; removed prior third-party A&S image."
+    }
+  ],
+  "unresolvedCatImageAsset": [
+    {
+      "sku": "162-9754",
+      "sourceUrl": "https://parts.cat.com/he/catcorp/product/162-9754",
+      "reason": "Localized Cat page surfaces an exact-SKU image, but direct Scene7 asset URL is not yet extractable."
     }
   ]
 }

@@ -191,3 +191,8 @@ This image was applied to the normalized product/catalog rows. Two nearby missin
 ## Filter priority batch 101–110
 
 The next ten filter records were checked one by one against Cat. Seven already had Cat Scene7 images; 151-7735 now has its exact official Cat gallery image; 148-8281 has no product gallery image; and 149-7880 explicitly returns Cat's fallback-image. See `research/image-audit/filter-homepage-priority-101-110.csv`.
+
+
+## Filter priority batch 111–130
+
+The next 20 records were checked against exact Cat pages. Two missing images were added from the exact Cat galleries: 163-7833 (Indicator Assembly) and 164-0302 (Fuel Filter Tube Assembly). The non-Cat A&S Machinery photo for 160-4372 was removed because Cat's exact page has no product gallery photo. Cat exposes no image for 159-2967; 162-9754 has an exact-SKU Cat image in a localized page, but the direct Scene7 asset still needs extraction. Full ledger: `research/image-audit/filter-homepage-priority-111-130.csv`.
