@@ -861,6 +861,30 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260107-4f3c3-e48bd"
       ],
       "evidence": "Four official Cat Product Images assets from the Czech locale; opened views show the black PEEK fumes-disposal filter plunger."
+    },
+    {
+      "sku": "649-1342",
+      "name": "Diesel Particulate Filter",
+      "sourceUrl": "https://parts.cat.com/te/catcorp/product/649-1342",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241118-06a5f-41048",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241118-e2789-79f60",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241118-2056a-50ab0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241118-bb6b5-49209"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black diesel particulate filter canister."
+    },
+    {
+      "sku": "652-0238",
+      "name": "Fuel Filter Wiring Harness",
+      "sourceUrl": "https://parts.cat.com/zh-CN/catcorp/product/652-0238",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260618-0061a-5464b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260618-41659-62347",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260618-20438-8f7a6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260618-59561-cd81f"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Chinese locale; opened views show the black fuel-filter wiring harness and connectors."
     }
   ],
   "notApplied": [
@@ -958,6 +982,21 @@
       "sku": "645-2220",
       "sourceUrl": "https://parts.cat.com/hi/catcorp/product/645-2220",
       "reason": "The official page lists a repair seal kit but provides no product photo or included kit components; excluded."
+    },
+    {
+      "sku": "646-0100",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/646-0100",
+      "reason": "The exact official Cat page exposes specifications but no product-image gallery."
+    },
+    {
+      "sku": "647-3506",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/647-3506",
+      "reason": "The exact official Cat page serves fallback-image; excluded."
+    },
+    {
+      "sku": "648-2932",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/648-2932",
+      "reason": "The exact official Cat page exposes specifications but no product-image gallery."
     }
   ],
   "summary": {
