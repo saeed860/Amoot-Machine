@@ -107,3 +107,12 @@ The following images were linked directly from the matching Cat Parts Store prod
 | 324-0532 | Fuel-injection pump group | https://parts.cat.com/en/catcorp/product/324-0532 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20151008-52188-18821 |
 
 Images were not assigned to 094-9131, 094-9132, 094-9133, 096-8468, 107-3669, 107-4166, or 109-5331 in this pass: Cat pages either showed fallback imagery or the available search result did not provide a sufficiently verifiable exact-SKU product photograph. The 0R-2657 aftermarket supplier image carries an explicit disclaimer that the reference image may differ from the delivered part, so it was also rejected. Image presence does not establish inventory, price, condition, or fitment; check the engine serial number and arrangement.
+
+
+### Additional verified image — 131-7123
+
+| Part number | Product | Official source page | Scene7 image asset |
+|---|---|---|---|
+| 131-7123 | Sleeve bearing, 63.70mm ID | https://parts.cat.com/en/catcorp/product/131-7123 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20240506-489ac-e80ac |
+
+The matching Cat page identifies the part as a sleeve bearing and the linked image preview shows the corresponding cylindrical sleeve. The blank unprefixed product/catalog record was filled. The existing image on the separate CAT-131-7123 legacy row was preserved rather than overwritten.
