@@ -1,0 +1,56 @@
+{
+  "batch": "p2-batch-009-current-snapshot",
+  "sourceCsv": "research/image-audit/p2-batch-009.csv",
+  "generatedAt": "2026-12-01",
+  "source": "Caterpillar Official Parts Store / Caterpillar Scene7",
+  "verifiedImages": [
+    {
+      "sku": "8S-6822",
+      "name": "Air Precleaner Body",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/8S-6822",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-fb7b8-6c661",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-8318f-11b98",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-98025-498a0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-c95ed-28c41"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow cylindrical air-precleaner body with inlet/outlet spigot."
+    },
+    {
+      "sku": "8T-2863",
+      "name": "114.30mm Rod Diameter Special U-Cup Seal",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/8T-2863",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220419-449e6-076f6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220419-a665c-382b1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220419-fe5f7-aebaa",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220419-18e12-2471f"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black bonded-rubber U-cup seal and its profile."
+    },
+    {
+      "sku": "9G-1207",
+      "name": "Manifold Support Baffle",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/9G-1207",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230516-c845c-e2195",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230516-c9b69-d1f78",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230516-069e2-2fa17",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230516-203e0-4d639"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow steel transmission-manifold support baffle."
+    }
+  ],
+  "notApplied": [
+    {
+      "sku": "8T-3912",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/8T-3912",
+      "reason": "The exact Cat page exposes only related-part thumbnails, not an image gallery for 8T-3912 itself."
+    },
+    {
+      "sku": "9D-6488",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/9D-6488",
+      "reason": "The exact Cat page exposes product specifications but no product-image gallery."
+    }
+  ]
+}
