@@ -35,14 +35,23 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180221-41385-23983"
       ],
       "evidence": "Four official Cat Product Images gallery assets on the exact 170-6115 page; opened views show the gasket and its different profiles."
+    },
+    {
+      "sku": "166-0149",
+      "name": "Injector Gp-Fuel",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/166-0149",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/C10870071"
+      ],
+      "evidence": "Exact official Cat SKU page labels 166-0149 as Injector Gp-Fuel and exposes this Scene7 asset in its Product Images gallery; opened image shows the fuel injector assembly."
     }
   ],
   "notApplied": [],
   "batchStatus": "complete",
-  "batchRows": 3,
+  "batchRows": 4,
   "summary": {
-    "verifiedSkuEntries": 3,
-    "officialImageAssets": 9,
+    "verifiedSkuEntries": 4,
+    "officialImageAssets": 10,
     "notAppliedSkuEntries": 0
   }
 }
