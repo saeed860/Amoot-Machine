@@ -605,3 +605,8 @@
   -webkit-text-fill-color: #fff !important;
   text-decoration: none !important;
 }
+
+
+/* AMOOT GLOBAL TYPOGRAPHY LOCK — keep Estedad across storefront, search and admin UI. */
+html,body,body *{font-family:"Estedad",Tahoma,sans-serif!important}
+input,button,select,textarea{font-family:"Estedad",Tahoma,sans-serif!important}
