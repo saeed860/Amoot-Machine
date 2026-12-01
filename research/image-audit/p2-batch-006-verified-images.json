@@ -50,6 +50,53 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210628-b93c7-c0d7e"
       ],
       "evidence": "Four exact Cat Product Images gallery assets; opened views show the O-ring from multiple orientations."
+    },
+    {
+      "sku": "6V-3835",
+      "name": "142.24mm Inside Diameter Seal O-Ring",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6V-3835",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210720-3c299-60d9c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210720-7169a-1bc3e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210720-533c6-51cbd",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210720-5ebe2-30124"
+      ],
+      "evidence": "Four official Cat Product Images gallery assets; opened views show the specified large FKM O-ring."
+    },
+    {
+      "sku": "6Y-7219",
+      "name": "482.6mm Outer Diameter Clutch Friction Disc",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6Y-7219",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210623-5d92d-a8077",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210623-1e2e3-179a0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210623-538ab-46e00",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210623-703be-61f27"
+      ],
+      "evidence": "Four official Cat Product Images gallery assets; opened views show the friction disc and its internal spline."
+    },
+    {
+      "sku": "6Y-7954",
+      "name": "155.81mm Transmission Friction Disc",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6Y-7954",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-efe76-9101e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-b6934-e63d5",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-e173f-6c39d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-19209-2de43"
+      ],
+      "evidence": "Four official Cat Product Images gallery assets; opened views show the specified transmission friction disc."
+    },
+    {
+      "sku": "7C-1126",
+      "name": "Fuel Filter Valve",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7C-1126",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-3feec-86790",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-32a55-581bd",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-5e163-a1d90"
+      ],
+      "evidence": "Three official Cat Product Images gallery assets; opened views show the stainless-steel fuel filter valve."
     }
   ],
   "notApplied": [
@@ -57,6 +104,11 @@
       "sku": "6N-6254",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/6N-6254",
       "reason": "Official Cat page currently shows fallback-image rather than a product photograph; excluded."
+    },
+    {
+      "sku": "6Y-5352",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6Y-5352",
+      "reason": "The exact official Cat page did not expose a Product Images gallery; only product details and diagram references were present, so no inferred image was used."
     }
   ]
 }
