@@ -58,6 +58,14 @@
       "source": "Heavy Equipment Corporation independent supplier",
       "product": "Fuel injector group",
       "evidence": "Product photograph includes a carton label showing exact SKU 166-0149."
+    },
+    {
+      "sku": "145-2513",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-5c37c-3dbc8",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/145-2513",
+      "source": "Caterpillar Official Parts Store",
+      "product": "Oil Filter Bypass Valve",
+      "evidence": "Exact Scene7 asset linked from the official product gallery (link 6); replaced previous MechSC image."
     }
   ],
   "rejected": [
