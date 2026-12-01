@@ -13,8 +13,8 @@ const queue = [];
 for (const target of targets) {
   for (const locale of target.locales) {
     queue.push({ ...target, locale, urls: [
-      \`https://parts.cat.com/\${locale}/catcorp/product/\${target.sku}\`,
-      \`https://parts.cat.com/\${locale}/catcorp/\${target.sku}\`
+      "https://parts.cat.com/" + locale + "/catcorp/product/" + target.sku,
+      "https://parts.cat.com/" + locale + "/catcorp/" + target.sku
     ] });
   }
 }
