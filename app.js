@@ -41,7 +41,7 @@ function toggleFavorite(id){const u=currentUser();if(!u){openAuth('login');retur
 function normalizeSearch(v){return String(v??'').toLocaleLowerCase('fa-IR').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,ch=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)).replace(/[٠-٩]/g,ch=>'٠١٢٣٤٥٦٧٨٩'.indexOf(ch)).replace(/[\\s_-]+/g,' ').trim()}
 function setServerProducts(rows){db.products=(Array.isArray(rows)?rows:[]);db.catalog_source='server';save();populateModelFilter();renderFeaturedProducts();loadProducts()}
 // API bridge setter: update the shared catalog without invoking loadProducts (the API client wraps it).
-window.setApiProducts = function(rows){db.products=Array.isArray(rows)?rows:[];db.catalog_source='server';save();populateModelFilter();};
+window.setApiProducts = function(rows){db.products=Array.isArray(rows)?rows:[];db.catalog_source='server';save();populateModelFilter();renderFeaturedProducts();};
 window.setServerProducts=setServerProducts;
 const FILTER_SUBCATEGORIES=['فیلتر هوای موتور و تنفسی','فیلتر روغن موتور و روانکاری','فیلتر سوخت و جداکننده آب','فیلتر هیدرولیک و انتقال قدرت','فیلتر آب و خنک‌کاری','فیلتر کابین و تهویه','فیلتر DPF و پس‌پالایش','قطعات مجموعه فیلتر و سایر فیلترها'];
 function categoryInfo(p){
