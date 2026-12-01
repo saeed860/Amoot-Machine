@@ -39,10 +39,10 @@ jobs:
       - name: Validate and research exact Caterpillar SKUs
         run: |
           node --check scripts/research-all-product-images.mjs
-          node scripts/research-all-product-images.mjs --offset="${{ inputs.offset }}" --limit="${{ inputs.limit }}"
+          node scripts/research-all-product-images.mjs --offset="${{ inputs.offset || '0' }}" --limit="${{ inputs.limit || '50' }}"
       - uses: actions/upload-artifact@v4
         with:
-          name: all-products-image-candidates-${{ inputs.offset }}-${{ inputs.limit }}
+          name: all-products-image-candidates-${{ inputs.offset || '0' }}-${{ inputs.limit || '50' }}
           path: all-products-image-candidates-*.json
           if-no-files-found: error
           retention-days: 30
