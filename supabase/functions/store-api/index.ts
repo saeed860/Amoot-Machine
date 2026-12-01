@@ -21,7 +21,9 @@ Deno.serve(async (req) => {
   const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: cors });
   const fail = (status: number, code: string, message: string) => json({ error: { code, message } }, status);
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  const path = new URL(req.url).pathname.replace(/^\/store-api/, "").replace(/^\/functions\/v1\/store-api/, "") || "/";
+  const requestPath = new URL(req.url).pathname.replace(/\/+$/, "") || "/";
+  const apiPathIndex = requestPath.indexOf("/api/");
+  const path = apiPathIndex >= 0 ? requestPath.slice(apiPathIndex) : requestPath.replace(/^\/store-api/, "").replace(/^\/functions\/v1\/store-api/, "") || "/";
   try {
     if (req.method === "POST" && path === "/api/auth/register") {
       const body = await req.json();
