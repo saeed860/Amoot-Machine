@@ -268,6 +268,61 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-952fb-bc8ba"
       ],
       "evidence": "Four official Cat Product Images assets; synchronized the CAT-prefixed duplicate using the same verified gallery as normalized SKU 195-3758."
+    },
+    {
+      "sku": "196-1062",
+      "name": "Lubrication Pump Filter",
+      "sourceUrl": "https://parts.cat.com/cs/catcorp/product/196-1062",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-cb701-04d08",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-50f18-fe25d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-0f9c4-c9a8f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-d4997-9432f"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Czech locale of the exact SKU page; opened views show the black spring-loaded lubrication-pump filter/strainer."
+    },
+    {
+      "sku": "196-7648",
+      "name": "Standard Efficiency Engine Air Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/196-7648",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20221206-7fe72-f613c"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened image shows the cylindrical pleated primary engine air filter."
+    },
+    {
+      "sku": "196-8518",
+      "name": "Standard Efficiency Primary Engine Air Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/196-8518",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250918-64128-6e24b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250918-2c17a-02509"
+      ],
+      "evidence": "Two official Cat Product Images assets; opened views show the round primary air-filter element."
+    },
+    {
+      "sku": "199-9267",
+      "name": "2.1 x 9.4mm 75A FKM O-Ring",
+      "sourceUrl": "https://parts.cat.com/cs/catcorp/product/199-9267",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210505-26d75-dcb2a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210505-9b074-6d556",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210505-0a719-4e535",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210505-cf30b-e4a4a"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Czech locale; opened views show the specified black FKM O-ring."
+    },
+    {
+      "sku": "CAT-195-3758",
+      "name": "Fuel Filter Lines Tube Assembly",
+      "sourceUrl": "https://parts.cat.com/ar/catcorp/product/195-3758",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-70278-bb0a0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-089a8-37c71",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-f2b99-d9d12",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-952fb-bc8ba"
+      ],
+      "evidence": "Synchronized CAT-prefixed duplicate record with the four official Cat gallery assets already verified for normalized SKU 195-3758."
     }
   ],
   "notApplied": [
