@@ -1,0 +1,83 @@
+{
+  "batch": "p1-batch-001",
+  "generatedAt": "2026-12-01",
+  "verifiedImages": [
+    {
+      "sku": "236-0957",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220308-e8f4d-168bc",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/236-0957",
+      "source": "Cat Parts Store official",
+      "product": "Fuel injector group"
+    },
+    {
+      "sku": "240-8297",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230306-8f8a9-6e3e7",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/240-8297",
+      "source": "Cat Parts Store official",
+      "product": "One-section gear fuel pump"
+    },
+    {
+      "sku": "241-9059",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/C10536002",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/241-9059",
+      "source": "Cat Parts Store official",
+      "product": "Variable-geometry turbocharger"
+    },
+    {
+      "sku": "276-8307",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/C10870072",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/276-8307",
+      "source": "Cat Parts Store official",
+      "product": "Fuel injector group"
+    },
+    {
+      "sku": "261-3450",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20151008-50647-25634",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/261-3450",
+      "source": "Cat Parts Store official",
+      "product": "Connecting-rod bearing"
+    },
+    {
+      "sku": "324-0532",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20151008-52188-18821",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/324-0532",
+      "source": "Cat Parts Store official",
+      "product": "Fuel-injection pump group"
+    }
+  ],
+  "rejected": [
+    {
+      "sku": "094-9131",
+      "reason": "No sufficiently verifiable exact-SKU product photo."
+    },
+    {
+      "sku": "094-9132",
+      "reason": "No sufficiently verifiable exact-SKU product photo."
+    },
+    {
+      "sku": "094-9133",
+      "reason": "No sufficiently verifiable exact-SKU product photo."
+    },
+    {
+      "sku": "096-8468",
+      "reason": "No sufficiently verifiable exact-SKU product photo."
+    },
+    {
+      "sku": "107-3669",
+      "reason": "Official Cat page displays fallback-image."
+    },
+    {
+      "sku": "107-4166",
+      "reason": "Official Cat page displays fallback-image."
+    },
+    {
+      "sku": "109-5331",
+      "reason": "Official Cat page displays fallback-image."
+    },
+    {
+      "sku": "0R-2657",
+      "reason": "Aftermarket supplier explicitly states its reference image may differ from delivered product."
+    }
+  ],
+  "note": "Only exact official Cat Scene7 images linked from matching SKU pages were applied. No stock, price, condition, or fitment inference."
+}
