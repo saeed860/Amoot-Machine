@@ -19,16 +19,38 @@ const slug=v=>clean(v).toUpperCase().replace(/[^A-Z0-9]+/g,"-").replace(/^-|-$/g
 const categorySlug=v=>clean(v).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"")||"other";
 const url=v=>/^https?:\/\//i.test(String(v??""))?String(v):"";
 const gallery=v=>Array.isArray(v)?[...new Set(v.map(url).filter(Boolean))]:[];
+const imageAuditDir=join(root,"research","image-audit");
+const parseCsvLine=line=>{
+ const fields=[];let value="",quoted=false;
+ for(let i=0;i<line.length;i++){
+  const ch=line[i];
+  if(ch==='"'&&quoted&&line[i+1]==='"'){value+='"';i++;}
+  else if(ch==='"')quoted=!quoted;
+  else if(ch===","&&!quoted){fields.push(value);value="";}
+  else value+=ch;
+ }
+ fields.push(value);return fields;
+};
+const knownInvalidImageUrls=new Set();
+const previousHealth=await readFile(join(imageAuditDir,"remote-image-health.csv"),"utf8").catch(()=>"");
+for(const line of previousHealth.split(/\r?\n/).slice(1)){
+ if(!line)continue;
+ const columns=parseCsvLine(line);
+ if(columns[0]==="BROKEN"||columns[0]==="NOT_IMAGE"){
+  if(columns[5])knownInvalidImageUrls.add(columns[5]);
+  if(columns[6])knownInvalidImageUrls.add(columns[6]);
+ }
+}
 const map=new Map();
 for(const p of products){
- const sku=clean(p.sku),desc=clean(p.description),img=url(p.imageUrl),imgs=gallery(p.imageGallery),k=slug(sku),existing=map.get(k);
+ const sku=clean(p.sku),desc=clean(p.description),rawImg=url(p.imageUrl),img=knownInvalidImageUrls.has(rawImg)?"":rawImg,imgs=gallery(p.imageGallery).filter(src=>!knownInvalidImageUrls.has(src)),k=slug(sku),existing=map.get(k);
  if(img&&!imgs.includes(img))imgs.unshift(img);
  if(sku&&clean(p.name)&&(desc.length>=120||(img&&clean(p.machineModel).length>=2&&clean(p.brand).length>=2&&clean(p.category).length>=3))){
   map.set(k,{...existing,...p,sku,description:desc,imageUrl:img||existing?.imageUrl||"",imageGallery:[...new Set([...(existing?.imageGallery||[]),...imgs])],kind:"PRODUCT"});
  }
 }
 for(const p of parts){
- const sku=clean(p.sku),desc=clean(p.description),img=url(p.imageUrl),k=slug(sku),existing=map.get(k);
+ const sku=clean(p.sku),desc=clean(p.description),rawImg=url(p.imageUrl),img=knownInvalidImageUrls.has(rawImg)?"":rawImg,k=slug(sku),existing=map.get(k);
  if(!sku||!clean(p.name)||p.verificationStatus!=="REFERENCE"||!(desc.length>=110||(clean(p.machineModel).length>0&&Object.keys(p.specifications??{}).length>=2)))continue;
  if(existing){
   const imageGallery=[...new Set([...(existing.imageGallery||[]),...(img?[img]:[])])];
@@ -38,7 +60,6 @@ for(const p of parts){
  map.set(k,{...p,sku,description:desc,imageUrl:img,imageGallery:img?[img]:[],kind:"PART_REFERENCE"});
 }
 // Apply only exact-SKU images already verified against the official Caterpillar Parts Store.
-const imageAuditDir=join(root,"research","image-audit");
 const evidenceFiles=(await readdir(imageAuditDir).catch(()=>[])).filter(name=>/(?:verified-images|cat-filter-image-verified).*\.json$/i.test(name)).sort();
 const officialEvidence=new Map();
 for(const file of evidenceFiles){
@@ -231,6 +252,6 @@ for(const priority of ["P1","P2","P3"]){
 }
 const apiProductRowsWithImageUrl=products.filter(p=>Boolean(url(p.imageUrl))).length;
 const catScene7ImageUrlCount=items.filter(p=>/^https:\/\/caterpillar\.scene7\.com\/is\/image\/Caterpillar\//i.test(p.imageUrl)).length;
-await writeFile(join(auditDir,"summary.json"),JSON.stringify({generatedAt:new Date().toISOString(),totalEligibleProductPages:items.length,withImageUrl:items.length-missingImageItems.length,withoutImageUrl:missingImageItems.length,coveragePercent:Number(((items.length-missingImageItems.length)*100/items.length).toFixed(1)),apiProductRows:products.length,apiProductRowsWithImageUrl,apiProductImageCoveragePercent:Number((apiProductRowsWithImageUrl*100/products.length).toFixed(1)),catScene7ImageUrlCount,officialCatEvidenceFiles:evidenceFiles.length,officialCatEvidenceSkus:officialEvidence.size,officialCatEvidenceApplied:officialEvidenceApplied,officialCatEvidenceAssetsApplied:officialEvidenceAssets,priorityCounts:missingImageItems.reduce((a,p)=>(a[p.priority]=(a[p.priority]||0)+1,a),{}),note:"URL presence only; this report does not validate remote HTTP availability, visual correctness, stock, price, or machine fitment."},null,2)+"\n","utf8");
+await writeFile(join(auditDir,"summary.json"),JSON.stringify({generatedAt:new Date().toISOString(),totalEligibleProductPages:items.length,withImageUrl:items.length-missingImageItems.length,withoutImageUrl:missingImageItems.length,coveragePercent:Number(((items.length-missingImageItems.length)*100/items.length).toFixed(1)),apiProductRows:products.length,apiProductRowsWithImageUrl,apiProductImageCoveragePercent:Number((apiProductRowsWithImageUrl*100/products.length).toFixed(1)),catScene7ImageUrlCount,officialCatEvidenceFiles:evidenceFiles.length,officialCatEvidenceSkus:officialEvidence.size,knownInvalidImageUrlsExcluded:knownInvalidImageUrls.size,officialCatEvidenceApplied:officialEvidenceApplied,officialCatEvidenceAssetsApplied:officialEvidenceAssets,priorityCounts:missingImageItems.reduce((a,p)=>(a[p.priority]=(a[p.priority]||0)+1,a),{}),note:"URL presence only; this report does not validate remote HTTP availability, visual correctness, stock, price, or machine fitment."},null,2)+"\n","utf8");
 const imageUrlPages=items.filter(p=>Boolean(p.imageUrl)).length;
 console.log(JSON.stringify({apiProducts:products.length,apiReferenceParts:parts.length,publishedPages:items.length,productPagesWithImageUrl:imageUrlPages,productPagesWithoutImageUrl:items.length-imageUrlPages,imageUrlCoveragePercent:items.length?Number((imageUrlPages*100/items.length).toFixed(1)):0,categoryPages:categoryCards.length,categoryBreakdown:categoryAudit,indexPages:count,sitemapUrls:urls.size,imageSitemapUrls:imageUrls.length,imageSitemapAssets},null,2));
