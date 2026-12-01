@@ -7,6 +7,7 @@ const out=join(root,"research","seo-audit");
 const files=(await readdir(dir)).filter(x=>x.endsWith(".html")).sort();
 const rows=[];
 const titles=new Map();
+const descriptions=new Map();
 const strip=s=>String(s??"").replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
 const csv=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\r\n]+/g," ").trim()+'"';
 for(const file of files){
@@ -32,22 +33,35 @@ for(const file of files){
  else if(description.length>160)reasons.push("long_meta_description");
  if(!h1)reasons.push("missing_h1");
  if(!canonical)reasons.push("missing_canonical");
+ else if(canonical!=="https://amootmachine.ir/parts/items/"+file)reasons.push("canonical_mismatch");
+ const parsedSchema=[];let schemaValid=true;
+ for(const entry of schema){try{const parsed=JSON.parse(entry[1]);parsedSchema.push(...(Array.isArray(parsed)?parsed:[parsed]));}catch{schemaValid=false;}}
+ const schemaTypes=parsedSchema.map(x=>x["@type"]);
  if(!schema.length)reasons.push("missing_json_ld");
+ else if(!schemaValid)reasons.push("invalid_json_ld");
+ else if(!schemaTypes.includes("Product"))reasons.push("missing_product_schema");
+ if(schema.length&&schemaValid&&!schemaTypes.includes("BreadcrumbList"))reasons.push("missing_breadcrumb_schema");
+ if(/noindex/i.test(html.match(/<meta\s+name=["']robots["']\s+content=["']([^"']*)/i)?.[1]||""))reasons.push("product_noindex");
+ if(!/<meta\s+property=["']og:title["']\s+content=/i.test(html))reasons.push("missing_og_title");
+ if(!/<meta\s+property=["']og:description["']\s+content=/i.test(html))reasons.push("missing_og_description");
  if(!hero)reasons.push("missing_primary_image");
  if(imageMatches.some(m=>!/\balt=["'][^"']+["']/i.test(m[1])))reasons.push("image_missing_alt");
  if(words.length<100)reasons.push("thin_visible_content");
  if(!/[\u0600-\u06FF]/.test(title))reasons.push("title_not_persian");
  if(title){const list=titles.get(title)||[];list.push(sku);titles.set(title,list);}
+ if(description){const list=descriptions.get(description)||[];list.push(sku);descriptions.set(description,list);}
  rows.push({sku,title,titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasPrimaryImage:!!hero,imageCount:imageMatches.length,reasons});
 }
 for(const [title,skus] of titles)if(skus.length>1)for(const sku of skus){const row=rows.find(x=>x.sku===sku);if(row&&!row.reasons.includes("duplicate_title"))row.reasons.push("duplicate_title");}
-const issues=rows.filter(x=>x.reasons.length);
+for(const [description,skus] of descriptions)if(skus.length>1)for(const sku of skus){const row=rows.find(x=>x.sku===sku);if(row&&!row.reasons.includes("duplicate_meta_description"))row.reasons.push("duplicate_meta_description");}
+const imageOnlyReasons=new Set(["missing_primary_image","image_missing_alt"]);
+const issues=rows.filter(x=>x.reasons.some(reason=>!imageOnlyReasons.has(reason)));
 const counts={};
 for(const row of rows)for(const reason of row.reasons)counts[reason]=(counts[reason]||0)+1;
 await mkdir(out,{recursive:true});
 const headers=["sku","title","title_length","description_length","visible_words","has_h1","has_canonical","has_schema","has_primary_image","image_count","issues"];
 const csvRows=[headers,...issues.map(x=>[x.sku,x.title,x.titleLength,x.descriptionLength,x.visibleWords,x.hasH1,x.hasCanonical,x.hasSchema,x.hasPrimaryImage,x.imageCount,x.reasons.join(";")])];
 await writeFile(join(out,"product-page-quality-issues.csv"),"\uFEFF"+csvRows.map(r=>r.map(csv).join(",")).join("\n")+"\n","utf8");
-const summary={generatedAt:new Date().toISOString(),totalProductPages:rows.length,pagesWithAnyFlag:issues.length,cleanByChecks:rows.length-issues.length,issueCounts:counts,limitations:"Automated HTML/content checks only. This report does not establish factual correctness, search rankings, indexation, image visual accuracy, product fitment, price, or inventory."};
+const summary={generatedAt:new Date().toISOString(),totalProductPages:rows.length,pagesWithAnyFlag:issues.length,cleanByChecks:rows.length-issues.length,issueCounts:counts,imageChecksExcluded:true,limitations:"Automated HTML/content checks only. Image coverage and image validation are handled separately and excluded from SEO issue counts. This report does not establish factual correctness, search rankings, indexation, product fitment, price, or inventory."};
 await writeFile(join(out,"summary.json"),JSON.stringify(summary,null,2)+"\n","utf8");
 console.log(JSON.stringify(summary,null,2));
