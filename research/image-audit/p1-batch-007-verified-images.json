@@ -1,0 +1,32 @@
+{
+  "batch": "p1-batch-007",
+  "generatedAt": "2026-12-01",
+  "source": "Caterpillar Official Parts Store / Caterpillar Scene7",
+  "verifiedImages": [
+    {
+      "sku": "9Y-5584",
+      "name": "Turbocharger Exhaust Elbow",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/9Y-5584",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-c662d-ae017",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-44ed8-10f7e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-d625c-062d1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-ec849-0552d"
+      ],
+      "evidence": "Four gallery links on the exact official Cat SKU page; opened images visually show four views of the cast turbocharger exhaust elbow."
+    },
+    {
+      "sku": "9Y-6074",
+      "name": "83mm Long Rack Link",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/9Y-6074",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-a3b60-00e70",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-8f878-db7eb",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-7b4c8-d4b4d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-ec716-cb57b"
+      ],
+      "evidence": "Four gallery links on the exact official Cat SKU page; opened images visually show four views of the rack link."
+    }
+  ],
+  "note": "Both normalized SKU and CAT-prefixed duplicate rows were updated in public.products; only official Cat gallery assets were used."
+}
