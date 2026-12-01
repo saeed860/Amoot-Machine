@@ -539,6 +539,54 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240417-dec7f-f2d73"
       ],
       "evidence": "Four official Cat Product Images assets from the Arabic locale; opened views show the DPF canister and its clamps."
+    },
+    {
+      "sku": "20R-8033",
+      "name": "Cat Reman Diesel Particulate Filter Kit",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/20R-8033",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211005-63109-21fdf",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211209-7179f-131fc",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211209-3caac-219d6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211209-e6eeb-4ee47"
+      ],
+      "evidence": "Four exact Cat Product Images assets; opened views show the DPF clamp hardware and yellow DPF canister."
+    },
+    {
+      "sku": "20R-8034",
+      "name": "Cat Reman Diesel Particulate Filter Kit",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/20R-8034",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211005-51aca-01e82",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211209-f4e59-ae14e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211209-ec278-d0dd6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20211209-344f6-a4c71"
+      ],
+      "evidence": "Four exact Cat Product Images assets; opened views show the DPF canister and associated clamp."
+    },
+    {
+      "sku": "20R-8035",
+      "name": "Cat Reman Diesel Particulate Filter Kit",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/20R-8035",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210716-61b6e-e2401",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220113-760b5-43ae7",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220113-3399c-0dc84",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220113-d06c7-b21b3"
+      ],
+      "evidence": "Four exact Cat Product Images assets; opened views show the filter elements, canister and clamp components of the DPF kit."
+    },
+    {
+      "sku": "20R-9567",
+      "name": "Cat Reman Transfer Gear",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/20R-9567",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210706-41706-6358b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210706-c6e68-20806",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210706-440ed-9f806",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210706-190a7-df1b4"
+      ],
+      "evidence": "Four exact Cat Product Images assets; opened views show the yellow Cat Reman transfer-gear assembly from multiple orientations."
     }
   ],
   "notApplied": [
@@ -606,6 +654,11 @@
       "sku": "20R-6080",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/20R-6080",
       "reason": "The exact Cat page displays fallback-image; excluded."
+    },
+    {
+      "sku": "210-6712",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/210-6712",
+      "reason": "The exact official Cat page displays fallback-image instead of a product photograph; excluded."
     }
   ]
 }
