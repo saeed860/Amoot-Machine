@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/build-seo-catalog.mjs'
+      - 'scripts/audit-product-seo-quality.mjs'
       - 'supabase/migrations/**'
       - '.github/workflows/seo-catalog-build.yml'
   workflow_run:
@@ -44,7 +45,9 @@ jobs:
             node scripts/build-seo-catalog.mjs
             node --check scripts/audit-product-image-urls.mjs
             node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
-            git add parts sitemap.xml sitemap-images.xml research/image-audit scripts/audit-product-image-urls.mjs
+            node --check scripts/audit-product-seo-quality.mjs
+            node scripts/audit-product-seo-quality.mjs
+            git add parts sitemap.xml sitemap-images.xml research/image-audit research/seo-audit scripts/audit-product-image-urls.mjs scripts/audit-product-seo-quality.mjs
             if git diff --cached --quiet; then
               echo "No SEO catalog changes"
               exit 0
