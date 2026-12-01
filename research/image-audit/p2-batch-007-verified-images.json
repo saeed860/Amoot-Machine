@@ -719,6 +719,52 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-e08d1-43117"
       ],
       "evidence": "Four official Cat Product Images assets from the Hebrew locale; opened views show the steel friction disc and its 80 internal splines."
+    },
+    {
+      "sku": "234-0138",
+      "name": "Standard Cabin Air Filter",
+      "sourceUrl": "https://parts.cat.com/uk/catcorp/product/234-0138",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240507-14776-c7a2e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240507-21051-09d38",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240507-43e1b-2f03a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240507-58f31-f9ad7"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Ukrainian locale; opened views show the long rectangular cabin air-filter panel."
+    },
+    {
+      "sku": "235-4948",
+      "name": "Crankcase Breather",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/235-4948",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210420-c01ef-197ec",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210420-8a78e-79557"
+      ],
+      "evidence": "Two official Cat Product Images assets; opened views show the black crankcase breather assembly."
+    },
+    {
+      "sku": "236-5483",
+      "name": "Fuel Filter Base",
+      "sourceUrl": "https://parts.cat.com/uk/catcorp/product/236-5483",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201224-4c20f-10d3b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201224-737b6-ffa1d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201224-473c5-cadb0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201224-cc65a-72bb5"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Ukrainian locale; opened views show the machined metal fuel-filter base."
+    },
+    {
+      "sku": "237-9309",
+      "name": "Fuel Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/237-9309",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-52926-de84d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-5e550-0e141",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-b1ca4-0977b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-fdac0-701c6"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow fuel-filter base casting."
     }
   ],
   "notApplied": [
@@ -806,6 +852,11 @@
       "sku": "231-6182",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/231-6182",
       "reason": "The exact Cat product page displays fallback-image instead of a product photograph; excluded."
+    },
+    {
+      "sku": "235-0907",
+      "sourceUrl": "https://parts.cat.com/cs/catcorp/product/235-0907",
+      "reason": "The official Cat page exposes no Product Images gallery; no image was inferred from its parts diagram."
     }
   ]
 }
