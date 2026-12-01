@@ -39,6 +39,30 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230516-203e0-4d639"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the yellow steel transmission-manifold support baffle."
+    },
+    {
+      "sku": "9N-0477",
+      "name": "Oil Filter Adapter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/9N-0477",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-b9603-87ea6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-0ae72-180a8",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-13ff1-89334",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201228-75c80-20b05"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the cast-iron oil-filter adapter with its ports and mounting faces."
+    },
+    {
+      "sku": "9W-9856",
+      "name": "431.9mm Outer Diameter Clutch Friction Disc",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/9W-9856",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-3f07e-bd8fa",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-f6227-c9efe",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-4a201-60004",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-623de-6f338"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the large internally splined clutch friction disc and its edge profile."
     }
   ],
   "notApplied": [
@@ -51,6 +75,33 @@
       "sku": "9D-6488",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/9D-6488",
       "reason": "The exact Cat page exposes product specifications but no product-image gallery."
+    },
+    {
+      "sku": "9S-4686",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/9S-4686",
+      "reason": "The exact Cat page displays fallback-image; excluded."
+    },
+    {
+      "sku": "9T-1318",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/9T-1318",
+      "reason": "The exact Cat page exposes pump specifications but no product-image gallery."
+    },
+    {
+      "sku": "9T-1817",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/9T-1817",
+      "reason": "The exact Cat page's only image resolves to the Cat logo, not the axle oil filter; excluded."
+    },
+    {
+      "sku": "9T-4247",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/9T-4247",
+      "reason": "The exact Cat page exposes pump specifications but no product-image gallery."
     }
-  ]
+  ],
+  "batchStatus": "complete",
+  "batchRows": 11,
+  "summary": {
+    "verifiedSkuEntries": 5,
+    "officialImageAssets": 20,
+    "notAppliedSkuEntries": 6
+  }
 }
