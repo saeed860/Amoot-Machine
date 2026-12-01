@@ -22,7 +22,7 @@ for(const file of files){
  const words=strip(body).split(/\s+/).filter(Boolean);
  const sku=basename(file,".html");
  const reasons=[];
- const factLabels=[...html.matchAll(/<div class="fact"><b>([\\s\\S]*?)<\\/b>/gi)].map(m=>strip(m[1]).normalize("NFKC").toLocaleLowerCase("fa").replace(/[\\s_-]+/g," ").trim()).filter(Boolean);
+ const factLabels=[...html.matchAll(/<div class="fact"><b>([\s\S]*?)<\/b>/gi)].map(m=>strip(m[1]).normalize("NFKC").toLocaleLowerCase("fa").replace(/[\s_-]+/g," ").trim()).filter(Boolean);
  if(new Set(factLabels).size!==factLabels.length)reasons.push("duplicate_spec_label");
  if(!title)reasons.push("missing_title");
  else if(title.length<25)reasons.push("short_title");
