@@ -19,7 +19,7 @@ jobs:
   build:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +39,9 @@ jobs:
             git reset --hard origin/main
             node --check scripts/build-seo-catalog.mjs
             node scripts/build-seo-catalog.mjs
-            git add parts sitemap.xml research/image-audit
+            node --check scripts/audit-product-image-urls.mjs
+            node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
+            git add parts sitemap.xml research/image-audit scripts/audit-product-image-urls.mjs
             if git diff --cached --quiet; then
               echo "No SEO catalog changes"
               exit 0
