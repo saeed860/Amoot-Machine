@@ -323,6 +323,62 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-952fb-bc8ba"
       ],
       "evidence": "Synchronized CAT-prefixed duplicate record with the four official Cat gallery assets already verified for normalized SKU 195-3758."
+    },
+    {
+      "sku": "1N-3583",
+      "name": "Base-Primary Fuel Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/1N-3583",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240506-46f31-562d4",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240506-909ef-f7687",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240506-bdd0d-8201d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240506-a4651-afc5c"
+      ],
+      "evidence": "Four exact Cat Product Images assets; opened views show the black primary fuel-filter base, with the part number molded into the casting."
+    },
+    {
+      "sku": "1R-0720",
+      "name": "Hydraulic/Transmission Oil Filter (Discontinued)",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/1R-0720",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-40488-25261"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened image visibly carries the 1R-0720 marking. Product page states discontinued; image is retained as historical product identification only."
+    },
+    {
+      "sku": "1R-1804",
+      "name": "Standard Efficiency Fuel Water Separator",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/1R-1804",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-41064-48283",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-40211-58576",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-41375-37163",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-39405-31427"
+      ],
+      "evidence": "Four exact Cat Product Images assets; opened views show the yellow fuel-water separator cartridge and its top cap."
+    },
+    {
+      "sku": "1S-3267",
+      "name": "Bypass Valve Plunger",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/1S-3267",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250618-4371b-85b21",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250618-f1083-1a96a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250618-d1918-9f800"
+      ],
+      "evidence": "Three exact Cat Product Images assets; opened views show the alloy bypass-valve plunger."
+    },
+    {
+      "sku": "1W-4191",
+      "name": "64mm Oil Drain Diameter Centrifugal Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/1W-4191",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-3ce9f-2c762",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-7de6d-a9f35",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-7ac25-a61ba",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-cab38-34101"
+      ],
+      "evidence": "Four exact Cat Product Images assets; opened views show the yellow centrifugal oil-filter housing from multiple orientations."
     }
   ],
   "notApplied": [
