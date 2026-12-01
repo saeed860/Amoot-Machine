@@ -9,7 +9,7 @@ const rows=[];
 const titles=new Map();
 const internalPathChecks=new Map();
 const sitemapText=await readFile(join(root,"sitemap.xml"),"utf8").catch(()=>"");
-const sitemapUrls=new Set([...sitemapText.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(m=>m[1]));
+const sitemapUrls=new Set([...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
 const descriptions=new Map();
 const strip=s=>String(s??"").replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
 const csv=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\r\n]+/g," ").trim()+'"';
@@ -26,7 +26,7 @@ for(const file of files){
  const words=strip(body).split(/\s+/).filter(Boolean);
  const sku=basename(file,".html");
  const reasons=[];
- const localLinks=[...html.matchAll(/<a\\b[^>]*href=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
+ const localLinks=[...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
  const relatedProductLinks=localLinks.filter(href=>href.startsWith("/parts/items/")&&!href.endsWith("/"+file));
  const hasCategoryLink=localLinks.some(href=>href.startsWith("/parts/categories/"));
  const hasEngineGuideLink=localLinks.some(href=>href.startsWith("/guides/cat-")&&href.endsWith("-engine-parts.html"));
@@ -38,7 +38,7 @@ for(const file of files){
    if(parsed.origin!=="https://amootmachine.ir")continue;
    let pathname=decodeURIComponent(parsed.pathname);
    if(pathname==="/")pathname="/index.html";
-   target=join(root,pathname.replace(/^\\/+/, ""));
+   target=join(root,pathname.replace(/^\/+/, ""));
   }catch{continue;}
   if(!internalPathChecks.has(target))internalPathChecks.set(target,access(target).then(()=>true).catch(()=>false));
   if(!await internalPathChecks.get(target))brokenInternalLinks.push(href);
