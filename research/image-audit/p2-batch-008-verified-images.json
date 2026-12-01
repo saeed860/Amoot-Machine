@@ -205,6 +205,62 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-7ac99-9e55a"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the flat steel hydraulic-oil-filter element cover."
+    },
+    {
+      "sku": "387-9861",
+      "name": "Engine Oil Pan Strainer",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/387-9861",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-3357f-bee62",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-35256-5f483",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-110ad-4361d"
+      ],
+      "evidence": "Three official Cat Product Images assets; opened views show the steel engine-oil-pan strainer with mesh pickup."
+    },
+    {
+      "sku": "387-9873",
+      "name": "Engine Oil Filter Joint",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/387-9873",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-32faf-93ca2",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-e9b7e-3819a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-f754e-9b6ce",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-b97ff-7860f"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black steel engine-oil-filter joint."
+    },
+    {
+      "sku": "388-1201",
+      "name": "Fuel Filter Tube",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/388-1201",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230412-b6b79-21b56",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230412-16573-abe1e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230412-d8bfd-c40e0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230412-a299a-78940"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow fuel-filter tube assembly."
+    },
+    {
+      "sku": "388-3276",
+      "name": "Crankcase Breather",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/388-3276",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-e23bd-cb635",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-3c45e-31654",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-3ef3f-2178a"
+      ],
+      "evidence": "Three official Cat Product Images assets; opened views show the yellow steel crankcase breather body and screened inlet."
+    },
+    {
+      "sku": "389-3067",
+      "name": "High Efficiency Cabin Air Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/389-3067",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250917-da986-40bca",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250917-7fa67-30464"
+      ],
+      "evidence": "Two official Cat Product Images assets; opened views show the black high-efficiency cabin-air filter assembly."
     }
   ],
   "notApplied": [
