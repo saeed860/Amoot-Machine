@@ -130,3 +130,16 @@ The SEO catalog build now checks each unique product hero-image URL using HTTP H
 | 166-0149 | Fuel injector group | https://www.heavyequipmentcorporation.com/Caterpillar-Genuine-166-0149-p.html | https://www.heavyequipmentcorporation.com/Uploads/pro/Caterpillar-Genuine-166-0149.771.3-1.jpg |
 
 The displayed photograph shows the injector assembly together with a carton label carrying the exact 166-0149 part number. This is an independent supplier reference image, not a Caterpillar-hosted asset. Only empty product/catalog image fields were filled; the existing A&S Machinery image record was preserved. The image does not verify condition, stock, or machine fitment.
+
+
+## Filter catalog first-page audit — 1 Dec 2026
+
+A part-number-by-part-number review was completed for the first 50 entries in the generated filter category page, in the same order customers encounter them. The evidence ledger is `research/image-audit/filter-homepage-priority-first-50.csv`.
+
+- 39 entries currently render an image; 38 of those are direct Caterpillar Scene7 assets and one (112-6521) is from All Parts Machinery, not Cat.
+- 11 entries do not currently render a usable Cat image on Amoot. These include eight Cat pages where no usable primary product image or only a fallback/related thumbnail was surfaced, plus three Cat pages (11R-2025, 11R-2108, 120-8838) that advertise product images but whose exact Scene7 asset URL could not yet be extracted.
+- Do not substitute a neighbouring part's image (for example 11R-2024 for 11R-2025), a generic fallback image, or a third-party image while labelling it as a Cat image.
+- 112-6521 is specifically flagged because the current Amoot image is an All Parts Machinery photo while Cat's product page shows fallback-image. It is not counted as a verified Cat image.
+- 077-4517, 077-8813, 095-4109, 098-1897, 117-1205, 119-2978 and 120-8758 require a Cat image to become available or a further official source path; no replacement was fabricated.
+
+Official Cat pages were checked by exact part number. Product fitment is not inferred from the image; Cat itself requires equipment/serial matching for fitment confirmation. This pass is an image-source audit only and does not alter stock, price, or interchangeability.
