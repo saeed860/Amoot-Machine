@@ -1,0 +1,39 @@
+name: Build SEO catalog pages
+on:
+  workflow_run:
+    workflows: ["Deploy Amoot Machine to Supabase"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: amoot-seo-catalog-build
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate SEO generator syntax
+        run: node --check scripts/build-seo-catalog.mjs
+      - name: Generate crawlable catalog pages from verified live data
+        run: node scripts/build-seo-catalog.mjs
+      - name: Publish generated pages and sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add parts sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No SEO catalog changes"
+            exit 0
+          fi
+          git commit -m "Build verified SEO catalog pages"
+          git push origin HEAD:main

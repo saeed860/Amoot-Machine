@@ -81,6 +81,22 @@ Deno.serve(async (req) => {
       return json({ items: data ?? [] });
     }
 
+    if (req.method === "GET" && path === "/api/seo-catalog") {
+      const u = new URL(req.url);
+      const page = Math.max(0, Math.min(200, Number.parseInt(u.searchParams.get("page") || "0", 10) || 0));
+      const pageSize = Math.max(50, Math.min(500, Number.parseInt(u.searchParams.get("pageSize") || "300", 10) || 300));
+      const from = page * pageSize, to = from + pageSize - 1;
+      const [products, parts] = await Promise.all([
+        adminDb.from("products").select("id,sku,name,brand,category,machine_model,description,image_url,price_irr,price_usd,stock,status,updated_at", { count: "exact" }).eq("status", "ACTIVE").order("sku", { ascending: true }).range(from, to),
+        adminDb.from("part_catalog").select("id,part_number,name,description,engine_models,technical_group,verification_status,image_url,specifications,compatible_models,application_type,application_evidence", { count: "exact" }).eq("is_active", true).eq("verification_status", "OEM_VERIFIED").order("part_number", { ascending: true }).range(from, to)
+      ]);
+      if (products.error) return fail(500, "SEO_PRODUCTS_FAILED", "دریافت فهرست صفحات محصولات ناموفق بود.");
+      if (parts.error && parts.error.code !== "42P01") return fail(500, "SEO_PARTS_FAILED", "دریافت فهرست مراجع فنی ناموفق بود.");
+      const productItems = (products.data ?? []).map((p:any) => ({ kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, priceIrr:p.price_irr == null ? null : String(p.price_irr), priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock, updatedAt:p.updated_at }));
+      const partItems = (parts.data ?? []).map((p:any) => ({ kind:"PART_REFERENCE", sku:p.part_number, name:p.name, brand:"Caterpillar", category:p.technical_group ?? "قطعات موتور", machineModel:(p.engine_models ?? []).join(" / "), compatibleModels:p.compatible_models ?? [], description:p.description, imageUrl:p.image_url, specifications:p.specifications ?? {}, applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null, verificationStatus:p.verification_status }));
+      return json({ page, pageSize, products:productItems, parts:partItems, productCount:products.count ?? 0, partCount:parts.count ?? 0, hasMore:to + 1 < Math.max(products.count ?? 0, parts.count ?? 0) });
+    }
+
     if (req.method === "GET" && path === "/api/products") {
       const u = new URL(req.url), includeImages = u.searchParams.get("includeImages") !== "false", q = clean(u.searchParams.get("q"), 100).replace(/[,%()_*\\\\]/g, " ").replace(/\\s+/g, " ").trim(), category = clean(u.searchParams.get("category"), 100), brand = clean(u.searchParams.get("brand"), 100), model = clean(u.searchParams.get("model"), 120);
       const baseProductQuery = () => {
