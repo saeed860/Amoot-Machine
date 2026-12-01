@@ -455,6 +455,50 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250905-47a7d-aafeb"
       ],
       "evidence": "Two official Cat Product Images assets; opened views show the white DEF filter element with 495-1028 printed on the filter media."
+    },
+    {
+      "sku": "496-9846",
+      "name": "Secondary Engine Air Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/496-9846",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250708-6bc45-83f8c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250708-32024-500b2",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250708-89c81-8a329"
+      ],
+      "evidence": "Three official Cat Product Images assets; opened views show the orange pleated secondary engine air-filter element in its black frame."
+    },
+    {
+      "sku": "497-8498",
+      "name": "Hydraulic Pump",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/497-8498",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230514-ad1b7-47e05",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230514-ca64c-0f7c4",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230514-d5ca4-51f56",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230514-f3adf-9ecd7"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black variable-displacement hydraulic pump from multiple sides."
+    },
+    {
+      "sku": "4B-4423",
+      "name": "Countersunk Flat Head Steel Rivet",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4B-4423",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201130-c175a-f2e51"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the countersunk steel rivet."
+    },
+    {
+      "sku": "4H-2978",
+      "name": "Oil Pump Suction Screen",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4H-2978",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-dfe10-e9c7c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-e0cd6-13bff",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-f9660-64382",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-5dce8-ab229"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the stainless-steel suction strainer and mesh screen."
     }
   ],
   "notApplied": [
@@ -507,6 +551,11 @@
       "sku": "495-5303",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/495-5303",
       "reason": "The official Cat page shows only the equipment placeholder and no product-image gallery."
+    },
+    {
+      "sku": "4H-1790",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4H-1790",
+      "reason": "The official Cat page explicitly serves fallback-image; excluded."
     }
   ]
 }
