@@ -120,7 +120,9 @@ for(const p of items){
  const title=titleName+titleSuffix;
  const specValue=v=>Array.isArray(v)?v.map(clean).filter(Boolean).join("، "):(v&&typeof v==="object"?"":clean(v));
  const specLabels={type:"نوع قطعه",part_type:"رده فنی",material:"جنس",dimensions:"ابعاد",weight:"وزن",length:"طول",width:"عرض",height:"ارتفاع",inner_diameter:"قطر داخلی",outer_diameter:"قطر خارجی",thread_size:"اندازه رزوه",voltage:"ولتاژ",power:"توان",flow_rate:"دبی",pressure:"فشار کاری",engine_model:"مدل موتور",application:"کاربرد",position:"محل نصب"};
- const specEntries=Object.entries(p.specifications&&typeof p.specifications==="object"?p.specifications:{}).map(([k,v])=>[clean(k),specValue(v)]).filter(([k,v])=>k&&v&&!/^(source|source_evidence|source_url|source_review|cat_source|cat_source_reviewed_on|cat_source_review_status|confidence|verification_status|internal_notes|last_checked|evidence)$/i.test(k)).slice(0,12).map(([k,v])=>[specLabels[k.toLowerCase()]||k.replace(/[_-]+/g," "),v]);
+ const rawSpecEntries=Object.entries(p.specifications&&typeof p.specifications==="object"?p.specifications:{}).map(([k,v])=>[clean(k),specValue(v)]).filter(([k,v])=>k&&v&&!/^(source|source_evidence|source_url|source_review|cat_source|cat_source_reviewed_on|cat_source_review_status|confidence|verification_status|internal_notes|last_checked|evidence)$/i.test(k)).map(([k,v])=>[specLabels[k.toLowerCase()]||k.replace(/[_-]+/g," "),v]);
+ const seenSpecEntries=new Set();
+ const specEntries=rawSpecEntries.filter(([label,value])=>{const key=label.normalize("NFKC").toLocaleLowerCase("fa").replace(/[\\s_-]+/g," ").trim()+"|"+value.normalize("NFKC").toLocaleLowerCase("fa").trim();if(seenSpecEntries.has(key))return false;seenSpecEntries.add(key);return true;}).slice(0,12);
  const modelTokens=model.toUpperCase().split(/[^A-Z0-9]+/).filter(token=>token.length>1);
  const relatedItems=(groups.get(category)||[]).filter(x=>x.sku!==p.sku).map(item=>{
   const otherModel=clean(item.machineModel||(item.compatibleModels||[]).join(" ")).toUpperCase();
