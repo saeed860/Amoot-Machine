@@ -15,7 +15,7 @@ for(let page=0;page<201;page++){
 const clean=v=>String(v??"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const slug=v=>clean(v).toUpperCase().replace(/[^A-Z0-9]+/g,"-").replace(/^-|-$/g,"");
-const categorySlug=v=>clean(v).normalize("NFKC").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,"-").replace(/^-|-$/g,"")||"other";
+const categorySlug=v=>clean(v).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"")||"other";
 const url=v=>/^https?:\/\//i.test(String(v??""))?String(v):"";
 const date=new Date().toISOString().slice(0,10), map=new Map();
 for(const p of products){const sku=clean(p.sku),desc=clean(p.description),img=url(p.imageUrl);if(sku&&clean(p.name)&&(desc.length>=90||img))map.set(slug(sku),{...p,sku,description:desc,imageUrl:img,kind:"PRODUCT"});}
