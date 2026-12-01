@@ -97,6 +97,22 @@ Deno.serve(async (req) => {
       return json({ page, pageSize, products:productItems, parts:partItems, hasMore:productItems.length === pageSize || partItems.length === pageSize });
     }
 
+    if (req.method === "GET" && path === "/api/featured-products") {
+      const { data, error } = await adminDb.from("products")
+        .select("id,sku,name,brand,category,machine_model,description,image_url,image_gallery,price_irr,price_usd,stock,application_type,application_evidence,application_source_url,is_featured")
+        .eq("status", "ACTIVE").eq("is_featured", true)
+        .order("updated_at", { ascending: false }).limit(12);
+      if (error) { console.error("[store-api/featured-products] listing failed", error.code, error.message); return fail(500, "FEATURED_PRODUCTS_FAILED", "دریافت محصولات منتخب صفحه اول ناموفق بود."); }
+      return json({ items: (data ?? []).map(p => ({
+        id:p.id, kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category,
+        machineModel:p.machine_model, description:p.description, imageUrl:p.image_url,
+        imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr),
+        priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock,
+        applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null,
+        applicationSourceUrl:p.application_source_url ?? null, isFeatured:p.is_featured === true
+      })) });
+    }
+
     if (req.method === "GET" && path === "/api/products") {
       const u = new URL(req.url), includeImages = u.searchParams.get("includeImages") !== "false", q = clean(u.searchParams.get("q"), 100).replace(/[,%()_*\\\\]/g, " ").replace(/\\s+/g, " ").trim(), category = clean(u.searchParams.get("category"), 100), brand = clean(u.searchParams.get("brand"), 100), model = clean(u.searchParams.get("model"), 120);
       const baseProductQuery = () => {
@@ -122,7 +138,7 @@ Deno.serve(async (req) => {
         if (result.error) { console.error("[store-api/products] product listing failed", result.error.code, result.error.message); return fail(500, "PRODUCTS_FAILED", "دریافت محصولات ناموفق بود."); }
         productData = result.data ?? [];
       }
-      const productItems = productData.map(p => ({ id:p.id, kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr), priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock, applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null, applicationSourceUrl:p.application_source_url ?? null }));
+      const productItems = productData.map(p => ({ id:p.id, kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr), priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock, applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null, applicationSourceUrl:p.application_source_url ?? null, isFeatured:p.is_featured === true }));
       let partItems:any[] = [];
       if (q || model) {
         const fields = "id,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,verification_status,image_url,specifications,compatible_models,application_type,application_evidence,application_source_url";
@@ -456,7 +472,7 @@ Deno.serve(async (req) => {
       if (!isAdmin) return fail(403, "FORBIDDEN", "دسترسی مدیریت مجاز نیست.");
       const { data, error } = await adminDb.from("products").select("*").order("updated_at", { ascending: false }).limit(500);
       if (error) return fail(500, "ADMIN_PRODUCTS_FAILED", "دریافت فهرست کالاها ناموفق بود.");
-      return json({ items: (data ?? []).map(p => ({ sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, priceIrr:p.price_irr == null ? "" : String(p.price_irr), stock:p.stock, status:p.status })) });
+      return json({ items: (data ?? []).map(p => ({ sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, priceIrr:p.price_irr == null ? "" : String(p.price_irr), stock:p.stock, status:p.status, isFeatured:p.is_featured === true })) });
     }
 
     if (req.method === "POST" && path === "/api/admin/products/import") {
@@ -473,7 +489,7 @@ Deno.serve(async (req) => {
           return fail(400, "INVALID_IMPORT_ROW", "کد کالا، نام، دسته‌بندی، قیمت یا موجودی در فایل معتبر نیست.");
         seen.add(sku);
         const status = ["ACTIVE","INACTIVE","ARCHIVED"].includes(clean(raw.status,20).toUpperCase()) ? clean(raw.status,20).toUpperCase() : "ACTIVE";
-        rows.push({ sku, name, brand:clean(raw.brand,100)||null, category, machine_model:clean(raw.machineModel,120)||null, description:clean(raw.description,2000)||null, image_url:clean(raw.imageUrl,1000)||null, price_irr:price, stock, status });
+        rows.push({ sku, name, brand:clean(raw.brand,100)||null, category, machine_model:clean(raw.machineModel,120)||null, description:clean(raw.description,2000)||null, image_url:clean(raw.imageUrl,1000)||null, price_irr:price, stock, status, is_featured:raw.isFeatured === true || ["true","1","yes","بله"].includes(String(raw.isFeatured ?? "").trim().toLowerCase()) });
       }
       const { data, error } = await adminDb.from("products").upsert(rows, { onConflict:"sku" }).select("sku");
       if (error) return fail(500, "IMPORT_FAILED", "ذخیره گروهی کالاها ناموفق بود.");
@@ -558,14 +574,17 @@ Deno.serve(async (req) => {
           (imageUrl && !(/^(https:\/\/|http:\/\/|\.\.\/|\.\/|\/)/i.test(imageUrl)))) {
         return fail(400, "VALIDATION_ERROR", "نام، دسته‌بندی، قیمت، موجودی یا نشانی تصویر معتبر نیست.");
       }
-      const { data, error } = await adminDb.from("products").update({
+      const updates:any = {
         name, brand:clean(body.brand,100)||null, category,
         machine_model:clean(body.machineModel,120)||null,
         description:clean(body.description,2000)||null,
         image_url:imageUrl||null, price_irr:price, stock
-      }).eq("sku",decodeURIComponent(productMatch[1])).select("sku,name,stock,status").single();
+      };
+      if (typeof body.isFeatured === "boolean") updates.is_featured = body.isFeatured;
+      const { data, error } = await adminDb.from("products").update(updates)
+        .eq("sku",decodeURIComponent(productMatch[1])).select("sku,name,stock,status,is_featured").single();
       if (error || !data) return fail(404, "NOT_FOUND", "کالا پیدا نشد یا ذخیره آن ناموفق بود.");
-      return json({ product:{sku:data.sku,name:data.name,stock:data.stock,status:data.status} });
+      return json({ product:{sku:data.sku,name:data.name,stock:data.stock,status:data.status,isFeatured:data.is_featured === true} });
     }
 
     const productStatusMatch = path.match(/^\/api\/admin\/products\/([^/]+)\/status$/);
