@@ -1,0 +1,62 @@
+{
+  "batch": "p2-batch-006",
+  "generatedAt": "2026-12-01",
+  "source": "Caterpillar Official Parts Store / Caterpillar Scene7",
+  "verifiedImages": [
+    {
+      "sku": "6N-7420",
+      "name": "Engine Oil Filter Base Cover",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6N-7420",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230515-02a9b-cef37",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230515-cac1d-77de7",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230515-c8b88-d6507",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230515-bd428-d3150"
+      ],
+      "evidence": "Four exact Cat Product Images gallery assets; opened views show the metal filter-base cover and attached siphon tube."
+    },
+    {
+      "sku": "6N-7422",
+      "name": "Engine Oil Filter Base Cover",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6N-7422",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230324-b62d1-24d72",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230324-a4e2f-c9779",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230324-00225-875c8",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230324-e1ba0-fc9ab"
+      ],
+      "evidence": "Four exact Cat Product Images gallery assets; opened views show the yellow filter-base cover and tube."
+    },
+    {
+      "sku": "6P-2090",
+      "name": "Transmission Oil Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6P-2090",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241211-9008b-99729",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241211-268ca-efd4d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241211-1121b-7513a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241211-4f155-90f82"
+      ],
+      "evidence": "Four exact Cat Product Images gallery assets; opened views show the black transmission oil filter base."
+    },
+    {
+      "sku": "6V-3319",
+      "name": "3.53 x 158.34mm 75A FKM O-Ring",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6V-3319",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210628-ae676-811b0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210628-7d5c2-def95",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210628-35bb4-f837d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210628-b93c7-c0d7e"
+      ],
+      "evidence": "Four exact Cat Product Images gallery assets; opened views show the O-ring from multiple orientations."
+    }
+  ],
+  "notApplied": [
+    {
+      "sku": "6N-6254",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/6N-6254",
+      "reason": "Official Cat page currently shows fallback-image rather than a product photograph; excluded."
+    }
+  ]
+}
