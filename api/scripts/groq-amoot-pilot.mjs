@@ -11,7 +11,7 @@ const args = Object.fromEntries(process.argv.slice(2).map(arg => {
 }));
 const sku = (args.sku || "195-0329").trim().toUpperCase();
 const name = (args.name || "Caterpillar engine oil lines group").trim();
-const outputDir = resolve(process.cwd(), "../research/groq");
+const outputDir = resolve(process.cwd(), args["output-dir"] || "../research/groq");
 const maxPages = Math.min(Math.max(Number(args.pages || 8), 1), 12);
 
 const queries = [
