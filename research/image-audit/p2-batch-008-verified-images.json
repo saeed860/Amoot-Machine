@@ -261,6 +261,49 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250917-7fa67-30464"
       ],
       "evidence": "Two official Cat Product Images assets; opened views show the black high-efficiency cabin-air filter assembly."
+    },
+    {
+      "sku": "392-5357",
+      "name": "Oil Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/392-5357",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-b55fd-d660f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-5897c-d37f2",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-0dfbc-d87f1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-1ced7-fc556"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow cast-aluminum oil-filter base."
+    },
+    {
+      "sku": "392-5358",
+      "name": "Oil Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/392-5358",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250910-4c60c-6273d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250910-b9e13-4d089"
+      ],
+      "evidence": "Two official Cat Product Images assets; opened views show the cast-aluminum oil-filter base."
+    },
+    {
+      "sku": "393-1101",
+      "name": "Fuel Tank Strainer",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/393-1101",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200310-fd70a-032a1"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the stainless-steel fuel-tank strainer tube with mesh pickup."
+    },
+    {
+      "sku": "393-6052",
+      "name": "Cat Oil Filter Element",
+      "sourceUrl": "https://parts.cat.com/cs/catcorp/product/393-6052",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220607-4bb6d-0de65",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220607-af698-f29f3",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220607-0682c-f5fad",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220607-81d67-07542"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Czech locale; opened views show the steel oil-filter element cup."
     }
   ],
   "notApplied": [
@@ -273,6 +316,11 @@
       "sku": "259-2550",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/259-2550",
       "reason": "The official Cat page displays fallback-image and no associated kit components; excluded."
+    },
+    {
+      "sku": "393-2878",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/393-2878",
+      "reason": "The only official Cat Scene7 image resolves to the Cat logo, not the O-ring; excluded."
     }
   ]
 }
