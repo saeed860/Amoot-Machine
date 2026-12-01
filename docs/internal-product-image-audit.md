@@ -170,3 +170,10 @@ The first-page gaps for these three SKUs are now filled from image links explici
 | 120-8838 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20251118-d4c9e-9d581 |
 
 The images were linked into both `products` and normalized `part_catalog` rows. The 11R-2025 image was taken from Cat's compare-alternate image link explicitly labelled 11R-2025; 11R-2108 and 120-8838 were taken from their exact Cat product galleries. After removing the non-Cat 112-6521 image, the first 50 now have 42 Cat Scene7 images and 8 entries still lacking an official Cat photo/usable image. The remaining gaps are 077-4517, 077-8813, 095-4109, 098-1897, 117-1205, 119-2978, 120-8758, and 112-6521.
+
+
+## Filter priority batch 051–100
+
+The next 50 filter category entries (ranks 51–100) were checked against exact Cat part-number pages. 49 already display Cat Scene7 imagery; 145-2513 was corrected by replacing the third-party MechSC photo with the exact Cat gallery asset; 147-3314 has no product photo on the official Cat page and remains without a fabricated image. The detailed ledger is `research/image-audit/filter-homepage-priority-051-100.csv`.
+
+Across the first 100 filter entries, 91 now have Cat-hosted Scene7 image URLs and 9 remain without an official Cat photo: 077-4517, 077-8813, 095-4109, 098-1897, 112-6521, 117-1205, 119-2978, 120-8758, and 147-3314. The Cat page for 112-6521 returns fallback-image, so the previous third-party photo was removed rather than misrepresented as a Cat image.
