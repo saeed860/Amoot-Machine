@@ -37,6 +37,37 @@ for(const p of parts){
  }
  map.set(k,{...p,sku,description:desc,imageUrl:img,imageGallery:img?[img]:[],kind:"PART_REFERENCE"});
 }
+// Apply only exact-SKU images already verified against the official Caterpillar Parts Store.
+const imageAuditDir=join(root,"research","image-audit");
+const evidenceFiles=(await readdir(imageAuditDir).catch(()=>[])).filter(name=>/(?:verified-images|cat-filter-image-verified).*\.json$/i.test(name)).sort();
+const officialEvidence=new Map();
+for(const file of evidenceFiles){
+ let evidence;
+ try{evidence=JSON.parse(await readFile(join(imageAuditDir,file),"utf8"));}catch{continue;}
+ for(const entry of evidence.verifiedImages||[]){
+  const key=slug(entry.sku);
+  const images=[...(Array.isArray(entry.imageUrls)?entry.imageUrls:[]),entry.imageUrl]
+   .filter(src=>/^https:\/\/caterpillar\.scene7\.com\/is\/image\/Caterpillar\//i.test(String(src||"")));
+  if(!key||!images.length||!/^https:\/\/parts\.cat\.com\//i.test(String(entry.sourceUrl||"")))continue;
+  const targets=[key,...(key.startsWith("CAT-")?[key.slice(4)]:[])];
+  for(const target of targets){
+   const current=officialEvidence.get(target)||new Set();
+   for(const src of images)current.add(src);
+   officialEvidence.set(target,current);
+  }
+ }
+}
+let officialEvidenceApplied=0,officialEvidenceAssets=0;
+for(const [key,imageSet] of officialEvidence){
+ const item=map.get(key);
+ if(!item||!imageSet.size)continue;
+ const images=[...imageSet];
+ item.imageUrl=images[0];
+ item.imageGallery=images;
+ item.officialCatImageVerified=true;
+ officialEvidenceApplied++;
+ officialEvidenceAssets+=images.length;
+}
 const items=[...map.values()].sort((a,b)=>a.sku.localeCompare(b.sku,"en")), dir=join(root,"parts");
 await rm(join(dir,"items"),{recursive:true,force:true});await rm(join(dir,"categories"),{recursive:true,force:true});
 await rm(join(dir,"series"),{recursive:true,force:true});
@@ -198,6 +229,6 @@ for(const priority of ["P1","P2","P3"]){
 }
 const apiProductRowsWithImageUrl=products.filter(p=>Boolean(url(p.imageUrl))).length;
 const catScene7ImageUrlCount=items.filter(p=>/^https:\/\/caterpillar\.scene7\.com\/is\/image\/Caterpillar\//i.test(p.imageUrl)).length;
-await writeFile(join(auditDir,"summary.json"),JSON.stringify({generatedAt:new Date().toISOString(),totalEligibleProductPages:items.length,withImageUrl:items.length-missingImageItems.length,withoutImageUrl:missingImageItems.length,coveragePercent:Number(((items.length-missingImageItems.length)*100/items.length).toFixed(1)),apiProductRows:products.length,apiProductRowsWithImageUrl,apiProductImageCoveragePercent:Number((apiProductRowsWithImageUrl*100/products.length).toFixed(1)),catScene7ImageUrlCount,priorityCounts:missingImageItems.reduce((a,p)=>(a[p.priority]=(a[p.priority]||0)+1,a),{}),note:"URL presence only; this report does not validate remote HTTP availability, visual correctness, stock, price, or machine fitment."},null,2)+"\n","utf8");
+await writeFile(join(auditDir,"summary.json"),JSON.stringify({generatedAt:new Date().toISOString(),totalEligibleProductPages:items.length,withImageUrl:items.length-missingImageItems.length,withoutImageUrl:missingImageItems.length,coveragePercent:Number(((items.length-missingImageItems.length)*100/items.length).toFixed(1)),apiProductRows:products.length,apiProductRowsWithImageUrl,apiProductImageCoveragePercent:Number((apiProductRowsWithImageUrl*100/products.length).toFixed(1)),catScene7ImageUrlCount,officialCatEvidenceFiles:evidenceFiles.length,officialCatEvidenceSkus:officialEvidence.size,officialCatEvidenceApplied,officialCatEvidenceAssetsApplied:officialEvidenceAssets,priorityCounts:missingImageItems.reduce((a,p)=>(a[p.priority]=(a[p.priority]||0)+1,a),{}),note:"URL presence only; this report does not validate remote HTTP availability, visual correctness, stock, price, or machine fitment."},null,2)+"\n","utf8");
 const imageUrlPages=items.filter(p=>Boolean(p.imageUrl)).length;
 console.log(JSON.stringify({apiProducts:products.length,apiReferenceParts:parts.length,publishedPages:items.length,productPagesWithImageUrl:imageUrlPages,productPagesWithoutImageUrl:items.length-imageUrlPages,imageUrlCoveragePercent:items.length?Number((imageUrlPages*100/items.length).toFixed(1)):0,categoryPages:categoryCards.length,categoryBreakdown:categoryAudit,indexPages:count,sitemapUrls:urls.size,imageSitemapUrls:imageUrls.length,imageSitemapAssets},null,2));
