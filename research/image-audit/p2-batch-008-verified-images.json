@@ -699,6 +699,63 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-d6011-d4a43"
       ],
       "evidence": "Four exact Cat Product Images assets; synchronized the CAT-prefixed duplicate record with the verified transmission oil-filter gallery. Database display name differs and should be reviewed."
+    },
+    {
+      "sku": "4T-2742",
+      "name": "Hydraulic Relief Valve",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4T-2742",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210524-d6a7e-778aa",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210524-d9e65-4338d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210524-17750-66e9a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210524-ee6a7-ff739"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the steel hydraulic relief valve with seals and cross holes."
+    },
+    {
+      "sku": "4W-6960",
+      "name": "Oil Filter Housing Support, Right Hand",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4W-6960",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-2eb24-a1fed",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-4afc1-6084e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-43cfa-e4d62",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-4d55e-24ad4"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the gray-iron oil-filter housing support bracket."
+    },
+    {
+      "sku": "500-0480",
+      "name": "Advanced Efficiency Fuel Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/500-0480",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250731-9928b-cc135",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250731-eb726-f8ef6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250731-604b2-572b3"
+      ],
+      "evidence": "Three official Cat Product Images assets; opened views show the filter cartridge, including a view with 500-0480 visibly printed on the end cap."
+    },
+    {
+      "sku": "500-0481",
+      "name": "Ultra High Efficiency Fuel Water Separator",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/500-0481",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-fa1a3-fc272",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-fef47-763e4",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-369e1-5c972"
+      ],
+      "evidence": "Three official Cat Product Images assets; opened views show the fuel-water separator cartridge."
+    },
+    {
+      "sku": "500-0483",
+      "name": "Engine Oil Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/500-0483",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250731-20c08-8b0c6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250731-51355-138d0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250731-b2488-f169d"
+      ],
+      "evidence": "Three official Cat Product Images assets; opened views show the oil-filter cartridge with 500-0483 visibly printed on its end cap."
     }
   ],
   "notApplied": [
