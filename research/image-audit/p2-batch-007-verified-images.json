@@ -379,6 +379,51 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-cab38-34101"
       ],
       "evidence": "Four exact Cat Product Images assets; opened views show the yellow centrifugal oil-filter housing from multiple orientations."
+    },
+    {
+      "sku": "1W-7559",
+      "name": "Base Assembly-Fuel Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/1W-7559",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250922-c5eed-a11ba",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250922-b55ac-13b03"
+      ],
+      "evidence": "Two official Cat Product Images assets; opened views show the aluminum fuel-filter base assembly."
+    },
+    {
+      "sku": "1W-9391",
+      "name": "0.8mm Thick Brass Shim",
+      "sourceUrl": "https://parts.cat.com/he/catcorp/product/1W-9391",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-b65b4-5cd66",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-a818a-ec760",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-df7bd-a1d95",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-a8869-f1056"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Hebrew locale of the exact SKU page; opened views show the brass shim plate."
+    },
+    {
+      "sku": "201-7272",
+      "name": "Steering Clutch and Brake Control Valve",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/201-7272",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210525-04eb6-2a111",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210525-db39a-29163",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210525-dc61d-379fe",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210525-af8c3-c171f"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the complete steering-clutch and brake-control valve assembly."
+    },
+    {
+      "sku": "202-2175",
+      "name": "Auxiliary Water Pump Installation Kit",
+      "sourceUrl": "https://parts.cat.com/uk/catcorp/product/202-2175",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210402-2832f-28c7d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210402-91786-be058",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210716-d7bd3-a42d4"
+      ],
+      "evidence": "Three official Cat Product Images assets from the Ukrainian locale of the exact kit page; opened views show the gasket and seal kit contents."
     }
   ],
   "notApplied": [
@@ -416,6 +461,11 @@
       "sku": "191-5943",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/191-5943",
       "reason": "The exact Cat product URL was not accessible and no verified product-image gallery could be retrieved; excluded."
+    },
+    {
+      "sku": "202-2710",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/202-2710",
+      "reason": "The exact Cat page displays fallback-image rather than a product photograph; excluded."
     }
   ]
 }
