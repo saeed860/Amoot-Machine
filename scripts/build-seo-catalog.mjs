@@ -15,6 +15,7 @@ for(let page=0;page<201;page++){
 const clean=v=>String(v??"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const slug=v=>clean(v).toUpperCase().replace(/[^A-Z0-9]+/g,"-").replace(/^-|-$/g,"");
+const categorySlug=v=>clean(v).normalize("NFKC").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,"-").replace(/^-|-$/g,"")||"other";
 const url=v=>/^https?:\/\//i.test(String(v??""))?String(v):"";
 const date=new Date().toISOString().slice(0,10), map=new Map();
 for(const p of products){const sku=clean(p.sku),desc=clean(p.description),img=url(p.imageUrl);if(sku&&clean(p.name)&&(desc.length>=90||img))map.set(slug(sku),{...p,sku,description:desc,imageUrl:img,kind:"PRODUCT"});}
@@ -43,7 +44,7 @@ for(const p of items){
 }
 const categoryCards=[];
 for(const [cat,list] of groups){
- const id=slug(cat)||"OTHER",canonical="/parts/categories/"+id+".html";
+ const id=categorySlug(cat),canonical="/parts/categories/"+id+".html";
  const body='<main class="seo-part"><p><a href="/">خانه</a> ← <a href="/parts/index.html">کاتالوگ قطعات</a></p><h1>قطعات '+esc(cat)+' | کاتالوگ آموت ماشین</h1><p>مرور شماره‌فنی‌ها و اطلاعات ثبت‌شده در گروه '+esc(cat)+'. سازگاری نهایی باید بر اساس شماره سریال و مشخصات دستگاه بررسی شود.</p><p>'+list.length+' مدخل واجد شرایط انتشار در این گروه</p><div class="seo-list">'+list.map(p=>'<a href="/parts/items/'+slug(p.sku)+'.html"><b>'+esc(p.name)+'</b><small>شماره فنی: '+esc(p.sku)+'</small></a>').join("")+'</div><p><a href="/search.html">جستجوی پیشرفته قطعات</a></p></main>';
  await writeFile(join(dir,"categories",id+".html"),shell("قطعات "+cat+" ماشین‌آلات سنگین | آموت ماشین","کاتالوگ "+cat+" و شماره‌فنی‌های ثبت‌شده؛ مشاهده مشخصات و استعلام از آموت ماشین.",canonical,body),"utf8");
  categoryCards.push('<a href="/parts/categories/'+id+'.html"><b>'+esc(cat)+'</b><small>'+list.length+' مدخل</small></a>');urls.add("https://amootmachine.ir"+canonical);
