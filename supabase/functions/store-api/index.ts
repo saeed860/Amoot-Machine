@@ -184,8 +184,10 @@ Deno.serve(async (req) => {
             if (response.ok) {
               const html = await response.text();
               const match = html.match(/https?:\/\/caterpillar\.scene7\.com\/is\/image\/Caterpillar\/[^"'\s<>]+/i);
-              if (match?.[0]) {
-                imageUrl = match[0].replace(/&amp;/g, "&");
+              const candidateImage = match?.[0] ?? "";
+              const isGenericFallback = /fallback|placeholder|no[-_]?image/i.test(candidateImage) || candidateImage.includes("CM20170508-76204-57647");
+              if (candidateImage && !isGenericFallback) {
+                imageUrl = candidateImage.replace(/&amp;/g, "&");
                 await adminDb.from("part_catalog").update({ image_url: imageUrl }).eq("id", part.id);
               }
             }
