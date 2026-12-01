@@ -1,0 +1,62 @@
+{
+  "batch": "p2-batch-005",
+  "generatedAt": "2026-12-01",
+  "source": "Caterpillar Official Parts Store / Caterpillar Scene7",
+  "verifiedImages": [
+    {
+      "sku": "500-4977",
+      "name": "Cutoff Valve Kit",
+      "sourceUrl": "https://parts.cat.com/cs/catcorp/product/500-4977",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230425-af32a-6606f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230425-729a8-95267",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230425-9e8f7-ab7d7",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230425-f4aaa-a6002"
+      ],
+      "evidence": "Four images from the Product Images gallery on the exact Cat SKU page; opened views show the valve kit components."
+    },
+    {
+      "sku": "501-4461",
+      "name": "Fuel Filter Group (Brushless Pump)(Water Separator & Filter)",
+      "sourceUrl": "https://parts.cat.com/zh-CN/catcorp/product/501-4461",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200930-9cef5-25718",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200930-cc35e-5264d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200930-b3184-8683c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200930-a36ec-cb1cf"
+      ],
+      "evidence": "Four images from the Product Images gallery on the exact Cat SKU page; opened views show the complete fuel filter/water separator pump group."
+    },
+    {
+      "sku": "505-3564",
+      "name": "Air Precleaner Cover Seal",
+      "sourceUrl": "https://parts.cat.com/es/catcorp/product/505-3564",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-26b87-01e94",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-444a6-a4641",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-a1ecc-1e85c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-429b0-d070d"
+      ],
+      "evidence": "Four images from the Product Images gallery on the exact Cat SKU page; opened views show the seal from multiple orientations."
+    },
+    {
+      "sku": "505-5824",
+      "name": "Transmission Oil Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/505-5824",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-7e78a-2778b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-27b91-49587",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-23a47-0fd10",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230505-d6011-d4a43"
+      ],
+      "evidence": "Four images from the Product Images gallery on the exact Cat SKU page; opened views show the yellow transmission filter assembly."
+    }
+  ],
+  "notApplied": [
+    {
+      "sku": "500-5645",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/500-5645",
+      "reason": "The exact Cat page has a Product Images section, but the opened asset depicts a large black air-cleaner housing, not the listed oil-filter element; excluded to avoid a false match."
+    }
+  ]
+}
