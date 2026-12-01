@@ -166,6 +166,51 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/C750988"
       ],
       "evidence": "Single official Cat Product Images asset; opened image shows the cylindrical hydraulic/transmission filter cartridge."
+    },
+    {
+      "sku": "189-0981",
+      "name": "Oil Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/189-0981",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-2781d-5549c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-0b7a6-d923d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-4571f-b16ba",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-6962b-f61fc"
+      ],
+      "evidence": "Four exact Cat Product Images assets; opened views show the black engine oil-filter base assembly."
+    },
+    {
+      "sku": "189-9187",
+      "name": "Fuel Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/189-9187",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-778ab-39f3f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-09b7b-c9baf",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-34f33-e81e3",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250801-5f242-2fab2"
+      ],
+      "evidence": "Four exact Cat Product Images assets; opened views show the fuel filter base casting."
+    },
+    {
+      "sku": "190-1106",
+      "name": "Base Assembly-Oil Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/190-1106",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20181031-47709-13962"
+      ],
+      "evidence": "Single exact Cat Product Images asset; opened view shows the filter base casting marked for filter flow."
+    },
+    {
+      "sku": "192-2157",
+      "name": "22.1mm Inner Diameter Engine Oil Filter Tube",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/192-2157",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220308-3ab11-e88a6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220308-09cb8-aa1ac",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220308-1987c-f3413",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220308-2a3d9-be0ed"
+      ],
+      "evidence": "Four exact Cat Product Images assets; opened views show the yellow engine-oil-filter tube from multiple orientations."
     }
   ],
   "notApplied": [
@@ -198,6 +243,11 @@
       "sku": "188-7027",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/188-7027",
       "reason": "Official Cat page exposes specifications but no product-photo gallery; no image inferred from diagram thumbnails."
+    },
+    {
+      "sku": "191-5943",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/191-5943",
+      "reason": "The exact Cat product URL was not accessible and no verified product-image gallery could be retrieved; excluded."
     }
   ]
 }
