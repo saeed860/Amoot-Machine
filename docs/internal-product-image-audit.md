@@ -136,8 +136,8 @@ The displayed photograph shows the injector assembly together with a carton labe
 
 A part-number-by-part-number review was completed for the first 50 entries in the generated filter category page, in the same order customers encounter them. The evidence ledger is `research/image-audit/filter-homepage-priority-first-50.csv`.
 
-- 39 entries currently render an image; 38 of those are direct Caterpillar Scene7 assets and one (112-6521) is from All Parts Machinery, not Cat.
-- 11 entries do not currently render a usable Cat image on Amoot. These include eight Cat pages where no usable primary product image or only a fallback/related thumbnail was surfaced, plus three Cat pages (11R-2025, 11R-2108, 120-8838) that advertise product images but whose exact Scene7 asset URL could not yet be extracted.
+- 40 entries currently render an image: 39 use direct Caterpillar Scene7 assets and one (112-6521) uses an All Parts Machinery image, not Cat.
+- 10 entries do not currently render a usable Cat image on Amoot. Seven Cat pages (077-4517, 077-8813, 095-4109, 098-1897, 117-1205, 119-2978, 120-8758) expose no usable primary product photo or only a fallback/related thumbnail. Three Cat pages (11R-2025, 11R-2108, 120-8838) advertise product images but their exact Scene7 asset URLs could not yet be extracted.
 - Do not substitute a neighbouring part's image (for example 11R-2024 for 11R-2025), a generic fallback image, or a third-party image while labelling it as a Cat image.
 - 112-6521 is specifically flagged because the current Amoot image is an All Parts Machinery photo while Cat's product page shows fallback-image. It is not counted as a verified Cat image.
 - 077-4517, 077-8813, 095-4109, 098-1897, 117-1205, 119-2978 and 120-8758 require a Cat image to become available or a further official source path; no replacement was fabricated.
