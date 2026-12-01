@@ -1,0 +1,11 @@
+priority_rank,part_number,image_status,verification_note,cat_product_url
+"101","147-4851","CAT_SCENE7","Official Cat Scene7 image already present","https://parts.cat.com/en/catcorp/product/147-4851"
+"102","147-5044","CAT_SCENE7","Official Cat Scene7 image already present","https://parts.cat.com/en/catcorp/product/147-5044"
+"103","148-8281","NO_CAT_PRODUCT_IMAGE","Official Cat page confirms Precleaner Body Assembly but has no product image gallery","https://parts.cat.com/en/catcorp/product/148-8281"
+"104","149-1912","CAT_SCENE7","Official Cat Scene7 image already present","https://parts.cat.com/en/catcorp/product/149-1912"
+"105","149-2683","CAT_SCENE7","Official Cat Scene7 image already present","https://parts.cat.com/en/catcorp/product/149-2683"
+"106","149-2684","CAT_SCENE7","Official Cat Scene7 image already present","https://parts.cat.com/en/catcorp/product/149-2684"
+"107","149-7880","CAT_FALLBACK_IMAGE","Official Cat page explicitly returns fallback-image; no real product photo","https://parts.cat.com/en/catcorp/product/149-7880"
+"108","151-0914","CAT_SCENE7","Official Cat Scene7 image already present","https://parts.cat.com/en/catcorp/product/151-0914"
+"109","151-2409","CAT_SCENE7","Official Cat Scene7 image already present","https://parts.cat.com/en/catcorp/product/151-2409"
+"110","151-7735","CAT_SCENE7_ADDED","Exact official Cat gallery image added to product/catalog rows","https://parts.cat.com/en/catcorp/product/151-7735"
