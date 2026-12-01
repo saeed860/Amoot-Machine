@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/build-seo-catalog.mjs'
       - 'scripts/audit-product-seo-quality.mjs'
+      - 'research/image-audit/*verified-images.json'
+      - 'research/image-audit/cat-filter-image-verified-*.json'
       - 'supabase/migrations/**'
       - '.github/workflows/seo-catalog-build.yml'
   workflow_run:
