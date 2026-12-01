@@ -94,7 +94,8 @@ for(const profile of categoryProfiles){
   return profile.patterns.some(rx=>rx.test(both));
  });
  if(list.length<8)continue;
- for(const p of list)assigned.add(p.sku);\n categoryAudit.push({category:profile.id,items:list.length});
+ for(const p of list)assigned.add(p.sku);
+ categoryAudit.push({category:profile.id,items:list.length});
  const canonical="/parts/categories/"+profile.id+".html";
  const faq=[
   ["چطور شماره فنی درست را پیدا کنم؟","شماره فنی روی قطعه یا در کاتالوگ همان مدل و سریال را بررسی کنید؛ نام عمومی یا ظاهر قطعه کافی نیست."],
