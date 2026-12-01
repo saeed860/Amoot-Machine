@@ -209,8 +209,7 @@ for(const profile of categoryProfiles){
   if(profile.id==="cooling")return /water pump|oil cooler|heat exchanger|radiator|thermostat|coolant|cooling fan|واترپمپ|رادیاتور|خنک.?کن/i.test(name)||/water pump|oil cooler|heat exchanger|radiator|thermostat|coolant system/i.test(category);
   if(profile.id==="engine-internals"){
    if(/pilot control valve|control valve|hydraulic valve/i.test(name))return false;
-   if(/^(?:flat\s+)?gasket$/i.test(name)&&!/engine|cylinder|head|oil|water|turbo|valve|piston|crank|cam|manifold/i.test(both))return false;
-   return /piston|cylinder liner|cylinder pack|camshaft|crankshaft|valve|gasket|engine seal|oil line|lubrication|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|واشر|رینگ موتور|یاتاقان/i.test(name)||/piston|cylinder liner|cylinder pack|camshaft|crankshaft|valve train|engine gasket|lubrication system/i.test(category);
+   return /piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|رینگ موتور/i.test(name)||/piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve train/i.test(category);
   }
   if(profile.id==="gaskets-seals")return /gasket|seal|o-ring|oring|واشر|آب.?بند|اورینگ/i.test(both);
   if(profile.id==="turbo")return /turbocharger|turbo assembly|turbo|توربوشارژ|توربو/i.test(name)||/turbocharger|turbo assembly|turbo group|turbocharger group/i.test(category);
