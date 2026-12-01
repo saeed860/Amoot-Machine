@@ -185,7 +185,7 @@ const categoryProfiles=[
  {id:"drivetrain",patterns:[/drivetrain|transmission|gearbox|torque converter/i],title:"قطعات گیربکس و سیستم انتقال قدرت",description:"راهنمای شناسایی قطعات گیربکس، مبدل گشتاور و اجزای انتقال قدرت بر اساس شماره مجموعه و شناسه دستگاه.",intro:"قطعات انتقال قدرت باید با مدل دقیق گیربکس یا مجموعه انتقال، نسبت‌ها، نسخه ساخت و محل نصب مطابقت داشته باشند. یکسان بودن نام قطعه، تضمین‌کننده سازگاری با مجموعه نیست.",checks:["مدل و شماره سریال دستگاه و کد مجموعه گیربکس را ثبت کنید.","شماره فنی قطعه و شماره گروه/زیرمجموعه را با کاتالوگ تطبیق دهید.","تعداد دندانه، ابعاد، نسبت و موقعیت نصب را در صورت مرتبط بودن کنترل کنید.","پیش از سفارش، تفاوت نسخه‌ها و جایگزینی‌های تأییدشده را از مرجع معتبر بررسی کنید."],guide:"/guides/undercarriage-transmission-parts.html"},
  {id:"undercarriage",patterns:[/undercarriage|track roller|track|sprocket|idler/i],title:"قطعات زیربندی ماشین‌آلات زنجیری",description:"راهنمای شناسایی رولیک، آیدلر، زنجیر، کفشک و اسپراکت بر اساس مدل و سریال دستگاه و ابعاد مجموعه.",intro:"انتخاب قطعات زیربندی به مدل و وزن عملیاتی دستگاه، عرض کفشک، گام زنجیر، تعداد دندانه و طراحی مجموعه وابسته است. اندازه‌گیری و تطبیق شماره قطعه پیش از سفارش، احتمال خطای تأمین را کاهش می‌دهد.",checks:["مدل و شماره سریال دستگاه و نوع زیربندی را مشخص کنید.","گام زنجیر، عرض کفشک و مشخصات رولیک و آیدلر را کنترل کنید.","تعداد دندانه و پروفیل اسپراکت را با زنجیر نصب‌شده تطبیق دهید.","میزان سایش قطعات جفت‌شونده را در تصمیم تعویض هم‌زمان لحاظ کنید."],guide:"/guides/undercarriage-transmission-parts.html"}
 ];
-const assigned=new Set(),categoryAudit=[];
+const assigned=new Set(),categoryAudit=[],productCategoryLinks=new Map();
 for(const profile of categoryProfiles){
  const list=items.filter(p=>{
   if(assigned.has(p.sku))return false;
@@ -205,7 +205,7 @@ for(const profile of categoryProfiles){
   return profile.patterns.some(rx=>rx.test(both));
  });
  if(list.length<8)continue;
- for(const p of list)assigned.add(p.sku);
+ for(const p of list){assigned.add(p.sku);productCategoryLinks.set(p.sku,{id:profile.id,title:profile.title,canonical:"/parts/categories/"+profile.id+".html"});}
  categoryAudit.push({category:profile.id,items:list.length});
  const canonical="/parts/categories/"+profile.id+".html";
  const faq=[
@@ -217,6 +217,16 @@ for(const profile of categoryProfiles){
  await writeFile(join(dir,"categories",profile.id+".html"),shell(profile.title+" | آموت ماشین",profile.description,canonical,body),"utf8");
  categoryCards.push('<a href="'+canonical+'"><b>'+esc(profile.title)+'</b><small>'+list.length+' شماره فنی مرتبط</small></a>');
  urls.add("https://amootmachine.ir"+canonical);
+}
+// Add a contextual category link from each classified product page to its relevant SEO landing page.
+for(const [sku,categoryLink] of productCategoryLinks){
+ const file=join(dir,"items",slug(sku)+".html");
+ let html=await readFile(file,"utf8").catch(()=>"");
+ const marker="</p><h1>";
+ if(!html||!html.includes(marker))continue;
+ const link='<p class="muted"><a href="'+categoryLink.canonical+'">مشاهده دسته تخصصی '+esc(categoryLink.title)+'</a></p>';
+ html=html.replace(marker,"</p>"+link+"<h1>");
+ await writeFile(file,html,"utf8");
 }
 const size=200,count=Math.max(1,Math.ceil(items.length/size));
 for(let page=0;page<count;page++){
