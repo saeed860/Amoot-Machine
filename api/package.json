@@ -14,7 +14,8 @@
     "prisma:dev": "prisma migrate dev",
     "test": "node --test",
     "db:seed": "node prisma/seed.js",
-    "research:groq": "node scripts/groq-amoot-pilot.mjs"
+    "research:groq": "node scripts/groq-amoot-pilot.mjs",
+    "research:groq:batch": "node scripts/groq-amoot-batch.mjs"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",
