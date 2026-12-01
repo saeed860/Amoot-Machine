@@ -77,6 +77,54 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210719-3ffb7-b22d1"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the bronze thrust washer from multiple angles and edge profiles."
+    },
+    {
+      "sku": "7S-6745",
+      "name": "74.676mm Outer Diameter Oil Filter Retainer",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7S-6745",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-2293d-cdc12",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-5ddb5-8fe2a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-dc8bf-703be",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-e75ea-3aba7"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow steel oil-filter retainer plate."
+    },
+    {
+      "sku": "7W-1186",
+      "name": "0.8mm Thick Transmission Oil Cooler Gasket",
+      "sourceUrl": "https://parts.cat.com/he/catcorp/product/7W-1186",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-c3892-7549c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-4b4ce-b9685",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-d8a7f-ebb01",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240508-0ca16-7989f"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Hebrew locale; opened views show the long black transmission-oil-cooler gasket."
+    },
+    {
+      "sku": "8E-2729",
+      "name": "431.9mm Outer Diameter Clutch Friction Disc",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/8E-2729",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-1b11f-f411e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-38f2a-1e14e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-9b8b7-b2369",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201014-dcb7e-1fdd7"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the large planetary clutch friction disc and internal spline teeth."
+    },
+    {
+      "sku": "8E-7569",
+      "name": "Planetary Transmission Case",
+      "sourceUrl": "https://parts.cat.com/uk/catcorp/product/8E-7569",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241210-bc088-f7b89",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241210-cdb22-57d68",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241210-ecb16-3e645",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241210-0ed0e-bc04c"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Ukrainian locale; opened views show the yellow gray-iron planetary transmission case."
     }
   ],
   "notApplied": [
@@ -119,6 +167,11 @@
       "sku": "7L-7451",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/7L-7451",
       "reason": "The part is discontinued and the exact page exposes no verified product photograph."
+    },
+    {
+      "sku": "8E-7253",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/8E-7253",
+      "reason": "The exact Cat product URL was not accessible and no alternate locale exposed a verifiable product-image gallery."
     }
   ]
 }
