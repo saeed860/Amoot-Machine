@@ -53,6 +53,50 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201214-0ddce-403f6"
       ],
       "evidence": "Exact Cat gallery asset already verified for the same normalized SKU; synchronized the CAT-prefixed duplicate record."
+    },
+    {
+      "sku": "175-2635",
+      "name": "Transmission Shaft Cover",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/175-2635",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231113-59473-dc6b6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231113-99703-16c76",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231113-e0813-2855d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231113-02074-466e7"
+      ],
+      "evidence": "Four official Cat Product Images gallery assets; opened views show the black transmission shaft cover."
+    },
+    {
+      "sku": "176-1363",
+      "name": "Base-Oil Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/176-1363",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-42f0e-88b4a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-2d331-2cb9b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-15619-7598c"
+      ],
+      "evidence": "Three official Cat Product Images gallery assets; opened views show the aluminum oil-filter base."
+    },
+    {
+      "sku": "177-9778",
+      "name": "Fuel Filter Base",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/177-9778",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20181031-47649-25716"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the aluminum fuel-filter base."
+    },
+    {
+      "sku": "179-3741",
+      "name": "Hydraulic Relief Valve",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/179-3741",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210525-0579a-d85b3",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210525-e2dba-71c3f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210525-90f0f-e4508",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210525-151aa-8a92e"
+      ],
+      "evidence": "Four official Cat Product Images gallery assets; opened views show the steel hydraulic relief valve."
     }
   ],
   "notApplied": [
@@ -60,6 +104,11 @@
       "sku": "173-0417",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/173-0417",
       "reason": "The only image exposed on the exact Cat page opens as a generic Cat promotional banner, not the oil-filter hose; excluded."
+    },
+    {
+      "sku": "175-7571",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/175-7571",
+      "reason": "The official Cat product page does not expose a Product Images gallery; no image was inferred from the parts diagram or related-product thumbnails."
     }
   ]
 }
