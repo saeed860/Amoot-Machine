@@ -813,6 +813,42 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-261b9-d643d"
       ],
       "evidence": "Four official Cat Product Images assets; synchronized the CAT-prefixed duplicate with the verified return-air filter gallery."
+    },
+    {
+      "sku": "629-5782",
+      "name": "Fuel Water Separator Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/629-5782",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240820-3d1ae-491e6",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240820-5045f-dfcb7",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240820-a6751-a22ff",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240820-d260d-754b7"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black-and-metal fuel-water separator assembly."
+    },
+    {
+      "sku": "631-0168",
+      "name": "104 Teeth Transmission Planetary Gear",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/631-0168",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240419-c5d11-6662e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240419-a3cb1-61606",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240419-02a60-458ec",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240419-f7c87-b9b44"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the planetary transmission gear assembly."
+    },
+    {
+      "sku": "631-6353",
+      "name": "Transmission Planet Gear",
+      "sourceUrl": "https://parts.cat.com/uk/catcorp/product/631-6353",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241210-ee0aa-884e1",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241210-e3f03-f7154",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241210-2d2f2-11c28",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241210-18eea-64113"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Ukrainian locale; opened views show the black steel transmission planet gear."
     }
   ],
   "notApplied": [
@@ -880,6 +916,16 @@
       "sku": "CAT-500-5645",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/500-5645",
       "reason": "The official Cat page's gallery depicts a large air-cleaner housing, not the listed filter element; excluded."
+    },
+    {
+      "sku": "629-2805",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/629-2805",
+      "reason": "The exact Cat page exposes product details but no product-image gallery."
+    },
+    {
+      "sku": "636-4331",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/636-4331",
+      "reason": "The exact Cat page exposes product details but no product-image gallery."
     }
   ],
   "summary": {
