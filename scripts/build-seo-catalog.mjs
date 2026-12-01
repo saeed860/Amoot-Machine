@@ -30,6 +30,7 @@ const shell=(title,desc,canonical,body,img)=>'<!doctype html><html lang="fa" dir
 const old=await readFile(join(root,"sitemap.xml"),"utf8").catch(()=>""), urls=new Set();
 for(const m of old.matchAll(/<loc>(https:\/\/amootmachine\.ir[^<]+)<\/loc>/g)){const path=new URL(m[1]).pathname;if(path.startsWith("/parts/items/")||path.startsWith("/parts/categories/")||path.startsWith("/parts/series/")||/^\/parts\/index(?:-\d+)?\.html$/.test(path))continue;urls.add(m[1]);}
 urls.add("https://amootmachine.ir/parts/index.html");
+urls.add("https://amootmachine.ir/about.html");
 const groups=new Map();
 for(const p of items){const cat=clean(p.category||"سایر قطعات");if(!groups.has(cat))groups.set(cat,[]);groups.get(cat).push(p);}
 for(const p of items){
