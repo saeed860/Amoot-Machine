@@ -50,6 +50,62 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-44338-35405"
       ],
       "evidence": "Four official Cat Product Images assets from the Hindi locale; opened views show the black cast engine-oil-filter head."
+    },
+    {
+      "sku": "249-7073",
+      "name": "Transmission Manifold Assembly",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/249-7073",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210421-57db4-1fae9",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210421-7362c-1f14e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210421-def85-aa3cf",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210421-925b1-055ca"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the cast transmission center manifold."
+    },
+    {
+      "sku": "249-7780",
+      "name": "Filter Base Mounting Block",
+      "sourceUrl": "https://parts.cat.com/es/catcorp/product/249-7780",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-ecaa2-04b56",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-e81b4-42484",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-2b994-cf046",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-a68e2-0708e"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Spanish locale; opened views show the black steel filter-base mounting block."
+    },
+    {
+      "sku": "251-7580",
+      "name": "209.55mm Long Water Spray Strainer Element",
+      "sourceUrl": "https://parts.cat.com/ro/catcorp/product/251-7580",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250618-704eb-94465",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250618-5737b-cd825",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250618-3bed4-686a5"
+      ],
+      "evidence": "Three official Cat Product Images assets from the Romanian locale; opened views show the green-framed cylindrical water-spray strainer element."
+    },
+    {
+      "sku": "252-6338",
+      "name": "Standard Efficiency Fuel Water Separator (Discontinued)",
+      "sourceUrl": "https://parts.cat.com/es/catcorp/product/252-6338",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/C751019"
+      ],
+      "evidence": "Single official Cat product image; opened view shows the yellow Cat fuel/water separator. Cat marks this SKU discontinued; retained for historical identification only."
+    },
+    {
+      "sku": "257-9878",
+      "name": "Engine Oil Filter Line Orifice Straight Adapter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/257-9878",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230520-eb67a-688b7",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230520-581a3-26ffe",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230520-792bd-d18ab",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230520-b6ac8-0ee47"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the steel straight orifice adapter from multiple orientations."
     }
   ],
   "notApplied": [
