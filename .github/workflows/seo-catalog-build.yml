@@ -39,7 +39,7 @@ jobs:
             git reset --hard origin/main
             node --check scripts/build-seo-catalog.mjs
             node scripts/build-seo-catalog.mjs
-            git add parts sitemap.xml
+            git add parts sitemap.xml research/image-audit
             if git diff --cached --quiet; then
               echo "No SEO catalog changes"
               exit 0
