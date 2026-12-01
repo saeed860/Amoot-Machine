@@ -97,6 +97,42 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-5e163-a1d90"
       ],
       "evidence": "Three official Cat Product Images gallery assets; opened views show the stainless-steel fuel filter valve."
+    },
+    {
+      "sku": "7C-1421",
+      "name": "177.8mm Inner Diameter Air Cleaner Elbow",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7C-1421",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241003-07d99-815e4",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241003-9f5f8-f1a43",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241003-0e9b1-3732c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241003-a90ad-b7b45"
+      ],
+      "evidence": "Four exact Cat Product Images gallery assets; opened views show the black elastomer air-cleaner elbow."
+    },
+    {
+      "sku": "7C-1571",
+      "name": "Primary Air Filter Element",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7C-1571",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-a6e72-a4dd0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-818ef-ae57d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-7a2f5-dd710",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-d76a3-ea3eb"
+      ],
+      "evidence": "Four exact Cat Product Images gallery assets; opened views show the round primary air-filter element."
+    },
+    {
+      "sku": "7C-8390",
+      "name": "120mm Wide Centrifugal Oil Filter Rotor Liner",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7C-8390",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201218-06894-36dc0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201218-94c3e-0643a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201218-f1fd0-3aef5",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20201218-5aafe-82aac"
+      ],
+      "evidence": "Four exact Cat Product Images gallery assets; opened views show the paper rotor liner from multiple angles."
     }
   ],
   "notApplied": [
@@ -109,6 +145,16 @@
       "sku": "6Y-5352",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/6Y-5352",
       "reason": "The exact official Cat page did not expose a Product Images gallery; only product details and diagram references were present, so no inferred image was used."
+    },
+    {
+      "sku": "7C-9542",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7C-9542",
+      "reason": "Official Cat page did not expose a Product Images gallery; only part details and diagram references were present."
+    },
+    {
+      "sku": "7E-3029",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7E-3029",
+      "reason": "Official Cat page lists the water-pump rebuild kit but exposes no product photograph or associated kit parts."
     }
   ]
 }
