@@ -1,5 +1,10 @@
 name: Build SEO catalog pages
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-seo-catalog.mjs'
+      - '.github/workflows/seo-catalog-build.yml'
   workflow_run:
     workflows: ["Deploy Amoot Store API Function"]
     types: [completed]
