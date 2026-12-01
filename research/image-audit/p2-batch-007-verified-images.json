@@ -145,6 +145,27 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210504-ad59c-14fa0"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the steel oil-filter cover elbow."
+    },
+    {
+      "sku": "186-4192",
+      "name": "Engine Oil Filter Adapter Elbow",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/186-4192",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230518-9a528-dae9d",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230518-bd0a1-1d6bb",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230518-6f167-46fa4",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230518-5d595-8f026"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow cast engine-oil-filter adapter elbow."
+    },
+    {
+      "sku": "187-4243",
+      "name": "Hydraulic/Transmission Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/187-4243",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/C750988"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened image shows the cylindrical hydraulic/transmission filter cartridge."
     }
   ],
   "notApplied": [
@@ -162,6 +183,21 @@
       "sku": "180-8468",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/180-8468",
       "reason": "The official Cat page shows specifications but exposes no product photo gallery; no substitute image was used."
+    },
+    {
+      "sku": "186-3705",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/186-3705",
+      "reason": "Official Cat page exposes no Product Images gallery; excluded rather than using an equipment placeholder."
+    },
+    {
+      "sku": "186-8228",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/186-8228",
+      "reason": "The official gallery assets depict metallic wire mesh, while the official product description specifies a polyurethane air-return filter; visual/material mismatch, excluded pending confirmation."
+    },
+    {
+      "sku": "188-7027",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/188-7027",
+      "reason": "Official Cat page exposes specifications but no product-photo gallery; no image inferred from diagram thumbnails."
     }
   ]
 }
