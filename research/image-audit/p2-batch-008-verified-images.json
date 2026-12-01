@@ -756,6 +756,63 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250731-b2488-f169d"
       ],
       "evidence": "Three official Cat Product Images assets; opened views show the oil-filter cartridge with 500-0483 visibly printed on its end cap."
+    },
+    {
+      "sku": "CAT-513-4493",
+      "name": "Water Separator Filter",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/513-4493",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250919-03277-317ea",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250919-5f784-1db45"
+      ],
+      "evidence": "Two official Cat Product Images assets; synchronized the CAT-prefixed duplicate with the verified 513-4493 fuel-water separator gallery."
+    },
+    {
+      "sku": "CAT-513-7585",
+      "name": "Hydraulic Coupler Basic Actuator Group",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/513-7585",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-3f3e7-b0681",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-aa942-7db4b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-185b1-40419",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-e37f8-55a98"
+      ],
+      "evidence": "Four official Cat Product Images assets; synchronized the CAT-prefixed duplicate with the verified actuator gallery."
+    },
+    {
+      "sku": "CAT-518-8099",
+      "name": "Oil Filter Element (Aftermarket)(SEM)",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/518-8099",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-9c009-ca14f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-d13f6-e55fb",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241121-47318-444fb"
+      ],
+      "evidence": "Three official Cat Product Images assets; synchronized the CAT-prefixed duplicate with the verified blue SEM filter gallery. Cat identifies this as aftermarket/SEM."
+    },
+    {
+      "sku": "CAT-521-6162",
+      "name": "Pump Housing Fuel Filter Base",
+      "sourceUrl": "https://parts.cat.com/uk/catcorp/product/521-6162",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250808-3417a-9b0ee",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250808-78d5a-14019",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250808-9415c-91139",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20250808-b6041-4ab55"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Ukrainian locale; opened views show the pump-housing fuel-filter base. Cat marks this SKU discontinued; retained for historical identification."
+    },
+    {
+      "sku": "CAT-522-0794",
+      "name": "Return Air Filter (SEM)",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/522-0794",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-5f7bb-fea32",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-ca6e8-c82cc",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-dcee1-3328c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-261b9-d643d"
+      ],
+      "evidence": "Four official Cat Product Images assets; synchronized the CAT-prefixed duplicate with the verified return-air filter gallery."
     }
   ],
   "notApplied": [
