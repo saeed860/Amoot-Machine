@@ -30,7 +30,7 @@ async function check(url){
  try{
   response=await request(url,"HEAD");
   let type=(response.headers.get("content-type")||"").toLowerCase();
-  if(response.status===405||response.status===403||response.status===501||!type.startsWith("image/")){
+  if(response.status===405||response.status===403||response.status===501||(response.ok&&!type.startsWith("image/"))){
    method="GET_RANGE";
    if(response.body)await response.body.cancel().catch(()=>{});
    response=await request(url,"GET");
