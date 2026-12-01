@@ -119,7 +119,7 @@ jobs:
           const titles=new Set(), canonicals=new Set();
           for (const file of files) {
             const html=fs.readFileSync(path.join(dir,file),'utf8');
-            const title=html.match(/<title>(.*?)<\\/title>/i)?.[1];
+            const title=html.match(/<title>(.*?)<\/title>/i)?.[1];
             const description=html.match(/<meta name="description" content="([^"]+)"/i)?.[1];
             const canonical=html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
             if(!title||!description||!canonical)throw new Error('Missing SEO metadata: '+file);
@@ -127,12 +127,12 @@ jobs:
             if(canonicals.has(canonical))throw new Error('Duplicate canonical: '+canonical);
             titles.add(title);canonicals.add(canonical);
             if(!/lang="fa" dir="rtl"/.test(html))throw new Error('Missing Persian RTL document declaration: '+file);
-            const scripts=[...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)];
+            const scripts=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
             if(!scripts.length)throw new Error('Missing JSON-LD: '+file);
             for(const m of scripts)JSON.parse(m[1]);
           }
           const sitemap=fs.readFileSync('sitemap.xml','utf8');
-          const urls=[...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map(m=>m[1]);
+          const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
           if(new Set(urls).size!==urls.length)throw new Error('Duplicate sitemap URLs');
           for(const file of files){
             const expected='https://amootmachine.ir/guides/'+file;
