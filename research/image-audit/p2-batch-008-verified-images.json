@@ -849,6 +849,18 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20241210-18eea-64113"
       ],
       "evidence": "Four official Cat Product Images assets from the Ukrainian locale; opened views show the black steel transmission planet gear."
+    },
+    {
+      "sku": "643-6724",
+      "name": "Fumes Disposal Filter Plunger",
+      "sourceUrl": "https://parts.cat.com/cs/catcorp/product/643-6724",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260107-f50ea-7f10b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260107-819d8-7c3dc",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260107-96a93-b673e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260107-4f3c3-e48bd"
+      ],
+      "evidence": "Four official Cat Product Images assets from the Czech locale; opened views show the black PEEK fumes-disposal filter plunger."
     }
   ],
   "notApplied": [
@@ -926,6 +938,26 @@
       "sku": "636-4331",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/636-4331",
       "reason": "The exact Cat page exposes product details but no product-image gallery."
+    },
+    {
+      "sku": "637-6208",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/637-6208",
+      "reason": "The exact Cat page exposes product specifications but no product-image gallery."
+    },
+    {
+      "sku": "641-7871",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/641-7871",
+      "reason": "The exact Cat page exposes product specifications but no product-image gallery."
+    },
+    {
+      "sku": "641-7872",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/641-7872",
+      "reason": "The exact Cat page exposes product specifications but no product-image gallery."
+    },
+    {
+      "sku": "645-2220",
+      "sourceUrl": "https://parts.cat.com/hi/catcorp/product/645-2220",
+      "reason": "The official page lists a repair seal kit but provides no product photo or included kit components; excluded."
     }
   ],
   "summary": {
