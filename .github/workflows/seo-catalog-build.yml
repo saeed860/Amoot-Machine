@@ -51,8 +51,19 @@ jobs:
             if git push origin HEAD:main; then
               exit 0
             fi
-            echo "Main advanced during publish; fetching latest main and rebuilding."
-            sleep 2
+            echo "Main advanced during publish; rebasing generated catalog commit onto latest main."
+            git fetch origin main
+            if git rebase origin/main; then
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Main advanced again during rebase push; retrying."
+            else
+              echo "Rebase conflict; aborting and rebuilding from latest main."
+              git rebase --abort || true
+              git reset --hard origin/main
+            fi
+            sleep 3
           done
           echo "Could not publish SEO catalog after 4 attempts."
           exit 1
