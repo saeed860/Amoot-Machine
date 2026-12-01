@@ -499,6 +499,63 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20260505-5dce8-ab229"
       ],
       "evidence": "Four official Cat Product Images assets; opened views show the stainless-steel suction strainer and mesh screen."
+    },
+    {
+      "sku": "4L-5757",
+      "name": "82mm Radiator Strap",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4L-5757",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230913-986e4-094f8",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230913-78a24-5f40f",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230913-23dc3-0bab0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230913-9c966-e8d00"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the yellow steel radiator/fan-guard retaining strap."
+    },
+    {
+      "sku": "4L-6779",
+      "name": "Steel Filter Sleeve Seal",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4L-6779",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210120-92b6c-51cd3"
+      ],
+      "evidence": "Single official Cat Product Images asset; opened view shows the cylindrical steel sleeve with cross holes."
+    },
+    {
+      "sku": "4L-8212",
+      "name": "1.57mm Thick Fuel Filter Gasket",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4L-8212",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240417-85060-0bc6a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240417-6d4a9-f3faf",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240417-6fce4-9099a",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20240417-091d8-91871"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black flat fuel-filter gasket."
+    },
+    {
+      "sku": "4L-8215",
+      "name": "Oil Filter Assembly Gasket",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4L-8215",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-ad67c-6b61e",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-c8252-e3211",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-10874-37d3c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20230426-ed2e1-35679"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the black rubber oil-filter assembly gasket."
+    },
+    {
+      "sku": "4L-8473",
+      "name": "44.96mm Inner Diameter Water Pump Wear Plate",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/4L-8473",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-9388c-42dbe",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-9735c-c01c0",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-138e4-8d118",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-f7f38-15dc8"
+      ],
+      "evidence": "Four official Cat Product Images assets; opened views show the round steel water-pump wear plate and its thickness/profile."
     }
   ],
   "notApplied": [
