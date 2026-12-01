@@ -149,6 +149,51 @@
         "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210427-e9f13-c417d"
       ],
       "evidence": "Four official Cat Product Images gallery links from the exact SKU page; opened views show four orientations of the cast oil-filter base."
+    },
+    {
+      "sku": "505-2463",
+      "name": "Lubrication Pump",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/505-2463",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210817-707c1-82c64",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210817-d148a-0935c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210817-ee246-3d550",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210817-c81a2-f5820"
+      ],
+      "evidence": "Four exact Cat Product Images gallery assets; opened views show the long steel lubrication-pump assembly."
+    },
+    {
+      "sku": "513-7585",
+      "name": "Basic Actuator Group (Hydraulic Coupler Kit)",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/513-7585",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-3f3e7-b0681",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-aa942-7db4b",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-185b1-40419",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-e37f8-55a98"
+      ],
+      "evidence": "Four exact Cat Product Images gallery assets; opened views show the black electric/hydraulic actuator assembly."
+    },
+    {
+      "sku": "515-7893",
+      "name": "Oil Cooler and Lines Gasket Kit",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/515-7893",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210922-fbac7-881b0"
+      ],
+      "evidence": "The exact Cat page exposes one Product Images gallery asset; opened image shows the kit's O-rings and gaskets."
+    },
+    {
+      "sku": "522-0794",
+      "name": "Return Air Filter (SEM)",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/522-0794",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-5f7bb-fea32",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-ca6e8-c82cc",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-dcee1-3328c",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20220504-261b9-d643d"
+      ],
+      "evidence": "Four exact Cat Product Images gallery assets; opened views show the rectangular return-air filter in its frame."
     }
   ],
   "notApplied": [
@@ -180,6 +225,11 @@
       "sku": "532-8902",
       "sourceUrl": "https://parts.cat.com/en/catcorp/product/532-8902",
       "reason": "Official Cat page did not expose a product image gallery."
+    },
+    {
+      "sku": "523-1411",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/523-1411",
+      "reason": "The official Cat product page exposes no Product Images gallery for this SKU; only adjacent part-diagram thumbnails are shown, so no substitute image was used."
     }
   ]
 }
