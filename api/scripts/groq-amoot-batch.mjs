@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { resolve, dirname } from "node:path";
+import { resolve, relative } from "node:path";
 import { spawn } from "node:child_process";
 
 function parseCsv(input) {
@@ -67,7 +67,7 @@ async function runOne(item, index) {
       `--sku=${sku}`,
       `--name=${name || sku}`,
       `--pages=${pages}`,
-      `--output-dir=../research/groq/batches/${batchName}`,
+      `--output-dir=${relative(process.cwd(), outputDir)}`,
     ], { cwd: process.cwd(), env: process.env, stdio: ["ignore", "pipe", "pipe"] });
     let stdout = "", stderr = "";
     child.stdout.on("data", chunk => { stdout += chunk.toString(); });
