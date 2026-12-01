@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
       const { data, error } = await adminDb.from("products")
         .select("id,sku,name,brand,category,machine_model,description,image_url,image_gallery,price_irr,price_usd,stock,application_type,application_evidence,application_source_url,is_featured")
         .eq("status", "ACTIVE").eq("is_featured", true)
-        .order("updated_at", { ascending: false }).limit(12);
+        .order("category", { ascending: true }).order("stock", { ascending: false }).limit(60);
       if (error) { console.error("[store-api/featured-products] listing failed", error.code, error.message); return fail(500, "FEATURED_PRODUCTS_FAILED", "دریافت محصولات منتخب صفحه اول ناموفق بود."); }
       return json({ items: (data ?? []).map(p => ({
         id:p.id, kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category,
