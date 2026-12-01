@@ -218,8 +218,8 @@ for(const profile of categoryProfiles){
    return nameIsSealPart||categoryIsSealGroup;
   }
   if(profile.id==="fasteners"){
-   if(/gasket|seal|o-ring|oring|آب.?بند|اورینگ|sealing|bonded/i.test(name))return false;
-   return /screw|bolt|nut|stud|rivet|dowel|pin|washer|spring|retainer|fastener|clip|clamp|پیچ|مهره|پرچ|پین|خار|فنر|واشر/i.test(name);
+   if(/connector|receptacle|plug|sensor|stator|spindle|friction|pulley|solenoid|switch|wiring|electrical|gasket|seal|o-ring|oring|آب.?بند|اورینگ|sealing|bonded/i.test(name))return false;
+   return /\b(?:screw|bolt|nut|stud|rivet|dowel|pin|washer|spring|retainer|fastener|clip|clamp)\b|پیچ|مهره|پرچ|پین|خار|فنر|واشر/i.test(name);
   }
   if(profile.id==="turbo")return /turbocharger|turbo assembly|turbo|توربوشارژ|توربو/i.test(name)||/turbocharger|turbo assembly|turbo group|turbocharger group/i.test(category);
   if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel line|fuel system|انژکتور|پمپ سوخت|سوخت.?رسانی/i.test(both);
