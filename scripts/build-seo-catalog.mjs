@@ -164,10 +164,10 @@ await writeFile(join(root,"sitemap.xml"),xml,"utf8");
 const xmlEsc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&apos;");
 const imageUrls=items.filter(p=>p.imageUrl||(p.imageGallery||[]).length);
 const imageSitemapAssets=imageUrls.reduce((total,p)=>total+new Set([p.imageUrl,...(p.imageGallery||[])].map(url).filter(Boolean)).size,0);
-const imageXml='<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\\n'+imageUrls.map(p=>{
+const imageXml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+imageUrls.map(p=>{
  const images=[...new Set([p.imageUrl,...(p.imageGallery||[])].map(url).filter(Boolean))];
  return '  <url><loc>https://amootmachine.ir/parts/items/'+slug(p.sku)+'.html</loc>'+images.map(src=>'<image:image><image:loc>'+xmlEsc(src)+'</image:loc><image:title>'+xmlEsc(p.name+' - '+p.sku)+'</image:title></image:image>').join('')+'</url>';
-}).join("\\n")+'\\n</urlset>\\n';
+}).join("\n")+'\n</urlset>\n';
 await writeFile(join(root,"sitemap-images.xml"),imageXml,"utf8");
 const imagePriority=p=>{
  const t=clean(p.name)+" "+clean(p.category);
