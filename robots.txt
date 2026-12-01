@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://saeed860.github.io/Amoot-Machine/sitemap.xml
+
+Sitemap: https://amootmachine.ir/sitemap.xml
