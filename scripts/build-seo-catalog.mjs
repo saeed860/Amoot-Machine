@@ -31,9 +31,15 @@ urls.add("https://amootmachine.ir/parts/index.html");
 const groups=new Map();
 for(const p of items){
  const id=slug(p.sku);if(!id)continue;
- const canonical="/parts/items/"+id+".html",title=p.name+" | شماره فنی "+p.sku+" | آموت ماشین";
- const intro=(p.kind==="PRODUCT"?"اطلاعات کاتالوگی ":"مرجع کاتالوگی برای قطعه ")+p.name+" با شماره فنی "+p.sku+". بررسی مشخصات و ثبت درخواست استعلام از آموت ماشین.";
+ const canonical="/parts/items/"+id+".html";
+ const brand=clean(p.brand),category=clean(p.category);
+ let displayName=clean(p.name);
+ for(const suffix of [" CAT "+p.sku," Caterpillar "+p.sku," "+p.sku])if(displayName.toLowerCase().endsWith(suffix.toLowerCase())){displayName=displayName.slice(0,-suffix.length).trim();break;}
  const model=clean(p.machineModel||(p.compatibleModels||[]).join("، "));
+ const intro=[displayName,"شماره فنی "+p.sku,brand?"برند "+brand:"",category?"گروه قطعه "+category:"",model?"مدل یا خانواده سازگار ثبت‌شده "+model:"","برای بررسی قیمت روز، موجودی و تطبیق سریال از آموت ماشین استعلام بگیرید"].filter(Boolean).join("؛ ")+".";
+ const title=displayName+" | "+p.sku+" | آموت ماشین";
+ const specValue=v=>Array.isArray(v)?v.map(clean).filter(Boolean).join("، "):(v&&typeof v==="object"?"":clean(v));
+ const specEntries=Object.entries(p.specifications&&typeof p.specifications==="object"?p.specifications:{}).map(([k,v])=>[clean(k),specValue(v)]).filter(([k,v])=>k&&v).slice(0,12);
  const modelSearch=[model,p.name,p.category].join(" ");
  const modelGuides=[
   [/\bC9\b/i,"/guides/cat-c9-engine-parts.html","C9"],
@@ -46,10 +52,11 @@ for(const p of items){
  ];
  const matchedGuide=modelGuides.find(([pattern])=>pattern.test(modelSearch));
  const modelGuideHtml=matchedGuide?'<p><a href="'+matchedGuide[1]+'">راهنمای تخصصی قطعات موتور '+matchedGuide[2]+' و تطبیق پارت‌نامبر</a></p>':"";
- const facts=[["شماره فنی",'<span class="sku">'+esc(p.sku)+'</span>'],["برند",esc(p.brand||"در حال بررسی")],["گروه قطعه",esc(p.category||"قطعات صنعتی")]];
+ const facts=[["شماره فنی",'<span class="sku">'+esc(p.sku)+'</span>'],["برند",esc(brand||"در حال بررسی")],["گروه قطعه",esc(category||"قطعات صنعتی")]];
  if(model)facts.push(["مدل یا خانواده موتور",esc(model)]);
+ for(const [k,v] of specEntries)facts.push([esc(k),esc(v)]);
  facts.push(["وضعیت",p.kind==="PART_REFERENCE"?"مرجع کاتالوگی؛ کنترل سریال الزامی":(Number(p.stock)>0?"موجودی ثبت‌شده؛ تأیید هنگام سفارش":"استعلام موجودی و زمان تأمین")]);
- const schema=p.kind==="PRODUCT"?{"@context":"https://schema.org","@type":"Product",name:clean(p.name),sku:p.sku,mpn:p.sku,brand:p.brand?{"@type":"Brand",name:p.brand}:undefined,description:p.description.slice(0,1500),image:p.imageUrl||undefined}:{"@context":"https://schema.org","@type":"WebPage",name:title,url:"https://amootmachine.ir"+canonical,inLanguage:"fa-IR",about:{"@type":"Thing",name:clean(p.name),identifier:p.sku,description:p.description.slice(0,1500)}};
+ const schema=p.kind==="PRODUCT"?{"@context":"https://schema.org","@type":"Product",name:displayName,sku:p.sku,mpn:p.sku,category:category||undefined,brand:brand?{"@type":"Brand",name:brand}:undefined,description:p.description.slice(0,1500),image:p.imageUrl||undefined,additionalProperty:specEntries.length?specEntries.map(([name,value])=>({"@type":"PropertyValue",name,value})):undefined}:{"@context":"https://schema.org","@type":"WebPage",name:title,url:"https://amootmachine.ir"+canonical,inLanguage:"fa-IR",about:{"@type":"Thing",name:clean(p.name),identifier:p.sku,description:p.description.slice(0,1500)}};
  const body='<main class="seo-part"><p><a href="/">خانه</a> ← <a href="/parts/index.html">کاتالوگ قطعات</a> ← '+esc(p.sku)+'</p><h1>'+esc(p.name)+' <span class="sku">('+esc(p.sku)+')</span></h1><p class="muted">'+esc(intro)+'</p>'+(p.imageUrl?'<img class="hero-img" src="'+esc(p.imageUrl)+'" alt="'+esc(p.name)+'، شماره فنی '+esc(p.sku)+'" loading="eager" decoding="async">':'')+'<div class="facts">'+facts.map(x=>'<div class="fact"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>').join("")+'</div><h2>شرح و اطلاعات فنی قطعه</h2><p>'+esc(p.description||intro)+'</p><p class="muted">تطبیق نهایی قطعه باید با شماره سریال موتور یا دستگاه و مشخصات پیکربندی بررسی شود. این صفحه به‌تنهایی تضمین سازگاری یا موجودی انبار نیست.</p><h2>استعلام قیمت و تطبیق قطعه</h2><p>برای بررسی موجودی، زمان تأمین، قیمت روز و تطبیق دقیق این شماره فنی درخواست استعلام ثبت کنید.</p><a class="cta" href="/search.html?q='+encodeURIComponent(p.sku)+'">استعلام این پارت‌نامبر</a><p><a href="/guides/index.html">مطالعه راهنماهای فنی آموت ماشین</a></p>'+modelGuideHtml+'</main><script type="application/ld+json">'+JSON.stringify([schema,{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://amootmachine.ir/"},{"@type":"ListItem","position":2,"name":"کاتالوگ قطعات","item":"https://amootmachine.ir/parts/index.html"},{"@type":"ListItem","position":3,"name":p.sku,"item":"https://amootmachine.ir"+canonical}]}]).replace(/</g,"\\u003c")+'</script>';
  await writeFile(join(dir,"items",id+".html"),shell(title,intro,canonical,body,p.imageUrl),"utf8");
  urls.add("https://amootmachine.ir"+canonical);
