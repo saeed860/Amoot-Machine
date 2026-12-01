@@ -504,7 +504,9 @@
 `;
  const classifyOffRoadPart=(d)=>{
    const x=String(d).toUpperCase();
-   if(/FILTER|ELEMENT FU|GASKET|SEAL|RING|WASHER|BOLT|NUT|STUD|FITTING|SPRING/.test(x))return ['فیلتر و مصرفی','قطعات مصرفی و اتصالات','./assets/product-filter.jpg'];
+   if(/FILTER|ELEMENT FU/.test(x))return ['فیلترها','سیستم فیلتراسیون و قطعات فیلتر','./assets/product-filter.jpg'];
+   if(/GASKET|SEAL|RING/.test(x))return ['قطعات آب‌بندی','واشر، اورینگ و کاسه‌نمد','./assets/cat-engine.jpg'];
+   if(/WASHER|BOLT|NUT|STUD|FITTING|SPRING/.test(x))return ['اتصالات و یراق‌آلات','پیچ، مهره، واشر و اتصالات','./assets/cat-loader.jpg'];
    if(/ALTERNATOR|SENSOR|SWITCH|MONITOR|DISPLAY|REGULATOR|MOTOR GP-ELE|A.C CONDEN/.test(x))return ['قطعات برقی','استارت، دینام و کنترل الکترونیکی','./assets/product-alternator.jpg'];
    if(/BOGIE|IDLER|WHEEL|RIM|SPINDLE|DRIVE GP|BAR GP|FRAME|SUSP|HUB|GUARD|CARRIER|RECOIL|TRACK/.test(x))return ['قطعات زیربندی','چرخ، رولیک، شاسی و انتقال قدرت','./assets/product-roller.jpg'];
    if(/VALVE|PUMP|MANIFOLD|CYL|ACTUATOR|ACCUMULATO|PRESSURE|CONTROL|STEERING|CARTRIDG/.test(x))return ['قطعات هیدرولیک','پمپ، شیر، سیلندر و کنترل','./assets/cat-hydraulic.jpg'];
