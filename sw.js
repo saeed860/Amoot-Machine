@@ -1,14 +1,14 @@
 /* Amoot Machine service worker - deliberately excludes account/API data */
 'use strict';
-const CACHE_NAME = 'amoot-shell-v24';
+const CACHE_NAME = 'amoot-shell-v25';
 const SHELL_URL = new URL('./index.html', self.registration.scope).toString();
 const CORE_URLS = [
   SHELL_URL,
   new URL('./manifest.webmanifest', self.registration.scope).toString(),
-  new URL('./favicon.svg?v=20261201transparent1', self.registration.scope).toString(),
-  new URL('./assets/pwa-icon-192.svg?v=20261201transparent1', self.registration.scope).toString(),
-  new URL('./assets/pwa-icon-512.svg?v=20261201transparent1', self.registration.scope).toString(),
-  new URL('./assets/pwa-icon-512.svg?v=20261201transparent1', self.registration.scope).toString(),
+  new URL('./favicon.svg?v=20261201transparent4', self.registration.scope).toString(),
+  new URL('./assets/pwa-icon-192.svg?v=20261201transparent4', self.registration.scope).toString(),
+  new URL('./assets/pwa-icon-512.svg?v=20261201transparent4', self.registration.scope).toString(),
+  new URL('./assets/pwa-icon-512.svg?v=20261201transparent4', self.registration.scope).toString(),
   new URL('./assets/product-image-pending.svg', self.registration.scope).toString()
 ];
 self.addEventListener('install', event => {
