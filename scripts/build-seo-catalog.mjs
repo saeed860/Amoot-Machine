@@ -232,6 +232,7 @@ const imageXml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://ww
 await writeFile(join(root,"sitemap-images.xml"),imageXml,"utf8");
 const imagePriority=p=>{
  const t=clean(p.name)+" "+clean(p.category);
+ if(/filter|filtration|فیلتر/i.test(t))return {priority:"P1",reason:"اولویت اصلی دسته فیلترها"};
  if(/bearing|یاتاقان|بلبرینگ|رولبرینگ|injector|fuel pump|turbocharger|turbo assembly|piston|cylinder liner|crankshaft|camshaft|انژکتور|پمپ سوخت|توربو|پیستون|میل.?لنگ/i.test(t))return {priority:"P1",reason:"قطعه کلیدی موتور یا سوخت‌رسانی"};
  if(/hydraulic|water pump|oil cooler|radiator|filter|transmission|gearbox|هیدرولیک|واترپمپ|رادیاتور|فیلتر|گیربکس/i.test(t))return {priority:"P2",reason:"قطعه سامانه عملیاتی یا سرویس"};
  return {priority:"P3",reason:"سایر قطعات؛ نیازمند بازبینی دسته"};
