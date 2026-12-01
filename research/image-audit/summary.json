@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-01T12:28:25.747Z",
-  "totalEligibleProductPages": 8170,
-  "withImageUrl": 4535,
-  "withoutImageUrl": 3635,
-  "coveragePercent": 55.5,
+  "generatedAt": "2026-12-01T12:29:41.829Z",
+  "totalEligibleProductPages": 8171,
+  "withImageUrl": 4539,
+  "withoutImageUrl": 3632,
+  "coveragePercent": 55.6,
   "apiProductRows": 9732,
-  "apiProductRowsWithImageUrl": 4805,
+  "apiProductRowsWithImageUrl": 4809,
   "apiProductImageCoveragePercent": 49.4,
-  "catScene7ImageUrlCount": 3420,
+  "catScene7ImageUrlCount": 3424,
   "priorityCounts": {
     "P1": 590,
-    "P2": 1218,
+    "P2": 1215,
     "P3": 1827
   },
   "note": "URL presence only; this report does not validate remote HTTP availability, visual correctness, stock, price, or machine fitment."
