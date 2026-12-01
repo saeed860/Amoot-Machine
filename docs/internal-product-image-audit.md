@@ -91,3 +91,19 @@ The Cat Parts Store pages for 9R-7710, 6G-5533 and 8J-6155 returned a generic fa
 | 360-8960 | Engine Fuel Filter Element | https://parts.cat.com/en/catcorp/product/360-8960 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20180403-40211-08659 |
 
 Each page returned HTTP 200 and its exact part-number heading plus the mapped image. These are official Cat-hosted image assets; image presence is not a stock, price, condition, or machine-fitment claim.
+
+
+## Exact-SKU official Cat image additions — P1 batch 001 (2026-12-01)
+
+The following images were linked directly from the matching Cat Parts Store product pages. The image preview was checked against the listed part type before updating the catalog. The SQL migrations only fill empty image fields; existing images are preserved.
+
+| Part number | Product | Official source page | Scene7 image asset |
+|---|---|---|---|
+| 236-0957 | Fuel injector group | https://parts.cat.com/en/catcorp/product/236-0957 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20220308-e8f4d-168bc |
+| 240-8297 | One-section gear fuel pump | https://parts.cat.com/en/catcorp/product/240-8297 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20230306-8f8a9-6e3e7 |
+| 241-9059 | Variable-geometry turbocharger | https://parts.cat.com/en/catcorp/product/241-9059 | https://caterpillar.scene7.com/is/image/Caterpillar/C10536002 |
+| 276-8307 | Fuel injector group | https://parts.cat.com/en/catcorp/product/276-8307 | https://caterpillar.scene7.com/is/image/Caterpillar/C10870072 |
+| 261-3450 | Connecting-rod bearing | https://parts.cat.com/en/catcorp/product/261-3450 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20151008-50647-25634 |
+| 324-0532 | Fuel-injection pump group | https://parts.cat.com/en/catcorp/product/324-0532 | https://caterpillar.scene7.com/is/image/Caterpillar/CM20151008-52188-18821 |
+
+Images were not assigned to 094-9131, 094-9132, 094-9133, 096-8468, 107-3669, 107-4166, or 109-5331 in this pass: Cat pages either showed fallback imagery or the available search result did not provide a sufficiently verifiable exact-SKU product photograph. The 0R-2657 aftermarket supplier image carries an explicit disclaimer that the reference image may differ from the delivered part, so it was also rejected. Image presence does not establish inventory, price, condition, or fitment; check the engine serial number and arrangement.
