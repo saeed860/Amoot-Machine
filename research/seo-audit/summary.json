@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-01T13:40:08.044Z",
+  "generatedAt": "2026-12-01T13:41:59.437Z",
   "totalProductPages": 8198,
-  "pagesWithAnyFlag": 3150,
-  "cleanByChecks": 5048,
+  "pagesWithAnyFlag": 3151,
+  "cleanByChecks": 5047,
   "issueCounts": {
-    "missing_primary_image": 3150
+    "missing_primary_image": 3151
   },
   "limitations": "Automated HTML/content checks only. This report does not establish factual correctness, search rankings, indexation, image visual accuracy, product fitment, price, or inventory."
 }
