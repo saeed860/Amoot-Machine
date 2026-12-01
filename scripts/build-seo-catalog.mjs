@@ -118,11 +118,11 @@ for(let page=0;page<count;page++){
  const body='<main class="seo-part"><h1>کاتالوگ قطعات یدکی ماشین‌آلات سنگین و صنعتی آموت ماشین</h1><p>فهرست شماره‌فنی‌ها و محصولات واجد شرایط نمایه‌سازی. برای قیمت روز، موجودی و تطبیق نهایی باید استعلام انجام شود.</p><h2>دسته‌بندی قطعات</h2><div class="seo-list">'+(page===0?categoryCards.join(""):'<p><a href="/parts/index.html">مشاهده دسته‌بندی‌های اصلی قطعات</a></p>')+'</div><h2>فهرست شماره‌فنی‌ها</h2><div class="seo-list">'+links+'</div><nav style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">'+nav+'</nav><p><a href="/search.html">جستجوی پارت‌نامبر در کاتالوگ زنده</a></p></main>';
  await writeFile(join(dir,page?"index-"+(page+1)+".html":"index.html"),shell("کاتالوگ قطعات یدکی ماشین‌آلات سنگین | آموت ماشین","فهرست محصولات و شماره‌فنی‌های قطعات ماشین‌آلات سنگین و صنعتی.",canonical,body),"utf8");urls.add("https://amootmachine.ir"+canonical);
 }
-const xml='<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'+[...urls].sort().map(u=>'  <url><loc>'+u+'</loc></url>').join("\\n")+'\\n</urlset>\\n';
+const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'  <url><loc>'+u+'</loc></url>').join("\n")+'\n</urlset>\n';
 await writeFile(join(root,"sitemap.xml"),xml,"utf8");
 const xmlEsc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&apos;");
 const imageUrls=items.filter(p=>p.imageUrl);
-const imageXml='<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\\n'+imageUrls.map(p=>'  <url><loc>https://amootmachine.ir/parts/items/'+slug(p.sku)+'.html</loc><image:image><image:loc>'+xmlEsc(p.imageUrl)+'</image:loc><image:title>'+xmlEsc(p.name+' - '+p.sku)+'</image:title></image:image></url>').join("\\n")+'\\n</urlset>\\n';
+const imageXml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+imageUrls.map(p=>'  <url><loc>https://amootmachine.ir/parts/items/'+slug(p.sku)+'.html</loc><image:image><image:loc>'+xmlEsc(p.imageUrl)+'</image:loc><image:title>'+xmlEsc(p.name+' - '+p.sku)+'</image:title></image:image></url>').join("\n")+'\n</urlset>\n';
 await writeFile(join(root,"sitemap-images.xml"),imageXml,"utf8");
 const imagePriority=p=>{
  const t=clean(p.name)+" "+clean(p.category);
