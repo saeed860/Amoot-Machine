@@ -87,12 +87,12 @@ Deno.serve(async (req) => {
       const pageSize = Math.max(50, Math.min(500, Number.parseInt(u.searchParams.get("pageSize") || "300", 10) || 300));
       const from = page * pageSize, to = from + pageSize - 1;
       const [products, parts] = await Promise.all([
-        adminDb.from("products").select("id,sku,name,brand,category,machine_model,description,image_url,price_irr,price_usd,stock,status,updated_at").eq("status", "ACTIVE").order("sku", { ascending: true }).range(from, to),
+        adminDb.from("products").select("id,sku,name,brand,category,machine_model,description,image_url,image_gallery,price_irr,price_usd,stock,status,updated_at").eq("status", "ACTIVE").order("sku", { ascending: true }).range(from, to),
         adminDb.from("part_catalog").select("id,part_number,name,description,engine_models,technical_group,verification_status,image_url,specifications,compatible_models,application_type,application_evidence").eq("is_active", true).eq("verification_status", "REFERENCE").order("part_number", { ascending: true }).range(from, to)
       ]);
       if (products.error) { console.error("[store-api/seo-catalog] products query failed", products.error.code, products.error.message); return fail(500, "SEO_PRODUCTS_FAILED", "دریافت فهرست صفحات محصولات ناموفق بود."); }
       if (parts.error && parts.error.code !== "42P01") { console.error("[store-api/seo-catalog] parts query failed", parts.error.code, parts.error.message); return fail(500, "SEO_PARTS_FAILED", "دریافت فهرست مراجع فنی ناموفق بود."); }
-      const productItems = (products.data ?? []).map((p:any) => ({ kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, priceIrr:p.price_irr == null ? null : String(p.price_irr), priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock, updatedAt:p.updated_at }));
+      const productItems = (products.data ?? []).map((p:any) => ({ kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr), priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock, updatedAt:p.updated_at }));
       const partItems = (parts.data ?? []).map((p:any) => ({ kind:"PART_REFERENCE", sku:p.part_number, name:p.name, brand:p.brand ?? "Caterpillar", category:p.technical_group ?? "قطعات موتور", machineModel:(p.engine_models ?? []).join(" / "), compatibleModels:p.compatible_models ?? [], description:p.description, imageUrl:p.image_url, specifications:p.specifications ?? {}, applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null, verificationStatus:p.verification_status }));
       return json({ page, pageSize, products:productItems, parts:partItems, hasMore:productItems.length === pageSize || partItems.length === pageSize });
     }
@@ -122,7 +122,7 @@ Deno.serve(async (req) => {
         if (result.error) { console.error("[store-api/products] product listing failed", result.error.code, result.error.message); return fail(500, "PRODUCTS_FAILED", "دریافت محصولات ناموفق بود."); }
         productData = result.data ?? [];
       }
-      const productItems = productData.map(p => ({ id:p.id, kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, priceIrr:p.price_irr == null ? null : String(p.price_irr), priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock, applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null, applicationSourceUrl:p.application_source_url ?? null }));
+      const productItems = productData.map(p => ({ id:p.id, kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr), priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock, applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null, applicationSourceUrl:p.application_source_url ?? null }));
       let partItems:any[] = [];
       if (q || model) {
         const fields = "id,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,verification_status,image_url,specifications,compatible_models,application_type,application_evidence,application_source_url";
