@@ -74,14 +74,17 @@ const categoryProfiles=[
  {id:"drivetrain",patterns:[/drivetrain|transmission|gearbox|torque converter/i],title:"قطعات گیربکس و سیستم انتقال قدرت",description:"راهنمای شناسایی قطعات گیربکس، مبدل گشتاور و اجزای انتقال قدرت بر اساس شماره مجموعه و شناسه دستگاه.",intro:"قطعات انتقال قدرت باید با مدل دقیق گیربکس یا مجموعه انتقال، نسبت‌ها، نسخه ساخت و محل نصب مطابقت داشته باشند. یکسان بودن نام قطعه، تضمین‌کننده سازگاری با مجموعه نیست.",checks:["مدل و شماره سریال دستگاه و کد مجموعه گیربکس را ثبت کنید.","شماره فنی قطعه و شماره گروه/زیرمجموعه را با کاتالوگ تطبیق دهید.","تعداد دندانه، ابعاد، نسبت و موقعیت نصب را در صورت مرتبط بودن کنترل کنید.","پیش از سفارش، تفاوت نسخه‌ها و جایگزینی‌های تأییدشده را از مرجع معتبر بررسی کنید."],guide:"/guides/undercarriage-transmission-parts.html"},
  {id:"undercarriage",patterns:[/undercarriage|track roller|track|sprocket|idler/i],title:"قطعات زیربندی ماشین‌آلات زنجیری",description:"راهنمای شناسایی رولیک، آیدلر، زنجیر، کفشک و اسپراکت بر اساس مدل و سریال دستگاه و ابعاد مجموعه.",intro:"انتخاب قطعات زیربندی به مدل و وزن عملیاتی دستگاه، عرض کفشک، گام زنجیر، تعداد دندانه و طراحی مجموعه وابسته است. اندازه‌گیری و تطبیق شماره قطعه پیش از سفارش، احتمال خطای تأمین را کاهش می‌دهد.",checks:["مدل و شماره سریال دستگاه و نوع زیربندی را مشخص کنید.","گام زنجیر، عرض کفشک و مشخصات رولیک و آیدلر را کنترل کنید.","تعداد دندانه و پروفیل اسپراکت را با زنجیر نصب‌شده تطبیق دهید.","میزان سایش قطعات جفت‌شونده را در تصمیم تعویض هم‌زمان لحاظ کنید."],guide:"/guides/undercarriage-transmission-parts.html"}
 ];
-const assigned=new Set();
+const assigned=new Set(),categoryAudit=[];
 for(const profile of categoryProfiles){
  const list=items.filter(p=>{
   if(assigned.has(p.sku))return false;
   const name=clean(p.name),category=clean(p.category),both=name+" "+category;
   if(profile.id==="bearings")return /bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(name)||(/bearing/i.test(category)&&!/piston|cylinder pack/i.test(category));
   if(profile.id==="cooling")return /water pump|oil cooler|heat exchanger|radiator|thermostat|coolant|cooling fan|واترپمپ|رادیاتور|خنک.?کن/i.test(name)||/water pump|oil cooler|heat exchanger|radiator|thermostat|coolant system/i.test(category);
-  if(profile.id==="engine-internals")return /piston|cylinder liner|cylinder pack|camshaft|crankshaft|valve|gasket|engine seal|oil line|lubrication|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|واشر|رینگ موتور|یاتاقان/i.test(name)||/piston|cylinder liner|cylinder pack|camshaft|crankshaft|valve train|engine gasket|lubrication system/i.test(category);
+  if(profile.id==="engine-internals"){
+   if(/pilot control valve|control valve|hydraulic valve/i.test(name))return false;
+   return /piston|cylinder liner|cylinder pack|camshaft|crankshaft|valve|gasket|engine seal|oil line|lubrication|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|واشر|رینگ موتور|یاتاقان/i.test(name)||/piston|cylinder liner|cylinder pack|camshaft|crankshaft|valve train|engine gasket|lubrication system/i.test(category);
+  }
   if(profile.id==="turbo")return /turbocharger|turbo assembly|turbo|توربوشارژ|توربو/i.test(both);
   if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel line|fuel system|انژکتور|پمپ سوخت|سوخت.?رسانی/i.test(both);
   if(profile.id==="filters")return /filter|filtration|فیلتر/i.test(both);
@@ -92,6 +95,7 @@ for(const profile of categoryProfiles){
  });
  if(list.length<8)continue;
  for(const p of list)assigned.add(p.sku);
+ categoryAudit.push({category:profile.id,items:list.length});
  const canonical="/parts/categories/"+profile.id+".html";
  const faq=[
   ["چطور شماره فنی درست را پیدا کنم؟","شماره فنی روی قطعه یا در کاتالوگ همان مدل و سریال را بررسی کنید؛ نام عمومی یا ظاهر قطعه کافی نیست."],
@@ -113,4 +117,5 @@ for(let page=0;page<count;page++){
 }
 const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'  <url><loc>'+u+'</loc><lastmod>'+date+'</lastmod></url>').join("\n")+'\n</urlset>\n';
 await writeFile(join(root,"sitemap.xml"),xml,"utf8");
-console.log(JSON.stringify({apiProducts:products.length,apiReferenceParts:parts.length,publishedPages:items.length,categoryPages:categoryCards.length,indexPages:count,sitemapUrls:urls.size},null,2));
+const imageUrlPages=items.filter(p=>Boolean(p.imageUrl)).length;
+console.log(JSON.stringify({apiProducts:products.length,apiReferenceParts:parts.length,publishedPages:items.length,productPagesWithImageUrl:imageUrlPages,productPagesWithoutImageUrl:items.length-imageUrlPages,imageUrlCoveragePercent:items.length?Number((imageUrlPages*100/items.length).toFixed(1)):0,categoryPages:categoryCards.length,categoryBreakdown:categoryAudit,indexPages:count,sitemapUrls:urls.size},null,2));
