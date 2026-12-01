@@ -19,7 +19,7 @@ const categorySlug=v=>clean(v).normalize("NFKC").toLowerCase().replace(/[^\p{L}\
 const url=v=>/^https?:\/\//i.test(String(v??""))?String(v):"";
 const date=new Date().toISOString().slice(0,10), map=new Map();
 for(const p of products){const sku=clean(p.sku),desc=clean(p.description),img=url(p.imageUrl);if(sku&&clean(p.name)&&(desc.length>=90||img))map.set(slug(sku),{...p,sku,description:desc,imageUrl:img,kind:"PRODUCT"});}
-for(const p of parts){const sku=clean(p.sku),desc=clean(p.description),img=url(p.imageUrl);if(sku&&clean(p.name)&&p.verificationStatus==="OEM_VERIFIED"&&(desc.length>=70||img)&&!map.has(slug(sku)))map.set(slug(sku),{...p,sku,description:desc,imageUrl:img,kind:"PART_REFERENCE"});}
+for(const p of parts){const sku=clean(p.sku),desc=clean(p.description),img=url(p.imageUrl);if(sku&&clean(p.name)&&p.verificationStatus==="REFERENCE"&&(desc.length>=70||img)&&!map.has(slug(sku)))map.set(slug(sku),{...p,sku,description:desc,imageUrl:img,kind:"PART_REFERENCE"});}
 const items=[...map.values()].sort((a,b)=>a.sku.localeCompare(b.sku,"en")), dir=join(root,"parts");
 await rm(join(dir,"items"),{recursive:true,force:true});await rm(join(dir,"categories"),{recursive:true,force:true});
 await mkdir(join(dir,"items"),{recursive:true});await mkdir(join(dir,"categories"),{recursive:true});
@@ -31,11 +31,11 @@ const groups=new Map();
 for(const p of items){
  const id=slug(p.sku);if(!id)continue;
  const canonical="/parts/items/"+id+".html",title=p.name+" | شماره فنی "+p.sku+" | آموت ماشین";
- const intro=(p.kind==="PRODUCT"?"اطلاعات کاتالوگی ":"مرجع فنی تأییدشده برای قطعه ")+p.name+" با شماره فنی "+p.sku+". بررسی مشخصات و ثبت درخواست استعلام از آموت ماشین.";
+ const intro=(p.kind==="PRODUCT"?"اطلاعات کاتالوگی ":"مرجع کاتالوگی برای قطعه ")+p.name+" با شماره فنی "+p.sku+". بررسی مشخصات و ثبت درخواست استعلام از آموت ماشین.";
  const model=clean(p.machineModel||(p.compatibleModels||[]).join("، "));
  const facts=[["شماره فنی",'<span class="sku">'+esc(p.sku)+'</span>'],["برند",esc(p.brand||"در حال بررسی")],["گروه قطعه",esc(p.category||"قطعات صنعتی")]];
  if(model)facts.push(["مدل یا خانواده موتور",esc(model)]);
- facts.push(["وضعیت",p.kind==="PART_REFERENCE"?"مرجع فنی تأییدشده؛ کنترل سریال الزامی":(Number(p.stock)>0?"موجودی ثبت‌شده؛ تأیید هنگام سفارش":"استعلام موجودی و زمان تأمین")]);
+ facts.push(["وضعیت",p.kind==="PART_REFERENCE"?"مرجع کاتالوگی؛ کنترل سریال الزامی":(Number(p.stock)>0?"موجودی ثبت‌شده؛ تأیید هنگام سفارش":"استعلام موجودی و زمان تأمین")]);
  const schema=p.kind==="PRODUCT"?{"@context":"https://schema.org","@type":"Product",name:clean(p.name),sku:p.sku,mpn:p.sku,brand:p.brand?{"@type":"Brand",name:p.brand}:undefined,description:p.description.slice(0,1500),image:p.imageUrl||undefined,offers:Number(p.priceUsd)>0?{"@type":"Offer",url:"https://amootmachine.ir"+canonical,priceCurrency:"USD",price:Number(p.priceUsd),availability:Number(p.stock)>0?"https://schema.org/InStock":"https://schema.org/OutOfStock"}:undefined}:{"@context":"https://schema.org","@type":"WebPage",name:title,url:"https://amootmachine.ir"+canonical,inLanguage:"fa-IR",about:{"@type":"Thing",name:clean(p.name),identifier:p.sku,description:p.description.slice(0,1500)}};
  const body='<main class="seo-part"><p><a href="/">خانه</a> ← <a href="/parts/index.html">کاتالوگ قطعات</a> ← '+esc(p.sku)+'</p><h1>'+esc(p.name)+' <span class="sku">('+esc(p.sku)+')</span></h1><p class="muted">'+esc(intro)+'</p>'+(p.imageUrl?'<img class="hero-img" src="'+esc(p.imageUrl)+'" alt="'+esc(p.name)+'، شماره فنی '+esc(p.sku)+'" loading="eager" decoding="async">':'')+'<div class="facts">'+facts.map(x=>'<div class="fact"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>').join("")+'</div><h2>شرح و اطلاعات فنی قطعه</h2><p>'+esc(p.description||intro)+'</p><p class="muted">تطبیق نهایی قطعه باید با شماره سریال موتور یا دستگاه و مشخصات پیکربندی بررسی شود. این صفحه به‌تنهایی تضمین سازگاری یا موجودی انبار نیست.</p><h2>استعلام قیمت و تطبیق قطعه</h2><p>برای بررسی موجودی، زمان تأمین، قیمت روز و تطبیق دقیق این شماره فنی درخواست استعلام ثبت کنید.</p><a class="cta" href="/search.html?q='+encodeURIComponent(p.sku)+'">استعلام این پارت‌نامبر</a><p><a href="/guides/index.html">مطالعه راهنماهای فنی آموت ماشین</a></p></main><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,"\\u003c")+'</script>';
  await writeFile(join(dir,"items",id+".html"),shell(title,intro,canonical,body,p.imageUrl),"utf8");
