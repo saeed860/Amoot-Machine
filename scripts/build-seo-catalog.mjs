@@ -199,7 +199,7 @@ for(const profile of categoryProfiles){
    if(/pilot control valve|control valve|hydraulic valve/i.test(name))return false;
    return /piston|cylinder liner|cylinder pack|camshaft|crankshaft|valve|gasket|engine seal|oil line|lubrication|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|واشر|رینگ موتور|یاتاقان/i.test(name)||/piston|cylinder liner|cylinder pack|camshaft|crankshaft|valve train|engine gasket|lubrication system/i.test(category);
   }
-  if(profile.id==="turbo")return /turbocharger|turbo assembly|turbo|توربوشارژ|توربو/i.test(both);
+  if(profile.id==="turbo")return /turbocharger|turbo assembly|turbo|توربوشارژ|توربو/i.test(name)||/turbocharger|turbo assembly|turbo group|turbocharger group/i.test(category);
   if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel line|fuel system|انژکتور|پمپ سوخت|سوخت.?رسانی/i.test(both);
   if(profile.id==="filters")return /filter|filtration|فیلتر/i.test(both);
   if(profile.id==="hydraulic")return /hydraulic|هیدرولیک/i.test(both);
