@@ -196,3 +196,12 @@ The next ten filter records were checked one by one against Cat. Seven already h
 ## Filter priority batch 111–130
 
 The next 20 records were checked against exact Cat pages. Two missing images were added from the exact Cat galleries: 163-7833 (Indicator Assembly) and 164-0302 (Fuel Filter Tube Assembly). The non-Cat A&S Machinery photo for 160-4372 was removed because Cat's exact page has no product gallery photo. Cat exposes no image for 159-2967; 162-9754 has an exact-SKU Cat image in a localized page, but the direct Scene7 asset still needs extraction. Full ledger: `research/image-audit/filter-homepage-priority-111-130.csv`.
+
+
+### Official Cat image — 1N-3132
+
+The 1N-3132 engine-oil-filter gasket image was recovered from the exact part-number image link in Cat's 141-1567 official kit contents page and applied to the normalized product/catalog records:
+
+https://caterpillar.scene7.com/is/image/Caterpillar/CM20230308-4b0c3-92c81
+
+In the same priority range, Cat's Arabic page lists four product images for 195-3758, but the exact Scene7 URLs remain unresolved. No exact Cat product page or photo surfaced for 197-6007. Full audit: `research/image-audit/filter-homepage-priority-171-190.csv`.
