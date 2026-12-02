@@ -25,6 +25,7 @@ All EUR conversions below use 1 EUR = 1.0907 USD (ECB reference, 2026-12-01).
 | 500-0480 | €38.80 ex VAT | $42.32 | $69.83 | Manufacturer Caterpillar listing; in stock, 4–6 business days | https://partao.com/caterpillar-500-0480-fuel-filter-element-caterpillar.html |
 | 500-0480 | €75.27 ex VAT | $82.10 | $135.46 | Alternative seller listing; in stock, 1–2 business days; higher price, do not merge with first offer | https://thoben-gmbh.de/98640-5000480-caterpillar-kraftstofffilter-500-0480.html |
 | 500-0481 | €104.50 ex VAT | $113.98 | $188.06 | Manufacturer Caterpillar listing; seller stock 10, delivery 1–2 days | https://www.filter-technik.de/en/caterpillar/500-0481-fuel-filter-element-caterpillar |
+| 4W-7637 | €2,914.46 incl. VAT | $3,178.80 | $5,245.02 | BTS Turbo aftermarket replacement; not in stock, quote-only; refundable €297.50 core deposit is extra (not included in the converted price) | https://www.turboservice24.de/turbolader-caterpillar-oe-4w-7637-neu_775235_21025 |
 
 ## USD-denominated price references
 | SKU | Listed USD | Amoot ×1.65 | Condition / availability caveat | Source |
@@ -46,7 +47,6 @@ All EUR conversions below use 1 EUR = 1.0907 USD (ECB reference, 2026-12-01).
 | 4W-5698 | $24.74 | $40.82 | New aftermarket / Blumaq offer; NOT genuine CAT | https://aftermarket.supply/caterpillar/4W5698 |
 | 4W-5700 | $28.30 | $46.70 | New aftermarket; NOT genuine CAT | https://aftermarket.supply/caterpillar/4W5700 |
 | 4W-5701 | $27.00 | $44.55 | New aftermarket; NOT genuine CAT | https://irondt.com/product/4w5701/ |
-| 4W-7637 | €2,914.46 (not USD) | See EUR table not included | BTS Turbo aftermarket replacement; not in stock, quote-only; €297.50 refundable core deposit extra | https://www.turboservice24.de/turbolader-caterpillar-oe-4w-7637-neu_775235_21025 |
 | 4W-9027 | $4.04 | $6.67 | WSTPARTS list price; contact for availability/export quote | https://www.wstparts.com/products/mria/ |
 | 500-0480/500-0483 | $4–6 | Not priced as individual CAT part | Made-in-China generic aftermarket offer with MOQ 100; cross-references two part numbers together, do not treat as exact genuine CAT price | https://www.made-in-china.com/price/prodetail_Engineering-Construction-Machinery-Parts_wfEUqjpFkekZ.html |
 
