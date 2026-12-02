@@ -8,7 +8,7 @@ const TIMEOUT_MS = Number(process.env.CRAWL_TIMEOUT_MS || 18000);
 const MAX_RETRIES = 1;
 const USER_AGENT = "AmootIranianSEOCrawler/1.0 (+https://amootmachine.ir/)";
 
-const STOP = new Set(("از به با در برای که و یا را این آن یک است هستند بود شد شود می های ها بر تا اگر اما همچنین بیشتر کمتر بدون درباره روی زیر پس هر همه".split(/\s+/)));
+const STOP = new Set(("از به با در برای که و یا را این آن یک است هستند بود شد شود می های ها بر تا اگر اما همچنین بیشتر کمتر بدون درباره روی زیر پس هر همه آموت ماشین قطعات قطعه شماره فنی گروه راهنمای تخصصی اطلاعات ثبت شده استعلام قیمت موجودی تطبیق پیش سفارش صفحه کاتالوگ پارت نامبر مدل سازگار بررسی روز".split(/\s+/)));
 const decode = s => String(s || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 const strip = s => decode(String(s || "").replace(/<!--[\s\S]*?-->/g, " ").replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<nav\b[\s\S]*?<\/nav>/gi, " ").replace(/<header\b[\s\S]*?<\/header>/gi, " ").replace(/<footer\b[\s\S]*?<\/footer>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 const attr = (html, tag, name) => {
@@ -36,6 +36,11 @@ async function fetchText(url, retries = MAX_RETRIES) {
     try {
       const response = await fetch(url, { signal: controller.signal, redirect: "follow", headers: { "user-agent": USER_AGENT, "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5" } });
       const body = await response.text();
+      if ((response.status === 429 || response.status >= 500) && attempt < retries) {
+        last = "HTTP " + response.status;
+        await new Promise(resolve => setTimeout(resolve, 900 * (attempt + 1)));
+        continue;
+      }
       return { status: response.status, finalUrl: response.url, contentType: response.headers.get("content-type") || "", body, error: "" };
     } catch (error) {
       last = String(error?.name || error?.message || error);
@@ -103,25 +108,29 @@ await Promise.all(workers);
 
 const titleGroups = new Map(), descGroups = new Map(), keywordDocs = new Map();
 for (const r of records) {
-  if (r.title) titleGroups.set(r.title, [...(titleGroups.get(r.title) || []), r.url]);
-  if (r.description) descGroups.set(r.description, [...(descGroups.get(r.description) || []), r.url]);
-  const text = [r.title, r.description, r.h1, r.h2].join(" ").toLocaleLowerCase("fa").normalize("NFKC");
-  const tokens = (text.match(/[\p{L}\p{N}]{2,}/gu) || []).filter(x => !STOP.has(x) && !/^\d+$/.test(x));
+  if (r.status === 200 && r.title) titleGroups.set(r.title, [...(titleGroups.get(r.title) || []), r.url]);
+  if (r.status === 200 && r.description) descGroups.set(r.description, [...(descGroups.get(r.description) || []), r.url]);
+  if (r.status !== 200) continue;
+  const text = [r.title, r.h1].join(" ").toLocaleLowerCase("fa").normalize("NFKC");
+  const tokens = (text.match(/[\\u0600-\\u06FF]{2,}/gu) || []).filter(x => !STOP.has(x));
   const seen = new Set();
   for (let n = 2; n <= 4; n++) for (let i = 0; i <= tokens.length - n; i++) {
     const phrase = tokens.slice(i, i + n).join(" ");
     if (phrase.length < 5 || seen.has(phrase)) continue;
     seen.add(phrase);
-    const entry = keywordDocs.get(phrase) || { phrase, pageCount: 0, types: new Set(), examples: [] };
+    const key = r.type + "|" + phrase;
+    const entry = keywordDocs.get(key) || { type: r.type, phrase, pageCount: 0, examples: [] };
     entry.pageCount++;
-    entry.types.add(r.type);
     if (entry.examples.length < 3) entry.examples.push(r.url);
-    keywordDocs.set(phrase, entry);
+    keywordDocs.set(key, entry);
   }
 }
 const duplicateTitles = [...titleGroups].filter(([, urls]) => urls.length > 1).map(([title, urls]) => ({ title, count: urls.length, urls }));
 const duplicateDescriptions = [...descGroups].filter(([, urls]) => urls.length > 1).map(([description, urls]) => ({ description, count: urls.length, urls }));
-const keywordRows = [...keywordDocs.values()].filter(x => x.pageCount >= 2).sort((a,b) => b.pageCount-a.pageCount || a.phrase.localeCompare(b.phrase, "fa")).slice(0, 1000);
+const keywordRows = [...keywordDocs.values()].filter(x => {
+  const typeTotal = records.filter(r => r.type === x.type && r.status === 200).length;
+  return x.pageCount >= 2 && x.pageCount <= typeTotal * 0.8;
+}).sort((a,b) => a.type.localeCompare(b.type) || b.pageCount-a.pageCount || a.phrase.localeCompare(b.phrase, "fa")).slice(0, 2000);
 const summary = {
   generatedAt: new Date().toISOString(),
   source: SITEMAP,
@@ -132,13 +141,13 @@ const summary = {
   http200: records.filter(x => x.status === 200).length,
   non200OrFetchFailed: failed,
   byType: Object.fromEntries([...new Set(records.map(x => x.type))].map(type => [type, records.filter(x => x.type === type).length])),
-  persianRatioAtLeast12Percent: records.filter(x => x.persianTextRatio >= 0.12).length,
-  missingTitle: records.filter(x => x.flags.includes("missing_title")).length,
-  missingDescription: records.filter(x => x.flags.includes("missing_meta_description")).length,
-  missingH1: records.filter(x => x.flags.includes("missing_h1")).length,
-  missingCanonical: records.filter(x => x.flags.includes("missing_canonical")).length,
-  noindex: records.filter(x => x.flags.includes("noindex")).length,
-  thinContentUnder80Words: records.filter(x => x.flags.includes("thin_content_under_80_words")).length,
+  persianRatioAtLeast12Percent: records.filter(x => x.status === 200 && x.persianTextRatio >= 0.12).length,
+  missingTitle: records.filter(x => x.status === 200 && x.flags.includes("missing_title")).length,
+  missingDescription: records.filter(x => x.status === 200 && x.flags.includes("missing_meta_description")).length,
+  missingH1: records.filter(x => x.status === 200 && x.flags.includes("missing_h1")).length,
+  missingCanonical: records.filter(x => x.status === 200 && x.flags.includes("missing_canonical")).length,
+  noindex: records.filter(x => x.status === 200 && x.flags.includes("noindex")).length,
+  thinContentUnder80Words: records.filter(x => x.status === 200 && x.flags.includes("thin_content_under_80_words")).length,
   duplicateTitleGroups: duplicateTitles.length,
   duplicateDescriptionGroups: duplicateDescriptions.length,
   keywordCandidatePhrases: keywordRows.length,
@@ -150,6 +159,6 @@ const columns = ["url","type","status","finalUrl","title","titleLength","descrip
 await writeFile(OUT + "/pages.csv", csv([columns, ...records.map(r => columns.map(k => Array.isArray(r[k]) ? r[k].join(";") : r[k]))]), "utf8");
 await writeFile(OUT + "/duplicate-titles.json", JSON.stringify(duplicateTitles, null, 2) + "\n", "utf8");
 await writeFile(OUT + "/duplicate-descriptions.json", JSON.stringify(duplicateDescriptions, null, 2) + "\n", "utf8");
-await writeFile(OUT + "/keyword-candidates.csv", csv([["phrase","page_count","page_types","example_urls"], ...keywordRows.map(x => [x.phrase, x.pageCount, [...x.types].join(";"), x.examples.join(";")])]), "utf8");
+await writeFile(OUT + "/keyword-candidates.csv", csv([["page_type","phrase","page_count","example_urls"], ...keywordRows.map(x => [x.type, x.phrase, x.pageCount, x.examples.join(";")])]), "utf8");
 await writeFile(OUT + "/summary.json", JSON.stringify(summary, null, 2) + "\n", "utf8");
 console.log("CRAWL_SUMMARY " + JSON.stringify(summary));
