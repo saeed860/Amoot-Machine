@@ -150,13 +150,24 @@ for(const p of items){
  const matchedGuide=modelGuides.find(([pattern])=>pattern.test(modelSearch));
  const modelGuideHtml=matchedGuide?'<p><a href="'+matchedGuide[1]+'">راهنمای تخصصی قطعات موتور '+matchedGuide[2]+' و تطبیق پارت‌نامبر</a></p>':"";
  const modelSeries=[
+  [/\bC7(?:\.1)?\b/i,"/parts/series/c7.html","C7"],
   [/\bC9(?:\.3)?\b/i,"/parts/series/c9.html","C9"],
+  [/\bC13\b/i,"/parts/series/c13.html","C13"],
   [/\bC15\b/i,"/parts/series/c15.html","C15"],
   [/\bC18\b/i,"/parts/series/c18.html","C18"],
-  [/\b3406C?\b/i,"/parts/series/3406.html","3406"],
-  [/\bG?3408\b/i,"/parts/series/3408.html","3408"],
-  [/\b3512(?:B|C)?\b/i,"/parts/series/3512.html","3512"],
-  [/\b3516(?:B|C|E)?\b/i,"/parts/series/3516.html","3516"]
+  [/\bC27\b/i,"/parts/series/c27.html","C27"],
+  [/\bC32\b/i,"/parts/series/c32.html","C32"],
+  [/\b3406(?:B|C|E)?\b/i,"/parts/series/3406.html","3406"],
+  [/\b3408(?:B|C|E)?\b/i,"/parts/series/3408.html","3408"],
+  [/\b3412(?:C|E)?\b/i,"/parts/series/3412.html","3412"],
+  [/\b3508(?:B|C)?\b/i,"/parts/series/3508.html","3508"],
+  [/\b3512(?:B|C|E)?\b/i,"/parts/series/3512.html","3512"],
+  [/\b3516(?:B|C|E)?\b/i,"/parts/series/3516.html","3516"],
+  [/\b330[46](?:B)?\b/i,"/parts/series/3304-3306.html","3304 و 3306"],
+  [/\b36(?:06|08|12|16)\b/i,"/parts/series/3600.html","3600"],
+  [/\bC280-(?:6|8|12|16)\b/i,"/parts/series/c280.html","C280"],
+  [/\bC175-16\b/i,"/parts/series/c175-16.html","C175-16"],
+  [/\bC4\.4\b/i,"/parts/series/c4-4.html","C4.4"]
  ];
  const matchedSeries=modelSeries.find(([pattern])=>pattern.test(modelSearch));
  const modelSeriesHtml=matchedSeries?'<p><a href="'+matchedSeries[1]+'">مشاهده کاتالوگ قطعات خانواده موتور '+matchedSeries[2]+'</a></p>':"";
@@ -181,7 +192,18 @@ const seriesProfiles=[
  {id:"3406",pattern:/\b3406(?:B|C|E)?\b/i,name:"Caterpillar 3406",description:"کاتالوگ قطعات موتور Caterpillar 3406 و نسخه‌های مرتبط؛ جستجوی پارت‌نامبر و بررسی قطعات داخلی، سوخت‌رسانی، روانکاری و خنک‌کاری با تطبیق سریال.",guide:"/guides/cat-3406-engine-parts.html"},
  {id:"3408",pattern:/\b3408(?:B|C|E)?\b/i,name:"Caterpillar 3408",description:"کاتالوگ قطعات موتور Caterpillar 3408 برای تجهیزات صنعتی و ماشین‌آلات سنگین؛ جستجوی شماره فنی و بررسی گروه قطعه و سازگاری با سریال موتور.",guide:"/guides/cat-3408-engine-parts.html"},
  {id:"3512",pattern:/\b3512(?:B|C|E)?\b/i,name:"Caterpillar 3512",description:"کاتالوگ قطعات موتور Caterpillar 3512 برای کاربردهای صنعتی، دریایی و ژنراتوری؛ بررسی شماره فنی و تطبیق قطعه با آرایش و شماره سریال موتور.",guide:"/guides/cat-3512-engine-parts.html"},
- {id:"3516",pattern:/\b3516(?:B|C|E)?\b/i,name:"Caterpillar 3516",description:"کاتالوگ قطعات موتور Caterpillar 3516 برای کاربردهای صنعتی، دریایی و ژنراتوری؛ جستجوی پارت‌نامبر و بررسی سازگاری قطعه با آرایش و سریال موتور.",guide:"/guides/cat-3516-engine-parts.html"}
+ {id:"3516",pattern:/\b3516(?:B|C|E)?\b/i,name:"Caterpillar 3516",description:"کاتالوگ قطعات موتور Caterpillar 3516 برای کاربردهای صنعتی، دریایی و ژنراتوری؛ جستجوی پارت‌نامبر و بررسی سازگاری قطعه با آرایش و سریال موتور.",guide:"/guides/cat-3516-engine-parts.html"},
+ {id:"c7",pattern:/\bC7(?:\.1)?\b/i,name:"Caterpillar C7 و C7.1",description:"کاتالوگ قطعات موتورهای Caterpillar C7 و C7.1؛ بررسی قطعات داخلی، سوخت‌رسانی، خنک‌کاری، فیلتر و شماره فنی با تطبیق مدل و سریال موتور.",guide:"/guides/caterpillar-engine-parts.html"},
+ {id:"c13",pattern:/\bC13\b/i,name:"Caterpillar C13",description:"کاتالوگ قطعات موتور Caterpillar C13 برای کاربردهای صنعتی، ژنراتوری و ماشین‌آلات سنگین؛ جستجوی پارت‌نامبر و تطبیق قطعه با آرایش و شماره سریال.",guide:"/guides/caterpillar-engine-parts.html"},
+ {id:"c27",pattern:/\bC27\b/i,name:"Caterpillar C27",description:"کاتالوگ قطعات موتور Caterpillar C27؛ بررسی شماره فنی قطعات موتور، سوخت‌رسانی، خنک‌کاری و سامانه‌های جانبی بر اساس مدل و سریال.",guide:"/guides/marine-industrial-engine-parts.html"},
+ {id:"c32",pattern:/\bC32\b/i,name:"Caterpillar C32",description:"کاتالوگ قطعات موتور Caterpillar C32 برای کاربردهای دریایی و ژنراتوری؛ بررسی پارت‌نامبر، آرایش موتور و شماره سریال پیش از استعلام.",guide:"/guides/marine-industrial-engine-parts.html"},
+ {id:"3508",pattern:/\b3508(?:B|C)?\b/i,name:"Caterpillar 3508",description:"کاتالوگ قطعات موتور Caterpillar 3508 و نسخه‌های مرتبط؛ بررسی قطعات موتور، سوخت‌رسانی، روانکاری و خنک‌کاری با تطبیق شماره سریال و آرایش.",guide:"/guides/cat-3406-3408-3512-3516-parts.html"},
+ {id:"3412",pattern:/\b3412(?:C|E)?\b/i,name:"Caterpillar 3412",description:"کاتالوگ قطعات موتور Caterpillar 3412 و نسخه‌های مرتبط؛ جستجوی شماره فنی و بررسی سازگاری قطعه با کاربرد صنعتی، دریایی یا ژنراتوری.",guide:"/guides/cat-3406-3408-3512-3516-parts.html"},
+ {id:"3304-3306",pattern:/\b330[46](?:B)?\b/i,name:"Caterpillar 3304 و 3306",description:"کاتالوگ قطعات موتورهای Caterpillar 3304 و 3306؛ بررسی شماره فنی قطعات موتورهای صنعتی و ماشین‌آلات بر اساس مدل، آرایش و شماره سریال.",guide:"/guides/caterpillar-engine-parts.html"},
+ {id:"3600",pattern:/\b36(?:06|08|12|16)\b/i,name:"Caterpillar 3606، 3608، 3612 و 3616",description:"کاتالوگ مراجع قطعات موتورهای Caterpillar سری 3600؛ جستجوی شماره فنی و تطبیق قطعات با مدل، آرایش و شماره سریال موتور.",guide:"/guides/marine-industrial-engine-parts.html"},
+ {id:"c280",pattern:/\bC280-(?:6|8|12|16)\b/i,name:"Caterpillar C280",description:"کاتالوگ مراجع قطعات موتورهای Caterpillar C280-6، C280-8، C280-12 و C280-16؛ تطبیق شماره فنی با نسخه و شماره سریال موتور.",guide:"/guides/marine-industrial-engine-parts.html"},
+ {id:"c175-16",pattern:/\bC175-16\b/i,name:"Caterpillar C175-16",description:"کاتالوگ مراجع قطعات موتور Caterpillar C175-16؛ بررسی شماره فنی، گروه قطعه و تطبیق با آرایش و شماره سریال موتور.",guide:"/guides/marine-industrial-engine-parts.html"},
+ {id:"c4-4",pattern:/\bC4\.4\b/i,name:"Caterpillar C4.4",description:"کاتالوگ قطعات موتور Caterpillar C4.4؛ بررسی شماره فنی قطعات موتور صنعتی و دیزل‌ژنراتور و تطبیق با شناسه کامل موتور.",guide:"/guides/caterpillar-engine-parts.html"}
 ];
 const explicitModels=p=>[p.machineModel,...(Array.isArray(p.compatibleModels)?p.compatibleModels:[])].map(v=>typeof v==="string"?v:(v&&typeof v==="object"?[v.model,v.name,v.code].filter(Boolean).join(" "):"")).join(" ");
 for(const profile of seriesProfiles){
