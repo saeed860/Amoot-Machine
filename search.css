@@ -183,3 +183,10 @@
   flex-basis:100px;
  }
 }
+
+/* Batch part-number search results */
+.parts-search-page .batch-result-group{display:grid;gap:9px;margin-bottom:15px;padding:12px;border:1px solid #e7eaec;border-radius:9px;background:#fff}
+.parts-search-page .batch-result-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid #eef0f1;color:#344047;font-size:11px}
+.parts-search-page .batch-result-heading b{font:800 12px ui-monospace,monospace;direction:ltr}
+.parts-search-page .batch-result-heading span{color:#7c858a;font-size:9px}
+.parts-search-page #batchSearch:disabled{opacity:.6;cursor:wait}
