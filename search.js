@@ -132,7 +132,9 @@ async function searchBatch(){
   }
 }
 $("#partsSearchForm").addEventListener("submit",e=>{e.preventDefault();searchPartNumber($("#partQuery").value);});
-const initial=new URLSearchParams(location.search).get("q");\n$("#batchSearch")?.addEventListener("click",searchBatch);\n$("#batchNumbers")?.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")searchBatch();});
+const initial=new URLSearchParams(location.search).get("q");
+$("#batchSearch")?.addEventListener("click",searchBatch);
+$("#batchNumbers")?.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")searchBatch();});
 prepareSearchOnly();
 if(initial){$("#partQuery").value=initial;searchPartNumber(initial);}
 })();
