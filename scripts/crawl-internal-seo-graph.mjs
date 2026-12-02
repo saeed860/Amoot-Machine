@@ -10,8 +10,8 @@
  *   SEO_MAX_PAGES=15000
  *   SEO_SITEMAP_LIMIT=0 (0 = all sitemap URLs; use 30 for a smoke test)
  *   SEO_CONCURRENCY=4
- *   SEO_TIMEOUT_MS=20000
- *   SEO_REQUEST_GAP_MS=250
+ *   SEO_TIMEOUT_MS=8000
+ *   SEO_REQUEST_GAP_MS=100
  *   SEO_LOW_INLINK_THRESHOLD=1
  *   SEO_OUTPUT_DIR=seo-link-audit-output
  *
@@ -261,7 +261,7 @@ async function saveCheckpoint() {
     homepageReachablePages: reachable.size, queuedPages: queue.length,
     processedPages: processed.size, sitemapHtmlUrls: sitemapUrls.length,
     checkpointEvery: CHECKPOINT_EVERY, maxRuntimeMs: MAX_RUNTIME_MS
-  }, null, 2) + "\\n");
+  }, null, 2) + "\n");
   lastCheckpointPages = pages.size;
   completedSinceCheckpoint = 0;
 }
