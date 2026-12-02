@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-02T11:21:38.284Z",
-  "totalEligibleProductPages": 8891,
-  "withImageUrl": 5993,
-  "withoutImageUrl": 2898,
-  "coveragePercent": 67.4,
+  "generatedAt": "2026-12-02T11:24:35.239Z",
+  "totalEligibleProductPages": 8898,
+  "withImageUrl": 6006,
+  "withoutImageUrl": 2892,
+  "coveragePercent": 67.5,
   "apiProductRows": 9732,
-  "apiProductRowsWithImageUrl": 6275,
-  "apiProductImageCoveragePercent": 64.5,
-  "catScene7ImageUrlCount": 4694,
+  "apiProductRowsWithImageUrl": 6288,
+  "apiProductImageCoveragePercent": 64.6,
+  "catScene7ImageUrlCount": 4707,
   "officialCatEvidenceFiles": 13,
   "officialCatEvidenceSkus": 234,
   "knownInvalidImageUrlsExcluded": 1,
@@ -15,8 +15,8 @@
   "officialCatEvidenceAssetsApplied": 733,
   "priorityCounts": {
     "P1": 830,
-    "P2": 225,
-    "P3": 1843
+    "P2": 224,
+    "P3": 1838
   },
   "note": "URL presence only; this report does not validate remote HTTP availability, visual correctness, stock, price, or machine fitment."
 }
