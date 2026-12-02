@@ -51,7 +51,7 @@ for(const file of files){
  if(new Set(factLabels).size!==factLabels.length)reasons.push("duplicate_spec_label");
  if(!title)reasons.push("missing_title");
  else if(title.length<25)reasons.push("short_title");
- else if(title.length>65)reasons.push("long_title");
+ else if(title.length>60)reasons.push("long_title");
  if(!description)reasons.push("missing_meta_description");
  else if(description.length<100)reasons.push("short_meta_description");
  else if(description.length>160)reasons.push("long_meta_description");
