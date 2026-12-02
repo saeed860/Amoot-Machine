@@ -249,7 +249,8 @@ const runStartedAt = Date.now();
 
 async function saveCheckpoint() {
   const state = {
-    version: 1, savedAt: new Date().toISOString(), phase, cursor, queue,
+    version: 1, origin: ORIGIN, sitemapUrlCount: sitemapUrls.length, sitemapLimit: SITEMAP_LIMIT,
+    savedAt: new Date().toISOString(), phase, cursor, queue,
     queued: [...queued], processed: [...processed], reachable: [...reachable],
     inlinks: [...inlinks], pages: [...pages], links, redirects, blocked, broken, truncated
   };
@@ -274,6 +275,9 @@ async function loadCheckpoint() {
   try {
     const state = JSON.parse(await readFile(CHECKPOINT_FILE, "utf8"));
     if (state.version !== 1) throw new Error("Unsupported checkpoint version");
+    if (state.origin !== ORIGIN || state.sitemapUrlCount !== sitemapUrls.length || state.sitemapLimit !== SITEMAP_LIMIT) {
+      throw new Error("Checkpoint scope does not match current origin/sitemap settings; use SEO_FRESH=1 for a new audit");
+    }
     phase = state.phase || "crawl";
     cursor = state.cursor || 0;
     queue.splice(0, queue.length, ...(state.queue || [HOME]));
