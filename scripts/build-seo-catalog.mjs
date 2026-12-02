@@ -125,7 +125,7 @@ for(const p of items){
  const specLabels={type:"نوع قطعه",part_type:"رده فنی",material:"جنس",dimensions:"ابعاد",weight:"وزن",length:"طول",width:"عرض",height:"ارتفاع",inner_diameter:"قطر داخلی",outer_diameter:"قطر خارجی",thread_size:"اندازه رزوه",voltage:"ولتاژ",power:"توان",flow_rate:"دبی",pressure:"فشار کاری",engine_model:"مدل موتور",application:"کاربرد",position:"محل نصب"};
  const rawSpecEntries=Object.entries(p.specifications&&typeof p.specifications==="object"?p.specifications:{}).map(([k,v])=>[clean(k),specValue(v)]).filter(([k,v])=>k&&v&&!/^(source|source_evidence|source_url|source_review|cat_source|cat_source_reviewed_on|cat_source_review_status|confidence|verification_status|internal_notes|last_checked|evidence)$/i.test(k)).map(([k,v])=>[specLabels[k.toLowerCase()]||k.replace(/[_-]+/g," "),v]);
  const seenSpecEntries=new Set();
- const specEntries=rawSpecEntries.filter(([label,value])=>{const key=label.normalize("NFKC").toLocaleLowerCase("fa").replace(/[\\s_-]+/g," ").trim();if(seenSpecEntries.has(key))return false;seenSpecEntries.add(key);return true;}).slice(0,12);
+ const specEntries=rawSpecEntries.filter(([label,value])=>{const key=label.normalize("NFKC").toLocaleLowerCase("fa").replace(/[\s_-]+/g," ").trim();if(seenSpecEntries.has(key))return false;seenSpecEntries.add(key);return true;}).slice(0,12);
  const modelTokens=model.toUpperCase().split(/[^A-Z0-9]+/).filter(token=>token.length>1);
  const relatedItems=(groups.get(category)||[]).filter(x=>x.sku!==p.sku).map(item=>{
   const otherModel=clean(item.machineModel||(item.compatibleModels||[]).join(" ")).toUpperCase();
@@ -214,7 +214,7 @@ for(const profile of seriesProfiles){
  for(let page=0;page<pageCount;page++){
   const pageItems=list.slice(page*seriesPageSize,(page+1)*seriesPageSize);
   const canonical="/parts/series/"+profile.id+(page?"-"+(page+1):"")+".html";
-  const shortName=profile.name.replace(/^Caterpillar\\s+/,"");
+  const shortName=profile.name.replace(/^Caterpillar\s+/,"");
   const title=page===0?"قطعات موتور "+shortName+" | آموت ماشین":clipMeta("قطعات "+shortName,32)+" | صفحه "+(page+1)+" | آموت ماشین";
   const description=page===0?profile.description:clipMeta(profile.description,125)+" صفحه "+(page+1)+" از "+pageCount+".";
   const pagination=Array.from({length:pageCount},(_,i)=>'<a href="/parts/series/'+profile.id+(i?"-"+(i+1):"")+'.html"'+(i===page?' aria-current="page"':'')+'>'+(i+1)+'</a>').join(" ");
@@ -254,17 +254,17 @@ for(const profile of categoryProfiles){
    return /piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|رینگ موتور/i.test(name)||/piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve train/i.test(category);
   }
   if(profile.id==="gaskets-seals"){
-   const nameIsSealPart=/gasket|seal|o-ring|oring|آب.?بند|اورینگ|(?:sealing|bonded)\\s+washer|واشر آب.?بندی/i.test(name);
+   const nameIsSealPart=/gasket|seal|o-ring|oring|آب.?بند|اورینگ|(?:sealing|bonded)\s+washer|واشر آب.?بندی/i.test(name);
    const categoryIsSealGroup=/gasket|o-ring|oring|seal kit|sealing kit|آب.?بند|اورینگ/i.test(category)&&!/hardware|consumables/i.test(category);
    return nameIsSealPart||categoryIsSealGroup;
   }
   if(profile.id==="electrical"){
    if(/fastener|screw|bolt|nut|stud|rivet|dowel|washer|پیچ|مهره|پرچ|واشر/i.test(name))return false;
-   return /\\b(?:connector|receptacle|sensor|stator|rotor|solenoid|switch|wiring|harness|relay|alternator|starter|electrical|ampseal|controller|ecm|ecu)\\b|کانکتور|سنسور|برقی|سوئیچ|دینام|استارت|رله|سیم.?کشی|واحد کنترل/i.test(name)||/electrical|electronics|wiring|sensor|connector/i.test(category);
+   return /\b(?:connector|receptacle|sensor|stator|rotor|solenoid|switch|wiring|harness|relay|alternator|starter|electrical|ampseal|controller|ecm|ecu)\b|کانکتور|سنسور|برقی|سوئیچ|دینام|استارت|رله|سیم.?کشی|واحد کنترل/i.test(name)||/electrical|electronics|wiring|sensor|connector/i.test(category);
   }
   if(profile.id==="fasteners"){
    if(/connector|receptacle|sensor|stator|spindle|friction|pulley|solenoid|switch|wiring|electrical|gasket|seal|o-ring|oring|آب.?بند|اورینگ|sealing|bonded/i.test(name))return false;
-   return /\\b(?:screw|bolt|nut|stud|rivet|dowel|pin|washer|spring|retainer|fastener|clip|clamp)\\b|پیچ|مهره|پرچ|پین|خار|فنر|واشر/i.test(name);
+   return /\b(?:screw|bolt|nut|stud|rivet|dowel|pin|washer|spring|retainer|fastener|clip|clamp)\b|پیچ|مهره|پرچ|پین|خار|فنر|واشر/i.test(name);
   }
   if(profile.id==="turbo")return /turbocharger|turbo assembly|turbo|توربوشارژ|توربو/i.test(name)||/turbocharger|turbo assembly|turbo group|turbocharger group/i.test(category);
   if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel line|fuel system|انژکتور|پمپ سوخت|سوخت.?رسانی/i.test(both);
