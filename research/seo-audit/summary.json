@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-02T09:34:20.372Z",
+  "generatedAt": "2026-12-02T09:37:39.181Z",
   "totalProductPages": 8775,
   "pagesWithAnyFlag": 0,
   "cleanByChecks": 8775,
   "issueCounts": {},
   "internalLinkAudit": {
-    "uniqueLocalTargetsChecked": 3906,
+    "uniqueLocalTargetsChecked": 3910,
     "brokenLocalLinks": 0,
     "pagesWithRelatedProductLinks": 7835,
-    "pagesWithCategoryLinks": 6276,
+    "pagesWithCategoryLinks": 6684,
     "pagesWithCatalogPageLinks": 8775,
     "productsMissingCatalogPageLinks": 0,
-    "pagesWithEngineGuideLinks": 2357,
+    "pagesWithEngineGuideLinks": 2359,
     "productsMissingFromSitemap": 0
   },
   "schemaAudit": {
-    "productSchemaPages": 8195,
-    "catalogReferenceSchemaPages": 580
+    "productSchemaPages": 8197,
+    "catalogReferenceSchemaPages": 578
   },
   "imageChecksExcluded": true,
   "limitations": "Automated HTML/content checks only. Image coverage and image validation are handled separately and excluded from SEO issue counts. This report does not establish factual correctness, search rankings, indexation, product fitment, price, or inventory."
