@@ -190,3 +190,21 @@
 .parts-search-page .batch-result-heading b{font:800 12px ui-monospace,monospace;direction:ltr}
 .parts-search-page .batch-result-heading span{color:#7c858a;font-size:9px}
 .parts-search-page #batchSearch:disabled{opacity:.6;cursor:wait}
+
+
+/* Off Road-style spreadsheet batch import panel */
+.parts-search-page .batch-import-card{margin:12px 0 0;padding:18px 20px;border:1px solid #e8dcae;border-radius:10px;background:linear-gradient(135deg,#fffdf6 0%,#fff 72%);box-shadow:0 5px 18px #17212b08}
+.parts-search-page .batch-import-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:13px}
+.parts-search-page .batch-import-eyebrow{display:block;color:#92720a;font:800 9px Arial,sans-serif;letter-spacing:1.2px}
+.parts-search-page .batch-import-heading h2{margin:4px 0;color:#242b2f;font-size:16px;font-weight:900}
+.parts-search-page .batch-import-heading p{margin:0;color:#747e84;font-size:10px;line-height:1.9}
+.parts-search-page .batch-limit{flex-shrink:0;padding:6px 10px;border:1px solid #efdfaa;border-radius:20px;background:#fff8e3;color:#795e08;font-size:9px;font-weight:800}
+.parts-search-page .batch-panel{display:block;padding-top:12px;border-top:1px solid #f0ead8}
+.parts-search-page .batch-panel textarea{width:100%;min-height:112px;padding:12px;border:1px solid #d9dfe2;border-radius:7px;background:#fff;color:#252c30;font:11px/2 ui-monospace,monospace;direction:ltr;text-align:left;resize:vertical}
+.parts-search-page .batch-panel textarea:focus{outline:0;border-color:#d2ae31;box-shadow:0 0 0 3px #f0c33120}
+.parts-search-page .batch-import-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.parts-search-page .batch-import-actions small{color:#7c858a;font-size:9px;line-height:1.8}
+.parts-search-page .batch-import-actions .btn{min-height:39px;padding:0 16px;border:0;border-radius:6px;background:#252a2d;color:#fff;font:800 10px "Estedad",Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
+.parts-search-page .batch-import-actions .btn:hover{background:#41494e}
+.parts-search-page .batch-import-actions .btn:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.parts-search-page .batch-import-card{padding:13px;margin-top:9px}.parts-search-page .batch-import-heading{flex-direction:column;gap:7px}.parts-search-page .batch-import-heading h2{font-size:14px}.parts-search-page .batch-import-heading p{font-size:9px}.parts-search-page .batch-limit{align-self:flex-start}.parts-search-page .batch-panel textarea{min-height:100px;font-size:10px}.parts-search-page .batch-import-actions{align-items:stretch;flex-direction:column}.parts-search-page .batch-import-actions .btn{width:100%;min-height:42px}}
