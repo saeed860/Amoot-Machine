@@ -238,45 +238,44 @@ const broken = [];
 let cursor = 0;
 let truncated = false;
 
-async function crawlWorker() {
-  while (true) {
-    const url = queue[cursor++];
-    if (!url) return;
-    if (processed.has(url)) continue;
-    processed.add(url);
-    if (processed.size > MAX_PAGES) { truncated = true; return; }
-    const path = new URL(url).pathname;
-    const robotsState = robotsDecision(path, robots);
-    if (robotsState !== "allowed") {
-      blocked.push({ url, reason: robotsState, source: "discovered_internal_link" });
-      continue;
-    }
-    const result = await fetchText(url);
-    if (result.finalUrl && result.finalUrl !== url) redirects.push({ source: url, destination: result.finalUrl, status: result.status });
-    const htmlPage = /text\/html|application\/xhtml\+xml/i.test(result.contentType) ||
-      (result.status === 200 && /<html\b/i.test(result.body.slice(0, 1000)));
-    const pageLinks = result.status === 200 && htmlPage ? extractLinks(result.body, result.finalUrl) : [];
-    reachable.add(url);
-    const record = pageRecord(url, result, result.body, true, inlinks.get(url) || 0, robotsState);
-    pages.set(url, record);
-    if (result.status !== 200) broken.push({ source: "homepage_reachable_crawl", url, status: result.status, error: result.error });
-    for (const link of pageLinks) {
-      links.push({ source: url, target: link.target, nofollow: link.relNofollow });
-      inlinks.set(link.target, (inlinks.get(link.target) || 0) + 1);
-      if (link.relNofollow) continue;
-      if (!queued.has(link.target) && !processed.has(link.target)) {
-        if (queue.length + processed.size < MAX_PAGES) {
-          queued.add(link.target);
-          queue.push(link.target);
-        } else truncated = true;
-      }
+async function processReachablePage(url) {
+  if (processed.has(url)) return;
+  processed.add(url);
+  const path = new URL(url).pathname;
+  const robotsState = robotsDecision(path, robots);
+  if (robotsState !== "allowed") {
+    blocked.push({ url, reason: robotsState, source: "discovered_internal_link" });
+    return;
+  }
+  const result = await fetchText(url);
+  if (result.finalUrl && result.finalUrl !== url) redirects.push({ source: url, destination: result.finalUrl, status: result.status });
+  const htmlPage = /text\/html|application\/xhtml\+xml/i.test(result.contentType) ||
+    (result.status === 200 && /<html\b/i.test(result.body.slice(0, 1000)));
+  const pageLinks = result.status === 200 && htmlPage ? extractLinks(result.body, result.finalUrl) : [];
+  reachable.add(url);
+  const record = pageRecord(url, result, result.body, true, inlinks.get(url) || 0, robotsState);
+  pages.set(url, record);
+  if (result.status !== 200) broken.push({ source: "homepage_reachable_crawl", url, status: result.status, error: result.error });
+  for (const link of pageLinks) {
+    links.push({ source: url, target: link.target, nofollow: link.relNofollow });
+    inlinks.set(link.target, (inlinks.get(link.target) || 0) + 1);
+    if (link.relNofollow) continue;
+    if (!queued.has(link.target) && !processed.has(link.target)) {
+      if (queued.size < MAX_PAGES) {
+        queued.add(link.target);
+        queue.push(link.target);
+      } else truncated = true;
     }
   }
 }
 
-const workers = Array.from({ length: CONCURRENCY }, () => crawlWorker());
-await Promise.all(workers);
-
+// Process breadth-first batches. This keeps the worker pool busy while still
+// allowing newly discovered links to be added for the next batch.
+while (cursor < queue.length) {
+  const batch = queue.slice(cursor, cursor + CONCURRENCY);
+  cursor += batch.length;
+  await Promise.all(batch.map(processReachablePage));
+}
 // Fetch sitemap-only URLs for indexability/status reporting without following
 // their outbound links; this preserves the graph-based orphan definition.
 const auditOnly = sitemapUrls.filter(url => !pages.has(url));
