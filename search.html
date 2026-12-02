@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="آموت ماشین"><link rel="stylesheet" href="./style.css?v=20261201estedadfix1">
-<link rel="stylesheet" href="./search.css?v=20261124fullfit2">
+<link rel="stylesheet" href="./search.css?v=20261202batchui1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"جستجوی پارت‌نامبر قطعات کاترپیلار | آموت ماشین","description":"جستجوی قطعات یدکی بر اساس شماره فنی، نام قطعه و مدل موتور؛ بررسی پارت‌نامبرهای Caterpillar و برندهای ماشین‌آلات سنگین در کاتالوگ آموت ماشین.","url":"https://amootmachine.ir/search.html","inLanguage":"fa-IR","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://amootmachine.ir/"},{"@type":"ListItem","position":2,"name":"جستجوی قطعات","item":"https://amootmachine.ir/search.html"}]}}</script></head>
 <body class="parts-search-page">
 <div class="topline"><div class="wrap top-inner"><div class="top-left"><a href="./index.html">بازگشت به فروشگاه</a><span>مرجع جستجوی قطعات و پارت‌نامبر</span></div><div class="top-right">AMOOT MACHINE <b></b></div></div></div>
@@ -32,8 +32,10 @@
 <section class="search-intro"><div class="eyebrow">AMOOT MACHINE · PARTS FINDER</div><h1>جستجوی قطعات و پارت‌نامبر</h1><p>شماره فنی قطعه را وارد کنید؛ جستجو فقط در کاتالوگ پارت‌نامبرهای آموت انجام می‌شود.</p></section>
 <section class="search-panel">
 <form id="partsSearchForm" class="parts-search-form"><label for="partQuery">پارت‌نامبر</label><div class="search-input-row"><input id="partQuery" autocomplete="off" placeholder="مثلاً 119-2104 یا 1R-1808"><button class="btn yellow" type="submit">جستجو <span>⌕</span></button></div></form>
-<div class="batch-head"><button type="button" id="batchToggle" class="batch-toggle">＋ ورود گروهی پارت‌نامبرها</button><span>هر خط یک شماره فنی · حداکثر ۲۰ مورد در هر نوبت</span></div>
-<div id="batchPanel" class="batch-panel" hidden><label for="batchNumbers">فهرست پارت‌نامبرها</label><textarea id="batchNumbers" rows="4" placeholder="392-0217&#10;392-0205&#10;359-4020"></textarea><button type="button" id="batchSearch" class="btn dark">جستجوی گروهی</button></div>
+<section class="batch-import-card" aria-labelledby="batchImportTitle">
+<div class="batch-import-heading"><div><span class="batch-import-eyebrow">BATCH PARTS SEARCH</span><h2 id="batchImportTitle">فهرست قطعات دارید؟</h2><p>فهرست پارت‌نامبرها را از Excel کپی کنید و در کادر زیر بچسبانید تا همه را یک‌جا بررسی کنیم.</p></div><span class="batch-limit">تا ۲۰ شماره در هر نوبت</span></div>
+<div id="batchPanel" class="batch-panel"><label for="batchNumbers">فهرست پارت‌نامبرها</label><textarea id="batchNumbers" rows="5" placeholder="392-0217&#10;392-0205&#10;359-4020" aria-describedby="batchImportHelp"></textarea><div class="batch-import-actions"><small id="batchImportHelp">هر ردیف یک شماره فنی؛ هنگام چسباندن از Excel فقط ستون پارت‌نامبر خوانده می‌شود.</small><button type="button" id="batchSearch" class="btn dark">بررسی گروهی قطعات <span>←</span></button></div></div>
+</section>
 </section>
 <section class="filter-area">
 <div class="filter-title"><h2>فیلترها</h2><button type="button" id="clearFilters" class="text-button">پاک‌کردن فیلترها</button></div>
@@ -64,6 +66,6 @@
 <div class="footer-contact-row"><a href="./index.html#contact">تماس با آموت ماشین</a><a href="./sitemap.html">نقشه سایت</a><a href="./index.html#products">مرور کاتالوگ محصولات</a></div>
 <div class="footer-bottom"><small>© تمامی حقوق برای آموت ماشین محفوظ است.</small><small>AMOOT MACHINE · HEAVY EQUIPMENT & INDUSTRIAL PARTS</small></div>
 </div></footer>
-<script src="./api-config.js?v=20261122h"></script><script src="./analytics.js?v=20261125analytics1"></script><script src="./search.js?v=20261201catalogonly5"></script>
+<script src="./api-config.js?v=20261122h"></script><script src="./analytics.js?v=20261125analytics1"></script><script src="./search.js?v=20261202batchui1"></script>
 <script src="./pwa.js?v=1" defer></script>
 </body></html>
