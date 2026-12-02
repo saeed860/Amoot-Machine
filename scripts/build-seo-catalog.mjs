@@ -114,7 +114,7 @@ for(const p of items){
  const model=clean(p.machineModel||(p.compatibleModels||[]).join("، "));
  const intro=[displayName,"شماره فنی "+p.sku,brand?"برند "+brand:"",category?"گروه قطعه "+category:"",model?"مدل یا خانواده سازگار ثبت‌شده "+model:"","برای بررسی قیمت روز، موجودی و تطبیق سریال از آموت ماشین استعلام بگیرید"].filter(Boolean).join("؛ ")+".";
  const titleSuffix=" | "+p.sku+" | آموت ماشین";
- const titleBudget=Math.max(12,65-[...titleSuffix].length);
+ const titleBudget=Math.max(12,60-[...titleSuffix].length);
  let titleName=[...displayName].slice(0,titleBudget).join("").trim();
  if(titleName.length<displayName.length){
   const boundary=titleName.lastIndexOf(" ");
