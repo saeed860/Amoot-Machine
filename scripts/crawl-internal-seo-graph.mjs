@@ -19,7 +19,7 @@
  * pages are fetched for status/canonical checks but their links are NOT
  * followed, so they remain correctly classified as orphan candidates.
  */
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 
 const ORIGIN = new URL(process.env.SEO_ORIGIN || "https://amootmachine.ir").origin;
 const HOME = ORIGIN + "/";
@@ -264,7 +264,10 @@ async function saveCheckpoint() {
 }
 
 async function loadCheckpoint() {
-  if (process.env.SEO_FRESH === "1") return;
+  if (process.env.SEO_FRESH === "1") {
+    await unlink(CHECKPOINT_FILE).catch(error => { if (error?.code !== "ENOENT") throw error; });
+    return;
+  }
   try {
     const state = JSON.parse(await readFile(CHECKPOINT_FILE, "utf8"));
     if (state.version !== 1) throw new Error("Unsupported checkpoint version");
@@ -331,6 +334,7 @@ async function processReachablePage(url) {
 }
 
 await loadCheckpoint();
+await saveCheckpoint();
 
 if (phase === "crawl") {
   // Checkpoint only after a complete batch: an interrupted batch is safely retried.
