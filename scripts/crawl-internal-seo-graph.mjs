@@ -8,7 +8,8 @@
  * Optional environment:
  *   SEO_ORIGIN=https://amootmachine.ir
  *   SEO_MAX_PAGES=15000
- *   SEO_CONCURRENCY=6
+ *   SEO_SITEMAP_LIMIT=0 (0 = all sitemap URLs; use 30 for a smoke test)
+ *   SEO_CONCURRENCY=4
  *   SEO_TIMEOUT_MS=20000
  *   SEO_REQUEST_GAP_MS=250
  *   SEO_LOW_INLINK_THRESHOLD=1
@@ -25,6 +26,7 @@ const ORIGIN = new URL(process.env.SEO_ORIGIN || "https://amootmachine.ir").orig
 const HOME = ORIGIN + "/";
 const OUT = process.env.SEO_OUTPUT_DIR || "seo-link-audit-output";
 const MAX_PAGES = Math.max(1, Number(process.env.SEO_MAX_PAGES || 15000));
+const SITEMAP_LIMIT = Math.max(0, Number(process.env.SEO_SITEMAP_LIMIT || 0));
 const CONCURRENCY = Math.max(1, Math.min(8, Number(process.env.SEO_CONCURRENCY || 4)));
 const TIMEOUT_MS = Math.max(1000, Number(process.env.SEO_TIMEOUT_MS || 8000));
 const MAX_RUNTIME_MS = Math.max(60000, Number(process.env.SEO_MAX_RUNTIME_MS || 600000));
@@ -223,8 +225,9 @@ const robots = parseRobots(robotsText);
 if (robots.crawlDelay > requestGapMs) requestGapMs = robots.crawlDelay;
 
 
-const sitemapUrls = await loadSitemaps(robotsText);
-console.log("Sitemap HTML URLs:", sitemapUrls.length);
+const sitemapDiscoveredUrls = await loadSitemaps(robotsText);
+const sitemapUrls = SITEMAP_LIMIT ? sitemapDiscoveredUrls.slice(0, SITEMAP_LIMIT) : sitemapDiscoveredUrls;
+console.log("Sitemap HTML URLs:", sitemapUrls.length, SITEMAP_LIMIT ? "(limited test set)" : "(all discovered)");
 await mkdir(OUT, { recursive: true });
 
 const queue = [HOME];
@@ -410,6 +413,7 @@ const linkRows = links.map(x => [x.source, x.target, x.nofollow]);
 const pageColumns = ["url","path","type","status","finalUrl","contentType","title","h1","canonical","robots","noindex","reachableFromHome","inlinks","robotsState","error"];
 const summary = {
   generatedAt: new Date().toISOString(), origin: ORIGIN, sitemapHtmlUrls: sitemapUrls.length,
+  sitemapDiscoveredHtmlUrls: sitemapDiscoveredUrls.length, sitemapAuditTruncated: sitemapUrls.length < sitemapDiscoveredUrls.length,
   homepageReachablePages: reachable.size, pagesAudited: pages.size,
   sitemapOrphanCandidates: orphanRows.length, sitemapLowInlinkPages: lowInlinkRows.length,
   internalLinksFound: links.length, uniqueInternalTargets: inlinks.size,
