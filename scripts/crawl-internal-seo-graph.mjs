@@ -305,6 +305,9 @@ async function auditWorker() {
 }
 await Promise.all(Array.from({ length: CONCURRENCY }, () => auditWorker()));
 
+// Refresh final inlink counts after all parallel batches have completed.
+for (const page of pages.values()) page.inlinks = inlinks.get(page.url) || 0;
+
 const sitemapSet = new Set(sitemapUrls);
 const pageRows = [...pages.values()].sort((a,b) => a.url.localeCompare(b.url));
 const orphanRows = pageRows.filter(p => sitemapSet.has(p.url) && !p.reachableFromHome);
