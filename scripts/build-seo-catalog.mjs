@@ -38,24 +38,24 @@ for(const line of previousHealth.split(/\r?\n/).slice(1)){
  if(!line)continue;
  const columns=parseCsvLine(line);
  if(columns[0]==="BROKEN"||columns[0]==="NOT_IMAGE"){
-  if(columns[5])knownInvalidImageUrls.add(columns[5]);
-  if(columns[6])knownInvalidImageUrls.add(columns[6]);
+  if(columns[5])knownInvalidImageUrls.add(url(columns[5]));
+  if(columns[6])knownInvalidImageUrls.add(url(columns[6]));
  }
 }
 const map=new Map();
 for(const p of products){
- const sku=clean(p.sku),desc=clean(p.description),rawImg=url(p.imageUrl),img=knownInvalidImageUrls.has(rawImg)?"":rawImg,imgs=gallery(p.imageGallery).filter(src=>!knownInvalidImageUrls.has(src)),k=slug(sku),existing=map.get(k);
+ const sku=clean(p.sku),desc=clean(p.description),rawImg=url(p.imageUrl),img=knownInvalidImageUrls.has(rawImg)?"":rawImg,imgs=gallery(p.imageGallery).filter(src=>!knownInvalidImageUrls.has(url(src))),k=slug(sku),existing=map.get(k),safeExistingImage=existing?.imageUrl&&!knownInvalidImageUrls.has(url(existing.imageUrl))?existing.imageUrl:"",safeExistingGallery=(existing?.imageGallery||[]).filter(src=>!knownInvalidImageUrls.has(url(src)));
  if(img&&!imgs.includes(img))imgs.unshift(img);
  if(sku&&clean(p.name)&&(desc.length>=120||(rawImg&&clean(p.machineModel).length>=2&&clean(p.brand).length>=2&&clean(p.category).length>=3))){
-  map.set(k,{...existing,...p,sku,description:desc,imageUrl:img||existing?.imageUrl||"",imageGallery:[...new Set([...(existing?.imageGallery||[]),...imgs])],kind:"PRODUCT"});
+  map.set(k,{...existing,...p,sku,description:desc,imageUrl:img||safeExistingImage,imageGallery:[...new Set([...safeExistingGallery,...imgs])],kind:"PRODUCT"});
  }
 }
 for(const p of parts){
- const sku=clean(p.sku),desc=clean(p.description),rawImg=url(p.imageUrl),img=knownInvalidImageUrls.has(rawImg)?"":rawImg,k=slug(sku),existing=map.get(k);
+ const sku=clean(p.sku),desc=clean(p.description),rawImg=url(p.imageUrl),img=knownInvalidImageUrls.has(rawImg)?"":rawImg,k=slug(sku),existing=map.get(k),safeExistingImage=existing?.imageUrl&&!knownInvalidImageUrls.has(url(existing.imageUrl))?existing.imageUrl:"",safeExistingGallery=(existing?.imageGallery||[]).filter(src=>!knownInvalidImageUrls.has(url(src)));
  if(!sku||!clean(p.name)||p.verificationStatus!=="REFERENCE"||!(desc.length>=110||(clean(p.machineModel).length>0&&Object.keys(p.specifications??{}).length>=2)))continue;
  if(existing){
-  const imageGallery=[...new Set([...(existing.imageGallery||[]),...(img?[img]:[])])];
-  map.set(k,{...existing,imageUrl:existing.imageUrl||img,imageGallery,sourceUrl:existing.sourceUrl||p.sourceUrl||"",technicalGroup:existing.technicalGroup||p.technicalGroup||null});
+  const imageGallery=[...new Set([...safeExistingGallery,...(img?[img]:[])])];
+  map.set(k,{...existing,imageUrl:safeExistingImage||img,imageGallery,sourceUrl:existing.sourceUrl||p.sourceUrl||"",technicalGroup:existing.technicalGroup||p.technicalGroup||null});
   continue;
  }
  map.set(k,{...p,sku,description:desc,imageUrl:img,imageGallery:img?[img]:[],kind:"PART_REFERENCE"});
