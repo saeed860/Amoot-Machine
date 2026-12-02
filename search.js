@@ -7,8 +7,7 @@ const faNum=n=>Number(n||0).toLocaleString("fa-IR");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lastQuery="";
 function prepareSearchOnly(){
-  const batch=$(".batch-head"),batchPanel=$("#batchPanel"),filters=$(".filter-area");
-  if(batch){batch.hidden=false;batch.style.display="flex";}
+  const batchPanel=$("#batchPanel"),filters=$(".filter-area");
   if(batchPanel){batchPanel.hidden=true;batchPanel.style.display="none";}
   if(filters){filters.hidden=true;filters.style.display="none";}
   const label=document.querySelector('label[for="partQuery"]');
@@ -19,14 +18,7 @@ function prepareSearchOnly(){
   if(intro)intro.textContent="یک پارت‌نامبر یا فهرستی از شماره‌های فنی را وارد کنید. جستجو فقط در کاتالوگ پارت‌نامبرهای آموت انجام می‌شود.";
   const status=$("#searchStatus");
   if(status)status.hidden=true;
-  const toggle=$("#batchToggle");
-  if(toggle)toggle.addEventListener("click",()=>{
-    const open=!batchPanel.hidden;
-    batchPanel.hidden=open;
-    batchPanel.style.display=open?"none":"block";
-    toggle.setAttribute("aria-expanded",String(!open));
-    if(!open)$("#batchNumbers")?.focus();
-  });
+  if(batchPanel){batchPanel.hidden=false;batchPanel.style.display="block";}
 }
 function card(p){
   const image=p.imageUrl
@@ -99,7 +91,7 @@ async function searchPartNumber(value){
 async function searchBatch(){
   if(!apiBase){$("#searchStatus").hidden=false;$("#searchStatus").textContent="اتصال جستجوی کاتالوگ تنظیم نشده است.";return;}
   const raw=$("#batchNumbers").value;
-  const entries=raw.split(/[\n,;؛\t]+/).map(x=>x.trim()).filter(Boolean);
+  const entries=raw.split(/\r?\n/).flatMap(line=>line.split("\t").slice(0,1).flatMap(cell=>cell.split(/[;,؛]+/))).map(x=>x.trim()).filter(Boolean);
   const seen=new Set(),queries=entries.filter(q=>{const key=norm(q);if(key.length<2||seen.has(key))return false;seen.add(key);return true;});
   if(!queries.length){$("#searchStatus").hidden=false;$("#searchStatus").textContent="حداقل یک پارت‌نامبر معتبر وارد کنید؛ هر شماره را در یک خط بنویسید.";return;}
   if(queries.length>20){$("#searchStatus").hidden=false;$("#searchStatus").textContent="حداکثر ۲۰ پارت‌نامبر در هر نوبت مجاز است. فهرست را به چند بچ تقسیم کنید.";return;}
