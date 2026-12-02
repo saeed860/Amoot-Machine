@@ -57,7 +57,7 @@ const sitemapResult = await fetchText(SITEMAP, 2);
 if (sitemapResult.status !== 200) throw new Error("Sitemap HTTP " + sitemapResult.status + " " + sitemapResult.error);
 const locs = [...sitemapResult.body.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)].map(m => decode(m[1].trim()));
 const urls = [...new Set(locs.filter(url => {
-  try { const u = new URL(url); return u.origin === ORIGIN && !/\/sitemap-images?\.xml$/i.test(u.pathname) && /\.(html)?$/i.test(u.pathname); } catch { return false; }
+  try { const u = new URL(url); return u.origin === ORIGIN && !/\/sitemap-images?\.xml$/i.test(u.pathname) && (u.pathname === "/" || /\.html$/i.test(u.pathname)); } catch { return false; }
 }))];
 console.log("Unique HTML sitemap URLs: " + urls.length);
 await mkdir(OUT, { recursive: true });
