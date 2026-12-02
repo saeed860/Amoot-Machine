@@ -99,7 +99,7 @@ async function searchPartNumber(value){
 async function searchBatch(){
   if(!apiBase){$("#searchStatus").hidden=false;$("#searchStatus").textContent="اتصال جستجوی کاتالوگ تنظیم نشده است.";return;}
   const raw=$("#batchNumbers").value;
-  const entries=raw.split(/[\\n,;؛\\t]+/).map(x=>x.trim()).filter(Boolean);
+  const entries=raw.split(/[\n,;؛\t]+/).map(x=>x.trim()).filter(Boolean);
   const seen=new Set(),queries=entries.filter(q=>{const key=norm(q);if(key.length<2||seen.has(key))return false;seen.add(key);return true;});
   if(!queries.length){$("#searchStatus").hidden=false;$("#searchStatus").textContent="حداقل یک پارت‌نامبر معتبر وارد کنید؛ هر شماره را در یک خط بنویسید.";return;}
   if(queries.length>20){$("#searchStatus").hidden=false;$("#searchStatus").textContent="حداکثر ۲۰ پارت‌نامبر در هر نوبت مجاز است. فهرست را به چند بچ تقسیم کنید.";return;}
