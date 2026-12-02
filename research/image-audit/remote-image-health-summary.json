@@ -1,16 +1,15 @@
 {
-  "generatedAt": "2026-12-02T10:56:55.554Z",
-  "productPagesScanned": 8845,
-  "productPagesWithImageUrl": 5799,
-  "uniqueImageUrls": 3924,
-  "checkedUniqueImageUrls": 3924,
+  "generatedAt": "2026-12-02T11:13:20.435Z",
+  "productPagesScanned": 8875,
+  "productPagesWithImageUrl": 5931,
+  "uniqueImageUrls": 4038,
+  "checkedUniqueImageUrls": 4038,
   "concurrency": 24,
   "timeoutMs": 8000,
   "resultCounts": {
-    "OK": 3895,
+    "OK": 4012,
     "BLOCKED": 13,
-    "TIMEOUT": 4,
-    "NETWORK_ERROR": 2,
+    "TIMEOUT": 3,
     "NOT_IMAGE": 1,
     "TEMPORARY": 1,
     "BROKEN": 8
