@@ -112,11 +112,11 @@ for (const r of records) {
   if (r.status === 200 && r.description) descGroups.set(r.description, [...(descGroups.get(r.description) || []), r.url]);
   if (r.status !== 200) continue;
   const text = [r.title, r.h1].join(" ").toLocaleLowerCase("fa").normalize("NFKC");
-  const tokens = (text.match(/[\\u0600-\\u06FF]{2,}/gu) || []).filter(x => !STOP.has(x));
+  const tokens = (text.match(/[\\u0600-\\u06FF]+|[A-Za-z]+|[0-9]+/gu) || []).filter(x => !STOP.has(x)).filter((x, i, a) => i === 0 || x !== a[i - 1]);
   const seen = new Set();
   for (let n = 2; n <= 4; n++) for (let i = 0; i <= tokens.length - n; i++) {
     const phrase = tokens.slice(i, i + n).join(" ");
-    if (phrase.length < 5 || seen.has(phrase)) continue;
+    if (phrase.length < 5 || seen.has(phrase) || !/[\\u0600-\\u06FF]/u.test(phrase)) continue;
     seen.add(phrase);
     const key = r.type + "|" + phrase;
     const entry = keywordDocs.get(key) || { type: r.type, phrase, pageCount: 0, examples: [] };
