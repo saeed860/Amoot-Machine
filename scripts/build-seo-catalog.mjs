@@ -17,7 +17,7 @@ const clean=v=>String(v??"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const slug=v=>clean(v).toUpperCase().replace(/[^A-Z0-9]+/g,"-").replace(/^-|-$/g,"");
 const categorySlug=v=>clean(v).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"")||"other";
-const url=v=>/^https?:\/\//i.test(String(v??""))?String(v):"";
+const url=v=>{const value=String(v??"").trim().replaceAll("&amp;","&");return /^https?:\/\//i.test(value)?value:"";};
 const clipMeta=(value,max)=>{const text=clean(value);if(text.length<=max)return text;const clipped=text.slice(0,max+1),boundary=clipped.lastIndexOf(" ");return (boundary>=Math.floor(max*0.7)?clipped.slice(0,boundary):text.slice(0,max)).replace(/[،؛,:\s]+$/,"")+"…";};
 const gallery=v=>Array.isArray(v)?[...new Set(v.map(url).filter(Boolean))]:[];
 const imageAuditDir=join(root,"research","image-audit");
@@ -90,6 +90,15 @@ for(const [key,imageSet] of officialEvidence){
  officialEvidenceApplied++;
  officialEvidenceAssets+=images.length;
 }
+let removedKnownInvalidImageRefs=0;
+for(const item of map.values()){
+ const current=url(item.imageUrl);
+ if(current&&knownInvalidImageUrls.has(current)){item.imageUrl="";removedKnownInvalidImageRefs++;}
+ const before=(item.imageGallery||[]).length;
+ item.imageGallery=[...new Set((item.imageGallery||[]).map(url).filter(src=>src&&!knownInvalidImageUrls.has(src)))];
+ removedKnownInvalidImageRefs+=before-item.imageGallery.length;
+}
+console.log("Known invalid image URLs loaded: "+knownInvalidImageUrls.size+"; product image references removed: "+removedKnownInvalidImageRefs);
 const items=[...map.values()].sort((a,b)=>a.sku.localeCompare(b.sku,"en")), dir=join(root,"parts");
 await rm(join(dir,"items"),{recursive:true,force:true});await rm(join(dir,"categories"),{recursive:true,force:true});
 await rm(join(dir,"series"),{recursive:true,force:true});
