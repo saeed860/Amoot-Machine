@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-02T11:13:26.658Z",
-  "totalProductPages": 8875,
+  "generatedAt": "2026-12-02T11:16:51.734Z",
+  "totalProductPages": 8881,
   "pagesWithAnyFlag": 0,
-  "cleanByChecks": 8875,
+  "cleanByChecks": 8881,
   "issueCounts": {},
   "internalLinkAudit": {
     "uniqueLocalTargetsChecked": 3958,
     "brokenLocalLinks": 0,
-    "pagesWithRelatedProductLinks": 7891,
-    "pagesWithCategoryLinks": 6619,
-    "pagesWithCatalogPageLinks": 8875,
+    "pagesWithRelatedProductLinks": 7893,
+    "pagesWithCategoryLinks": 6779,
+    "pagesWithCatalogPageLinks": 8881,
     "productsMissingCatalogPageLinks": 0,
-    "pagesWithEngineGuideLinks": 2420,
+    "pagesWithEngineGuideLinks": 2423,
     "productsMissingFromSitemap": 0
   },
   "schemaAudit": {
-    "productSchemaPages": 8303,
+    "productSchemaPages": 8309,
     "catalogReferenceSchemaPages": 572
   },
   "imageChecksExcluded": true,
