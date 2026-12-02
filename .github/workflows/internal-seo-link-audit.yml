@@ -1,0 +1,47 @@
+name: Amoot Internal SEO Link Graph Audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/crawl-internal-seo-graph.mjs"
+      - ".github/workflows/internal-seo-link-audit.yml"
+  schedule:
+    - cron: "40 3 * * 1"
+permissions:
+  contents: read
+concurrency:
+  group: amoot-internal-seo-link-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate crawler
+        run: node --check scripts/crawl-internal-seo-graph.mjs
+      - name: Crawl homepage-reachable internal link graph and sitemap
+        env:
+          SEO_ORIGIN: https://amootmachine.ir
+          SEO_MAX_PAGES: "15000"
+          SEO_CONCURRENCY: "6"
+          SEO_TIMEOUT_MS: "20000"
+          SEO_REQUEST_GAP_MS: "250"
+          SEO_LOW_INLINK_THRESHOLD: "1"
+          SEO_OUTPUT_DIR: seo-link-audit-output
+        run: node scripts/crawl-internal-seo-graph.mjs
+      - name: Upload internal SEO audit reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: amoot-internal-seo-link-audit-${{ github.run_number }}
+          path: seo-link-audit-output/
+          if-no-files-found: error
+          retention-days: 14
