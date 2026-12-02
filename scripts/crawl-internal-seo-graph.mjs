@@ -220,7 +220,6 @@ const robots = parseRobots(robotsText);
 if (robots.crawlDelay > requestGapMs) requestGapMs = robots.crawlDelay;
 
 
-}
 const sitemapUrls = await loadSitemaps(robotsText);
 console.log("Sitemap HTML URLs:", sitemapUrls.length);
 await mkdir(OUT, { recursive: true });
