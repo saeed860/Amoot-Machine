@@ -1,0 +1,42 @@
+name: Independent Persian SEO content crawl
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/crawl-iranian-seo-content.mjs"
+      - ".github/workflows/iranian-seo-content-crawl.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "20 2 * * 1"
+permissions:
+  contents: read
+concurrency:
+  group: amoot-iranian-seo-crawl
+  cancel-in-progress: false
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate crawler
+        run: node --check scripts/crawl-iranian-seo-content.mjs
+      - name: Crawl all unique HTML URLs from live sitemap
+        env:
+          CRAWL_CONCURRENCY: "10"
+          CRAWL_TIMEOUT_MS: "18000"
+        run: node scripts/crawl-iranian-seo-content.mjs
+      - name: Upload crawl reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: amoot-iranian-seo-crawl-${{ github.run_number }}
+          path: seo-crawl-output/
+          if-no-files-found: error
+          retention-days: 14
