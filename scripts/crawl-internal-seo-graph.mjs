@@ -27,7 +27,7 @@ const OUT = process.env.SEO_OUTPUT_DIR || "seo-link-audit-output";
 const MAX_PAGES = Math.max(1, Number(process.env.SEO_MAX_PAGES || 15000));
 const CONCURRENCY = Math.max(1, Math.min(12, Number(process.env.SEO_CONCURRENCY || 6)));
 const TIMEOUT_MS = Math.max(1000, Number(process.env.SEO_TIMEOUT_MS || 20000));
-const REQUEST_GAP_MS = Math.max(0, Number(process.env.SEO_REQUEST_GAP_MS || 250));
+let requestGapMs = Math.max(0, Number(process.env.SEO_REQUEST_GAP_MS || 250));
 const LOW_INLINK_THRESHOLD = Math.max(0, Number(process.env.SEO_LOW_INLINK_THRESHOLD || 1));
 const USER_AGENT = "AmootMachineInternalSEOCrawler/1.0";
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -66,7 +66,7 @@ const canonicalize = (input, base = HOME) => {
   } catch { return null; }
 };
 const attr = (tag, name) => {
-  const hit = tag.match(new RegExp("(?:^|\\\\s)" + name + "\\\\s*=\\\\s*(['\\"])(.*?)\\\\1", "i"));
+  const hit = tag.match(new RegExp("(?:^|\\s)" + name + "\\s*=\\s*(['\"])(.*?)\\1", "i"));
   return hit ? decodeEntities(hit[2]) : "";
 };
 const metaContent = (html, key) => {
@@ -78,7 +78,7 @@ const metaContent = (html, key) => {
   return "";
 };
 const firstTagContent = (html, tagName) => {
-  const match = html.match(new RegExp("<" + tagName + "\\\\b[^>]*>([\\\\s\\\\S]*?)<\\/" + tagName + ">", "i"));
+  const match = html.match(new RegExp("<" + tagName + "\\b[^>]*>([\\s\\S]*?)<\\/" + tagName + ">", "i"));
   return match ? cleanText(match[1]) : "";
 };
 const extractLinks = (html, pageUrl) => {
@@ -103,7 +103,7 @@ async function paceRequest() {
   const turn = requestGate.then(async () => {
     const wait = Math.max(0, nextRequestAt - Date.now());
     if (wait) await sleep(wait);
-    nextRequestAt = Date.now() + REQUEST_GAP_MS;
+    nextRequestAt = Date.now() + requestGapMs;
   });
   requestGate = turn.catch(() => {});
   await turn;
@@ -159,7 +159,7 @@ function parseRobots(text) {
   }
   const matching = groups.filter(g => g.agents.includes("*") || g.agents.some(a => USER_AGENT.toLowerCase().includes(a)));
   const rules = matching.flatMap(g => g.rules);
-  const crawlDelay = Math.max(REQUEST_GAP_MS, ...matching.map(g => g.crawlDelay));
+  const crawlDelay = Math.max(requestGapMs, ...matching.map(g => g.crawlDelay));
   return { rules, crawlDelay };
 }
 function robotsDecision(pathname, robots) {
@@ -217,9 +217,9 @@ console.log("Origin:", ORIGIN);
 const robotsResult = await fetchText(ORIGIN + "/robots.txt", 1);
 const robotsText = robotsResult.status === 200 ? robotsResult.body : "";
 const robots = parseRobots(robotsText);
-if (robots.crawlDelay > REQUEST_GAP_MS) {
-  // Request pacing is global; update the interval used for subsequent requests.
-  nextRequestAt = Math.max(nextRequestAt, Date.now() + robots.crawlDelay - REQUEST_GAP_MS);
+if (robots.crawlDelay > requestGapMs) requestGapMs = robots.crawlDelay;
+
+
 }
 const sitemapUrls = await loadSitemaps(robotsText);
 console.log("Sitemap HTML URLs:", sitemapUrls.length);
