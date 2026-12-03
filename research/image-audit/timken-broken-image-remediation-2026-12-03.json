@@ -1,0 +1,147 @@
+{
+  "generatedAt": "2026-12-03",
+  "sourceAudit": {
+    "runId": 47183152298,
+    "summary": {
+      "productPagesScanned": 9032,
+      "productPagesWithImageUrl": 6575,
+      "uniqueImageUrls": 4595,
+      "OK": 4556,
+      "BROKEN": 8,
+      "NOT_IMAGE": 1,
+      "NETWORK_ERROR": 2,
+      "BLOCKED": 23,
+      "TIMEOUT": 3,
+      "TEMPORARY": 2
+    }
+  },
+  "brokenGroups": [
+    {
+      "partNumbers": [
+        "TIMKEN-31307"
+      ],
+      "oldUrl": "https://rpishop.ca/cdn/shop/files/31307TIMKEN_1200x1200.png?v=1705506230"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-31330X"
+      ],
+      "oldUrl": "https://cad.timken.com/Asset/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A/Asset/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-32240"
+      ],
+      "oldUrl": "https://cdn11.bigcommerce.com/s-03842/images/stencil/%7B:size%7D/products/94653/401319/PR48920BI48846_32240_timken_32240_Timken_Taper_Roller_Bearing_200x360x104mm_SZ4__03027.1761351011.jpg?compression=lossy"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-32936"
+      ],
+      "oldUrl": "https://cdn11.bigcommerce.com/s-03842/images/stencil/%7B:size%7D/products/94623/401289/PR48890BI48816_32936_timken_32936_Timken_Taper_Roller_Bearing_180x250x45mm_SZ4__14200.1761350986.jpg?compression=lossy"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-33114"
+      ],
+      "oldUrl": "https://cdn11.bigcommerce.com/s-03842/images/stencil/%7B:size%7D/products/94593/401259/PR48860BI48786_33114_timken_33114_Timken_Taper_Roller_Bearing_70x120x37mm_SZ4__71900.1761350961.jpg?compression=lossy"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-N-210-ETP",
+        "TIMKEN-NU-205-ETP",
+        "TIMKEN-NU-206-ETP",
+        "TIMKEN-NU-207-ETP",
+        "TIMKEN-NU-208-ETP",
+        "TIMKEN-NU-209-ETP",
+        "TIMKEN-NU-210-ETP",
+        "TIMKEN-NU-211-ETP",
+        "TIMKEN-NU-212-ETP",
+        "TIMKEN-NU-213-ETP",
+        "TIMKEN-NU-214-ETP",
+        "TIMKEN-NU-215-ETP",
+        "TIMKEN-NU-216-ETP",
+        "TIMKEN-NU-217-EJ",
+        "TIMKEN-NU-218-EJ",
+        "TIMKEN-NU-219-EJ",
+        "TIMKEN-NU-220-EJ",
+        "TIMKEN-NU-222-EJ",
+        "TIMKEN-NU-224-EJ",
+        "TIMKEN-NU-226-EJ",
+        "TIMKEN-NU-228-EJ",
+        "TIMKEN-NU-230-EJ"
+      ],
+      "oldUrl": "https://cad.timken.com/Asset/Timken%20CRB%20ETP/Asset/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-UCF205"
+      ],
+      "oldUrl": "https://www.ekugellager.de/img/p/1/3/7/8/8/5/13788859-large_default.jpg"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-UCT210"
+      ],
+      "oldUrl": "https://cad.timken.com/Asset/Mounted%20Bearings_U-Series_UCT305/Asset/Housed_Unit_U-Series_UCT305.JPG"
+    }
+  ],
+  "verifiedImageCandidates": [
+    {
+      "partNumbers": [
+        "TIMKEN-UCF205"
+      ],
+      "imageUrl": "https://www.ekugellager.de/15725419-large_default/ucf205.jpg",
+      "sourcePage": "https://www.ekugellager.de/en/flange-units/240367-ucf205.html",
+      "status": "VERIFIED_EXACT_SKU",
+      "evidence": "Exact TIMKEN UCF205 product page identifies the part number, four-bolt flanged housing, 25 mm bore and matching product photograph. Direct image opened and visually checked.",
+      "applyToProductAndCatalog": true
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-31307",
+        "TIMKEN-31330X",
+        "TIMKEN-32240",
+        "TIMKEN-32936",
+        "TIMKEN-33114"
+      ],
+      "imageUrl": "https://cad.timken.com/ImgMedium/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg",
+      "sourcePages": [
+        "https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/31307",
+        "https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/31330x",
+        "https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/32240",
+        "https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/32936",
+        "https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/33114"
+      ],
+      "status": "OFFICIAL_REPRESENTATIVE_IMAGE",
+      "evidence": "All five exact Timken part pages link to this same official Timken representative tapered-roller-bearing image; direct image opened. It is not an exact size-specific photograph.",
+      "applyToProductAndCatalog": false
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-NU-216-ETP"
+      ],
+      "imageUrl": "https://cad.timken.com/Asset/Timken%20CRB%20ETP/Asset/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourcePage": "https://cad.timken.com/item/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is/nu216etpc3",
+      "status": "OFFICIAL_EXACT_SKU_PAGE_IMAGE_PENDING_DIRECT_VISUAL_CHECK",
+      "evidence": "Exact Timken NU216ETPC3 page links this asset; group of 22 SKUs in audit shares a broken family URL. Do not apply to the other 21 without per-SKU verification.",
+      "applyToProductAndCatalog": false
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-UCT210"
+      ],
+      "imageUrl": "https://content.motion.com/cdn-cgi/image/width%3D3840%2Cfit%3Dscale-down%2Conerror%3Dredirect%2Canim%3Dfalse%2Cformat%3Dauto%2Cmetadata%3Dnone/motion3/fsdb/images/item/Timken_HU_BB_TU_UC200_A2.jpg",
+      "sourcePage": "https://www.motion.com/products/sku/06249744",
+      "status": "CANDIDATE_NOT_CONFIRMED",
+      "evidence": "Exact TIMKEN UCT210 page identifies model and 50 mm bore but explicitly warns its photo may not represent the actual item.",
+      "applyToProductAndCatalog": false
+    }
+  ],
+  "nextActions": [
+    "Verify replacement images for all 22 NU/N bearing SKUs individually or establish an explicitly representative family image.",
+    "Find exact or clearly representative product images for 31330X, 32240, 32936 and 33114; Timken official image is representative only.",
+    "Find exact UCT210 image; Motion candidate is explicitly non-guaranteed.",
+    "After verification, prepare a migration that writes identical image URLs to matching product and part_catalog records; do not apply to live database."
+  ]
+}
