@@ -25,6 +25,7 @@ jobs:
         run: |
           python - <<'PY'
           import csv, hashlib, io, json, pathlib, re, zipfile
+          from collections import Counter
           root = pathlib.Path("audit-source/research/seo-audit/dec-03-2026/archive-parts")
           manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
           archive = b"".join((root / name).read_bytes() for name in manifest["files"])
@@ -52,6 +53,14 @@ jobs:
                       page_links[group].update(re.findall(r'href="(/parts/items/[^"]+)"', html))
           out = pathlib.Path("seo-category-coverage")
           out.mkdir(exist_ok=True)
+          group_counts = Counter(r.get("part_group", "") for r in rows)
+          with (out / "group-breakdown.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              w = csv.writer(f); w.writerow(["part_group", "count"])
+              w.writerows(sorted(group_counts.items(), key=lambda x: (-x[1], x[0])))
+          with (out / "other-groups-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              fields = list(rows[0].keys())
+              w = csv.DictWriter(f, fieldnames=fields); w.writeheader()
+              w.writerows(r for r in rows if r.get("part_group") not in groups.values())
           summary = []
           missing_rows = []
           for key, label in groups.items():
