@@ -40,6 +40,7 @@ jobs:
               "exhaust": "سیستم اگزوز",
           }
           page_links = {k: set() for k in groups}
+          all_category_links = set()
           base = pathlib.Path("parts/categories")
           patterns = {
               "bearings": re.compile(r"^bearings(?:-\d+)?\.html$"),
@@ -48,9 +49,11 @@ jobs:
           }
           for file in base.glob("*.html"):
               html = file.read_text(encoding="utf-8", errors="replace")
+              found_links = set(re.findall(r'href="(/parts/items/[^"]+)"', html))
+              all_category_links.update(found_links)
               for group, pattern in patterns.items():
                   if pattern.match(file.name):
-                      page_links[group].update(re.findall(r'href="(/parts/items/[^"]+)"', html))
+                      page_links[group].update(found_links)
           out = pathlib.Path("seo-category-coverage")
           out.mkdir(exist_ok=True)
           group_counts = Counter(r.get("part_group", "") for r in rows)
@@ -76,9 +79,19 @@ jobs:
           with (out / "missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
               fields = ["group","url","http","title","part_group","brand","model_family","error"]
               w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(missing_rows)
+          all_linked = [r for r in rows if re.sub(r"^https://amootmachine\.ir", "", r["url"]) in all_category_links]
+          all_missing = [r for r in rows if r not in all_linked]
+          summary.append({"group":"all-cohort","cohort":len(rows),"linked":len(all_linked),"missing":len(all_missing),"category_page_links":len(all_category_links)})
+          with (out / "all-missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              fields = ["url","http","title","part_group","brand","model_family","error"]
+              w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(all_missing)
+          with (out / "summary.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              w = csv.DictWriter(f, fieldnames=["group","cohort","linked","missing","category_page_links"])
+              w.writeheader(); w.writerows(summary)
           for row in summary:
               print(f'{row["group"]}: {row["linked"]}/{row["cohort"]} linked; {row["missing"]} missing; {row["category_page_links"]} category product links in generated HTML')
           print("Detailed missing SKU list: seo-category-coverage/missing-skus.csv")
+          print("Full cohort gap list: seo-category-coverage/all-missing-skus.csv")
           PY
       - uses: actions/upload-artifact@v4
         with:
