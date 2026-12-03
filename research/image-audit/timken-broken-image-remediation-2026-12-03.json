@@ -1,0 +1,177 @@
+{
+  "generatedAt": "2026-12-03",
+  "sourceAudit": {
+    "runId": 47183152298,
+    "summary": {
+      "productPagesScanned": 9032,
+      "productPagesWithImageUrl": 6575,
+      "uniqueImageUrls": 4595,
+      "OK": 4556,
+      "BROKEN": 8,
+      "NOT_IMAGE": 1,
+      "NETWORK_ERROR": 2,
+      "BLOCKED": 23,
+      "TIMEOUT": 3,
+      "TEMPORARY": 2
+    }
+  },
+  "brokenGroups": [
+    {
+      "partNumbers": [
+        "TIMKEN-31307"
+      ],
+      "oldUrl": "https://rpishop.ca/cdn/shop/files/31307TIMKEN_1200x1200.png?v=1705506230"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-31330X"
+      ],
+      "oldUrl": "https://cad.timken.com/Asset/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A/Asset/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-32240"
+      ],
+      "oldUrl": "https://cdn11.bigcommerce.com/s-03842/images/stencil/%7B:size%7D/products/94653/401319/PR48920BI48846_32240_timken_32240_Timken_Taper_Roller_Bearing_200x360x104mm_SZ4__03027.1761351011.jpg?compression=lossy"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-32936"
+      ],
+      "oldUrl": "https://cdn11.bigcommerce.com/s-03842/images/stencil/%7B:size%7D/products/94623/401289/PR48890BI48816_32936_timken_32936_Timken_Taper_Roller_Bearing_180x250x45mm_SZ4__14200.1761350986.jpg?compression=lossy"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-33114"
+      ],
+      "oldUrl": "https://cdn11.bigcommerce.com/s-03842/images/stencil/%7B:size%7D/products/94593/401259/PR48860BI48786_33114_timken_33114_Timken_Taper_Roller_Bearing_70x120x37mm_SZ4__71900.1761350961.jpg?compression=lossy"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-N-210-ETP",
+        "TIMKEN-NU-205-ETP",
+        "TIMKEN-NU-206-ETP",
+        "TIMKEN-NU-207-ETP",
+        "TIMKEN-NU-208-ETP",
+        "TIMKEN-NU-209-ETP",
+        "TIMKEN-NU-210-ETP",
+        "TIMKEN-NU-211-ETP",
+        "TIMKEN-NU-212-ETP",
+        "TIMKEN-NU-213-ETP",
+        "TIMKEN-NU-214-ETP",
+        "TIMKEN-NU-215-ETP",
+        "TIMKEN-NU-216-ETP",
+        "TIMKEN-NU-217-EJ",
+        "TIMKEN-NU-218-EJ",
+        "TIMKEN-NU-219-EJ",
+        "TIMKEN-NU-220-EJ",
+        "TIMKEN-NU-222-EJ",
+        "TIMKEN-NU-224-EJ",
+        "TIMKEN-NU-226-EJ",
+        "TIMKEN-NU-228-EJ",
+        "TIMKEN-NU-230-EJ"
+      ],
+      "oldUrl": "https://cad.timken.com/Asset/Timken%20CRB%20ETP/Asset/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-UCF205"
+      ],
+      "oldUrl": "https://www.ekugellager.de/img/p/1/3/7/8/8/5/13788859-large_default.jpg"
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-UCT210"
+      ],
+      "oldUrl": "https://cad.timken.com/Asset/Mounted%20Bearings_U-Series_UCT305/Asset/Housed_Unit_U-Series_UCT305.JPG"
+    }
+  ],
+  "verifiedImageCandidates": [
+    {
+      "partNumbers": [
+        "TIMKEN-31307",
+        "TIMKEN-31330X",
+        "TIMKEN-32240",
+        "TIMKEN-32936",
+        "TIMKEN-33114"
+      ],
+      "imageUrl": "https://cad.timken.com/ImgMedium/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg",
+      "source": "Timken official CAD catalog",
+      "status": "OFFICIAL_FAMILY_REPRESENTATIVE",
+      "applyToProductAndCatalog": true,
+      "evidence": "The exact Timken part pages for all five SKUs link to this same official Timken image. Opened image depicts a tapered roller bearing and carries Timken representative-image marking; it is a family representative, not a size-specific photo."
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-N-210-ETP",
+        "TIMKEN-NU-205-ETP",
+        "TIMKEN-NU-206-ETP",
+        "TIMKEN-NU-207-ETP",
+        "TIMKEN-NU-208-ETP",
+        "TIMKEN-NU-209-ETP",
+        "TIMKEN-NU-210-ETP",
+        "TIMKEN-NU-211-ETP",
+        "TIMKEN-NU-212-ETP",
+        "TIMKEN-NU-213-ETP",
+        "TIMKEN-NU-214-ETP",
+        "TIMKEN-NU-215-ETP",
+        "TIMKEN-NU-216-ETP"
+      ],
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "source": "Timken official CAD catalog",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "applyToProductAndCatalog": true,
+      "evidence": "Timken exact product pages for NU205ETP, NU206ETP, NU207ETP, NU208ETP, NU210ETP, NU213ETP and NU216ETPC3 expose this same official ETP polymer-cage representative asset. Timken family catalog also lists N/NU ETP variants. Image opened and visually checked; representative image, not size-specific."
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-NU-217-EJ",
+        "TIMKEN-NU-218-EJ",
+        "TIMKEN-NU-219-EJ",
+        "TIMKEN-NU-220-EJ",
+        "TIMKEN-NU-222-EJ",
+        "TIMKEN-NU-224-EJ",
+        "TIMKEN-NU-226-EJ",
+        "TIMKEN-NU-228-EJ",
+        "TIMKEN-NU-230-EJ"
+      ],
+      "imageUrl": "https://cad.timken.com/ImgMedium/Single-Row-CRB-EJ-Steel-Cage-Product-Image.jpg",
+      "source": "Timken official CAD catalog",
+      "status": "OFFICIAL_EJ_FAMILY_REPRESENTATIVE",
+      "applyToProductAndCatalog": true,
+      "evidence": "Timken official single-row cylindrical roller bearing family page lists NU217EJ in this EJ family and links this steel-cage representative asset. Opened and visually checked; representative family image, not size-specific."
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-UCF205"
+      ],
+      "imageUrl": "https://www.ekugellager.de/15725419-large_default/ucf205.jpg",
+      "source": "eKugellager exact TIMKEN UCF205 product page",
+      "status": "VERIFIED_EXACT_SKU",
+      "applyToProductAndCatalog": true,
+      "evidence": "Exact TIMKEN UCF205 product page identifies the part number, four-bolt flanged housing, 25 mm bore and matching photograph. Corrected direct image URL opened and visually checked."
+    },
+    {
+      "partNumbers": [
+        "TIMKEN-UCT210"
+      ],
+      "imageUrl": "https://cad.timken.com/ImgMedium/Housed_Unit_U-Series_UCT305.JPG",
+      "source": "Timken official CAD catalog",
+      "status": "OFFICIAL_FAMILY_REPRESENTATIVE",
+      "applyToProductAndCatalog": true,
+      "evidence": "Exact Timken UCT210 product page links this official UCT family representative image. Image opened and visually checked; it is representative of the take-up unit family, not a size-specific photograph."
+    }
+  ],
+  "nextActions": [
+    "Review the staged migration in Draft PR #68.",
+    "Do not execute the migration against production before PR approval.",
+    "After controlled application, rerun the full image audit and confirm the eight broken URL groups are cleared."
+  ],
+  "migration": {
+    "path": "supabase/migrations/20261203093000_repair_timken_bearing_image_urls.sql",
+    "status": "STAGED_IN_DRAFT_PR_NOT_EXECUTED",
+    "skuCount": 29,
+    "behavior": "Updates only rows whose image_url is empty or still equals the audited broken URL; writes the same image URL to matching product and part_catalog records.",
+    "liveDatabaseChanged": false
+  }
+}

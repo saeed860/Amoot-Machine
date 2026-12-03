@@ -1,0 +1,58 @@
+name: Build SEO catalog preview for PR
+
+on:
+  pull_request:
+    branches: [main]
+    # Run only when the generator itself changes. Generated HTML is uploaded as an
+    # artifact, never committed back to the PR branch (which would retrigger every
+    # pull_request workflow and require repeated approvals).
+    paths:
+      - "scripts/build-seo-catalog.mjs"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amoot-seo-catalog-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build-preview:
+    if: github.actor != 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'seo/consolidated-internal-link-remediation-2026-12-03'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate generator
+        run: node --check scripts/build-seo-catalog.mjs
+      - name: Refresh remote image health before generating catalog pages
+        run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
+      - name: Generate catalog pages using the refreshed image health report
+        run: node scripts/build-seo-catalog.mjs
+      - name: Verify generated pages and refresh final image health report
+        run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
+      - name: Save refreshed image audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: amoot-image-health-audit-${{ github.sha }}
+          path: |
+            research/image-audit/remote-image-health.csv
+            research/image-audit/remote-image-health-summary.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload generated SEO preview without changing the PR branch
+        uses: actions/upload-artifact@v4
+        with:
+          name: amoot-seo-catalog-preview-${{ github.sha }}
+          path: |
+            parts/categories/**/*.html
+            parts/items/**/*.html
+            sitemap.xml
+            sitemap-images.xml
+          if-no-files-found: error
+          retention-days: 30

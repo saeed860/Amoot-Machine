@@ -19,6 +19,7 @@ const slug=v=>clean(v).toUpperCase().replace(/[^A-Z0-9]+/g,"-").replace(/^-|-$/g
 const categorySlug=v=>clean(v).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"")||"other";
 const url=v=>{const value=String(v??"").trim().replaceAll("&amp;","&");return /^https?:\/\//i.test(value)?value:"";};
 const clipMeta=(value,max)=>{const text=clean(value);if(text.length<=max)return text;const clipped=text.slice(0,max+1),boundary=clipped.lastIndexOf(" ");return (boundary>=Math.floor(max*0.7)?clipped.slice(0,boundary):text.slice(0,max)).replace(/[،؛,:\s]+$/,"")+"…";};
+const publicDescription=value=>{let text=clean(value).replace(/\s*\|\s*/g," | ");const chunks=text.split(" | ").map(x=>x.trim()).filter(Boolean);const kept=chunks.filter(x=>!/(?:\bverify\s+(?:exact|fitment|compatib)|\blisted\s+by\b|\baccording\s+to\b|\bsource\s*:?\s*|\bcatalog(?:ue)?\s+(?:page|p\.)\s*\d|\bSEBP\d|\bSENR\d|\bmedia\s+number\b|\bpage\s*\d+\b|\bconfidence\s*:?|\bverification\s+status\b)/i.test(x));text=kept.join("؛ ");text=text.replace(/\b(?:Listed|Sourced|Compiled)\s+(?:from|by)\s+[^.。]+[.。]?/gi,"").replace(/\s+/g," ").replace(/^[؛،\s]+|[؛،\s]+$/g,"");return text;};
 const gallery=v=>Array.isArray(v)?[...new Set(v.map(url).filter(Boolean))]:[];
 const imageAuditDir=join(root,"research","image-audit");
 const parseCsvLine=line=>{
@@ -33,25 +34,39 @@ const parseCsvLine=line=>{
  fields.push(value);return fields;
 };
 const knownInvalidImageUrls=new Set();
+const knownInvalidImageKeys=new Set();
+const knownInvalidImageUrlsBySku=new Map();
+const imageUrlKey=value=>{
+ const src=url(value);if(!src)return "";
+ try{const parsed=new URL(src);return parsed.protocol+"//"+parsed.hostname.toLowerCase()+decodeURIComponent(parsed.pathname).replace(/\/+$/,"");}
+ catch{return src.split(/[?#]/,1)[0];}
+};
+const isKnownInvalidImage=value=>knownInvalidImageUrls.has(url(value))||knownInvalidImageKeys.has(imageUrlKey(value));
 const previousHealth=await readFile(join(imageAuditDir,"remote-image-health.csv"),"utf8").catch(()=>"");
 for(const line of previousHealth.split(/\r?\n/).slice(1)){
  if(!line)continue;
  const columns=parseCsvLine(line);
  if(columns[0]==="BROKEN"||columns[0]==="NOT_IMAGE"){
-  if(columns[5])knownInvalidImageUrls.add(url(columns[5]));
-  if(columns[6])knownInvalidImageUrls.add(url(columns[6]));
+  const badUrls=[columns[5],columns[6]].map(url).filter(Boolean);
+  for(const badUrl of badUrls){knownInvalidImageUrls.add(badUrl);knownInvalidImageKeys.add(imageUrlKey(badUrl));}
+  const skus=String(columns[4]||"").split(/[;,|]/).map(value=>slug(value)).filter(Boolean);
+  for(const sku of skus){
+   const current=knownInvalidImageUrlsBySku.get(sku)||new Set();
+   for(const badUrl of badUrls)current.add(badUrl);
+   knownInvalidImageUrlsBySku.set(sku,current);
+  }
  }
 }
 const map=new Map();
 for(const p of products){
- const sku=clean(p.sku),desc=clean(p.description),rawImg=url(p.imageUrl),img=knownInvalidImageUrls.has(rawImg)?"":rawImg,imgs=gallery(p.imageGallery).filter(src=>!knownInvalidImageUrls.has(url(src))),k=slug(sku),existing=map.get(k),safeExistingImage=existing?.imageUrl&&!knownInvalidImageUrls.has(url(existing.imageUrl))?existing.imageUrl:"",safeExistingGallery=(existing?.imageGallery||[]).filter(src=>!knownInvalidImageUrls.has(url(src)));
+ const sku=clean(p.sku),desc=publicDescription(p.description),rawImg=url(p.imageUrl),img=isKnownInvalidImage(rawImg)?"":rawImg,imgs=gallery(p.imageGallery).filter(src=>!isKnownInvalidImage(src)),k=slug(sku),existing=map.get(k),safeExistingImage=existing?.imageUrl&&!isKnownInvalidImage(existing.imageUrl)?existing.imageUrl:"",safeExistingGallery=(existing?.imageGallery||[]).filter(src=>!isKnownInvalidImage(src));
  if(img&&!imgs.includes(img))imgs.unshift(img);
- if(sku&&clean(p.name)&&(desc.length>=120||(rawImg&&clean(p.machineModel).length>=2&&clean(p.brand).length>=2&&clean(p.category).length>=3))){
+ if(sku&&clean(p.name)&&(clean(p.description).length>=120||(rawImg&&clean(p.machineModel).length>=2&&clean(p.brand).length>=2&&clean(p.category).length>=3))){
   map.set(k,{...existing,...p,sku,description:desc,imageUrl:img||safeExistingImage,imageGallery:[...new Set([...safeExistingGallery,...imgs])],kind:"PRODUCT"});
  }
 }
 for(const p of parts){
- const sku=clean(p.sku),desc=clean(p.description),rawImg=url(p.imageUrl),img=knownInvalidImageUrls.has(rawImg)?"":rawImg,k=slug(sku),existing=map.get(k),safeExistingImage=existing?.imageUrl&&!knownInvalidImageUrls.has(url(existing.imageUrl))?existing.imageUrl:"",safeExistingGallery=(existing?.imageGallery||[]).filter(src=>!knownInvalidImageUrls.has(url(src)));
+ const sku=clean(p.sku),desc=clean(p.description),rawImg=url(p.imageUrl),img=isKnownInvalidImage(rawImg)?"":rawImg,k=slug(sku),existing=map.get(k),safeExistingImage=existing?.imageUrl&&!isKnownInvalidImage(existing.imageUrl)?existing.imageUrl:"",safeExistingGallery=(existing?.imageGallery||[]).filter(src=>!isKnownInvalidImage(src));
  if(!sku||!clean(p.name)||p.verificationStatus!=="REFERENCE"||!(desc.length>=110||(clean(p.machineModel).length>0&&Object.keys(p.specifications??{}).length>=2)))continue;
  if(existing){
   const imageGallery=[...new Set([...safeExistingGallery,...(img?[img]:[])])];
@@ -60,6 +75,30 @@ for(const p of parts){
  }
  map.set(k,{...p,sku,description:desc,imageUrl:img,imageGallery:img?[img]:[],kind:"PART_REFERENCE"});
 }
+// Retain previously published product pages when the current API snapshot omits or temporarily fails the strict eligibility filter.
+const previousItemDir=join(root,"parts","items");
+let retainedPreviousPages=0;
+for(const file of await readdir(previousItemDir).catch(()=>[])){
+ if(!file.endsWith(".html"))continue;
+ const sku=file.slice(0,-5),key=slug(sku);
+ if(!sku||map.has(key))continue;
+ const html=await readFile(join(previousItemDir,file),"utf8");
+ const decode=v=>String(v??"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)));
+ const title=decode((html.match(/<title>(.*?)<\/title>/i)||[])[1]||"");
+ const heading=decode((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)||[])[1]||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+ const name=heading.split(sku)[0].replace(/[()（）\s]+$/g,"").trim()||title.split(" | "+sku+" | آموت ماشین")[0].trim();
+ const meta=decode((html.match(/<meta name="description" content="([^"]*)"/i)||[])[1]||"");
+ const detail=decode((html.match(/<h2>شرح تخصصی و اطلاعات ثبت‌شده<\/h2>\s*<p>([\s\S]*?)<\/p>/i)||[])[1]||"");
+ const description=detail||meta||name;
+ const image=decode((html.match(/<img class="hero-img" src="([^"]+)"/i)||[])[1]||"");
+ const gallery=[...html.matchAll(/<img src="([^"]+)"[^>]*>/gi)].map(x=>decode(x[1])).filter(x=>/^https?:\/\//i.test(x));
+ const category=(meta.match(/گروه قطعه\s+([^؛.]+)/)||[])[1]||"قطعات صنعتی";
+ const model=(meta.match(/مدل یا خانواده سازگار ثبت‌شده\s+([^؛.]+)/)||[])[1]||"";
+ if(!name)continue;
+ map.set(key,{sku,name,description,brand:/برند Caterpillar/i.test(meta)?"Caterpillar":"",category,machineModel:model,imageUrl:url(image),imageGallery:[...new Set(gallery)],kind:"PRODUCT",specifications:{}});
+ retainedPreviousPages++;
+}
+console.log("Previously published product pages retained from the last catalog snapshot: "+retainedPreviousPages);
 // Apply only exact-SKU images already verified against the official Caterpillar Parts Store.
 const evidenceFiles=(await readdir(imageAuditDir).catch(()=>[])).filter(name=>/(?:verified-images|cat-filter-image-verified).*\.json$/i.test(name)).sort();
 const officialEvidence=new Map();
@@ -92,10 +131,11 @@ for(const [key,imageSet] of officialEvidence){
 }
 let removedKnownInvalidImageRefs=0;
 for(const item of map.values()){
+ const skuBadUrls=knownInvalidImageUrlsBySku.get(slug(item.sku))||new Set();
  const current=url(item.imageUrl);
- if(current&&knownInvalidImageUrls.has(current)){item.imageUrl="";removedKnownInvalidImageRefs++;}
+ if(current&&(isKnownInvalidImage(current)||skuBadUrls.has(current))){item.imageUrl="";removedKnownInvalidImageRefs++;}
  const before=(item.imageGallery||[]).length;
- item.imageGallery=[...new Set((item.imageGallery||[]).map(url).filter(src=>src&&!knownInvalidImageUrls.has(src)))];
+ item.imageGallery=[...new Set((item.imageGallery||[]).map(url).filter(src=>src&&!isKnownInvalidImage(src)&&!skuBadUrls.has(src)))];
  removedKnownInvalidImageRefs+=before-item.imageGallery.length;
 }
 console.log("Known invalid image URLs loaded: "+knownInvalidImageUrls.size+"; product image references removed: "+removedKnownInvalidImageRefs);
@@ -118,6 +158,7 @@ for(const p of items){
  const id=slug(p.sku);if(!id)continue;
  const canonical="/parts/items/"+id+".html";
  const brand=clean(p.brand),category=clean(p.category);
+ const desc=publicDescription(p.description);
  let displayName=clean(p.name);
  for(const suffix of [" CAT "+p.sku," Caterpillar "+p.sku," "+p.sku])if(displayName.toLowerCase().endsWith(suffix.toLowerCase())){displayName=displayName.slice(0,-suffix.length).trim();break;}
  const model=clean(p.machineModel||(p.compatibleModels||[]).join("، "));
@@ -186,10 +227,10 @@ for(const p of items){
  facts.push(["وضعیت",p.kind==="PART_REFERENCE"?"مرجع کاتالوگی؛ کنترل سریال الزامی":(Number(p.stock)>0?"موجودی ثبت‌شده؛ تأیید هنگام سفارش":"استعلام موجودی و زمان تأمین")]);
  const galleryImages=[...new Set((p.imageGallery||[]).map(url).filter(Boolean).filter(src=>src!==p.imageUrl))];
  const galleryHtml=galleryImages.length?'<div class="seo-gallery" aria-label="گالری تصاویر '+esc(p.sku)+'">'+galleryImages.map((src,i)=>'<img src="'+esc(src)+'" alt="نمای '+(i+2)+' از قطعه '+esc(displayName)+'، شماره فنی '+esc(p.sku)+'" loading="lazy" decoding="async">').join("")+'</div>':"";
- const schema=p.kind==="PRODUCT"?{"@context":"https://schema.org","@type":"Product",name:displayName,sku:p.sku,mpn:p.sku,category:category||undefined,brand:brand?{"@type":"Brand",name:brand}:undefined,description:p.description.slice(0,1500),image:(p.imageGallery?.length?p.imageGallery:(p.imageUrl||undefined)),additionalProperty:specEntries.length?specEntries.map(([name,value])=>({"@type":"PropertyValue",name,value})):undefined}:{"@context":"https://schema.org","@type":"WebPage",name:title,url:"https://amootmachine.ir"+canonical,inLanguage:"fa-IR",about:{"@type":"Thing",name:clean(p.name),identifier:p.sku,description:p.description.slice(0,1500)}};
+ const schema=p.kind==="PRODUCT"?{"@context":"https://schema.org","@type":"Product",name:displayName,sku:p.sku,mpn:p.sku,category:category||undefined,brand:brand?{"@type":"Brand",name:brand}:undefined,description:desc.slice(0,1500),image:(p.imageGallery?.length?p.imageGallery:(p.imageUrl||undefined)),additionalProperty:specEntries.length?specEntries.map(([name,value])=>({"@type":"PropertyValue",name,value})):undefined}:{"@context":"https://schema.org","@type":"WebPage",name:title,url:"https://amootmachine.ir"+canonical,inLanguage:"fa-IR",about:{"@type":"Thing",name:clean(p.name),identifier:p.sku,description:desc.slice(0,1500)}};
  const catalogPage=catalogPageBySku.get(p.sku)||1;
  const catalogPageHref="/parts/index"+(catalogPage===1?"":"-"+catalogPage)+".html";
- const body='<main class="seo-part"><p><a href="/">خانه</a> ← <a href="/parts/index.html">کاتالوگ قطعات</a> ← <a href="'+catalogPageHref+'">فهرست شماره‌فنی‌ها، صفحه '+catalogPage+'</a> ← '+esc(p.sku)+'</p><h1>'+esc(displayName)+' <span class="sku">('+esc(p.sku)+')</span></h1><p class="muted">'+esc(intro)+'</p>'+(p.imageUrl?'<img class="hero-img" src="'+esc(p.imageUrl)+'" alt="تصویر '+esc(displayName)+'، شماره فنی '+esc(p.sku)+'" width="480" height="360" loading="eager" fetchpriority="high" decoding="async">':'')+galleryHtml+'<div class="facts">'+facts.map(x=>'<div class="fact"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>').join("")+'</div><h2>شرح تخصصی و اطلاعات ثبت‌شده</h2><p>'+esc(p.description||intro)+'</p>'+(specEntries.length?'<h2>مشخصات فنی ثبت‌شده</h2><p>موارد زیر از اطلاعات موجود برای همین شماره فنی استخراج شده‌اند؛ در صورت نبود داده، مشخصه‌ای حدس زده نشده است.</p>':'')+'<h2>راهنمای تطبیق پیش از سفارش</h2><ul><li>شماره فنی کامل را با نوشته روی قطعه یا کاتالوگ همان سازنده تطبیق دهید.</li><li>مدل و شماره سریال موتور یا دستگاه را برای کنترل نسخه و پیکربندی ارائه کنید.</li><li>ابعاد، اتصالات و مشخصات فنی را فقط در صورت درج در اطلاعات این صفحه، با قطعه موجود مقایسه کنید.</li><li>جایگزینی با شماره فنی دیگر باید بر اساس مرجع سازنده تأیید شود؛ شباهت ظاهری به‌تنهایی کافی نیست.</li></ul><p class="muted">این صفحه مرجع شناسایی و استعلام است و به‌تنهایی تضمین‌کننده سازگاری، موجودی انبار یا قیمت قطعی نیست.</p>'+relatedHtml+'<h2>استعلام قیمت و تطبیق قطعه</h2><p>برای بررسی قیمت روز، موجودی، زمان تأمین و تطبیق دقیق شماره فنی '+esc(p.sku)+' درخواست استعلام ثبت کنید.</p><a class="cta" href="/search.html?q='+encodeURIComponent(p.sku)+'">استعلام این پارت‌نامبر</a><p><a href="/guides/index.html">مطالعه راهنماهای فنی آموت ماشین</a></p>'+modelGuideHtml+modelSeriesHtml+'</main><script type="application/ld+json">'+JSON.stringify([schema,{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://amootmachine.ir/"},{"@type":"ListItem","position":2,"name":"کاتالوگ قطعات","item":"https://amootmachine.ir/parts/index.html"},{"@type":"ListItem","position":3,"name":p.sku,"item":"https://amootmachine.ir"+canonical}]}]).replace(/</g,"\\u003c")+'</script>';
+ const body='<main class="seo-part"><p><a href="/">خانه</a> ← <a href="/parts/index.html">کاتالوگ قطعات</a> ← <a href="'+catalogPageHref+'">فهرست شماره‌فنی‌ها، صفحه '+catalogPage+'</a> ← '+esc(p.sku)+'</p><h1>'+esc(displayName)+' <span class="sku">('+esc(p.sku)+')</span></h1><p class="muted">'+esc(intro)+'</p>'+(p.imageUrl?'<img class="hero-img" src="'+esc(p.imageUrl)+'" alt="تصویر '+esc(displayName)+'، شماره فنی '+esc(p.sku)+'" width="480" height="360" loading="eager" fetchpriority="high" decoding="async">':'')+galleryHtml+'<div class="facts">'+facts.map(x=>'<div class="fact"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>').join("")+'</div><h2>شرح تخصصی و اطلاعات ثبت‌شده</h2><p>'+esc(desc||intro)+'</p>'+(specEntries.length?'<h2>مشخصات فنی ثبت‌شده</h2><p>موارد زیر از اطلاعات موجود برای همین شماره فنی استخراج شده‌اند؛ در صورت نبود داده، مشخصه‌ای حدس زده نشده است.</p>':'')+'<h2>راهنمای تطبیق پیش از سفارش</h2><ul><li>شماره فنی کامل را با نوشته روی قطعه یا کاتالوگ همان سازنده تطبیق دهید.</li><li>مدل و شماره سریال موتور یا دستگاه را برای کنترل نسخه و پیکربندی ارائه کنید.</li><li>ابعاد، اتصالات و مشخصات فنی را فقط در صورت درج در اطلاعات این صفحه، با قطعه موجود مقایسه کنید.</li><li>جایگزینی با شماره فنی دیگر باید بر اساس مرجع سازنده تأیید شود؛ شباهت ظاهری به‌تنهایی کافی نیست.</li></ul><p class="muted">این صفحه مرجع شناسایی و استعلام است و به‌تنهایی تضمین‌کننده سازگاری، موجودی انبار یا قیمت قطعی نیست.</p>'+relatedHtml+'<h2>استعلام قیمت و تطبیق قطعه</h2><p>برای بررسی قیمت روز، موجودی، زمان تأمین و تطبیق دقیق شماره فنی '+esc(p.sku)+' درخواست استعلام ثبت کنید.</p><a class="cta" href="/search.html?q='+encodeURIComponent(p.sku)+'">استعلام این پارت‌نامبر</a><p><a href="/guides/index.html">مطالعه راهنماهای فنی آموت ماشین</a></p>'+modelGuideHtml+modelSeriesHtml+'</main><script type="application/ld+json">'+JSON.stringify([schema,{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://amootmachine.ir/"},{"@type":"ListItem","position":2,"name":"کاتالوگ قطعات","item":"https://amootmachine.ir/parts/index.html"},{"@type":"ListItem","position":3,"name":p.sku,"item":"https://amootmachine.ir"+canonical}]}]).replace(/</g,"\\u003c")+'</script>';
  await writeFile(join(dir,"items",id+".html"),shell(title,intro,canonical,body,p.imageUrl),"utf8");
  urls.add("https://amootmachine.ir"+canonical);
 }
@@ -235,10 +276,13 @@ for(const profile of seriesProfiles){
  seriesCards.push('<a href="/parts/series/'+profile.id+'.html"><b>قطعات '+esc(profile.name)+'</b><small>'+list.length+' شماره فنی · '+pageCount+' صفحه</small></a>');
 }
 const categoryCards=[];
+// Category profiles map products to one relevant landing page; dynamic technical-group pages cover remaining source groups with enough depth.
+// Category coverage is verified in both directions against the low-inlink SKU cohort before this PR is ready.
 const categoryProfiles=[
  {id:"bearings",patterns:[/bearing|rotating component|piston bearing|transmission planetary/i],title:"بلبرینگ و رولبرینگ صنعتی و ماشین‌آلات سنگین",description:"کاتالوگ بلبرینگ و رولبرینگ ماشین‌آلات سنگین و تجهیزات صنعتی؛ بررسی شماره فنی، ابعاد، نوع بار، لقی و آب‌بندی برای انتخاب و استعلام با تطبیق کاربرد.",intro:"بلبرینگ و رولبرینگ در مجموعه‌های دوار موتور، گیربکس، محور، پمپ و تجهیزات صنعتی نقش مستقیم در کنترل اصطکاک و حفظ موقعیت شفت دارند. انتخاب صرفاً بر اساس قطر داخلی و خارجی کافی نیست؛ نوع بار، سرعت، دمای کار، روش روانکاری و فضای نصب نیز باید با کد کامل سازنده تطبیق داده شود.",checks:["کد کامل حک‌شده روی رینگ و پسوندهای آن را ثبت کنید؛ پسوند می‌تواند نوع قفسه، آب‌بندی، لقی یا تلرانس را مشخص کند.","قطر داخلی، قطر خارجی و عرض را با ابزار اندازه‌گیری مناسب کنترل کنید؛ اندازه مشابه به‌تنهایی اثبات‌کننده جایگزینی نیست.","بار شعاعی و محوری، سرعت چرخش، دما، آلودگی و روش روانکاری را مشخص کنید.","پیش از سفارش، شماره سریال دستگاه و موقعیت نصب را با کاتالوگ سازنده تطبیق دهید."],guide:"/guides/industrial-bearings.html"},
- {id:"filters",patterns:[/filter|filtration|aftertreatment/i],title:"فیلتر روغن، سوخت، هوا و هیدرولیک ماشین‌آلات",description:"کاتالوگ فیلتر روغن، سوخت، هوا و هیدرولیک ماشین‌آلات سنگین؛ جستجوی شماره فنی و بررسی ابعاد، رزوه، درجه فیلتراسیون و کاربرد فیلتر پیش از سفارش.",intro:"فیلتر مناسب باید با مدار و شرایط کاری تجهیز سازگار باشد. شباهت ظاهری یا یکسان بودن رزوه، برای جایگزینی کافی نیست؛ ظرفیت نگهداری آلودگی، افت فشار، شیر بای‌پس و مشخصات آب‌بندی نیز اهمیت دارند.",checks:["نوع سیال و محل نصب فیلتر را تعیین کنید: روغن موتور، سوخت، هوای ورودی یا روغن هیدرولیک.","شماره فنی کامل، ابعاد، رزوه و سطح آب‌بندی را با مرجع سازنده مقایسه کنید.","در فیلترهای حساس، درجه فیلتراسیون و افت فشار مجاز را بررسی کنید.","فاصله سرویس و شرایط محیطی مانند گردوغبار، آب و کیفیت سوخت را در انتخاب لحاظ کنید."],guide:"/guides/filters-maintenance-parts.html"},
- {id:"turbo",patterns:[/turbo|air intake|exhaust|air inlet/i],title:"توربوشارژر و قطعات هوارسانی موتور دیزل",description:"کاتالوگ توربوشارژر و قطعات هوارسانی موتور دیزل؛ بررسی شماره فنی، پوسته، مجموعه مرکزی و کاربرد قطعه برای تطبیق با مدل و سریال موتور.",intro:"توربوشارژر بخشی از سامانه هوارسانی موتور است و انتخاب آن باید با مدل دقیق موتور، ریتینگ، آرایش نصب و شماره مجموعه تطبیق داده شود. توربوهای دارای ظاهر مشابه ممکن است از نظر پوسته، چرخ، عملگر یا کالیبراسیون متفاوت باشند.",checks:["شماره قطعه و پلاک سازنده توربو را از روی بدنه ثبت کنید.","مدل موتور، شماره سریال، Arrangement و کاربرد دریایی یا صنعتی را مشخص کنید.","جهت و موقعیت ورودی و خروجی، اتصالات روغن و خنک‌کاری و نوع عملگر را بررسی کنید.","علت خرابی قبلی مانند کمبود روغن، جسم خارجی یا نشتی هوا را پیش از نصب مجدد بررسی کنید."],guide:"/guides/caterpillar-engine-parts.html"},
+ {id:"exhaust",patterns:[/exhaust|muffler|silencer|tailpipe|aftertreatment|particulate|diesel oxidation|selective catalytic|\b(?:DPF|DOC|SCR|DEF)\b|اگزوز|صدا.?خفه.?کن|کاتالیست|emission control/i],title:"قطعات سیستم اگزوز و کنترل آلایندگی موتور دیزل",description:"کاتالوگ قطعات اگزوز و سامانه کنترل آلایندگی موتور دیزل؛ بررسی شماره فنی و تطبیق با مدل و سریال موتور.",intro:"سامانه اگزوز و کنترل آلایندگی به نسخه موتور، استاندارد آلایندگی، آرایش نصب و کاربرد دریایی یا صنعتی وابسته است.",checks:["مدل کامل موتور، شماره سریال، Arrangement و استاندارد آلایندگی را ثبت کنید.","شماره فنی و محل نصب قطعه را با کاتالوگ همان نسخه موتور تطبیق دهید.","برای اجزای پس‌پالایش، نوع سامانه و مشخصات سنسورها و اتصالات را بررسی کنید."],guide:"/guides/caterpillar-engine-parts.html"},
+ {id:"filters",patterns:[/filter|filtration/i],title:"فیلتر روغن، سوخت، هوا و هیدرولیک ماشین‌آلات",description:"کاتالوگ فیلتر روغن، سوخت، هوا و هیدرولیک ماشین‌آلات سنگین؛ جستجوی شماره فنی و بررسی ابعاد، رزوه، درجه فیلتراسیون و کاربرد فیلتر پیش از سفارش.",intro:"فیلتر مناسب باید با مدار و شرایط کاری تجهیز سازگار باشد. شباهت ظاهری یا یکسان بودن رزوه، برای جایگزینی کافی نیست؛ ظرفیت نگهداری آلودگی، افت فشار، شیر بای‌پس و مشخصات آب‌بندی نیز اهمیت دارند.",checks:["نوع سیال و محل نصب فیلتر را تعیین کنید: روغن موتور، سوخت، هوای ورودی یا روغن هیدرولیک.","شماره فنی کامل، ابعاد، رزوه و سطح آب‌بندی را با مرجع سازنده مقایسه کنید.","در فیلترهای حساس، درجه فیلتراسیون و افت فشار مجاز را بررسی کنید.","فاصله سرویس و شرایط محیطی مانند گردوغبار، آب و کیفیت سوخت را در انتخاب لحاظ کنید."],guide:"/guides/filters-maintenance-parts.html"},
+ {id:"turbo",patterns:[/turbo|air intake|air inlet/i],title:"توربوشارژر و قطعات هوارسانی موتور دیزل",description:"کاتالوگ توربوشارژر و قطعات هوارسانی موتور دیزل؛ بررسی شماره فنی، پوسته، مجموعه مرکزی و کاربرد قطعه برای تطبیق با مدل و سریال موتور.",intro:"توربوشارژر بخشی از سامانه هوارسانی موتور است و انتخاب آن باید با مدل دقیق موتور، ریتینگ، آرایش نصب و شماره مجموعه تطبیق داده شود. توربوهای دارای ظاهر مشابه ممکن است از نظر پوسته، چرخ، عملگر یا کالیبراسیون متفاوت باشند.",checks:["شماره قطعه و پلاک سازنده توربو را از روی بدنه ثبت کنید.","مدل موتور، شماره سریال، Arrangement و کاربرد دریایی یا صنعتی را مشخص کنید.","جهت و موقعیت ورودی و خروجی، اتصالات روغن و خنک‌کاری و نوع عملگر را بررسی کنید.","علت خرابی قبلی مانند کمبود روغن، جسم خارجی یا نشتی هوا را پیش از نصب مجدد بررسی کنید."],guide:"/guides/caterpillar-engine-parts.html"},
  {id:"fuel",patterns:[/fuel|inject|pump.*fuel|rail/i],title:"قطعات سیستم سوخت‌رسانی و انژکتور موتور دیزل",description:"کاتالوگ قطعات سوخت‌رسانی موتور دیزل شامل انژکتور، پمپ، ریل و خطوط سوخت؛ بررسی شماره فنی و تطبیق با مدل، آرایش و شماره سریال موتور.",intro:"قطعات سوخت‌رسانی به فشار کاری، نوع سیستم تزریق، کالیبراسیون و نسخه موتور وابسته‌اند. انتخاب بر اساس نام عمومی قطعه یا شباهت کانکتور می‌تواند باعث عملکرد نامناسب یا آسیب به سامانه شود.",checks:["شماره فنی و کد سازنده قطعه را به‌صورت کامل ثبت کنید.","مدل، شماره سریال و Arrangement موتور را در اختیار تأمین‌کننده قرار دهید.","نوع سیستم تزریق و مشخصات فشار/اتصال را از مستندات همان موتور بررسی کنید.","برای انژکتور و پمپ، نیاز به کدینگ، تست یا تنظیم تخصصی را پیش از سفارش مشخص کنید."],guide:"/guides/caterpillar-engine-parts.html"},
  {id:"hydraulic",patterns:[/hydraulic|hydraulics/i],title:"قطعات هیدرولیک ماشین‌آلات راهسازی و معدنی",description:"کاتالوگ قطعات هیدرولیک ماشین‌آلات راهسازی و معدنی؛ بررسی پمپ، شیر، سیلندر، آب‌بند و شماره فنی برای انتخاب و استعلام متناسب با دستگاه.",intro:"عملکرد مدار هیدرولیک به هماهنگی فشار، دبی، جابه‌جایی، نوع کنترل و اتصالات وابسته است. قطعه‌ای با ظاهر مشابه ممکن است از نظر جهت چرخش، ظرفیت یا تنظیمات با مدار دستگاه سازگار نباشد.",checks:["مدل دستگاه، شماره سریال و موقعیت نصب قطعه را مشخص کنید.","پلاک و کد کامل پمپ یا شیر و اطلاعات سازنده را ثبت کنید.","فشار کاری، دبی، جابه‌جایی، جهت چرخش و نوع کنترل را از مستندات فنی استخراج کنید.","نوع و سایز پورت‌ها، شفت، فلنج و سیال توصیه‌شده را تطبیق دهید."],guide:"/guides/hydraulic-parts.html"},
  {id:"cooling",patterns:[/cooling|water pump|oil cooler|radiator/i],title:"قطعات سیستم خنک‌کاری موتور و ماشین‌آلات",description:"فهرست قطعات سیستم خنک‌کاری موتورهای دیزل و ماشین‌آلات سنگین؛ بررسی رادیاتور، واترپمپ، ترموستات و شماره فنی برای تطبیق با مدل و سریال دستگاه.",intro:"سیستم خنک‌کاری از چند جزء وابسته تشکیل شده و ظرفیت، مسیر جریان، اتصالات و نوع کاربرد موتور در انتخاب قطعه اهمیت دارد. تفاوت نسخه دریایی، ژنراتوری و صنعتی می‌تواند در مجموعه خنک‌کاری مؤثر باشد.",checks:["نوع موتور و کاربرد آن را مشخص کنید؛ دریایی، ژنراتوری یا صنعتی.","شماره فنی قطعه، آرایش اتصالات و جهت جریان را بررسی کنید.","برای واترپمپ، نوع محرک، فلنج و مشخصات پروانه را تطبیق دهید.","برای رادیاتور و خنک‌کن، ابعاد، ظرفیت و اتصالات را از مرجع همان تجهیز کنترل کنید."],guide:"/guides/marine-industrial-engine-parts.html"},
@@ -248,44 +292,71 @@ const categoryProfiles=[
  {id:"fasteners",patterns:[/screw|bolt|nut|stud|rivet|dowel|pin|washer|fastener|پیچ|مهره|پرچ|پین|خار/i],title:"پیچ، مهره و اتصالات ماشین‌آلات سنگین",description:"کاتالوگ پیچ، مهره، استادبولت، پین و واشر ماشین‌آلات سنگین؛ بررسی رزوه، گام، طول، گرید مقاومتی و محل نصب برای انتخاب و استعلام.",intro:"اتصالات رزوه‌ای و قطعات سخت‌افزاری در موتور، شاسی، گیربکس و تجهیزات جانبی نقش سازه‌ای و ایمنی دارند. انتخاب اتصال باید بر اساس ابعاد کامل، نوع رزوه، گرید مقاومتی، جنس، پوشش و محل نصب انجام شود؛ قطر و طول مشابه به‌تنهایی برای جایگزینی کافی نیست.",checks:["قطر اسمی، گام رزوه، طول و نوع رزوه متریک یا اینچی را ثبت کنید.","شکل سر پیچ، طول بخش بدون رزوه، نوع مهره و کلاس رزوه را با قطعه اصلی تطبیق دهید.","گرید مقاومتی، جنس و پوشش سطحی را از علامت قطعه یا مرجع سازنده بررسی کنید.","گشتاور بستن و روش قفل‌کردن را فقط از دستورالعمل سرویس همان مجموعه استخراج کنید.","مدل و شماره سریال دستگاه و محل دقیق نصب را هنگام استعلام اعلام کنید."],guide:"/guides/fasteners.html"},
  {id:"drivetrain",patterns:[/drivetrain|transmission|gearbox|torque converter/i],title:"قطعات گیربکس و سیستم انتقال قدرت",description:"کاتالوگ قطعات گیربکس و انتقال قدرت ماشین‌آلات سنگین؛ جستجوی پارت‌نامبر و بررسی دنده، کلاچ، شفت و اجزای انتقال نیرو پیش از ثبت استعلام.",intro:"قطعات انتقال قدرت باید با مدل دقیق گیربکس یا مجموعه انتقال، نسبت‌ها، نسخه ساخت و محل نصب مطابقت داشته باشند. یکسان بودن نام قطعه، تضمین‌کننده سازگاری با مجموعه نیست.",checks:["مدل و شماره سریال دستگاه و کد مجموعه گیربکس را ثبت کنید.","شماره فنی قطعه و شماره گروه/زیرمجموعه را با کاتالوگ تطبیق دهید.","تعداد دندانه، ابعاد، نسبت و موقعیت نصب را در صورت مرتبط بودن کنترل کنید.","پیش از سفارش، تفاوت نسخه‌ها و جایگزینی‌های تأییدشده را از مرجع معتبر بررسی کنید."],guide:"/guides/undercarriage-transmission-parts.html"},
  {id:"undercarriage",patterns:[/undercarriage|track roller|track|sprocket|idler/i],title:"قطعات زیربندی ماشین‌آلات زنجیری",description:"کاتالوگ قطعات زیربندی ماشین‌آلات زنجیری شامل زنجیر، رولیک، دنده اسپراکت و کفشک؛ بررسی شماره فنی و مشخصات دستگاه پیش از انتخاب و استعلام.",intro:"انتخاب قطعات زیربندی به مدل و وزن عملیاتی دستگاه، عرض کفشک، گام زنجیر، تعداد دندانه و طراحی مجموعه وابسته است. اندازه‌گیری و تطبیق شماره قطعه پیش از سفارش، احتمال خطای تأمین را کاهش می‌دهد.",checks:["مدل و شماره سریال دستگاه و نوع زیربندی را مشخص کنید.","گام زنجیر، عرض کفشک و مشخصات رولیک و آیدلر را کنترل کنید.","تعداد دندانه و پروفیل اسپراکت را با زنجیر نصب‌شده تطبیق دهید.","میزان سایش قطعات جفت‌شونده را در تصمیم تعویض هم‌زمان لحاظ کنید."],guide:"/guides/undercarriage-transmission-parts.html"},
- {id:"marine-engine",patterns:[/marine|دریایی|generator set|generator engine|ژنراتور/i],title:"قطعات موتورهای دریایی و ژنراتورهای صنعتی",description:"کاتالوگ قطعات موتورهای دریایی و ژنراتورهای صنعتی؛ بررسی شماره فنی، مدل موتور، آرایش، شماره سریال و کاربرد برای تطبیق و استعلام قطعات.",intro:"قطعات موتورهای دریایی و ژنراتورهای صنعتی ممکن است با نسخه‌های ماشین‌آلات زمینی تفاوت داشته باشند. سیستم خنک‌کاری، خطوط سیال، سوخت‌رسانی، روانکاری و تجهیزات جانبی باید با مدل، Arrangement و شماره سریال همان موتور تطبیق داده شوند.",checks:["مدل کامل موتور، شماره سریال و Arrangement Number را ثبت کنید.","کاربرد دریایی، ژنراتوری یا صنعتی و نوع سیستم خنک‌کاری را مشخص کنید.","شماره فنی و محل نصب قطعه را با کاتالوگ همان نسخه موتور تطبیق دهید.","جایگزینی قطعه را فقط با مرجع سازنده و اطلاعات سریال تأیید کنید."],guide:"/guides/marine-industrial-engine-parts.html"}
+ {id:"marine-engine",patterns:[/marine|دریایی|generator set|generator engine|ژنراتور/i],title:"قطعات موتورهای دریایی و ژنراتورهای صنعتی",description:"کاتالوگ قطعات موتورهای دریایی و ژنراتورهای صنعتی؛ بررسی شماره فنی، مدل موتور، آرایش، شماره سریال و کاربرد برای تطبیق و استعلام قطعات.",intro:"قطعات موتورهای دریایی و ژنراتورهای صنعتی ممکن است با نسخه‌های ماشین‌آلات زمینی تفاوت داشته باشند. سیستم خنک‌کاری، خطوط سیال، سوخت‌رسانی، روانکاری و تجهیزات جانبی باید با مدل، Arrangement و شماره سریال همان موتور تطبیق داده شوند.",checks:["مدل کامل موتور، شماره سریال و Arrangement Number را ثبت کنید.","کاربرد دریایی، ژنراتوری یا صنعتی و نوع سیستم خنک‌کاری را مشخص کنید.","شماره فنی و محل نصب قطعه را با کاتالوگ همان نسخه موتور تطبیق دهید.","جایگزینی قطعه را فقط با مرجع سازنده و اطلاعات سریال تأیید کنید."],guide:"/guides/marine-industrial-engine-parts.html"},
+
+ {id:"air-systems",patterns:[/air compressor|compressed air|air control valve|pressure relief valve|compressor governor|سیستم هوای فشرده|کمپرسور هوا|شیرهای کنترل هوا|شیر اطمینان کمپرسور|رگولاتور کمپرسور|گاورنر کمپرسور/i],title:"قطعات سیستم هوای فشرده و کمپرسور",description:"کاتالوگ قطعات کمپرسور و مدار هوای فشرده ماشین‌آلات؛ بررسی شماره فنی، فشار کاری، اتصالات و کاربرد قطعه پیش از استعلام.",intro:"قطعات هوای فشرده و کمپرسور باید با مدل موتور یا ماشین، فشار کاری، نوع کنترل و اتصالات مدار تطبیق داده شوند.",checks:["مدل دستگاه و شماره سریال را ثبت کنید.","فشار کاری، نوع شیر یا رگولاتور و مشخصات اتصال را از مستندات سازنده بررسی کنید.","برای قطعات کمپرسور، شماره فنی و نسخه مجموعه را با کاتالوگ همان تجهیز تطبیق دهید."],guide:"/guides/caterpillar-engine-parts.html"},
+ {id:"lubrication",patterns:[/lubrication|engine oil|oil pump|oil jet|suction screen|oil filler|oil sampling|oil base|oil base assembly|روغن.?کاری|روغن موتور|پمپ روغن|جت روغن|توری مکش پمپ روغن|شیر نمونه.?گیری روغن|درپوش پرکن روغن|درپوش محافظ روغن/i],title:"قطعات سیستم روغن‌کاری موتور و ماشین‌آلات",description:"کاتالوگ پمپ، شیر، صافی، خطوط و متعلقات روغن‌کاری موتور؛ تطبیق شماره فنی و محل نصب با مدل و شماره سریال دستگاه.",intro:"قطعات روغن‌کاری برای حفظ فشار و جریان روغن در موتور و مجموعه‌های مکانیکی به‌کار می‌روند. انتخاب باید با مدار، فشار، دبی و محل نصب قطعه مطابقت داشته باشد.",checks:["مدل موتور، شماره سریال و محل نصب قطعه را مشخص کنید.","شماره فنی پمپ، شیر، صافی یا خط روغن را با کاتالوگ همان نسخه تطبیق دهید.","برای قطعات کنترلی، فشار و مسیر جریان روغن را بررسی کنید."],guide:"/guides/caterpillar-engine-parts.html"},
+ {id:"mounts-supports",patterns:[/mount|support|bracket|structure|seat support|panel base|پایه|تکیه.?گاه|براکت|سازه|ضربه.?گیر|پایه نگهدارنده|تیرک|کاور نگهدارنده|مجموعه نگهدارنده/i],title:"پایه‌ها، براکت‌ها و مجموعه‌های نگهدارنده",description:"فهرست پایه، براکت، تکیه‌گاه و قطعات سازه‌ای ماشین‌آلات؛ بررسی محل نصب، ابعاد و شماره فنی پیش از استعلام.",intro:"پایه‌ها و تکیه‌گاه‌ها از نظر ابعاد، نقاط اتصال، جنس و موقعیت نصب به مدل دستگاه و مجموعه وابسته‌اند. تطبیق ظاهری به‌تنهایی برای جایگزینی کافی نیست.",checks:["محل دقیق نصب و شماره گروه مجموعه را مشخص کنید.","ابعاد، فاصله سوراخ‌ها و نوع اتصال را با قطعه اصلی تطبیق دهید.","شماره سریال دستگاه و شماره فنی را هنگام استعلام اعلام کنید."],guide:"/guides/caterpillar-engine-parts.html"},
+ {id:"cab-controls",patterns:[/cab|camera|display|cellular radio|instrument panel|seat|کابین|دوربین|نمایشگر|پنل ابزار|صندلی|رادیو/i],title:"قطعات کابین، نمایشگر و تجهیزات کنترلی",description:"کاتالوگ تجهیزات کابین، دوربین، نمایشگر و قطعات کنترلی ماشین‌آلات؛ بررسی شماره فنی و سازگاری با مدل و سریال دستگاه.",intro:"تجهیزات کابین و کنترل از نظر ولتاژ، رابط، نسخه نرم‌افزار، پایه نصب و مدل دستگاه تفاوت دارند؛ پیش از سفارش، شماره فنی و کاربرد دقیق را بررسی کنید.",checks:["مدل و شماره سریال دستگاه را ثبت کنید.","ولتاژ، نوع رابط و محل نصب قطعه را با مشخصات اصلی تطبیق دهید.","برای نمایشگر و تجهیزات ارتباطی، نسخه و سازگاری سامانه را بررسی کنید."],guide:"/guides/electrical-parts.html"},
+ {id:"work-tools",minItems:5,patterns:[/attachment|auger|cutting edge|work tool|ابزار و متعلقات|اوگر|لبه برش|مته.?گردان|کوپلر لودر/i],title:"ابزار و متعلقات کاری ماشین‌آلات",description:"فهرست ابزارها و متعلقات کاری ماشین‌آلات شامل اوگر، کوپلر و لبه‌های برش؛ تطبیق شماره فنی با مدل دستگاه و نوع اتصال.",intro:"ابزارهای کاری باید با مدل ماشین، نوع اتصال، ظرفیت و کاربرد تجهیز سازگار باشند. شماره فنی و مشخصات نصب را پیش از استعلام بررسی کنید.",checks:["مدل دستگاه و نوع اتصال ابزار را مشخص کنید.","ابعاد، ظرفیت و رابط مکانیکی را با مشخصات سازنده تطبیق دهید.","شماره فنی کامل و کاربرد موردنظر را هنگام استعلام اعلام کنید."],guide:"/guides/caterpillar-engine-parts.html"},
+ {id:"hoses-tubes",minItems:2,patterns:[/hose|tube|pipe|fitting|coupling|adapter|adaptor|شیلنگ|شلنگ|آداپتور|زانویی|کوپلینگ|رابط|لوله|اتصالات/i],title:"شیلنگ، لوله و اتصالات ماشین‌آلات",description:"کاتالوگ شیلنگ، لوله، رابط و اتصالات ماشین‌آلات سنگین؛ بررسی قطر، طول، جنس، فشار کاری، نوع رزوه و محل نصب برای تطبیق شماره فنی.",intro:"شیلنگ‌ها، لوله‌ها و اتصالات در مدارهای سوخت، روغن، خنک‌کاری، هوای فشرده و سامانه‌های جانبی کاربرد دارند. انتخاب قطعه باید با نوع سیال، فشار، دما، جنس، قطر و نوع اتصال متناسب باشد.",checks:["مدار و سیال عبوری را مشخص کنید؛ سوخت، روغن، آب خنک‌کننده یا هوا.","قطر داخلی و خارجی، طول، شعاع خم و جنس شیلنگ یا لوله را تطبیق دهید.","نوع اتصال، رزوه، فلنج، کوپلینگ و جهت نصب را با قطعه اصلی مقایسه کنید.","مدل و شماره سریال دستگاه و شماره فنی کامل را هنگام استعلام اعلام کنید."],guide:"/guides/caterpillar-engine-parts.html"},
 ];
+const dynamicGroupCounts=new Map();
+for(const item of items){
+ const group=clean(item.category);
+ if(!group||/^(?:قطعات موتور|سایر قطعات|other|unknown|n\/a)$/i.test(group))continue;
+ dynamicGroupCounts.set(group,(dynamicGroupCounts.get(group)||0)+1);
+}
+for(const [group,count] of dynamicGroupCounts){
+ if(count<8)continue;
+ const id="group-"+categorySlug(group);
+ if(categoryProfiles.some(profile=>profile.id===id))continue;
+ categoryProfiles.push({id,sourceCategory:group,patterns:[],title:"قطعات "+group,description:"فهرست قطعات ثبت‌شده در گروه "+group+" از کاتالوگ آموت ماشین؛ بررسی شماره فنی و تطبیق با مدل و شماره سریال دستگاه پیش از استعلام.",intro:"این صفحه قطعاتی را نمایش می‌دهد که در داده‌های کاتالوگ سازنده در گروه "+group+" ثبت شده‌اند. گروه‌بندی منبع برای کشف و مرور قطعات است و به‌تنهایی تأیید سازگاری یا موجودی نیست.",checks:["شماره فنی کامل و نام قطعه را با کاتالوگ همان مدل تطبیق دهید.","مدل دستگاه، شماره سریال و محل نصب قطعه را هنگام استعلام اعلام کنید.","برای قطعات حساس، ابعاد و مشخصات فنی را با مستندات سازنده بررسی کنید."],guide:"/guides/caterpillar-engine-parts.html"});
+}
 const assigned=new Set(),categoryAudit=[],productCategoryLinks=new Map();
 const categoryPageSize=100;
 for(const profile of categoryProfiles){
  const list=items.filter(p=>{
   if(assigned.has(p.sku))return false;
   const name=clean(p.name),category=clean(p.category),both=name+" "+category;
-  if(profile.id==="bearings")return /bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(name)||(/bearing/i.test(category)&&!/piston|cylinder pack/i.test(category));
-  if(profile.id==="cooling")return /water pump|oil cooler|heat exchanger|radiator|thermostat|coolant|cooling fan|واترپمپ|رادیاتور|خنک.?کن/i.test(name)||/water pump|oil cooler|heat exchanger|radiator|thermostat|coolant system/i.test(category);
+  if(profile.sourceCategory)return category===profile.sourceCategory;
+  if(profile.id==="bearings")return /^(?:SKF|TIMKEN)-/i.test(p.sku)||/bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(name)||(/bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(category)&&!/piston|cylinder pack/i.test(category));
+  if(profile.id==="cooling")return /water pump|oil cooler|heat exchanger|radiator|thermostat|coolant|cooling fan|fan clutch|aftercooler|واترپمپ|پمپ آب|رادیاتور|ترموستات|خنک.?کن|مبدل حرارتی|کولر روغن|افترکولر|آفترکولر|رگولاتور دمای آب|کلاچ فن|شیر آب کولر|کولر آب|water cooler valve|cooling jet|cooling lines|خنک.?کاری|جت خنک|خطوط خنک/i.test(both)||/water pump|oil cooler|heat exchanger|radiator|thermostat|coolant system|cooling|fan clutch|aftercooler|خنک.?کن|سیستم خنک.?کاری|واترپمپ|پمپ آب|رادیاتور|ترموستات|مبدل حرارتی|کولر روغن|افترکولر|آفترکولر|رگولاتور دمای آب|fan clutches|کلاچ فن|شیر آب کولر|کولر آب|water cooler valve|cooling jet|cooling lines|خنک.?کاری|جت خنک|خطوط خنک/i.test(category);
   if(profile.id==="engine-internals"){
-   if(/pilot control valve|control valve|hydraulic valve/i.test(name))return false;
-   return /piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|رینگ موتور/i.test(name)||/piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve train/i.test(category);
+   // Keep oil-circuit parts in the dedicated lubrication landing page; this profile runs first.
+   if(/lubrication|engine oil|oil pump|oil jet|suction screen|oil filler|oil sampling|oil base|روغن.?کاری|روغن موتور|پمپ روغن|جت روغن|توری مکش پمپ روغن|شیر نمونه.?گیری روغن|درپوش پرکن روغن|درپوش محافظ روغن/i.test(both))return false;
+   if(/pilot control valve|control valve|hydraulic valve/i.test(name)&&!/camshaft/i.test(name))return false;
+   return /piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve|breather|vent|lubrication|engine oil|oil base assembly|flywheel|timing gear|cylinder head|cylinder block|connecting rod|engine overhaul|engine upgrade|engine repair|basic engine|engine components|engine internal|engine plugs|cylinder & power pack|engine arrangement|engine complete|short block|long block|longblock|shortblock|لانگ.?بلاک|شورت.?بلاک|بلوک کوتاه|بلوک بلند|کیت طلایی اورهال|damper group|front gear|front housing|rear mechanism|accessory drive|rotating component|valve component|هواکش کارتل|هواکش موتور|هواکش درایو|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|رینگ موتور|روغن.?کاری|روغن موتور|نمونه.?گیری روغن|شیر نمونه.?گیری|پمپ روغن|پمپ روانکاری|روانکاری|جت روغن|oil sampling|oil filler|grease|بوش|bushing|کیت‌های اورهال موتور|کیت اورهال موتور|شاتون|سرسیلندر|بلوک موتور|چرخ.?دنده تایمینگ|فلایویل|موتور کامل|قطعات اساسی موتور|بدنه و پوسته موتور/i.test(both)||/piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve train|engine components|engine rotating component|engine internal|rotating component|breather|vent|lubrication|flywheel|timing gears|cylinder head|cylinder block|engine overhaul|engine upgrade|engine repair|basic engine|engine connecting rods|engine plugs|cylinder & power pack|engine arrangement|engine complete|short block|long block|damper|front gear|front housing|rear mechanism|accessory drive|valve component|سیستم تهویه موتور|سیستم روغن.?کاری|قطعات سیستم روغن.?کاری|کیت‌های اورهال موتور|قطعات اساسی موتور|شاتون و قطعات موتور|بدنه و پوسته موتور/i.test(category);
   }
-  if(profile.id==="gaskets-seals"){
-   const nameIsSealPart=/gasket|seal|o-ring|oring|آب.?بند|اورینگ|(?:sealing|bonded)\s+washer|واشر آب.?بندی/i.test(name);
-   const categoryIsSealGroup=/gasket|o-ring|oring|seal kit|sealing kit|آب.?بند|اورینگ/i.test(category)&&!/hardware|consumables/i.test(category);
+    if(profile.id==="gaskets-seals"){
+   const nameIsSealPart=/gasket|seal|o-ring|oring|آب.?بند|اورینگ|گسکت|کاسه.?نمد|بافر سیل|(?:sealing|bonded)\s+washer|واشر آب.?بندی/i.test(name);
+   const categoryIsSealGroup=/gasket|o-ring|oring|seal kit|sealing kit|rectangular seals|other seals|\bseals\b|آب.?بند|اورینگ|گسکت/i.test(category)&&!/hardware|consumables/i.test(category);
    return nameIsSealPart||categoryIsSealGroup;
   }
   if(profile.id==="electrical"){
    if(/fastener|screw|bolt|nut|stud|rivet|dowel|washer|پیچ|مهره|پرچ|واشر/i.test(name))return false;
-   return /\b(?:connector|receptacle|sensor|stator|rotor|solenoid|switch|wiring|harness|relay|alternator|starter|electrical|ampseal|controller|ecm|ecu)\b|کانکتور|سنسور|برقی|سوئیچ|دینام|استارت|رله|سیم.?کشی|واحد کنترل/i.test(name)||/electrical|electronics|wiring|sensor|connector/i.test(category);
+   return /\b(?:connector|receptacle|sensor|stator|rotor|solenoid|switch|wiring|harness|relay|alternator|starter|electrical|ampseal|controller|ecm|ecu|camera|display|radio|lighting|lamp|light|meter|monitor|actuator|instrument panel|control panel|operator station)\b|کانکتور|سنسور|برقی|سوئیچ|دینام|استارت|رله|سیم.?کشی|واحد کنترل|دسته.?سیم|ترمینال|نمایشگر|دوربین|سلونوئید|چراغ|نشانگر|عملگر|جعبه برق|جعبه کنترل|پنل ابزار/i.test(name)||/electrical|electronics|wiring|sensor|connector|harness|lighting|operator station|instrument panel|control panel|panel lights|قطعات برقی|اتصالات برقی|دسته.?سیم|ترمینال|نمایشگرها و کنترلرها|چراغ‌ها و نشانگرهای پنل|جعبه‌ها و محفظه‌های برقی|سیستم برق و شارژ|سیستم برق و استارت|برق و الکترونیک/i.test(category);
   }
-  if(profile.id==="fasteners"){
+    if(profile.id==="fasteners"){
    if(/connector|receptacle|sensor|stator|spindle|friction|pulley|solenoid|switch|wiring|electrical|gasket|seal|o-ring|oring|آب.?بند|اورینگ|sealing|bonded/i.test(name))return false;
-   return /\b(?:screw|bolt|nut|stud|rivet|dowel|pin|washer|spring|retainer|fastener|clip|clamp)\b|پیچ|مهره|پرچ|پین|خار|فنر|واشر/i.test(name);
+   return /\b(?:screw|bolt|nut|stud|rivet|dowel|pin|washer|spring|retainer|retaining ring|snap ring|fastener|clip|clamp|spacer|plug)\b|retaining ring|snap ring|retaining|threaded plug|پیچ|مهره|پرچ|پین|خار|فنر|واشر|فاصله.?انداز|فاصله.?گذار|حلقه نگهدارنده|استاد|پلاگ|درپوش رزوه‌ای/i.test(name)||/hardware|fasteners|washers|spacers|retaining rings|engine fasteners|درپوش و اتصالات رزوه‌ای/i.test(category);
   }
   if(profile.id==="turbo")return /turbocharger|turbo assembly|turbo|توربوشارژ|توربو/i.test(name)||/turbocharger|turbo assembly|turbo group|turbocharger group/i.test(category);
-  if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel line|fuel system|انژکتور|پمپ سوخت|سوخت.?رسانی/i.test(both);
-  if(profile.id==="filters")return /filter|filtration|فیلتر/i.test(both);
+    if(profile.id==="air-systems")return /air compressor|compressed air|air control valve|pressure relief valve|compressor governor|air conditioning|refrigerant compressor|air pressure regulator|pressure regulator|pneumatic|air intake|air lines component|air lines|سیستم هوای فشرده|کمپرسور هوا|شیرهای کنترل هوا|شیر اطمینان کمپرسور|رگولاتور کمپرسور|گاورنر کمپرسور|تهویه مطبوع|کولر گازی|واحد مراقبت هوا|رگولاتور فشار هوا|پنوماتیک|هوای ورودی|سیستم هوارسانی|قطعات سیستم هوای موتور|قطعات سیستم هوارسانی/i.test(both);
+  if(profile.id==="lubrication")return /lubrication|engine oil|oil base(?: assembly)?|oil pump|oil jet|suction screen|oil filler|oil sampling|روغن.?کاری|روغن موتور|پمپ روغن|جت روغن|توری مکش پمپ روغن|شیر نمونه.?گیری روغن|درپوش پرکن روغن|درپوش محافظ روغن/i.test(both);
+  if(profile.id==="mounts-supports")return /mount|support|bracket|structure|seat support|panel base|پایه|تکیه.?گاه|براکت|سازه|ضربه.?گیر|پایه نگهدارنده|تیرک|کاور نگهدارنده|مجموعه نگهدارنده/i.test(both);
+  if(profile.id==="cab-controls")return /cab|camera|display|cellular radio|instrument panel|seat|کابین|دوربین|نمایشگر|پنل ابزار|صندلی|رادیو|driver safety system|safety system|label|decal|warning|safety|برچسب|پلاک|فیلم راهنما|درپوش دکمه پنل|قطعات پنل و کنترل|سامانه ایمنی راننده/i.test(both);
+  if(profile.id==="work-tools")return /attachment|auger|cutting edge|work tool|service tool|timing tool|lifting|hoisting|installation tool|ground engaging tools|bucket tip|service equipment|equipment upgrades|workshop consumables|thread-locking compound|ابزار و متعلقات|اوگر|لبه برش|مته.?گردان|کوپلر لودر|grease gun|گریس.?پمپ|ابزار سرویس|ابزار تایمینگ|تجهیزات بلندکردن|تجهیزات نصب موتور|خدمات و تجهیزات سرویس|مصرفی کارگاهی/i.test(both);
+if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel line|fuel system|انژکتور|پمپ سوخت|سوخت.?رسانی|سیستم سوخت|fuel injection|fuel strainer|fuel tank strainer|نازل سوخت|منیفولد خطوط گاز|خطوط گاز|صافی مخزن سوخت|fuel & engine systems|fuel transfer pump|fuel priming pump|fuel separator|fuel lines|governor|throttle control|throttle rod|سوخت|خطوط سوخت|گاورنر|دریچه گاز|کنترل گاز|پمپ انتقال سوخت|پمپ پرایمینگ سوخت|کاسه جداکننده آب و سوخت/i.test(both);
+  if(profile.id==="filters")return /filter|filtration|فیلتر|air cleaner|precleaner|prescreener|گروه هواکش|هواکش ورودی|پیش.?تمیزکن|جعبه هوای|مجموعه هواکش|گسکت هواکش|پیش.?پاک.?کن/i.test(both);
   if(profile.id==="hydraulic")return /hydraulic|هیدرولیک/i.test(both);
-  if(profile.id==="drivetrain")return /transmission|gearbox|torque converter|final drive|planetary gear|گیربکس|انتقال قدرت/i.test(both);
-  if(profile.id==="undercarriage")return /undercarriage|track roller|track chain|track shoe|sprocket|idler|زیربندی|رولیک|زنجیر|کفشک|اسپراکت/i.test(both);
+  if(profile.id==="drivetrain")return /transmission|gearbox|torque converter|final drive|planetary gear|cluster gear|drive chain|clutch|گیربکس|انتقال قدرت|مبدل گشتاور|چرخ.?دنده|دنده|شفت|کلاچ|فاینال.?درایو|differential|brake disc|friction disc|gear & case group|transfer gears|gear case|دیسک دیفرانسیل|دیسک اصطکاکی|ترمز/i.test(both);
+  if(profile.id==="undercarriage")return /undercarriage|track roller|track chain|track shoe|sprocket|idler|drive chain|roller|زیربندی|رولیک|زنجیر|کفشک|اسپراکت|هرزگرد/i.test(both);
   return profile.patterns.some(rx=>rx.test(both));
  });
- if(list.length<8)continue;
- if(profile.id==="turbo"){const falsePositives=list.filter(p=>/injector|fuel pump|fuel filter|fuel rail|fuel line|نازل انژکتور|انژکتور|پمپ سوخت/i.test(clean(p.name)));if(falsePositives.length)throw new Error("Turbo category contains fuel-system false positives: "+falsePositives.slice(0,8).map(p=>p.sku).join(", "));}
- for(const p of list){assigned.add(p.sku);productCategoryLinks.set(p.sku,{id:profile.id,title:profile.title,canonical:"/parts/categories/"+profile.id+".html"});}
+ if(list.length<(profile.minItems||8))continue;
+ if(profile.id==="turbo"){const falsePositives=list.filter(p=>/injector|fuel pump|fuel filter|fuel rail|fuel line|نازل انژکتور|انژکتور|پمپ سوخت|exhaust|muffler|silencer|tailpipe|aftertreatment|diesel particulate|(?:^|[^A-Z])(?:DPF|DOC|SCR|DEF)(?:$|[^A-Z])|اگزوز|صدا.?خفه.?کن/i.test(clean(p.name)+" "+clean(p.category)));if(falsePositives.length)throw new Error("Turbo category contains fuel/exhaust-system false positives: "+falsePositives.slice(0,8).map(p=>p.sku).join(", "));}
+ for(let i=0;i<list.length;i++){const p=list[i],categoryPage=Math.floor(i/categoryPageSize)+1,categoryCanonical="/parts/categories/"+profile.id+(categoryPage===1?"":"-"+categoryPage)+".html";assigned.add(p.sku);productCategoryLinks.set(p.sku,{id:profile.id,title:profile.title,canonical:categoryCanonical});}
  const pageCount=Math.ceil(list.length/categoryPageSize);
  categoryAudit.push({category:profile.id,items:list.length,pages:pageCount});
  const faq=[
@@ -306,6 +377,16 @@ for(const profile of categoryProfiles){
  }
  categoryCards.push('<a href="/parts/categories/'+profile.id+'.html"><b>'+esc(profile.title)+'</b><small>'+list.length+' شماره فنی · '+pageCount+' صفحه</small></a>');
 }
+// Emit SKU-level category assignment evidence for the CI coverage audit.
+const categoryAuditDir=join(root,"research","seo-audit");
+await mkdir(categoryAuditDir,{recursive:true});
+const auditCsvCell=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\r\n]+/g," ").trim()+'"';
+const categoryAssignmentRows=[["sku","name","source_category","technical_group","brand","kind","assigned_category","assigned_category_title","product_url"]];
+for(const p of items){
+ const assignedCategory=productCategoryLinks.get(p.sku);
+ categoryAssignmentRows.push([p.sku,p.name,p.category,p.technicalGroup,p.brand,p.kind,assignedCategory?.id||"",assignedCategory?.title||"","https://amootmachine.ir/parts/items/"+slug(p.sku)+".html"]);
+}
+await writeFile(join(categoryAuditDir,"category-assignment-audit.csv"),categoryAssignmentRows.map(row=>row.map(auditCsvCell).join(",")).join("\n")+"\n","utf8");
 // Add a contextual category link from each classified product page to its relevant SEO landing page.
 for(const [sku,categoryLink] of productCategoryLinks){
  const file=join(dir,"items",slug(sku)+".html");

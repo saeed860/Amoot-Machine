@@ -16,8 +16,9 @@
  *
  * The crawler starts at the homepage, follows same-origin HTML links, and
  * compares homepage-reachable pages with the XML sitemap. Sitemap-only
- * pages are fetched for status/canonical checks but their links are NOT
- * followed, so they remain correctly classified as orphan candidates.
+ * pages are fetched separately; their outbound links contribute to sitewide
+ * inlink counts, but they are not recursively followed. Homepage reachability
+ * remains a separate orphan signal.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 
@@ -275,10 +276,12 @@ while (cursor < queue.length) {
   cursor += batch.length;
   await Promise.all(batch.map(processReachablePage));
 }
-// Fetch sitemap-only URLs for indexability/status reporting without following
-// their outbound links; this preserves the graph-based orphan definition.
+// Fetch sitemap-only URLs for indexability/status reporting. Count their
+// outbound internal links in the sitewide inlink graph, but do not enqueue them;
+// homepage reachability remains separate from the inlink count.
 const auditOnly = sitemapUrls.filter(url => !pages.has(url));
 let auditCursor = 0;
+let sitemapOnlyOutboundLinkEdges = 0;
 async function auditWorker() {
   while (true) {
     const url = auditOnly[auditCursor++];
@@ -297,8 +300,16 @@ async function auditWorker() {
     }
     const result = await fetchText(url);
     if (result.finalUrl && result.finalUrl !== url) redirects.push({ source: url, destination: result.finalUrl, status: result.status });
+    const htmlPage = /text\/html|application\/xhtml\+xml/i.test(result.contentType) ||
+      (result.status === 200 && /<html\b/i.test(result.body.slice(0, 1000)));
+    const pageLinks = result.status === 200 && htmlPage ? extractLinks(result.body, result.finalUrl) : [];
+    sitemapOnlyOutboundLinkEdges += pageLinks.length;
     const record = pageRecord(url, result, result.body, false, inlinks.get(url) || 0, robotsState);
     pages.set(url, record);
+    for (const link of pageLinks) {
+      links.push({ source: url, target: link.target, nofollow: link.relNofollow });
+      inlinks.set(link.target, (inlinks.get(link.target) || 0) + 1);
+    }
     if (result.status !== 200) broken.push({ source: "sitemap_audit_only", url, status: result.status, error: result.error });
   }
 }
@@ -321,6 +332,7 @@ const pageColumns = ["url","path","type","status","finalUrl","contentType","titl
 const summary = {
   generatedAt: new Date().toISOString(), origin: ORIGIN, sitemapHtmlUrls: sitemapUrls.length,
   homepageReachablePages: reachable.size, pagesAudited: pages.size,
+  sitemapOnlyPageCandidates: auditOnly.length, sitemapOnlyOutboundLinkEdges,
   sitemapOrphanCandidates: orphanRows.length, sitemapLowInlinkPages: lowInlinkRows.length,
   internalLinksFound: links.length, uniqueInternalTargets: inlinks.size,
   brokenOrUnreachableTargets: broken.length, redirects: redirects.length,
@@ -329,8 +341,8 @@ const summary = {
   crawlTruncated: truncated, maxPages: MAX_PAGES, concurrency: CONCURRENCY,
   robotsHttpStatus: robotsResult.status,
   definitions: {
-    orphan: "A sitemap HTML URL not discovered by following crawlable same-origin HTML links from the homepage. Sitemap-only pages are audited but their outbound links are not followed.",
-    lowInlinks: "A sitemap HTML URL with internal inlink count at or below SEO_LOW_INLINK_THRESHOLD; count is based on links found in homepage-reachable pages.",
+    orphan: "A sitemap HTML URL not discovered by following crawlable same-origin HTML links from the homepage. Sitemap-only pages are audited and their outbound links are counted, but they are not recursively followed.",
+    lowInlinks: "A sitemap HTML URL with internal inlink count at or below SEO_LOW_INLINK_THRESHOLD; count includes links found in homepage-reachable pages and fetched sitemap-only HTML pages.",
     broken: "An HTTP error or fetch failure for a homepage-reachable page or a sitemap audit-only page; robots-blocked URLs are reported separately and are not classified as broken."
   },
   limitations: [

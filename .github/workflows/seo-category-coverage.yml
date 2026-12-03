@@ -1,0 +1,184 @@
+name: SEO Category Coverage Check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "parts/categories/**"
+      - "scripts/build-seo-catalog.mjs"
+      - ".github/workflows/seo-category-coverage.yml"
+
+jobs:
+  compare-audit-cohort:
+    if: github.actor != 'github-actions[bot]' && github.head_ref == 'seo/consolidated-internal-link-remediation-2026-12-03'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: seo/audit-data-dec-03-20261203-120805
+          path: audit-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate committed category HTML snapshot
+        run: |
+          # The PR already contains the generated category and product HTML.
+          # Validate the generator syntax, but do not rebuild from the live catalog API:
+          # this coverage gate must be deterministic and independent of transient API failures.
+          node --check scripts/build-seo-catalog.mjs
+          test -d parts/categories
+          test -d parts/items
+      - name: Compare December 3 low-inlink SKUs with generated category HTML
+        run: |
+          python - <<'PY'
+          import csv, hashlib, io, json, pathlib, re, zipfile
+          from collections import Counter
+          root = pathlib.Path("audit-source/research/seo-audit/dec-03-2026/archive-parts")
+          manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          archive = b"".join((root / name).read_bytes() for name in manifest["files"])
+          if len(archive) != manifest["size_bytes"] or hashlib.sha256(archive).hexdigest() != manifest["sha256"]:
+              raise SystemExit("Audit ZIP integrity check failed")
+          zf = zipfile.ZipFile(io.BytesIO(archive))
+          with zf.open("low-inlinks-product-groups-2026-12-03.csv") as f:
+              rows = list(csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")))
+          groups = {
+              "bearings": "بلبرینگ",
+              "cooling": "سیستم خنک‌کاری",
+              "exhaust": "سیستم اگزوز",
+          }
+          page_links = {k: set() for k in groups}
+          page_links_by_category = {}
+          all_category_links = set()
+          base = pathlib.Path("parts/categories")
+          patterns = {
+              "bearings": re.compile(r"^bearings(?:-\d+)?\.html$"),
+              "cooling": re.compile(r"^cooling(?:-\d+)?\.html$"),
+              "exhaust": re.compile(r"^exhaust(?:-\d+)?\.html$"),
+          }
+          for file in base.glob("*.html"):
+              html = file.read_text(encoding="utf-8", errors="replace")
+              found_links = set(re.findall(r'href="(/parts/items/[^"]+)"', html))
+              all_category_links.update(found_links)
+              category_id = re.sub(r"-\d+$", "", file.stem)
+              page_links_by_category.setdefault(category_id, set()).update(found_links)
+              for group, pattern in patterns.items():
+                  if pattern.match(file.name):
+                      page_links[group].update(found_links)
+          out = pathlib.Path("seo-category-coverage")
+          out.mkdir(exist_ok=True)
+          # The archived crawl branch does not contain the optional assignment-audit CSV.
+          # Keep SKU coverage validation independent of that supplemental diagnostic file.
+          assignment_path = pathlib.Path("research/seo-audit/category-assignment-audit.csv")
+          assignment_rows = {}
+          if assignment_path.is_file():
+              with assignment_path.open(encoding="utf-8-sig", newline="") as assignment_file:
+                  assignment_reader = csv.DictReader(assignment_file)
+                  assignment_reader.fieldnames = [h.strip().lstrip("\\ufeff") for h in (assignment_reader.fieldnames or [])]
+                  if "product_url" not in (assignment_reader.fieldnames or []):
+                      raise SystemExit(f"Unexpected category assignment CSV headers: {assignment_reader.fieldnames}")
+                  assignment_rows = {r.get("product_url", "").strip(): r for r in assignment_reader if r.get("product_url", "").strip()}
+          group_counts = Counter(r.get("part_group", "") for r in rows)
+          with (out / "group-breakdown.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              w = csv.writer(f); w.writerow(["part_group", "count"])
+              w.writerows(sorted(group_counts.items(), key=lambda x: (-x[1], x[0])))
+          with (out / "other-groups-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              fields = list(rows[0].keys())
+              w = csv.DictWriter(f, fieldnames=fields); w.writeheader()
+              w.writerows(r for r in rows if r.get("part_group") not in groups.values())
+          summary = []
+          missing_rows = []
+          for key, label in groups.items():
+              cohort = [r for r in rows if r.get("part_group") == label]
+              linked = [r for r in cohort if re.sub(r"^https://amootmachine\.ir", "", r["url"]) in page_links[key]]
+              missing = [r for r in cohort if r not in linked]
+              summary.append({"group": key, "cohort": len(cohort), "linked": len(linked), "missing": len(missing), "category_page_links": len(page_links[key])})
+              for r in missing:
+                  assignment = assignment_rows.get(r["url"], {})
+                  missing_rows.append({"group": key, **r, "source_category": assignment.get("source_category",""), "technical_group": assignment.get("technical_group",""), "assigned_category": assignment.get("assigned_category",""), "assigned_category_title": assignment.get("assigned_category_title",""), "kind": assignment.get("kind","")})
+          with (out / "summary.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              w = csv.DictWriter(f, fieldnames=["group","cohort","linked","missing","category_page_links"])
+              w.writeheader(); w.writerows(summary)
+          with (out / "missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              fields = ["group","url","http","title","part_group","brand","model_family","error","source_category","technical_group","assigned_category","assigned_category_title","kind"]
+              w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(missing_rows)
+          all_linked = [r for r in rows if re.sub(r"^https://amootmachine\.ir", "", r["url"]) in all_category_links]
+          all_missing = [r for r in rows if r not in all_linked]
+          outbound_linked = []
+          outbound_missing = []
+          assigned_category_missing = []
+          category_backlink_missing = []
+          for row in rows:
+              product_file = pathlib.Path("parts/items") / row["url"].rsplit("/", 1)[-1]
+              html = product_file.read_text(encoding="utf-8", errors="replace") if product_file.is_file() else ""
+              product_path = re.sub(r"^https://amootmachine\.ir", "", row["url"])
+              linked_category_ids = re.findall(r'href="/parts/categories/([^"/]+)\.html"', html)
+              assignment = assignment_rows.get(row["url"], {})
+              assigned_category = assignment.get("assigned_category", "").strip()
+              # The assignment CSV is optional in the committed snapshot. Validate the
+              # actual product-page link and its matching category-page backlink directly.
+              if linked_category_ids and (not assigned_category or assigned_category in linked_category_ids):
+                  outbound_linked.append(row)
+              else:
+                  outbound_missing.append(row)
+              if assignment_rows and not assigned_category:
+                  assigned_category_missing.append(row)
+              category_ids_to_check = [assigned_category] if assigned_category else linked_category_ids
+              if category_ids_to_check and not any(
+                  product_path in page_links_by_category.get(re.sub(r"-\d+$", "", category_id), set())
+                  for category_id in category_ids_to_check
+              ):
+                  category_backlink_missing.append(row)
+          summary.append({"group":"all-cohort","cohort":len(rows),"linked":len(all_linked),"missing":len(all_missing),"category_page_links":len(all_category_links),"product_category_linked":len(outbound_linked),"product_category_missing":len(outbound_missing)})
+          with (out / "all-missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              fields = ["url","http","title","part_group","brand","model_family","error"]
+              w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(all_missing)
+          with (out / "product-category-missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              fields = ["url","http","title","part_group","brand","model_family","error"]
+              w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(outbound_missing)
+          with (out / "assigned-category-missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              fields = ["url","http","title","part_group","brand","model_family","error"]
+              w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(assigned_category_missing)
+          with (out / "category-backlink-missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              fields = ["url","http","title","part_group","brand","model_family","error"]
+              w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(category_backlink_missing)
+          summary[-1]["product_category_linked"] = len(outbound_linked)
+          summary[-1]["product_category_missing"] = len(outbound_missing)
+          summary[-1]["assigned_category_missing"] = len(assigned_category_missing)
+          summary[-1]["category_backlink_missing"] = len(category_backlink_missing)
+          with (out / "summary.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              w = csv.DictWriter(f, fieldnames=["group","cohort","linked","missing","category_page_links","product_category_linked","product_category_missing","assigned_category_missing","category_backlink_missing"])
+              w.writeheader(); w.writerows(summary)
+          for row in summary:
+              print(f'{row["group"]}: {row["linked"]}/{row["cohort"]} linked; {row["missing"]} missing; {row["category_page_links"]} category product links in generated HTML')
+          print("Detailed missing SKU list: seo-category-coverage/missing-skus.csv")
+          print("Full cohort gap list: seo-category-coverage/all-missing-skus.csv")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amoot-seo-category-coverage-dec-03
+          path: |
+            seo-category-coverage/
+          if-no-files-found: error
+          retention-days: 14
+      # Keep the gate after artifact upload so a failed coverage check retains its SKU-level evidence.
+      - name: Require complete low-inlink cohort coverage
+        run: |
+          python - <<'PY'
+          import csv, pathlib, sys
+          path = pathlib.Path("seo-category-coverage/summary.csv")
+          rows = list(csv.DictReader(path.open(encoding="utf-8-sig", newline="")))
+          overall = next(row for row in rows if row["group"] == "all-cohort")
+          missing = int(overall["missing"])
+          outbound_missing = int(overall["product_category_missing"])
+          assignment_missing = int(overall["assigned_category_missing"])
+          backlink_missing = int(overall["category_backlink_missing"])
+          print(f'Category-to-product coverage: {overall["linked"]}/{overall["cohort"]}; missing={missing}')
+          print(f'Product-to-assigned-category coverage: {overall["product_category_linked"]}/{overall["cohort"]}; missing={outbound_missing}')
+          print(f'Assigned category missing: {assignment_missing}; category backlink missing: {backlink_missing}')
+          if missing or outbound_missing or assignment_missing or backlink_missing:
+              raise SystemExit("Low-inlink cohort still has missing category graph edges; inspect the SKU-level CSV artifacts")
+          PY

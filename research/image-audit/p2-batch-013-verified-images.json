@@ -1,0 +1,53 @@
+{
+  "batch": "p2-batch-013",
+  "generatedAt": "2026-12-03",
+  "source": "Caterpillar Parts Store official Product Images gallery / Caterpillar Scene7",
+  "verifiedImages": [
+    {
+      "sku": "5S-7383",
+      "name": "3/8''-16 x 1 3/4'' Hex Head Bolt",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/5S-7383",
+      "imageUrls": [
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180124-51198-08193",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180124-51198-31007",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180124-51198-42297",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20180124-51198-62504"
+      ],
+      "evidence": "Exact official Cat SKU page identifies 5S-7383 as a 3/8-16 x 1 3/4 inch hex-head bolt and exposes these four assets in its Product Images gallery. Each Scene7 asset was opened and visually checked; all show the same black hex-head bolt from different views."
+    }
+  ],
+  "notApplied": [
+    {
+      "sku": "000-5265",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/000-5265",
+      "reason": "Exact Cat page shows fallback-image, not a verified product photograph."
+    },
+    {
+      "sku": "000-5562",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/000-5562",
+      "reason": "Exact Cat page shows fallback-image, not a verified product photograph."
+    },
+    {
+      "sku": "000-5595",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/000-5595",
+      "reason": "Exact Cat page shows fallback-image, not a verified product photograph."
+    },
+    {
+      "sku": "000-5710",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/000-5710",
+      "reason": "Exact Cat page shows fallback-image, not a verified product photograph."
+    },
+    {
+      "sku": "000-5732",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/000-5732",
+      "reason": "Exact Cat page shows fallback-image, not a verified product photograph."
+    }
+  ],
+  "batchStatus": "complete",
+  "batchRows": 1,
+  "summary": {
+    "verifiedSkuEntries": 1,
+    "officialImageAssets": 4,
+    "notAppliedSkuEntries": 5
+  }
+}
