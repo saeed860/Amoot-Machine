@@ -29,13 +29,12 @@ jobs:
           node-version: 22
       - name: Validate generator
         run: node --check scripts/build-seo-catalog.mjs
-      - name: Generate catalog pages from read-only catalog API
+      - name: Refresh remote image health before generating catalog pages
+        run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
+      - name: Generate catalog pages using the refreshed image health report
         run: node scripts/build-seo-catalog.mjs
-      - name: Refresh remote image health and remove confirmed invalid image URLs
-        run: |
-          node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
-          node scripts/build-seo-catalog.mjs
-          node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
+      - name: Verify generated pages and refresh final image health report
+        run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
       - name: Save refreshed image audit report
         uses: actions/upload-artifact@v4
         with:
