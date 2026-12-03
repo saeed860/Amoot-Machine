@@ -285,7 +285,7 @@ for(const profile of categoryProfiles){
   return profile.patterns.some(rx=>rx.test(both));
  });
  if(list.length<8)continue;
- if(profile.id==="turbo"){const falsePositives=list.filter(p=>/injector|fuel pump|fuel filter|fuel rail|fuel line|نازل انژکتور|انژکتور|پمپ سوخت|exhaust|muffler|silencer|tailpipe|aftertreatment|diesel particulate|(?:^|[^A-Z])(?:DPF|DOC|SCR)(?:$|[^A-Z])|اگزوز|صدا.?خفه.?کن/i.test(clean(p.name)));if(falsePositives.length)throw new Error("Turbo category contains fuel/exhaust-system false positives: "+falsePositives.slice(0,8).map(p=>p.sku).join(", "));}
+ if(profile.id==="turbo"){const falsePositives=list.filter(p=>/injector|fuel pump|fuel filter|fuel rail|fuel line|نازل انژکتور|انژکتور|پمپ سوخت|exhaust|muffler|silencer|tailpipe|aftertreatment|diesel particulate|(?:^|[^A-Z])(?:DPF|DOC|SCR|DEF)(?:$|[^A-Z])|اگزوز|صدا.?خفه.?کن/i.test(clean(p.name)+" "+clean(p.category)));if(falsePositives.length)throw new Error("Turbo category contains fuel/exhaust-system false positives: "+falsePositives.slice(0,8).map(p=>p.sku).join(", "));}
  for(const p of list){assigned.add(p.sku);productCategoryLinks.set(p.sku,{id:profile.id,title:profile.title,canonical:"/parts/categories/"+profile.id+".html"});}
  const pageCount=Math.ceil(list.length/categoryPageSize);
  categoryAudit.push({category:profile.id,items:list.length,pages:pageCount});
