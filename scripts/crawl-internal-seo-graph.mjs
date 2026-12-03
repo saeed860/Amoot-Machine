@@ -338,8 +338,8 @@ const summary = {
   crawlTruncated: truncated, maxPages: MAX_PAGES, concurrency: CONCURRENCY,
   robotsHttpStatus: robotsResult.status,
   definitions: {
-    orphan: "A sitemap HTML URL not discovered by following crawlable same-origin HTML links from the homepage. Sitemap-only pages are audited but their outbound links are not followed.",
-    lowInlinks: "A sitemap HTML URL with internal inlink count at or below SEO_LOW_INLINK_THRESHOLD; count is based on links found in homepage-reachable pages.",
+    orphan: "A sitemap HTML URL not discovered by following crawlable same-origin HTML links from the homepage. Sitemap-only pages are audited and their outbound internal links are counted, but they are not recursively followed.",
+    lowInlinks: "A sitemap HTML URL with internal inlink count at or below SEO_LOW_INLINK_THRESHOLD; count includes links found on homepage-reachable pages and separately audited sitemap-only HTML pages.",
     broken: "An HTTP error or fetch failure for a homepage-reachable page or a sitemap audit-only page; robots-blocked URLs are reported separately and are not classified as broken."
   },
   limitations: [
