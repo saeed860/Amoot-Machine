@@ -1,14 +1,14 @@
 import fs from "node:fs/promises";
 
 const config = await fs.readFile("api-config.js", "utf8");
-const base = config.match(/AMOOT_API_BASE_URL\\s*=\\s*["']([^"']+)/)?.[1];
-const key = config.match(/AMOOT_SUPABASE_ANON_KEY\\s*=\\s*["']([^"']+)/)?.[1];
+const base = config.match(/AMOOT_API_BASE_URL\s*=\s*["']([^"']+)/)?.[1];
+const key = config.match(/AMOOT_SUPABASE_ANON_KEY\s*=\s*["']([^"']+)/)?.[1];
 if (!base || !key) throw Error("API config missing in api-config.js");
 
 const headers = { apikey: key, authorization: "Bearer " + key };
 const products = [], parts = [];
 for (let page = 0; page <= 200; page++) {
-  const url = new URL(base.replace(/\\/$/, "") + "/api/seo-catalog");
+  const url = new URL(base.replace(/\/$/, "") + "/api/seo-catalog");
   url.searchParams.set("page", String(page));
   url.searchParams.set("pageSize", "300");
   const response = await fetch(url, { headers, signal: AbortSignal.timeout(30000) });
@@ -21,13 +21,13 @@ for (let page = 0; page <= 200; page++) {
   if (page === 200) throw Error("Pagination limit reached");
 }
 
-const clean = v => String(v ?? "").replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim();
+const clean = v => String(v ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 const slug = v => clean(v).toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-|-$/g, "");
 const unique = new Map();
 
 for (const p of products) {
   const sku = clean(p.sku), name = clean(p.name), desc = clean(p.description);
-  const hasImage = /^https?:\\/\\//i.test(String(p.imageUrl || ""));
+  const hasImage = /^https?:\/\//i.test(String(p.imageUrl || ""));
   if (sku && name && (desc.length >= 120 ||
     (hasImage && clean(p.machineModel).length >= 2 &&
      clean(p.brand).length >= 2 && clean(p.category).length >= 3))) {
@@ -68,7 +68,7 @@ for (const category of priority) {
 const cooling = items.filter(p => !assigned.has(p.sku) && tests.cooling(p));
 const overlap = cooling.filter(p => tests.engine(p) || tests.gasket(p) || tests.marine(p));
 
-const csvCell = v => '"' + String(v ?? "").replaceAll('"', '""').replace(/[\\r\\n]+/g, " ") + '"';
+const csvCell = v => '"' + String(v ?? "").replaceAll('"', '""').replace(/[\r\n]+/g, " ") + '"';
 const rows = [
   ["sku","name","api_category","cooling_name_match","cooling_category_match","later_category_overlap","overlap_type"],
   ...cooling.map(p => {
@@ -87,9 +87,9 @@ const rows = [
   })
 ];
 await fs.writeFile("cooling-api-dry-run.csv",
-  "\\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\\n") + "\\n");
+  "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\n") + "\n");
 
-console.log("\\n========== FINAL REPORT ==========");
+console.log("\n========== FINAL REPORT ==========");
 console.log("API products:", products.length);
 console.log("API reference parts:", parts.length);
 console.log("Eligible unique SKUs:", items.length);
@@ -97,8 +97,8 @@ console.log("Cooling candidates:", cooling.length);
 console.log("Overlap with later categories:", overlap.length);
 console.log("CSV rows:", rows.length - 1);
 console.log("Output: /root/Amoot-Machine/cooling-api-dry-run.csv");
-console.log("\\n========== COOLING PRODUCTS ==========");
+console.log("\n========== COOLING PRODUCTS ==========");
 for (const p of cooling) console.log(p.sku, "|", clean(p.name), "|", clean(p.category));
-console.log("\\n========== OVERLAPS ==========");
+console.log("\n========== OVERLAPS ==========");
 for (const p of overlap) console.log(p.sku, "|", clean(p.name), "|", clean(p.category));
-console.log("\\nPASS: READ-ONLY DRY RUN COMPLETED");
+console.log("\nPASS: READ-ONLY DRY RUN COMPLETED");
