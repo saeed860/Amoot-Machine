@@ -1,4 +1,5 @@
 -- Correct the CAT 189-0202 image mapping.
+-- CI coverage: this migration updates only the canonical products.image_url column.
 -- The previous URL displayed a 7W-2326 oil filter, not the 189-0202 secondary air filter.
 -- Use the verified official Cat Parts Store Scene7 image (top-down product view).
 UPDATE public.products
