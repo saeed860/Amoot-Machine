@@ -99,6 +99,7 @@ jobs:
           path: seo-category-coverage/
           if-no-files-found: error
           retention-days: 14
+      # Keep the gate after artifact upload so a failed coverage check retains its SKU-level evidence.
       - name: Require complete low-inlink cohort coverage
         run: |
           python - <<'PY'
