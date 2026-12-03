@@ -44,6 +44,8 @@ jobs:
             exit 0
           fi
           git commit -m "Generate SEO category and product link preview"
+          # The generator also writes local research/image-audit files; keep those out of the PR commit and clear the worktree before rebase.
+          git stash push --include-untracked -m "seo-preview-local-audit-output" || true
           for attempt in 1 2 3; do
             git fetch origin "${PR_BRANCH}"
             git rebase "origin/${PR_BRANCH}"
