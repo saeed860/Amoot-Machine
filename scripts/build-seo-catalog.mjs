@@ -333,6 +333,16 @@ if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel lin
  }
  categoryCards.push('<a href="/parts/categories/'+profile.id+'.html"><b>'+esc(profile.title)+'</b><small>'+list.length+' شماره فنی · '+pageCount+' صفحه</small></a>');
 }
+// Emit SKU-level category assignment evidence for the CI coverage audit.
+const categoryAuditDir=join(root,"research","seo-audit");
+await mkdir(categoryAuditDir,{recursive:true});
+const auditCsvCell=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\\r\\n]+/g," ").trim()+'"';
+const categoryAssignmentRows=[["sku","name","source_category","technical_group","brand","kind","assigned_category","assigned_category_title","product_url"]];
+for(const p of items){
+ const assignedCategory=productCategoryLinks.get(p.sku);
+ categoryAssignmentRows.push([p.sku,p.name,p.category,p.technicalGroup,p.brand,p.kind,assignedCategory?.id||"",assignedCategory?.title||"","https://amootmachine.ir/parts/items/"+slug(p.sku)+".html"]);
+}
+await writeFile(join(categoryAuditDir,"category-assignment-audit.csv"),categoryAssignmentRows.map(row=>row.map(auditCsvCell).join(",")).join("\\n")+"\\n","utf8");
 // Add a contextual category link from each classified product page to its relevant SEO landing page.
 for(const [sku,categoryLink] of productCategoryLinks){
  const file=join(dir,"items",slug(sku)+".html");
