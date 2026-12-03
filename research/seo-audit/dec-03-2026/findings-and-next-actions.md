@@ -47,3 +47,10 @@ The December 3 low-inlink dataset reported 976 product URLs with exactly one inb
 - No price, stock, or product-record edits.
 - No deployment, merge, or changes to `main`.
 - No broad cross-linking without SKU-level classification evidence.
+
+## Targeted code correction prepared
+
+- Opened draft PR [#66 — Separate exhaust parts from turbo category](https://github.com/saeed860/Amoot-Machine/pull/66).
+- The generator previously matched the broad word `exhaust` inside the turbo profile and had no dedicated exhaust profile. The patch adds a dedicated exhaust/emissions category before filters and turbo, removes exhaust terms from the turbo matcher, and adds a safety guard against exhaust/fuel false positives in turbo output.
+- GitHub Site Integrity check for the corrected PR head commit `d981f1885be6d0c0858233d4b0420359fa413b9c` completed successfully. The PR remains draft and unmerged; no deployment or production change has occurred.
+- This is a targeted correction for the exhaust family only. The remaining 976 SKU cohort still requires a fresh crawl and SKU-level reconciliation before any broad category-link expansion.
