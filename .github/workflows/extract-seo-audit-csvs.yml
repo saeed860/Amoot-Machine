@@ -1,0 +1,65 @@
+name: Extract uploaded SEO audit CSVs
+on:
+  push:
+    branches:
+      - "seo/extract-seo-audit-csvs-2026-12-03"
+    paths:
+      - ".github/workflows/extract-seo-audit-csvs.yml"
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reassemble and verify audit ZIP
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, pathlib, zipfile
+          root = pathlib.Path("research/seo-audit/dec-03-2026/archive-parts")
+          manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          archive = b"".join((root / name).read_bytes() for name in manifest["files"])
+          digest = hashlib.sha256(archive).hexdigest()
+          if len(archive) != manifest["size_bytes"]:
+              raise SystemExit(f"FAIL size: {len(archive)} != {manifest['size_bytes']}")
+          if digest != manifest["sha256"]:
+              raise SystemExit(f"FAIL SHA256: {digest}")
+          zf = zipfile.ZipFile(io.BytesIO(archive))
+          bad = zf.testzip()
+          if bad:
+              raise SystemExit(f"FAIL ZIP CRC: {bad}")
+          out = pathlib.Path("extracted-seo-audit")
+          out.mkdir(exist_ok=True)
+          extracted = []
+          for name in zf.namelist():
+              if name.lower().endswith((".csv", ".json")):
+                  target = out / pathlib.Path(name).name
+                  target.write_bytes(zf.read(name))
+                  extracted.append((target.name, target.stat().st_size))
+          required = {
+              "low-inlinks-product-groups-2026-12-03.csv",
+              "low-inlinks-source-map-2026-12-03.csv",
+              "pages.csv",
+              "links.csv",
+          }
+          found = {name for name, _ in extracted}
+          missing = sorted(required - found)
+          if missing:
+              raise SystemExit("FAIL missing CSVs: " + ", ".join(missing))
+          print("PASS ZIP SHA256:", digest)
+          print("PASS extracted files:", len(extracted))
+          for name, size in extracted:
+              print(f"{name}: {size} bytes")
+          PY
+      - name: Upload extracted audit files
+        uses: actions/upload-artifact@v4
+        with:
+          name: amoot-seo-audit-csvs-dec-03-2026
+          path: extracted-seo-audit/
+          if-no-files-found: error
+          retention-days: 7
