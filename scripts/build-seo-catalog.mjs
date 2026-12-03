@@ -277,10 +277,10 @@ for(const profile of categoryProfiles){
   const name=clean(p.name),category=clean(p.category),both=name+" "+category;
   if(profile.sourceCategory)return category===profile.sourceCategory;
   if(profile.id==="bearings")return /^(?:SKF|TIMKEN)-/i.test(p.sku)||/bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(name)||(/bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(category)&&!/piston|cylinder pack/i.test(category));
-  if(profile.id==="cooling")return /water pump|oil cooler|heat exchanger|radiator|thermostat|coolant|cooling fan|fan clutch|aftercooler|واترپمپ|پمپ آب|رادیاتور|ترموستات|خنک.?کن|مبدل حرارتی|کولر روغن|افترکولر|آفترکولر|رگولاتور دمای آب|کلاچ فن/i.test(both)||/water pump|oil cooler|heat exchanger|radiator|thermostat|coolant system|cooling|fan clutch|aftercooler|خنک.?کن|سیستم خنک.?کاری|واترپمپ|پمپ آب|رادیاتور|ترموستات|مبدل حرارتی|کولر روغن|افترکولر|آفترکولر|رگولاتور دمای آب|fan clutches|کلاچ فن/i.test(category);
+  if(profile.id==="cooling")return /water pump|oil cooler|heat exchanger|radiator|thermostat|coolant|cooling fan|fan clutch|aftercooler|واترپمپ|پمپ آب|رادیاتور|ترموستات|خنک.?کن|مبدل حرارتی|کولر روغن|افترکولر|آفترکولر|رگولاتور دمای آب|کلاچ فن|شیر آب کولر|کولر آب|water cooler valve/i.test(both)||/water pump|oil cooler|heat exchanger|radiator|thermostat|coolant system|cooling|fan clutch|aftercooler|خنک.?کن|سیستم خنک.?کاری|واترپمپ|پمپ آب|رادیاتور|ترموستات|مبدل حرارتی|کولر روغن|افترکولر|آفترکولر|رگولاتور دمای آب|fan clutches|کلاچ فن|شیر آب کولر|کولر آب|water cooler valve/i.test(category);
   if(profile.id==="engine-internals"){
    if(/pilot control valve|control valve|hydraulic valve/i.test(name))return false;
-   return /piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve|breather|vent|lubrication|engine oil|هواکش کارتل|هواکش موتور|هواکش درایو|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|رینگ موتور|روغن.?کاری|پمپ روغن|جت روغن/i.test(both)||/piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve train|engine components|engine rotating component|engine internal|rotating component|breather|vent|lubrication|سیستم تهویه موتور|سیستم روغن.?کاری|قطعات سیستم روغن.?کاری/i.test(category);
+   return /piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve|breather|vent|lubrication|engine oil|هواکش کارتل|هواکش موتور|هواکش درایو|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|رینگ موتور|روغن.?کاری|روغن موتور|نمونه.?گیری روغن|شیر نمونه.?گیری|پمپ روغن|پمپ روانکاری|روانکاری|جت روغن|oil sampling|oil filler|grease/i.test(both)||/piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve train|engine components|engine rotating component|engine internal|rotating component|breather|vent|lubrication|سیستم تهویه موتور|سیستم روغن.?کاری|قطعات سیستم روغن.?کاری/i.test(category);
   }
   if(profile.id==="gaskets-seals"){
    const nameIsSealPart=/gasket|seal|o-ring|oring|آب.?بند|اورینگ|(?:sealing|bonded)\s+washer|واشر آب.?بندی/i.test(name);
@@ -289,7 +289,7 @@ for(const profile of categoryProfiles){
   }
   if(profile.id==="electrical"){
    if(/fastener|screw|bolt|nut|stud|rivet|dowel|washer|پیچ|مهره|پرچ|واشر/i.test(name))return false;
-   return /\b(?:connector|receptacle|sensor|stator|rotor|solenoid|switch|wiring|harness|relay|alternator|starter|electrical|ampseal|controller|ecm|ecu|camera|display|radio)\b|کانکتور|سنسور|برقی|سوئیچ|دینام|استارت|رله|سیم.?کشی|واحد کنترل|دسته.?سیم|ترمینال|نمایشگر|دوربین/i.test(name)||/electrical|electronics|wiring|sensor|connector|harness|قطعات برقی|اتصالات برقی|دسته.?سیم|ترمینال|نمایشگرها و کنترلرها/i.test(category);
+   return /\b(?:connector|receptacle|sensor|stator|rotor|solenoid|switch|wiring|harness|relay|alternator|starter|electrical|ampseal|controller|ecm|ecu|camera|display|radio)\b|کانکتور|سنسور|برقی|سوئیچ|دینام|استارت|رله|سیم.?کشی|واحد کنترل|دسته.?سیم|ترمینال|نمایشگر|دوربین|سلونوئید/i.test(name)||/electrical|electronics|wiring|sensor|connector|harness|قطعات برقی|اتصالات برقی|دسته.?سیم|ترمینال|نمایشگرها و کنترلرها/i.test(category);
   }
   if(profile.id==="fasteners"){
    if(/connector|receptacle|sensor|stator|spindle|friction|pulley|solenoid|switch|wiring|electrical|gasket|seal|o-ring|oring|آب.?بند|اورینگ|sealing|bonded/i.test(name))return false;
@@ -299,12 +299,12 @@ for(const profile of categoryProfiles){
     if(profile.id==="air-systems")return /air compressor|compressed air|air control valve|pressure relief valve|compressor governor|سیستم هوای فشرده|کمپرسور هوا|شیرهای کنترل هوا|شیر اطمینان کمپرسور|رگولاتور کمپرسور|گاورنر کمپرسور/i.test(both);
   if(profile.id==="lubrication")return /lubrication|engine oil|oil pump|oil jet|suction screen|oil filler|oil sampling|روغن.?کاری|روغن موتور|پمپ روغن|جت روغن|توری مکش پمپ روغن|شیر نمونه.?گیری روغن|درپوش پرکن روغن|درپوش محافظ روغن/i.test(both);
   if(profile.id==="mounts-supports")return /mount|support|bracket|structure|seat support|panel base|پایه|تکیه.?گاه|براکت|سازه|ضربه.?گیر|پایه نگهدارنده|تیرک|کاور نگهدارنده|مجموعه نگهدارنده/i.test(both);
-  if(profile.id==="cab-controls")return /cab|camera|display|cellular radio|instrument panel|seat|کابین|دوربین|نمایشگر|پنل ابزار|صندلی|رادیو/i.test(both);
-  if(profile.id==="work-tools")return /attachment|auger|cutting edge|work tool|ابزار و متعلقات|اوگر|لبه برش|مته.?گردان|کوپلر لودر/i.test(both);
-if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel line|fuel system|انژکتور|پمپ سوخت|سوخت.?رسانی|سیستم سوخت/i.test(both);
-  if(profile.id==="filters")return /filter|filtration|فیلتر|air cleaner|precleaner|prescreener|گروه هواکش|هواکش ورودی|پیش.?تمیزکن|جعبه هوای/i.test(both);
+  if(profile.id==="cab-controls")return /cab|camera|display|cellular radio|instrument panel|seat|کابین|دوربین|نمایشگر|پنل ابزار|صندلی|رادیو|driver safety system|safety system|سامانه ایمنی راننده/i.test(both);
+  if(profile.id==="work-tools")return /attachment|auger|cutting edge|work tool|ابزار و متعلقات|اوگر|لبه برش|مته.?گردان|کوپلر لودر|grease gun|گریس.?پمپ|ابزار سرویس/i.test(both);
+if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel line|fuel system|انژکتور|پمپ سوخت|سوخت.?رسانی|سیستم سوخت|fuel injection|fuel strainer|fuel tank strainer|نازل سوخت|منیفولد خطوط گاز|خطوط گاز|صافی مخزن سوخت/i.test(both);
+  if(profile.id==="filters")return /filter|filtration|فیلتر|air cleaner|precleaner|prescreener|گروه هواکش|هواکش ورودی|پیش.?تمیزکن|جعبه هوای|مجموعه هواکش|گسکت هواکش/i.test(both);
   if(profile.id==="hydraulic")return /hydraulic|هیدرولیک/i.test(both);
-  if(profile.id==="drivetrain")return /transmission|gearbox|torque converter|final drive|planetary gear|cluster gear|drive chain|clutch|گیربکس|انتقال قدرت|مبدل گشتاور|چرخ.?دنده|دنده|شفت|کلاچ|فاینال.?درایو/i.test(both);
+  if(profile.id==="drivetrain")return /transmission|gearbox|torque converter|final drive|planetary gear|cluster gear|drive chain|clutch|گیربکس|انتقال قدرت|مبدل گشتاور|چرخ.?دنده|دنده|شفت|کلاچ|فاینال.?درایو|differential|brake disc|friction disc|دیسک دیفرانسیل|دیسک اصطکاکی|ترمز/i.test(both);
   if(profile.id==="undercarriage")return /undercarriage|track roller|track chain|track shoe|sprocket|idler|drive chain|roller|زیربندی|رولیک|زنجیر|کفشک|اسپراکت|هرزگرد/i.test(both);
   return profile.patterns.some(rx=>rx.test(both));
  });
