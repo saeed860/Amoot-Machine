@@ -35,6 +35,7 @@ const parseCsvLine=line=>{
 };
 const knownInvalidImageUrls=new Set();
 const knownInvalidImageKeys=new Set();
+const knownInvalidImageUrlsBySku=new Map();
 const imageUrlKey=value=>{
  const src=url(value);if(!src)return "";
  try{const parsed=new URL(src);return parsed.protocol+"//"+parsed.hostname.toLowerCase()+decodeURIComponent(parsed.pathname).replace(/\/+$/,"");}
@@ -46,8 +47,14 @@ for(const line of previousHealth.split(/\r?\n/).slice(1)){
  if(!line)continue;
  const columns=parseCsvLine(line);
  if(columns[0]==="BROKEN"||columns[0]==="NOT_IMAGE"){
-  if(columns[5]){knownInvalidImageUrls.add(url(columns[5]));knownInvalidImageKeys.add(imageUrlKey(columns[5]));}
-  if(columns[6]){knownInvalidImageUrls.add(url(columns[6]));knownInvalidImageKeys.add(imageUrlKey(columns[6]));}
+  const badUrls=[columns[5],columns[6]].map(url).filter(Boolean);
+  for(const badUrl of badUrls){knownInvalidImageUrls.add(badUrl);knownInvalidImageKeys.add(imageUrlKey(badUrl));}
+  const skus=String(columns[4]||"").split(/[;,|]/).map(value=>slug(value)).filter(Boolean);
+  for(const sku of skus){
+   const current=knownInvalidImageUrlsBySku.get(sku)||new Set();
+   for(const badUrl of badUrls)current.add(badUrl);
+   knownInvalidImageUrlsBySku.set(sku,current);
+  }
  }
 }
 const map=new Map();
@@ -124,10 +131,11 @@ for(const [key,imageSet] of officialEvidence){
 }
 let removedKnownInvalidImageRefs=0;
 for(const item of map.values()){
+ const skuBadUrls=knownInvalidImageUrlsBySku.get(slug(item.sku))||new Set();
  const current=url(item.imageUrl);
- if(current&&isKnownInvalidImage(current)){item.imageUrl="";removedKnownInvalidImageRefs++;}
+ if(current&&(isKnownInvalidImage(current)||skuBadUrls.has(current))){item.imageUrl="";removedKnownInvalidImageRefs++;}
  const before=(item.imageGallery||[]).length;
- item.imageGallery=[...new Set((item.imageGallery||[]).map(url).filter(src=>src&&!isKnownInvalidImage(src)))];
+ item.imageGallery=[...new Set((item.imageGallery||[]).map(url).filter(src=>src&&!isKnownInvalidImage(src)&&!skuBadUrls.has(src)))];
  removedKnownInvalidImageRefs+=before-item.imageGallery.length;
 }
 console.log("Known invalid image URLs loaded: "+knownInvalidImageUrls.size+"; product image references removed: "+removedKnownInvalidImageRefs);
