@@ -1,39 +1,49 @@
-# Amoot SEO internal-link audit — findings and next actions
+# Amoot SEO internal-link audit — corrected findings and next actions
 Generated: 2026-12-03
+Branch: seo/audit-data-dec-03-20261203-120805
 
-## Confirmed findings
+## Live validation completed
 
-1. The December 3 low-inlink audit reported 976 product URLs with exactly one inbound internal link; the source was a catalog page. The prior audit summary identified 592 bearing products, 129 cooling products, and 37 exhaust products in this low-inlink cohort.
-2. The separate product-page quality summary is not an inbound-link audit. It reports outbound/page-level properties: 7,906 pages with related-product links, 6,794 with category links, and 2,435 with engine-guide links. These numbers do not contradict low inbound-link counts.
-3. `scripts/build-seo-catalog.mjs` already defines category landing pages and product-to-category links. Category pages link to up to 100 product URLs per page and paginate. The builder also inserts a contextual category link into each assigned product page.
-4. The crawler `scripts/crawl-internal-seo-graph.mjs` counts inbound links only from pages discovered and processed in the homepage-reachable crawl. Sitemap-only pages are fetched for status but their outbound links are deliberately not followed. Thus, a category page that exists in the sitemap but is not reachable from homepage-linked pages will not contribute its product links to inbound counts.
-5. The live site could not be fetched through the available page reader during this review. Therefore, the deployment and crawl visibility of the category pages remain unverified.
+1. The live homepage is fetchable and contains ordinary HTML anchors to all 13 category landing pages, including bearings and cooling.
+2. The live catalog landing page `/parts/index.html` contains ordinary HTML anchors to all 13 category pages and paginated catalog pages.
+3. The live bearings page `/parts/categories/bearings.html` is published, indexable, canonical to itself, and contains 226 product records across 3 pages. Its first page has direct product-page anchors (100 products).
+4. The live cooling page `/parts/categories/cooling.html` is published, indexable, canonical to itself, and contains 543 product records across 6 pages. Its first page has direct product-page anchors (100 products).
+5. A live product page (`/parts/items/081-3967.html`) contains a contextual link to the bearings category and links to related products.
+6. Live `robots.txt` allows all paths (`User-agent: * / Allow: /`) and declares the sitemap. The live sitemap currently lists 9,129 URLs.
+7. The live catalog index reports these category sizes: bearings 226; filters 2,162; turbo 316; fuel 539; hydraulic 234; cooling 543; engine internals 661; gaskets/seals 644; electrical 381; fasteners 308; drivetrain 71; undercarriage 266; marine engine 443.
 
-## Most likely explanation to test
+## Important correction to the prior report
 
-The category-link builder may exist in the repository, while the corresponding generated category pages were not yet deployed or were not reachable to the crawler at the time of the December 3 crawl. A second possibility is that crawler coverage was incomplete or the links were emitted only after the audit snapshot.
+The earlier statement that category-page deployment/reachability was unverified is now superseded: these pages are live and linked from the homepage and catalog index. The earlier interpretation of “zero category/guide sources” must also be treated carefully: the 976-row low-inlink cohort only contains products whose measured inbound count is one; it does not describe the source mix for all product pages.
 
-## Safe validation sequence
+## Confirmed audit result still requiring remediation
 
-1. Check whether these URLs return HTTP 200 on the live site:
-   - `/parts/categories/bearings.html`
-   - `/parts/categories/cooling.html`
-   - `/parts/categories/filters.html`
-2. Inspect their HTML for direct anchors to representative product URLs.
-3. Check that the category pages are linked from `/parts/index.html` and are included in the live sitemap.
-4. Re-run the internal-link graph crawl after the deployed HTML is confirmed.
-5. Compare inbound-source-type counts for product URLs before deciding which links need changing.
+The December 3 low-inlink dataset reported 976 product URLs with exactly one inbound internal link, all attributed to catalog pages. The earlier cohort breakdown was 592 bearings, 129 cooling, 37 exhaust, and 218 other. The live category pages prove that category-to-product linking exists for many products, so the next task is not to rebuild all category pages blindly. It is to reconcile the exact 976 SKU cohort against the live generated category assignments and the exact crawl snapshot.
 
-## Implementation priorities after validation
+## Build and audit automation
 
-- Bearings (592 low-inlink products): highest priority; verify the 100-item pagination and ensure every relevant product is linked from an indexable category page.
-- Cooling (129): validate product assignment and the cooling category page.
-- Exhaust (37): the current profile list does not show a dedicated exhaust landing page; assess whether a narrowly defined exhaust category is warranted, without mixing turbocharger or unrelated engine parts.
-- Remaining cohort (218): group by exact technical families and only add category links when classification confidence is adequate.
+- `.github/workflows/seo-catalog-build.yml` builds pages on main changes to the generator and related inputs, after successful Store API deployment, or by manual dispatch. It runs the generator, image audit, product-page quality audit, then commits generated `parts/` and sitemap output to main.
+- `.github/workflows/internal-seo-link-audit.yml` runs on manual dispatch, crawler/workflow pushes to main, and weekly schedule. It uploads reports as a 14-day artifact.
+- GitHub Actions history shows an Internal SEO Link Graph Audit run on 2026-12-02T12:07:30Z, before the later live category-page changes on 2026-12-02T20:18:55Z. A post-change Actions audit was not present in the latest 100-run history inspected on 2026-12-03. Therefore, the new live state still needs a fresh, post-publication graph crawl.
+
+## Likely remaining issues to test
+
+1. The 976 low-inlink cohort may include products not assigned to any of the 13 current category profiles, or assigned differently from the broad business grouping used in the CSV summary.
+2. The category generator uses exclusive first-match assignment (`assigned` Set). A product is linked to only its first matching category even if it belongs to multiple legitimate technical families. This can suppress useful cross-category links.
+3. The generator skips any category profile with fewer than 8 matches; this is safe against thin pages but means small valid groups (including a possible exhaust group) have no dedicated landing page.
+4. The low-inlink CSV and the current live category pages are from different snapshots. Do not apply mass-linking until the exact SKU-to-category differences are measured.
+
+## Safe remediation sequence
+
+1. Re-run the internal graph crawl against the current live site and retain the exact `pages.csv`, `links.csv`, and low-inlink CSV from the same run.
+2. Join the 976 SKU cohort to current category-page product anchors and product-to-category links.
+3. Produce an explicit SKU-level unmatched report with name, source category, description, candidate categories, and confidence.
+4. Add only high-confidence missing category assignments; add a dedicated exhaust category only if the SKU set supports a coherent group.
+5. Validate the generated HTML and sitemap locally/CI, then review changes in a pull request. Do not merge or deploy without explicit approval.
 
 ## Guardrails
 
 - No production database or inventory changes.
-- No price, stock, or product record edits.
+- No price, stock, or product-record edits.
 - No deployment, merge, or changes to `main`.
-- Do not mass-link unrelated products. Validate SKU-to-category assignment before generating links.
+- No broad cross-linking without SKU-level classification evidence.
