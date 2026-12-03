@@ -61,6 +61,30 @@ for(const p of parts){
  }
  map.set(k,{...p,sku,description:desc,imageUrl:img,imageGallery:img?[img]:[],kind:"PART_REFERENCE"});
 }
+// Retain previously published product pages when the current API snapshot omits or temporarily fails the strict eligibility filter.
+const previousItemDir=join(root,"parts","items");
+let retainedPreviousPages=0;
+for(const file of await readdir(previousItemDir).catch(()=>[])){
+ if(!file.endsWith(".html"))continue;
+ const sku=file.slice(0,-5),key=slug(sku);
+ if(!sku||map.has(key))continue;
+ const html=await readFile(join(previousItemDir,file),"utf8");
+ const decode=v=>String(v??"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)));
+ const title=decode((html.match(/<title>(.*?)<\/title>/i)||[])[1]||"");
+ const heading=decode((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)||[])[1]||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+ const name=heading.split(sku)[0].replace(/[()（）\s]+$/g,"").trim()||title.split(" | "+sku+" | آموت ماشین")[0].trim();
+ const meta=decode((html.match(/<meta name="description" content="([^"]*)"/i)||[])[1]||"");
+ const detail=decode((html.match(/<h2>شرح تخصصی و اطلاعات ثبت‌شده<\/h2>\s*<p>([\s\S]*?)<\/p>/i)||[])[1]||"");
+ const description=detail||meta||name;
+ const image=decode((html.match(/<img class="hero-img" src="([^"]+)"/i)||[])[1]||"");
+ const gallery=[...html.matchAll(/<img src="([^"]+)"[^>]*>/gi)].map(x=>decode(x[1])).filter(x=>/^https?:\/\//i.test(x));
+ const category=(meta.match(/گروه قطعه\s+([^؛.]+)/)||[])[1]||"قطعات صنعتی";
+ const model=(meta.match(/مدل یا خانواده سازگار ثبت‌شده\s+([^؛.]+)/)||[])[1]||"";
+ if(!name)continue;
+ map.set(key,{sku,name,description,brand:/برند Caterpillar/i.test(meta)?"Caterpillar":"",category,machineModel:model,imageUrl:url(image),imageGallery:[...new Set(gallery)],kind:"PRODUCT",specifications:{}});
+ retainedPreviousPages++;
+}
+console.log("Previously published product pages retained from the last catalog snapshot: "+retainedPreviousPages);
 // Apply only exact-SKU images already verified against the official Caterpillar Parts Store.
 const evidenceFiles=(await readdir(imageAuditDir).catch(()=>[])).filter(name=>/(?:verified-images|cat-filter-image-verified).*\.json$/i.test(name)).sort();
 const officialEvidence=new Map();
