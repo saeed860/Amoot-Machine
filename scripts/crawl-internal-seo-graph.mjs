@@ -281,6 +281,7 @@ while (cursor < queue.length) {
 // homepage reachability remains separate from the inlink count.
 const auditOnly = sitemapUrls.filter(url => !pages.has(url));
 let auditCursor = 0;
+let sitemapOnlyOutboundLinkEdges = 0;
 async function auditWorker() {
   while (true) {
     const url = auditOnly[auditCursor++];
@@ -302,6 +303,7 @@ async function auditWorker() {
     const htmlPage = /text\/html|application\/xhtml\+xml/i.test(result.contentType) ||
       (result.status === 200 && /<html\b/i.test(result.body.slice(0, 1000)));
     const pageLinks = result.status === 200 && htmlPage ? extractLinks(result.body, result.finalUrl) : [];
+    sitemapOnlyOutboundLinkEdges += pageLinks.length;
     const record = pageRecord(url, result, result.body, false, inlinks.get(url) || 0, robotsState);
     pages.set(url, record);
     for (const link of pageLinks) {
@@ -330,6 +332,7 @@ const pageColumns = ["url","path","type","status","finalUrl","contentType","titl
 const summary = {
   generatedAt: new Date().toISOString(), origin: ORIGIN, sitemapHtmlUrls: sitemapUrls.length,
   homepageReachablePages: reachable.size, pagesAudited: pages.size,
+  sitemapOnlyPageCandidates: auditOnly.length, sitemapOnlyOutboundLinkEdges,
   sitemapOrphanCandidates: orphanRows.length, sitemapLowInlinkPages: lowInlinkRows.length,
   internalLinksFound: links.length, uniqueInternalTargets: inlinks.size,
   brokenOrUnreachableTargets: broken.length, redirects: redirects.length,
@@ -338,8 +341,8 @@ const summary = {
   crawlTruncated: truncated, maxPages: MAX_PAGES, concurrency: CONCURRENCY,
   robotsHttpStatus: robotsResult.status,
   definitions: {
-    orphan: "A sitemap HTML URL not discovered by following crawlable same-origin HTML links from the homepage. Sitemap-only pages are audited but their outbound links are not followed.",
-    lowInlinks: "A sitemap HTML URL with internal inlink count at or below SEO_LOW_INLINK_THRESHOLD; count is based on links found in homepage-reachable pages.",
+    orphan: "A sitemap HTML URL not discovered by following crawlable same-origin HTML links from the homepage. Sitemap-only pages are audited and their outbound links are counted, but they are not recursively followed.",
+    lowInlinks: "A sitemap HTML URL with internal inlink count at or below SEO_LOW_INLINK_THRESHOLD; count includes links found in homepage-reachable pages and fetched sitemap-only HTML pages.",
     broken: "An HTTP error or fetch failure for a homepage-reachable page or a sitemap audit-only page; robots-blocked URLs are reported separately and are not classified as broken."
   },
   limitations: [
