@@ -60,3 +60,14 @@ The December 3 low-inlink dataset reported 976 product URLs with exactly one inb
 - Opened draft PR [#67 — Count sitemap-only pages in internal link audit](https://github.com/saeed860/Amoot-Machine/pull/67).
 - The crawler previously discarded outbound links from sitemap-only HTML pages. The patch counts those links in sitewide inlink totals while keeping homepage reachability as a separate field and not recursively crawling those pages.
 - The PR also adds a syntax check for the crawler to Site Integrity workflow coverage. It remains draft and unmerged pending CI validation; no production or main-branch changes have occurred.
+
+## Existing parallel SEO fixes found and reconciled
+
+The repository already has three separate draft PRs addressing bearing/cooling classification gaps; these were created by the parallel Amoot workstream and should not be duplicated:
+
+- [PR #63 — Expand bearing category coverage for SKF and Timken](https://github.com/saeed860/Amoot-Machine/pull/63): prepares a 723-product bearings category across 8 pages, including 497 additional SKF/Timken records; CI run succeeded. Not merged/deployed.
+- [PR #64 — Fix Persian bearing category links on product pages](https://github.com/saeed860/Amoot-Machine/pull/64): recognizes Persian bearing labels in the category field; CI run succeeded. Not merged/deployed.
+- [PR #65 — Recognize Persian cooling category labels](https://github.com/saeed860/Amoot-Machine/pull/65): recognizes Persian cooling labels and terms; CI run succeeded. Not merged/deployed.
+- [PR #50 — Make the internal crawler resumable](https://github.com/saeed860/Amoot-Machine/pull/50): adds checkpoints and bounded execution for long crawls. It is also still draft.
+
+These changes are complementary to PR #66 (dedicated exhaust category) and PR #67 (sitewide inlink measurement from sitemap-only pages). Keep all as separate reviewable changes; do not merge or deploy automatically.
