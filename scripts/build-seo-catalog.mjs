@@ -256,7 +256,7 @@ for(const profile of categoryProfiles){
  const list=items.filter(p=>{
   if(assigned.has(p.sku))return false;
   const name=clean(p.name),category=clean(p.category),both=name+" "+category;
-  if(profile.id==="bearings")return /bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(name)||(/bearing/i.test(category)&&!/piston|cylinder pack/i.test(category));
+  if(profile.id==="bearings")return /bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(name)||(/bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(category)&&!/piston|cylinder pack/i.test(category));
   if(profile.id==="cooling")return /water pump|oil cooler|heat exchanger|radiator|thermostat|coolant|cooling fan|واترپمپ|رادیاتور|خنک.?کن/i.test(name)||/water pump|oil cooler|heat exchanger|radiator|thermostat|coolant system/i.test(category);
   if(profile.id==="engine-internals"){
    if(/pilot control valve|control valve|hydraulic valve/i.test(name))return false;
