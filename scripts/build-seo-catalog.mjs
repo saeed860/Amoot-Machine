@@ -336,7 +336,7 @@ if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel lin
 // Emit SKU-level category assignment evidence for the CI coverage audit.
 const categoryAuditDir=join(root,"research","seo-audit");
 await mkdir(categoryAuditDir,{recursive:true});
-const auditCsvCell=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\\r\\n]+/g," ").trim()+'"';
+const auditCsvCell=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\r\n]+/g," ").trim()+'"';
 const categoryAssignmentRows=[["sku","name","source_category","technical_group","brand","kind","assigned_category","assigned_category_title","product_url"]];
 for(const p of items){
  const assignedCategory=productCategoryLinks.get(p.sku);
