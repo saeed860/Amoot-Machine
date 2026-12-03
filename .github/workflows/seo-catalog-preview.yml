@@ -3,12 +3,14 @@ name: Build SEO catalog preview for PR
 on:
   pull_request:
     branches: [main]
+    # Run only when the generator itself changes. Generated HTML is uploaded as an
+    # artifact, never committed back to the PR branch (which would retrigger every
+    # pull_request workflow and require repeated approvals).
     paths:
       - "scripts/build-seo-catalog.mjs"
-      - ".github/workflows/seo-catalog-preview.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: amoot-seo-catalog-preview-${{ github.event.pull_request.number }}
@@ -22,8 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref }}
-          persist-credentials: true
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -44,28 +45,14 @@ jobs:
             research/image-audit/remote-image-health-summary.json
           if-no-files-found: error
           retention-days: 30
-      - name: Commit generated preview to this PR branch only
-        env:
-          PR_BRANCH: ${{ github.head_ref }}
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add parts sitemap.xml sitemap-images.xml
-          if git diff --cached --quiet; then
-            echo "Generated SEO preview already matches committed output."
-            exit 0
-          fi
-          git commit -m "Generate SEO category and product link preview"
-          # The generator also writes local research/image-audit files; keep those out of the PR commit and clear the worktree before rebase.
-          git stash push --include-untracked -m "seo-preview-local-audit-output" || true
-          for attempt in 1 2 3; do
-            git fetch origin "${PR_BRANCH}"
-            git rebase "origin/${PR_BRANCH}"
-            if git push origin "HEAD:${PR_BRANCH}"; then
-              exit 0
-            fi
-            echo "PR branch advanced during push; retrying after refresh."
-          done
-          echo "Could not update PR branch with generated SEO preview."
-          exit 1
+      - name: Upload generated SEO preview without changing the PR branch
+        uses: actions/upload-artifact@v4
+        with:
+          name: amoot-seo-catalog-preview-${{ github.sha }}
+          path: |
+            parts/categories/**/*.html
+            parts/items/**/*.html
+            sitemap.xml
+            sitemap-images.xml
+          if-no-files-found: error
+          retention-days: 30
