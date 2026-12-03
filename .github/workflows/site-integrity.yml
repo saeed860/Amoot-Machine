@@ -164,3 +164,50 @@ jobs:
           if (missing.length) { console.error('Missing local assets:', missing); process.exit(1); }
           console.log('Verified', refs.size, 'local asset references.');
           NODE
+
+  extract-audit-data:
+    if: github.event_name == 'pull_request' && github.head_ref == 'seo/audit-sitemap-inlink-coverage-2026-12-03'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: seo/audit-data-dec-03-20261203-120805
+          path: audit-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reassemble and verify uploaded audit ZIP
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, pathlib, zipfile
+          root = pathlib.Path("audit-source/research/seo-audit/dec-03-2026/archive-parts")
+          manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          archive = b"".join((root / name).read_bytes() for name in manifest["files"])
+          digest = hashlib.sha256(archive).hexdigest()
+          if len(archive) != manifest["size_bytes"] or digest != manifest["sha256"]:
+              raise SystemExit(f"ZIP verification failed: bytes={len(archive)} sha256={digest}")
+          zf = zipfile.ZipFile(io.BytesIO(archive))
+          bad = zf.testzip()
+          if bad:
+              raise SystemExit(f"ZIP CRC failure: {bad}")
+          out = pathlib.Path("extracted-seo-audit")
+          out.mkdir(exist_ok=True)
+          names = []
+          for name in zf.namelist():
+              if name.lower().endswith((".csv", ".json")):
+                  target = out / pathlib.Path(name).name
+                  target.write_bytes(zf.read(name))
+                  names.append(target.name)
+          required = {"low-inlinks-product-groups-2026-12-03.csv", "low-inlinks-source-map-2026-12-03.csv", "pages.csv", "links.csv"}
+          missing = sorted(required - set(names))
+          if missing:
+              raise SystemExit("Missing audit files: " + ", ".join(missing))
+          print("PASS ZIP integrity:", digest)
+          print("PASS extracted:", ", ".join(sorted(names)))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amoot-seo-audit-csvs-dec-03-2026
+          path: extracted-seo-audit/
+          if-no-files-found: error
+          retention-days: 7
