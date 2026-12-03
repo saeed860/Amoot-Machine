@@ -18,7 +18,7 @@ jobs:
   build-preview:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'seo/consolidated-internal-link-remediation-2026-12-03'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +31,20 @@ jobs:
         run: node --check scripts/build-seo-catalog.mjs
       - name: Generate catalog pages from read-only catalog API
         run: node scripts/build-seo-catalog.mjs
+      - name: Refresh remote image health and remove confirmed invalid image URLs
+        run: |
+          node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
+          node scripts/build-seo-catalog.mjs
+          node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
+      - name: Save refreshed image audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: amoot-image-health-audit-${{ github.sha }}
+          path: |
+            research/image-audit/remote-image-health.csv
+            research/image-audit/remote-image-health-summary.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Commit generated preview to this PR branch only
         env:
           PR_BRANCH: ${{ github.head_ref }}
