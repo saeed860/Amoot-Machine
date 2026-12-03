@@ -66,13 +66,17 @@ jobs:
                       page_links[group].update(found_links)
           out = pathlib.Path("seo-category-coverage")
           out.mkdir(exist_ok=True)
+          # The archived crawl branch does not contain the optional assignment-audit CSV.
+          # Keep SKU coverage validation independent of that supplemental diagnostic file.
           assignment_path = pathlib.Path("research/seo-audit/category-assignment-audit.csv")
-          with assignment_path.open(encoding="utf-8-sig", newline="") as f:
-              assignment_reader = csv.DictReader(f)
-              assignment_reader.fieldnames = [h.strip().lstrip("\\ufeff") for h in (assignment_reader.fieldnames or [])]
-              if "product_url" not in (assignment_reader.fieldnames or []):
-                  raise SystemExit(f"Unexpected category assignment CSV headers: {assignment_reader.fieldnames}")
-              assignment_rows = {r.get("product_url", "").strip(): r for r in assignment_reader if r.get("product_url", "").strip()}
+          assignment_rows = {}
+          if assignment_path.is_file():
+              with assignment_path.open(encoding="utf-8-sig", newline="") as assignment_file:
+                  assignment_reader = csv.DictReader(assignment_file)
+                  assignment_reader.fieldnames = [h.strip().lstrip("\\ufeff") for h in (assignment_reader.fieldnames or [])]
+                  if "product_url" not in (assignment_reader.fieldnames or []):
+                      raise SystemExit(f"Unexpected category assignment CSV headers: {assignment_reader.fieldnames}")
+                  assignment_rows = {r.get("product_url", "").strip(): r for r in assignment_reader if r.get("product_url", "").strip()}
           group_counts = Counter(r.get("part_group", "") for r in rows)
           with (out / "group-breakdown.csv").open("w", encoding="utf-8-sig", newline="") as f:
               w = csv.writer(f); w.writerow(["part_group", "count"])
@@ -147,7 +151,6 @@ jobs:
           name: amoot-seo-category-coverage-dec-03
           path: |
             seo-category-coverage/
-            research/seo-audit/category-assignment-audit.csv
           if-no-files-found: error
           retention-days: 14
       # Keep the gate after artifact upload so a failed coverage check retains its SKU-level evidence.
