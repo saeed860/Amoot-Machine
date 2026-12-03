@@ -71,3 +71,27 @@ The repository already has three separate draft PRs addressing bearing/cooling c
 - [PR #50 — Make the internal crawler resumable](https://github.com/saeed860/Amoot-Machine/pull/50): adds checkpoints and bounded execution for long crawls. It is also still draft.
 
 These changes are complementary to PR #66 (dedicated exhaust category) and PR #67 (sitewide inlink measurement from sitemap-only pages). Keep all as separate reviewable changes; do not merge or deploy automatically.
+
+
+## Recovered audit artifact — SKU-level confirmation
+
+The uploaded ZIP was reassembled and CRC/hash-verified in GitHub Actions; the extracted CSV artifact was downloaded and analyzed.
+
+- 9,132 pages in the crawl snapshot: 8,898 product, 132 catalog, 75 category, 20 guide, 6 static, 1 home.
+- 9,354 category-to-product link edges pointing to 6,794 unique product URLs.
+- The 976-product low-inlink cohort has **zero overlap** with those 6,794 category-linked product URLs.
+- All 976 source-map rows are classified as `catalog`; sources are paginated catalog pages, not only `/parts/index.html`. The most common source pages were `/parts/index-44.html` (200), `index-43.html` (171), `index-42.html` (136), and `index-45.html` (91).
+- Bearing cohort: exactly 592 records, comprising 286 SKF and 306 Timken products.
+- Cooling cohort: 129 Caterpillar records.
+- Exhaust cohort: 37 Caterpillar records.
+- The prior low-inlink group label breakdown sums to 976; remaining 218 records are distributed across smaller categories.
+
+This confirms a true category-link coverage gap in the December 3 crawl snapshot, not merely a report-label issue. The crawler improvement in PR #67 remains useful because sitemap-only pages should contribute outbound edges to sitewide inlink totals, but the recovered CSV shows that all 976 products in this cohort were absent from category-page product targets in that snapshot.
+
+## Consolidated review branch
+
+- Opened draft PR [#68 — Consolidate SEO category coverage and internal-link audit fixes](https://github.com/saeed860/Amoot-Machine/pull/68).
+- It consolidates the generated 723-item bearing category pages (from #63), Persian bearing assignment (#64), Persian cooling assignment (#65), dedicated exhaust classification (#66), and sitemap-only outbound-link counting (#67), plus crawler syntax validation.
+- Site Integrity CI for PR #68 completed successfully on 2026-12-03T12:49:00Z.
+- PR #68 is still draft and unmerged. No production database, inventory, prices, stock, live site, or main branch has been changed.
+- The generator has not yet been run against the current live catalog in this PR, so cooling and exhaust category HTML output and exact SKU membership remain to be validated before any merge/deployment. The post-fix live crawl must then confirm that the 976 cohort is reduced as expected.
