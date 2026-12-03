@@ -33,7 +33,7 @@ jobs:
           import { readdir, readFile } from 'node:fs/promises';
           const files=(await readdir('parts/items')).filter(x=>x.endsWith('.html'));
           const sitemap=await readFile('sitemap.xml','utf8');
-          const products=[...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].filter(x=>x[1].includes('/parts/items/'));
+          const products=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].filter(x=>x[1].includes('/parts/items/'));
           console.log(JSON.stringify({productHtmlPages:files.length,productSitemapUrls:products.length},null,2));
           if(files.length!==products.length)throw new Error('Product HTML and sitemap counts do not match');
           NODE
