@@ -257,7 +257,7 @@ for(const profile of categoryProfiles){
   if(assigned.has(p.sku))return false;
   const name=clean(p.name),category=clean(p.category),both=name+" "+category;
   if(profile.id==="bearings")return /bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(name)||(/bearing/i.test(category)&&!/piston|cylinder pack/i.test(category));
-  if(profile.id==="cooling")return /water pump|oil cooler|heat exchanger|radiator|thermostat|coolant|cooling fan|واترپمپ|رادیاتور|خنک.?کن/i.test(name)||/water pump|oil cooler|heat exchanger|radiator|thermostat|coolant system/i.test(category);
+  if(profile.id==="cooling")return /water pump|oil cooler|heat exchanger|radiator|thermostat|coolant|cooling fan|واترپمپ|پمپ آب|رادیاتور|ترموستات|خنک.?کن|مبدل حرارتی|کولر روغن/i.test(name)||/water pump|oil cooler|heat exchanger|radiator|thermostat|coolant system|cooling|خنک.?کن|سیستم خنک.?کاری|واترپمپ|پمپ آب|رادیاتور|ترموستات|مبدل حرارتی|کولر روغن/i.test(category);
   if(profile.id==="engine-internals"){
    if(/pilot control valve|control valve|hydraulic valve/i.test(name))return false;
    return /piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve|پیستون|سیلندر|میل.?لنگ|میل.?بادامک|سوپاپ|رینگ موتور/i.test(name)||/piston|piston ring|cylinder liner|cylinder pack|camshaft|crankshaft|valve train/i.test(category);
