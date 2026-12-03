@@ -21,6 +21,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Rebuild category HTML and SKU assignment audit from current catalog API
+        run: |
+          node --check scripts/build-seo-catalog.mjs
+          node scripts/build-seo-catalog.mjs
       - name: Compare December 3 low-inlink SKUs with generated category HTML
         run: |
           python - <<'PY'
@@ -56,6 +63,9 @@ jobs:
                       page_links[group].update(found_links)
           out = pathlib.Path("seo-category-coverage")
           out.mkdir(exist_ok=True)
+          assignment_path = pathlib.Path("research/seo-audit/category-assignment-audit.csv")
+          with assignment_path.open(encoding="utf-8-sig", newline="") as f:
+              assignment_rows = {r["product_url"]: r for r in csv.DictReader(f)}
           group_counts = Counter(r.get("part_group", "") for r in rows)
           with (out / "group-breakdown.csv").open("w", encoding="utf-8-sig", newline="") as f:
               w = csv.writer(f); w.writerow(["part_group", "count"])
@@ -72,12 +82,13 @@ jobs:
               missing = [r for r in cohort if r not in linked]
               summary.append({"group": key, "cohort": len(cohort), "linked": len(linked), "missing": len(missing), "category_page_links": len(page_links[key])})
               for r in missing:
-                  missing_rows.append({"group": key, **r})
+                  assignment = assignment_rows.get(r["url"], {})
+                  missing_rows.append({"group": key, **r, "source_category": assignment.get("source_category",""), "technical_group": assignment.get("technical_group",""), "assigned_category": assignment.get("assigned_category",""), "assigned_category_title": assignment.get("assigned_category_title",""), "kind": assignment.get("kind","")})
           with (out / "summary.csv").open("w", encoding="utf-8-sig", newline="") as f:
               w = csv.DictWriter(f, fieldnames=["group","cohort","linked","missing","category_page_links"])
               w.writeheader(); w.writerows(summary)
           with (out / "missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
-              fields = ["group","url","http","title","part_group","brand","model_family","error"]
+              fields = ["group","url","http","title","part_group","brand","model_family","error","source_category","technical_group","assigned_category","assigned_category_title","kind"]
               w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(missing_rows)
           all_linked = [r for r in rows if re.sub(r"^https://amootmachine\.ir", "", r["url"]) in all_category_links]
           all_missing = [r for r in rows if r not in all_linked]
@@ -105,7 +116,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: amoot-seo-category-coverage-dec-03
-          path: seo-category-coverage/
+          path: |
+            seo-category-coverage/
+            research/seo-audit/category-assignment-audit.csv
           if-no-files-found: error
           retention-days: 14
       # Keep the gate after artifact upload so a failed coverage check retains its SKU-level evidence.
