@@ -16,8 +16,9 @@
  *
  * The crawler starts at the homepage, follows same-origin HTML links, and
  * compares homepage-reachable pages with the XML sitemap. Sitemap-only
- * pages are fetched for status/canonical checks but their links are NOT
- * followed, so they remain correctly classified as orphan candidates.
+ * pages are fetched separately; their outbound links contribute to sitewide
+ * inlink counts, but they are not recursively followed. Homepage reachability
+ * remains a separate orphan signal.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 
@@ -275,8 +276,9 @@ while (cursor < queue.length) {
   cursor += batch.length;
   await Promise.all(batch.map(processReachablePage));
 }
-// Fetch sitemap-only URLs for indexability/status reporting without following
-// their outbound links; this preserves the graph-based orphan definition.
+// Fetch sitemap-only URLs for indexability/status reporting. Count their
+// outbound internal links in the sitewide inlink graph, but do not enqueue them;
+// homepage reachability remains separate from the inlink count.
 const auditOnly = sitemapUrls.filter(url => !pages.has(url));
 let auditCursor = 0;
 async function auditWorker() {
@@ -297,8 +299,15 @@ async function auditWorker() {
     }
     const result = await fetchText(url);
     if (result.finalUrl && result.finalUrl !== url) redirects.push({ source: url, destination: result.finalUrl, status: result.status });
+    const htmlPage = /text\/html|application\/xhtml\+xml/i.test(result.contentType) ||
+      (result.status === 200 && /<html\b/i.test(result.body.slice(0, 1000)));
+    const pageLinks = result.status === 200 && htmlPage ? extractLinks(result.body, result.finalUrl) : [];
     const record = pageRecord(url, result, result.body, false, inlinks.get(url) || 0, robotsState);
     pages.set(url, record);
+    for (const link of pageLinks) {
+      links.push({ source: url, target: link.target, nofollow: link.relNofollow });
+      inlinks.set(link.target, (inlinks.get(link.target) || 0) + 1);
+    }
     if (result.status !== 200) broken.push({ source: "sitemap_audit_only", url, status: result.status, error: result.error });
   }
 }
