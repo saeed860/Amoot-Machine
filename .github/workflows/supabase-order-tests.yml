@@ -50,6 +50,13 @@ jobs:
             echo "Applying $migration"
             psql -h 127.0.0.1 -U postgres -d amoot_ci -v ON_ERROR_STOP=1 -f "$migration"
           done
+      - name: Guard CAT image migration against non-schema columns
+        run: |
+          grep -q "SET image_url" supabase/migrations/20261201133403_correct_cat_189_0202_official_image.sql
+          if grep -q "image_gallery" supabase/migrations/20261201133403_correct_cat_189_0202_official_image.sql; then
+            echo "Migration references a column absent from public.products"
+            exit 1
+          fi
       - name: Verify cancellation, idempotency, legal transitions and stock restoration
         env:
           PGPASSWORD: ci_password
