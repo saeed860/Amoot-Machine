@@ -114,16 +114,23 @@ jobs:
           for row in rows:
               product_file = pathlib.Path("parts/items") / row["url"].rsplit("/", 1)[-1]
               html = product_file.read_text(encoding="utf-8", errors="replace") if product_file.is_file() else ""
+              product_path = re.sub(r"^https://amootmachine\.ir", "", row["url"])
+              linked_category_ids = re.findall(r'href="/parts/categories/([^"/]+)\.html"', html)
               assignment = assignment_rows.get(row["url"], {})
-              category_id = assignment.get("assigned_category", "").strip()
-              expected_category_link = re.compile(r'href="/parts/categories/' + re.escape(category_id) + r'(?:-\d+)?\.html"') if category_id else None
-              if expected_category_link and expected_category_link.search(html):
+              assigned_category = assignment.get("assigned_category", "").strip()
+              # The assignment CSV is optional in the committed snapshot. Validate the
+              # actual product-page link and its matching category-page backlink directly.
+              if linked_category_ids and (not assigned_category or assigned_category in linked_category_ids):
                   outbound_linked.append(row)
               else:
                   outbound_missing.append(row)
-              if not category_id:
+              if assignment_rows and not assigned_category:
                   assigned_category_missing.append(row)
-              elif re.sub(r"^https://amootmachine\.ir", "", row["url"]) not in page_links_by_category.get(category_id, set()):
+              category_ids_to_check = [assigned_category] if assigned_category else linked_category_ids
+              if category_ids_to_check and not any(
+                  product_path in page_links_by_category.get(re.sub(r"-\d+$", "", category_id), set())
+                  for category_id in category_ids_to_check
+              ):
                   category_backlink_missing.append(row)
           summary.append({"group":"all-cohort","cohort":len(rows),"linked":len(all_linked),"missing":len(all_missing),"category_page_links":len(all_category_links),"product_category_linked":len(outbound_linked),"product_category_missing":len(outbound_missing)})
           with (out / "all-missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
