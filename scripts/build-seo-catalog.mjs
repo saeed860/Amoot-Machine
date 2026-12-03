@@ -37,7 +37,7 @@ const knownInvalidImageUrls=new Set();
 const knownInvalidImageKeys=new Set();
 const imageUrlKey=value=>{
  const src=url(value);if(!src)return "";
- try{const parsed=new URL(src);return parsed.protocol+"//"+parsed.hostname.toLowerCase()+decodeURIComponent(parsed.pathname).replace(/\\/+$/,"");}
+ try{const parsed=new URL(src);return parsed.protocol+"//"+parsed.hostname.toLowerCase()+decodeURIComponent(parsed.pathname).replace(/\/+$/,"");}
  catch{return src.split(/[?#]/,1)[0];}
 };
 const isKnownInvalidImage=value=>knownInvalidImageUrls.has(url(value))||knownInvalidImageKeys.has(imageUrlKey(value));
