@@ -280,16 +280,17 @@ async function loadCheckpoint() {
     }
     phase = state.phase || "crawl";
     cursor = state.cursor || 0;
-    queue.splice(0, queue.length, ...(state.queue || [HOME]));
+    queue.length = 0;
+    for (const value of state.queue || [HOME]) queue.push(value);
     for (const [target, values] of [
       [queued, state.queued], [processed, state.processed], [reachable, state.reachable]
     ]) { target.clear(); for (const value of values || []) target.add(value); }
     inlinks.clear(); for (const [key, value] of state.inlinks || []) inlinks.set(key, value);
     pages.clear(); for (const [key, value] of state.pages || []) pages.set(key, value);
-    links.splice(0, links.length, ...(state.links || []));
-    redirects.splice(0, redirects.length, ...(state.redirects || []));
-    blocked.splice(0, blocked.length, ...(state.blocked || []));
-    broken.splice(0, broken.length, ...(state.broken || []));
+    links.length = 0; for (const value of state.links || []) links.push(value);
+    redirects.length = 0; for (const value of state.redirects || []) redirects.push(value);
+    blocked.length = 0; for (const value of state.blocked || []) blocked.push(value);
+    broken.length = 0; for (const value of state.broken || []) broken.push(value);
     truncated = Boolean(state.truncated);
     lastCheckpointPages = pages.size;
     console.log("Resumed checkpoint:", state.savedAt, "phase:", phase, "pages:", pages.size);
