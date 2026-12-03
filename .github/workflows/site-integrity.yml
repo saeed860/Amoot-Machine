@@ -19,6 +19,7 @@ on:
       - "parts/**"
       - "sitemap.xml"
       - "scripts/build-seo-catalog.mjs"
+      - "scripts/crawl-internal-seo-graph.mjs"
       - "scripts/enrich-cat-official-pages.mjs"
       - ".github/workflows/site-integrity.yml"
   pull_request:
@@ -39,6 +40,7 @@ on:
       - "parts/**"
       - "sitemap.xml"
       - "scripts/build-seo-catalog.mjs"
+      - "scripts/crawl-internal-seo-graph.mjs"
       - "scripts/enrich-cat-official-pages.mjs"
       - ".github/workflows/site-integrity.yml"
 jobs:
@@ -58,6 +60,7 @@ jobs:
           node --check offroad-catalog.js
           node --check search.js
           node --check scripts/build-seo-catalog.mjs
+          node --check scripts/crawl-internal-seo-graph.mjs
           node --check scripts/enrich-cat-official-pages.mjs
           grep -Fq "const imageUrl = null;" scripts/enrich-cat-official-pages.mjs
           ! grep -Fq "const imageMatch = html.match" scripts/enrich-cat-official-pages.mjs
