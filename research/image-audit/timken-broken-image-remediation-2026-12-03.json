@@ -163,8 +163,15 @@
     }
   ],
   "nextActions": [
-    "Commit a migration that replaces the eight broken image URL groups for 29 SKUs, writing identical URLs to matching product and part_catalog records.",
-    "Keep all changes inside Draft PR #68; do not apply migrations to the live database.",
-    "Run Image Health Audit again after the migration is reviewed/applied in a controlled environment."
-  ]
+    "Review the staged migration in Draft PR #68.",
+    "Do not execute the migration against production before PR approval.",
+    "After controlled application, rerun the full image audit and confirm the eight broken URL groups are cleared."
+  ],
+  "migration": {
+    "path": "supabase/migrations/20261203093000_repair_timken_bearing_image_urls.sql",
+    "status": "STAGED_IN_DRAFT_PR_NOT_EXECUTED",
+    "skuCount": 29,
+    "behavior": "Updates only rows whose image_url is empty or still equals the audited broken URL; writes the same image URL to matching product and part_catalog records.",
+    "liveDatabaseChanged": false
+  }
 }
