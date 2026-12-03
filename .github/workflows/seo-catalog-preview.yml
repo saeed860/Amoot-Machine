@@ -44,4 +44,13 @@ jobs:
             exit 0
           fi
           git commit -m "Generate SEO category and product link preview"
-          git push origin "HEAD:${PR_BRANCH}"
+          for attempt in 1 2 3; do
+            git fetch origin "${PR_BRANCH}"
+            git rebase "origin/${PR_BRANCH}"
+            if git push origin "HEAD:${PR_BRANCH}"; then
+              exit 0
+            fi
+            echo "PR branch advanced during push; retrying after refresh."
+          done
+          echo "Could not update PR branch with generated SEO preview."
+          exit 1
