@@ -81,12 +81,21 @@ jobs:
               w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(missing_rows)
           all_linked = [r for r in rows if re.sub(r"^https://amootmachine\.ir", "", r["url"]) in all_category_links]
           all_missing = [r for r in rows if r not in all_linked]
-          summary.append({"group":"all-cohort","cohort":len(rows),"linked":len(all_linked),"missing":len(all_missing),"category_page_links":len(all_category_links)})
+          outbound_linked = []
+          outbound_missing = []
+          for row in rows:
+              product_file = pathlib.Path("parts/items") / row["url"].rsplit("/", 1)[-1]
+              html = product_file.read_text(encoding="utf-8", errors="replace") if product_file.is_file() else ""
+              (outbound_linked if re.search(r'href="/parts/categories/[^"]+\.html"', html) else outbound_missing).append(row)
+          summary.append({"group":"all-cohort","cohort":len(rows),"linked":len(all_linked),"missing":len(all_missing),"category_page_links":len(all_category_links),"product_category_linked":len(outbound_linked),"product_category_missing":len(outbound_missing)})
           with (out / "all-missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
               fields = ["url","http","title","part_group","brand","model_family","error"]
               w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(all_missing)
+          with (out / "product-category-missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              fields = ["url","http","title","part_group","brand","model_family","error"]
+              w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(outbound_missing)
           with (out / "summary.csv").open("w", encoding="utf-8-sig", newline="") as f:
-              w = csv.DictWriter(f, fieldnames=["group","cohort","linked","missing","category_page_links"])
+              w = csv.DictWriter(f, fieldnames=["group","cohort","linked","missing","category_page_links","product_category_linked","product_category_missing"])
               w.writeheader(); w.writerows(summary)
           for row in summary:
               print(f'{row["group"]}: {row["linked"]}/{row["cohort"]} linked; {row["missing"]} missing; {row["category_page_links"]} category product links in generated HTML')
@@ -108,7 +117,9 @@ jobs:
           rows = list(csv.DictReader(path.open(encoding="utf-8-sig", newline="")))
           overall = next(row for row in rows if row["group"] == "all-cohort")
           missing = int(overall["missing"])
-          print(f'Low-inlink cohort category coverage: {overall["linked"]}/{overall["cohort"]}; missing={missing}')
-          if missing:
-              raise SystemExit("Low-inlink products still lack category-page links; inspect all-missing-skus.csv")
+          outbound_missing = int(overall["product_category_missing"])
+          print(f'Category-to-product coverage: {overall["linked"]}/{overall["cohort"]}; missing={missing}')
+          print(f'Product-to-category coverage: {overall["product_category_linked"]}/{overall["cohort"]}; missing={outbound_missing}')
+          if missing or outbound_missing:
+              raise SystemExit("Low-inlink cohort still has missing category graph edges; inspect the SKU-level CSV artifacts")
           PY
