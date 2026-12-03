@@ -99,3 +99,15 @@ jobs:
           path: seo-category-coverage/
           if-no-files-found: error
           retention-days: 14
+      - name: Require complete low-inlink cohort coverage
+        run: |
+          python - <<'PY'
+          import csv, pathlib, sys
+          path = pathlib.Path("seo-category-coverage/summary.csv")
+          rows = list(csv.DictReader(path.open(encoding="utf-8-sig", newline="")))
+          overall = next(row for row in rows if row["group"] == "all-cohort")
+          missing = int(overall["missing"])
+          print(f'Low-inlink cohort category coverage: {overall["linked"]}/{overall["cohort"]}; missing={missing}')
+          if missing:
+              raise SystemExit("Low-inlink products still lack category-page links; inspect all-missing-skus.csv")
+          PY
