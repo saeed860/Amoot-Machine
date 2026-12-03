@@ -55,7 +55,7 @@ Remediation branch: seo/consolidated-internal-link-remediation-2026-12-03
 
 Generated preview inventory:
 - 8,977 product pages.
-- 104 category HTML pages across 27 category groups.
+- 105 category HTML pages across 27 category groups.
 - 88 series pages.
 - 79 new product-page URLs.
 - No existing product-page URL was deleted.
