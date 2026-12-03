@@ -119,6 +119,7 @@ for(const p of items){
  const id=slug(p.sku);if(!id)continue;
  const canonical="/parts/items/"+id+".html";
  const brand=clean(p.brand),category=clean(p.category);
+ const desc=publicDescription(p.description);
  let displayName=clean(p.name);
  for(const suffix of [" CAT "+p.sku," Caterpillar "+p.sku," "+p.sku])if(displayName.toLowerCase().endsWith(suffix.toLowerCase())){displayName=displayName.slice(0,-suffix.length).trim();break;}
  const model=clean(p.machineModel||(p.compatibleModels||[]).join("، "));
