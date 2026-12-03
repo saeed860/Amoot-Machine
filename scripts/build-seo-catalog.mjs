@@ -342,7 +342,7 @@ for(const p of items){
  const assignedCategory=productCategoryLinks.get(p.sku);
  categoryAssignmentRows.push([p.sku,p.name,p.category,p.technicalGroup,p.brand,p.kind,assignedCategory?.id||"",assignedCategory?.title||"","https://amootmachine.ir/parts/items/"+slug(p.sku)+".html"]);
 }
-await writeFile(join(categoryAuditDir,"category-assignment-audit.csv"),categoryAssignmentRows.map(row=>row.map(auditCsvCell).join(",")).join("\\n")+"\\n","utf8");
+await writeFile(join(categoryAuditDir,"category-assignment-audit.csv"),categoryAssignmentRows.map(row=>row.map(auditCsvCell).join(",")).join("\n")+"\n","utf8");
 // Add a contextual category link from each classified product page to its relevant SEO landing page.
 for(const [sku,categoryLink] of productCategoryLinks){
  const file=join(dir,"items",slug(sku)+".html");
