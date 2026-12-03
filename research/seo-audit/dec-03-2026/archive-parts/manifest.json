@@ -1,0 +1,13 @@
+{
+  "original_file": "amoot-seo-audit.zip",
+  "size_bytes": 1243538,
+  "sha256": "1a22301748fa59b6e36a1b65e570a13eeb1731943b46a671f865a074e77f9a64",
+  "chunk_size": 409600,
+  "parts": 4,
+  "files": [
+    "part-01-of-04.bin",
+    "part-02-of-04.bin",
+    "part-03-of-04.bin",
+    "part-04-of-04.bin"
+  ]
+}
