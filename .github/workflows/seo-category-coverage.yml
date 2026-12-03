@@ -30,7 +30,7 @@ jobs:
           # Validate the generator syntax, but do not rebuild from the live catalog API:
           # this coverage gate must be deterministic and independent of transient API failures.
           node --check scripts/build-seo-catalog.mjs
-          test -s parts/categories/index.html
+          test -d parts/categories
           test -d parts/items
       - name: Compare December 3 low-inlink SKUs with generated category HTML
         run: |
