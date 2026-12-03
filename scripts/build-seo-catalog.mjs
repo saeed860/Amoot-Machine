@@ -47,7 +47,7 @@ const map=new Map();
 for(const p of products){
  const sku=clean(p.sku),desc=publicDescription(p.description),rawImg=url(p.imageUrl),img=knownInvalidImageUrls.has(rawImg)?"":rawImg,imgs=gallery(p.imageGallery).filter(src=>!knownInvalidImageUrls.has(url(src))),k=slug(sku),existing=map.get(k),safeExistingImage=existing?.imageUrl&&!knownInvalidImageUrls.has(url(existing.imageUrl))?existing.imageUrl:"",safeExistingGallery=(existing?.imageGallery||[]).filter(src=>!knownInvalidImageUrls.has(url(src)));
  if(img&&!imgs.includes(img))imgs.unshift(img);
- if(sku&&clean(p.name)&&(desc.length>=120||(rawImg&&clean(p.machineModel).length>=2&&clean(p.brand).length>=2&&clean(p.category).length>=3))){
+ if(sku&&clean(p.name)&&(clean(p.description).length>=120||(rawImg&&clean(p.machineModel).length>=2&&clean(p.brand).length>=2&&clean(p.category).length>=3))){
   map.set(k,{...existing,...p,sku,description:desc,imageUrl:img||safeExistingImage,imageGallery:[...new Set([...safeExistingGallery,...imgs])],kind:"PRODUCT"});
  }
 }
