@@ -1,0 +1,79 @@
+name: SEO Category Coverage Check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "parts/categories/**"
+      - "scripts/build-seo-catalog.mjs"
+      - ".github/workflows/seo-category-coverage.yml"
+
+jobs:
+  compare-audit-cohort:
+    if: github.head_ref == 'seo/consolidated-internal-link-remediation-2026-12-03'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: seo/audit-data-dec-03-20261203-120805
+          path: audit-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare December 3 low-inlink SKUs with generated category HTML
+        run: |
+          python - <<'PY'
+          import csv, hashlib, io, json, pathlib, re, zipfile
+          root = pathlib.Path("audit-source/research/seo-audit/dec-03-2026/archive-parts")
+          manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          archive = b"".join((root / name).read_bytes() for name in manifest["files"])
+          if len(archive) != manifest["size_bytes"] or hashlib.sha256(archive).hexdigest() != manifest["sha256"]:
+              raise SystemExit("Audit ZIP integrity check failed")
+          zf = zipfile.ZipFile(io.BytesIO(archive))
+          with zf.open("low-inlinks-product-groups-2026-12-03.csv") as f:
+              rows = list(csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")))
+          groups = {
+              "bearings": "بلبرینگ",
+              "cooling": "سیستم خنک‌کاری",
+              "exhaust": "سیستم اگزوز",
+          }
+          page_links = {k: set() for k in groups}
+          base = pathlib.Path("parts/categories")
+          patterns = {
+              "bearings": re.compile(r"^bearings(?:-\\d+)?\\.html$"),
+              "cooling": re.compile(r"^cooling(?:-\\d+)?\\.html$"),
+              "exhaust": re.compile(r"^exhaust(?:-\\d+)?\\.html$"),
+          }
+          for file in base.glob("*.html"):
+              html = file.read_text(encoding="utf-8", errors="replace")
+              for group, pattern in patterns.items():
+                  if pattern.match(file.name):
+                      page_links[group].update(re.findall(r'href="(/parts/items/[^"]+)"', html))
+          out = pathlib.Path("seo-category-coverage")
+          out.mkdir(exist_ok=True)
+          summary = []
+          missing_rows = []
+          for key, label in groups.items():
+              cohort = [r for r in rows if r.get("part_group") == label]
+              linked = [r for r in cohort if re.sub(r"^https://amootmachine\\.ir", "", r["url"]) in page_links[key]]
+              missing = [r for r in cohort if r not in linked]
+              summary.append({"group": key, "cohort": len(cohort), "linked": len(linked), "missing": len(missing), "category_page_links": len(page_links[key])})
+              for r in missing:
+                  missing_rows.append({"group": key, **r})
+          with (out / "summary.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              w = csv.DictWriter(f, fieldnames=["group","cohort","linked","missing","category_page_links"])
+              w.writeheader(); w.writerows(summary)
+          with (out / "missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              fields = ["group","url","http","title","part_group","brand","model_family","error"]
+              w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(missing_rows)
+          for row in summary:
+              print(f'{row["group"]}: {row["linked"]}/{row["cohort"]} linked; {row["missing"]} missing; {row["category_page_links"]} category product links in generated HTML')
+          print("Detailed missing SKU list: seo-category-coverage/missing-skus.csv")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amoot-seo-category-coverage-dec-03
+          path: seo-category-coverage/
+          if-no-files-found: error
+          retention-days: 14
