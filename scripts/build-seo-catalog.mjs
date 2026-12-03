@@ -127,7 +127,7 @@ for(const item of map.values()){
  const current=url(item.imageUrl);
  if(current&&isKnownInvalidImage(current)){item.imageUrl="";removedKnownInvalidImageRefs++;}
  const before=(item.imageGallery||[]).length;
- item.imageGallery=[...new Set((item.imageGallery||[]).map(url).filter(src=>src&&!knownInvalidImageUrls.has(src)))];
+ item.imageGallery=[...new Set((item.imageGallery||[]).map(url).filter(src=>src&&!isKnownInvalidImage(src)))];
  removedKnownInvalidImageRefs+=before-item.imageGallery.length;
 }
 console.log("Known invalid image URLs loaded: "+knownInvalidImageUrls.size+"; product image references removed: "+removedKnownInvalidImageRefs);
