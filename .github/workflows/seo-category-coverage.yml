@@ -41,9 +41,9 @@ jobs:
           page_links = {k: set() for k in groups}
           base = pathlib.Path("parts/categories")
           patterns = {
-              "bearings": re.compile(r"^bearings(?:-\\d+)?\\.html$"),
-              "cooling": re.compile(r"^cooling(?:-\\d+)?\\.html$"),
-              "exhaust": re.compile(r"^exhaust(?:-\\d+)?\\.html$"),
+              "bearings": re.compile(r"^bearings(?:-\d+)?\.html$"),
+              "cooling": re.compile(r"^cooling(?:-\d+)?\.html$"),
+              "exhaust": re.compile(r"^exhaust(?:-\d+)?\.html$"),
           }
           for file in base.glob("*.html"):
               html = file.read_text(encoding="utf-8", errors="replace")
@@ -56,7 +56,7 @@ jobs:
           missing_rows = []
           for key, label in groups.items():
               cohort = [r for r in rows if r.get("part_group") == label]
-              linked = [r for r in cohort if re.sub(r"^https://amootmachine\\.ir", "", r["url"]) in page_links[key]]
+              linked = [r for r in cohort if re.sub(r"^https://amootmachine\.ir", "", r["url"]) in page_links[key]]
               missing = [r for r in cohort if r not in linked]
               summary.append({"group": key, "cohort": len(cohort), "linked": len(linked), "missing": len(missing), "category_page_links": len(page_links[key])})
               for r in missing:
