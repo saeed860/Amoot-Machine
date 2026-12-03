@@ -1,0 +1,47 @@
+name: Build SEO catalog preview for PR
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/build-seo-catalog.mjs"
+      - ".github/workflows/seo-catalog-preview.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amoot-seo-catalog-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  build-preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'seo/consolidated-internal-link-remediation-2026-12-03'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate generator
+        run: node --check scripts/build-seo-catalog.mjs
+      - name: Generate catalog pages from read-only catalog API
+        run: node scripts/build-seo-catalog.mjs
+      - name: Commit generated preview to this PR branch only
+        env:
+          PR_BRANCH: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add parts sitemap.xml sitemap-images.xml
+          if git diff --cached --quiet; then
+            echo "Generated SEO preview already matches committed output."
+            exit 0
+          fi
+          git commit -m "Generate SEO category and product link preview"
+          git push origin "HEAD:${PR_BRANCH}"
