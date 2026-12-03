@@ -40,7 +40,7 @@ Remediation branch: seo/consolidated-internal-link-remediation-2026-12-03
 
 ## Verified generated-preview results
 
-<badge color="success">976 / 976 complete in preview</badge>
+**976 / 976 complete in generated preview**
 
 | Validation | Result |
 |---|---:|
