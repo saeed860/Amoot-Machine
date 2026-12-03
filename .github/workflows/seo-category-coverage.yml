@@ -65,7 +65,11 @@ jobs:
           out.mkdir(exist_ok=True)
           assignment_path = pathlib.Path("research/seo-audit/category-assignment-audit.csv")
           with assignment_path.open(encoding="utf-8-sig", newline="") as f:
-              assignment_rows = {r["product_url"]: r for r in csv.DictReader(f)}
+              assignment_reader = csv.DictReader(f)
+              assignment_reader.fieldnames = [h.strip().lstrip("\\ufeff") for h in (assignment_reader.fieldnames or [])]
+              if "product_url" not in (assignment_reader.fieldnames or []):
+                  raise SystemExit(f"Unexpected category assignment CSV headers: {assignment_reader.fieldnames}")
+              assignment_rows = {r.get("product_url", "").strip(): r for r in assignment_reader if r.get("product_url", "").strip()}
           group_counts = Counter(r.get("part_group", "") for r in rows)
           with (out / "group-breakdown.csv").open("w", encoding="utf-8-sig", newline="") as f:
               w = csv.writer(f); w.writerow(["part_group", "count"])
