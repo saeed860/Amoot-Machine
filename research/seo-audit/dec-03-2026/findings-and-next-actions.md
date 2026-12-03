@@ -54,3 +54,9 @@ The December 3 low-inlink dataset reported 976 product URLs with exactly one inb
 - The generator previously matched the broad word `exhaust` inside the turbo profile and had no dedicated exhaust profile. The patch adds a dedicated exhaust/emissions category before filters and turbo, removes exhaust terms from the turbo matcher, and adds a safety guard against exhaust/fuel false positives in turbo output.
 - GitHub Site Integrity check for the corrected PR head commit `d981f1885be6d0c0858233d4b0420359fa413b9c` completed successfully. The PR remains draft and unmerged; no deployment or production change has occurred.
 - This is a targeted correction for the exhaust family only. The remaining 976 SKU cohort still requires a fresh crawl and SKU-level reconciliation before any broad category-link expansion.
+
+## Audit measurement correction prepared
+
+- Opened draft PR [#67 — Count sitemap-only pages in internal link audit](https://github.com/saeed860/Amoot-Machine/pull/67).
+- The crawler previously discarded outbound links from sitemap-only HTML pages. The patch counts those links in sitewide inlink totals while keeping homepage reachability as a separate field and not recursively crawling those pages.
+- The PR also adds a syntax check for the crawler to Site Integrity workflow coverage. It remains draft and unmerged pending CI validation; no production or main-branch changes have occurred.
