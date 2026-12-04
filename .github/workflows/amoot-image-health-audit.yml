@@ -38,7 +38,7 @@ jobs:
           if(files.length!==products.length)throw new Error('Product HTML and sitemap counts do not match');
           NODE
       - name: Audit every product image URL
-        run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
+        run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=15000 --retries=2
       - name: Upload full catalog image audit
         uses: actions/upload-artifact@v4
         with:
