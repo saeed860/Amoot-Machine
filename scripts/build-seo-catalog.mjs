@@ -164,11 +164,10 @@ for(const p of items){
  const model=clean(p.machineModel||(p.compatibleModels||[]).join("، "));
  const persianBrand=/^caterpillar$/i.test(brand)?"کاترپیلار":brand;
  const intro=["مشخصات کاتالوگی "+displayName,"شماره فنی "+p.sku,persianBrand?"برند "+persianBrand:"",category?"گروه قطعه "+category:"",model?"خانواده موتور "+model:"","برای بررسی قیمت، موجودی و تطبیق شماره سریال از آموت ماشین استعلام بگیرید"].filter(Boolean).join("؛ ")+".";
- const modelTitle=model?" | موتور "+clipMeta(model,14):"";
- const titleSuffix=" | "+p.sku+" | آموت ماشین";
- const titleBudget=Math.max(12,60-[...titleSuffix].length);
- const titleLead=[displayName,persianBrand,model?"موتور "+model:""].filter(Boolean).join(" ");
- const title=clipMeta(titleLead,titleBudget)+titleSuffix;
+ // Keep the complete technical part name in the title. Search engines may
+ // visually shorten long titles, but the source must never truncate a model,
+ // specification, or parenthetical phrase in the middle.
+ const title=[displayName,p.sku,"آموت ماشین"].filter(Boolean).join(" | ");
  const h1=[displayName,persianBrand?"برند "+persianBrand:"",model?"مدل "+model:"","شماره فنی "+p.sku].filter(Boolean).join(" | ");
  const specValue=v=>Array.isArray(v)?v.map(clean).filter(Boolean).join("، "):(v&&typeof v==="object"?"":clean(v));
  const specLabels={type:"نوع قطعه",part_type:"رده فنی",material:"جنس",dimensions:"ابعاد",weight:"وزن",length:"طول",width:"عرض",height:"ارتفاع",inner_diameter:"قطر داخلی",outer_diameter:"قطر خارجی",thread_size:"اندازه رزوه",voltage:"ولتاژ",power:"توان",flow_rate:"دبی",pressure:"فشار کاری",engine_model:"مدل موتور",application:"کاربرد",position:"محل نصب"};
