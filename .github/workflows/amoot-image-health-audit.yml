@@ -1,4 +1,5 @@
 name: Amoot Full Catalog Image Health Audit
+# Re-run after catalog/product image synchronization updates.
 
 on:
   push:
