@@ -8,18 +8,8 @@ const report = { pairs: 0, catalogPagesUpdated: 0, productPagesUpdatedFromOffici
 const heroRe = /<img\b[^>]*class=["'][^"']*hero-img[^"']*["'][^>]*src=["']([^"']+)["']/i;
 const getHero = (html) => html.match(heroRe)?.[1]?.replaceAll("&amp;", "&") || "";
 
-function catalogImageMatchesSku(url, sku) {
-  try {
-    const pathname = decodeURIComponent(new URL(url).pathname).toLowerCase();
-    const normalizedPath = pathname.replace(/[^a-z0-9]/g, "");
-    const normalizedSku = sku.toLowerCase().replace(/[^a-z0-9]/g, "");
-    // A catalog image is eligible for reverse backfill only when its own URL path
-    // contains the complete normalized part number (e.g. 144-5694 -> 1445694).
-    // Generic/category images are never promoted into product pages.
-    return normalizedSku.length >= 5 && normalizedPath.includes(normalizedSku);
-  } catch {
-    return false;
-  }
+function usableCatalogHero(url) {
+  return /^https?:\/\//i.test(url) && !/(?:placeholder|no[-_]?image|default[-_]?product|\/logo|\/banner)/i.test(url);
 }
 
 function setHero(html, url, sku) {
@@ -59,10 +49,10 @@ for (const catalog of names.filter((n) => n.startsWith("CAT-") && n.endsWith(".h
   let url = getHero(p);
   const catalogUrl = getHero(c);
   if (!url) {
-    // Backfill a missing product hero from its paired catalog page only when the
-    // image URL itself contains this exact part number. This permits verified SKU-
-    // keyed supplier images, while rejecting generic/category images.
-    if (catalogUrl && catalogImageMatchesSku(catalogUrl, sku)) {
+    // The catalog HTML filename is CAT-<same part number>, so its hero belongs
+    // to this exact catalog record. Reuse that image for the matching product page
+    // when the product hero is missing; reject only obvious placeholders.
+    if (catalogUrl && usableCatalogHero(catalogUrl)) {
       url = catalogUrl;
       p = setMeta(setMeta(setJsonLd(setHero(p, url, sku), url), "og:image", url, "property"), "twitter:image", url, "name");
       await writeFile(pp, p);
