@@ -6,6 +6,7 @@ on:
     paths:
       - "parts/items/**/*.html"
       - "scripts/audit-product-image-urls.mjs"
+      - "scripts/audit-duplicate-part-image-consistency.mjs"
       - ".github/workflows/amoot-image-health-audit.yml"
 
 permissions:
@@ -33,7 +34,7 @@ jobs:
           import { readdir, readFile } from 'node:fs/promises';
           const files=(await readdir('parts/items')).filter(x=>x.endsWith('.html'));
           const sitemap=await readFile('sitemap.xml','utf8');
-          const products=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].filter(x=>x[1].includes('/parts/items/'));
+          const products=[...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].filter(x=>x[1].includes('/parts/items/'));
           console.log(JSON.stringify({productHtmlPages:files.length,productSitemapUrls:products.length},null,2));
           if(files.length!==products.length)throw new Error('Product HTML and sitemap counts do not match');
           NODE
@@ -42,6 +43,7 @@ jobs:
       - name: Audit duplicate part-number image consistency
         run: node scripts/audit-duplicate-part-image-consistency.mjs
       - name: Upload full catalog image audit
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: amoot-full-catalog-image-health-${{ github.sha }}
@@ -50,5 +52,5 @@ jobs:
             research/image-audit/remote-image-health-summary.json
             research/image-audit/duplicate-part-image-consistency.csv
             research/image-audit/duplicate-part-image-consistency.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
