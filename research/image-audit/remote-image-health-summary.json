@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:48:28.982Z",
+  "generatedAt": "2026-12-04T18:52:22.525Z",
   "productPagesScanned": 9099,
   "productPagesWithImageUrl": 5113,
   "uniqueImageUrls": 4492,
@@ -8,10 +8,9 @@
   "timeoutMs": 8000,
   "resultCounts": {
     "NETWORK_ERROR": 3,
-    "OK": 4465,
+    "OK": 4469,
     "BLOCKED": 19,
-    "TIMEOUT": 4,
-    "TEMPORARY": 1
+    "TIMEOUT": 1
   },
   "note": "HTTP/content-type availability only. This does not validate whether an image visually depicts the exact part, stock, price, condition, or machine fitment."
 }
