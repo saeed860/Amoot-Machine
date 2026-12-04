@@ -54,8 +54,8 @@ for(const file of files){
   const productNameFromH1=h1.split("|")[0].trim();
   if(productNameFromH1&&!title.includes(productNameFromH1))reasons.push("title_missing_product_name");
   if(sku&&!title.toUpperCase().includes(sku.toUpperCase()))reasons.push("title_missing_sku");
-  const openParens=(title.match(/\\(/g)||[]).length;
-  const closeParens=(title.match(/\\)/g)||[]).length;
+  const openParens=(title.match(/\(/g)||[]).length;
+  const closeParens=(title.match(/\)/g)||[]).length;
   if(openParens!==closeParens)reasons.push("title_unbalanced_parentheses");
   if(/[.…]{1,3}$/.test(title))reasons.push("title_truncated");
  }
