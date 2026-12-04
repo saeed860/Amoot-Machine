@@ -8,27 +8,31 @@
  * Optional environment:
  *   SEO_ORIGIN=https://amootmachine.ir
  *   SEO_MAX_PAGES=15000
- *   SEO_CONCURRENCY=6
- *   SEO_TIMEOUT_MS=20000
- *   SEO_REQUEST_GAP_MS=250
+ *   SEO_SITEMAP_LIMIT=0 (0 = all sitemap URLs; use 30 for a smoke test)
+ *   SEO_CONCURRENCY=4
+ *   SEO_TIMEOUT_MS=8000
+ *   SEO_REQUEST_GAP_MS=100
  *   SEO_LOW_INLINK_THRESHOLD=1
  *   SEO_OUTPUT_DIR=seo-link-audit-output
  *
  * The crawler starts at the homepage, follows same-origin HTML links, and
  * compares homepage-reachable pages with the XML sitemap. Sitemap-only
- * pages are fetched separately; their outbound links contribute to sitewide
- * inlink counts, but they are not recursively followed. Homepage reachability
- * remains a separate orphan signal.
+ * pages are fetched for status/canonical checks but their links are NOT
+ * followed, so they remain correctly classified as orphan candidates.
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 
 const ORIGIN = new URL(process.env.SEO_ORIGIN || "https://amootmachine.ir").origin;
 const HOME = ORIGIN + "/";
 const OUT = process.env.SEO_OUTPUT_DIR || "seo-link-audit-output";
 const MAX_PAGES = Math.max(1, Number(process.env.SEO_MAX_PAGES || 15000));
-const CONCURRENCY = Math.max(1, Math.min(12, Number(process.env.SEO_CONCURRENCY || 6)));
-const TIMEOUT_MS = Math.max(1000, Number(process.env.SEO_TIMEOUT_MS || 20000));
-let requestGapMs = Math.max(0, Number(process.env.SEO_REQUEST_GAP_MS || 250));
+const SITEMAP_LIMIT = Math.max(0, Number(process.env.SEO_SITEMAP_LIMIT || 0));
+const CONCURRENCY = Math.max(1, Math.min(8, Number(process.env.SEO_CONCURRENCY || 4)));
+const TIMEOUT_MS = Math.max(1000, Number(process.env.SEO_TIMEOUT_MS || 8000));
+const MAX_RUNTIME_MS = Math.max(60000, Number(process.env.SEO_MAX_RUNTIME_MS || 600000));
+const CHECKPOINT_FILE = process.env.SEO_CHECKPOINT_FILE || OUT + "/checkpoint.json";
+const CHECKPOINT_EVERY = Math.max(10, Number(process.env.SEO_CHECKPOINT_EVERY || 100));
+let requestGapMs = Math.max(0, Number(process.env.SEO_REQUEST_GAP_MS || 100));
 const LOW_INLINK_THRESHOLD = Math.max(0, Number(process.env.SEO_LOW_INLINK_THRESHOLD || 1));
 const USER_AGENT = "AmootMachineInternalSEOCrawler/1.0";
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -109,7 +113,7 @@ async function paceRequest() {
   requestGate = turn.catch(() => {});
   await turn;
 }
-async function fetchText(url, retries = 1) {
+async function fetchText(url, retries = Math.max(0, Number(process.env.SEO_RETRIES ?? 0))) {
   let lastError = "";
   for (let attempt = 0; attempt <= retries; attempt++) {
     await paceRequest();
@@ -221,8 +225,9 @@ const robots = parseRobots(robotsText);
 if (robots.crawlDelay > requestGapMs) requestGapMs = robots.crawlDelay;
 
 
-const sitemapUrls = await loadSitemaps(robotsText);
-console.log("Sitemap HTML URLs:", sitemapUrls.length);
+const sitemapDiscoveredUrls = await loadSitemaps(robotsText);
+const sitemapUrls = SITEMAP_LIMIT ? sitemapDiscoveredUrls.slice(0, SITEMAP_LIMIT) : sitemapDiscoveredUrls;
+console.log("Sitemap HTML URLs:", sitemapUrls.length, SITEMAP_LIMIT ? "(limited test set)" : "(all discovered)");
 await mkdir(OUT, { recursive: true });
 
 const queue = [HOME];
@@ -237,6 +242,73 @@ const blocked = [];
 const broken = [];
 let cursor = 0;
 let truncated = false;
+let phase = "crawl";
+let completedSinceCheckpoint = 0;
+let lastCheckpointPages = 0;
+const runStartedAt = Date.now();
+
+async function saveCheckpoint() {
+  const state = {
+    version: 1, origin: ORIGIN, sitemapUrlCount: sitemapUrls.length, sitemapLimit: SITEMAP_LIMIT,
+    savedAt: new Date().toISOString(), phase, cursor, queue,
+    queued: [...queued], processed: [...processed], reachable: [...reachable],
+    inlinks: [...inlinks], pages: [...pages], links, redirects, blocked, broken, truncated
+  };
+  const temp = CHECKPOINT_FILE + ".tmp";
+  await writeFile(temp, JSON.stringify(state));
+  await rename(temp, CHECKPOINT_FILE);
+  await writeFile(OUT + "/progress.json", JSON.stringify({
+    updatedAt: state.savedAt, phase, pagesAudited: pages.size,
+    homepageReachablePages: reachable.size, queuedPages: queue.length,
+    processedPages: processed.size, sitemapHtmlUrls: sitemapUrls.length,
+    checkpointEvery: CHECKPOINT_EVERY, maxRuntimeMs: MAX_RUNTIME_MS
+  }, null, 2) + "\n");
+  lastCheckpointPages = pages.size;
+  completedSinceCheckpoint = 0;
+}
+
+async function loadCheckpoint() {
+  if (process.env.SEO_FRESH === "1") {
+    await unlink(CHECKPOINT_FILE).catch(error => { if (error?.code !== "ENOENT") throw error; });
+    return;
+  }
+  try {
+    const state = JSON.parse(await readFile(CHECKPOINT_FILE, "utf8"));
+    if (state.version !== 1) throw new Error("Unsupported checkpoint version");
+    if (state.origin !== ORIGIN || state.sitemapUrlCount !== sitemapUrls.length || state.sitemapLimit !== SITEMAP_LIMIT) {
+      throw new Error("Checkpoint scope does not match current origin/sitemap settings; use SEO_FRESH=1 for a new audit");
+    }
+    phase = state.phase || "crawl";
+    cursor = state.cursor || 0;
+    queue.length = 0;
+    for (const value of state.queue || [HOME]) queue.push(value);
+    for (const [target, values] of [
+      [queued, state.queued], [processed, state.processed], [reachable, state.reachable]
+    ]) { target.clear(); for (const value of values || []) target.add(value); }
+    inlinks.clear(); for (const [key, value] of state.inlinks || []) inlinks.set(key, value);
+    pages.clear(); for (const [key, value] of state.pages || []) pages.set(key, value);
+    links.length = 0; for (const value of state.links || []) links.push(value);
+    redirects.length = 0; for (const value of state.redirects || []) redirects.push(value);
+    blocked.length = 0; for (const value of state.blocked || []) blocked.push(value);
+    broken.length = 0; for (const value of state.broken || []) broken.push(value);
+    truncated = Boolean(state.truncated);
+    lastCheckpointPages = pages.size;
+    console.log("Resumed checkpoint:", state.savedAt, "phase:", phase, "pages:", pages.size);
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw new Error("Cannot safely read crawler checkpoint: " + error.message);
+    console.log("No checkpoint found; starting a new audit.");
+  }
+}
+
+async function pauseIfTimeLimitReached() {
+  if (Date.now() - runStartedAt < MAX_RUNTIME_MS) return false;
+  await saveCheckpoint();
+  console.log("SEO_CRAWLER_PAUSED " + JSON.stringify({
+    reason: "runtime_limit", phase, pagesAudited: pages.size,
+    checkpoint: CHECKPOINT_FILE, resume: "rerun the same command"
+  }));
+  return true;
+}
 
 async function processReachablePage(url) {
   if (processed.has(url)) return;
@@ -269,51 +341,75 @@ async function processReachablePage(url) {
   }
 }
 
-// Process breadth-first batches. This keeps the worker pool busy while still
-// allowing newly discovered links to be added for the next batch.
-while (cursor < queue.length) {
-  const batch = queue.slice(cursor, cursor + CONCURRENCY);
-  cursor += batch.length;
-  await Promise.all(batch.map(processReachablePage));
-}
-// Fetch sitemap-only URLs for indexability/status reporting. Count their
-// outbound internal links in the sitewide inlink graph, but do not enqueue them;
-// homepage reachability remains separate from the inlink count.
-const auditOnly = sitemapUrls.filter(url => !pages.has(url));
-let auditCursor = 0;
-let sitemapOnlyOutboundLinkEdges = 0;
-async function auditWorker() {
-  while (true) {
-    const url = auditOnly[auditCursor++];
-    if (!url) return;
-    const path = new URL(url).pathname;
-    const robotsState = robotsDecision(path, robots);
-    if (robotsState !== "allowed") {
-      blocked.push({ url, reason: robotsState, source: "sitemap" });
-      pages.set(url, {
-        url, path, type: pathType(path), status: null, finalUrl: url,
-        contentType: "", title: "", h1: "", canonical: "", robots: "",
-        noindex: null, reachableFromHome: false, inlinks: inlinks.get(url) || 0,
-        robotsState, error: ""
-      });
-      continue;
+await loadCheckpoint();
+await saveCheckpoint();
+
+if (phase === "crawl") {
+  // Checkpoint only after a complete batch: an interrupted batch is safely retried.
+  while (cursor < queue.length) {
+    const batch = queue.slice(cursor, cursor + CONCURRENCY);
+    cursor += batch.length;
+    await Promise.all(batch.map(processReachablePage));
+    completedSinceCheckpoint += batch.length;
+    if (completedSinceCheckpoint >= CHECKPOINT_EVERY) {
+      await saveCheckpoint();
+      console.log("SEO_CRAWLER_PROGRESS " + JSON.stringify({
+        phase, pagesAudited: pages.size, reachable: reachable.size, queued: queue.length
+      }));
     }
-    const result = await fetchText(url);
-    if (result.finalUrl && result.finalUrl !== url) redirects.push({ source: url, destination: result.finalUrl, status: result.status });
-    const htmlPage = /text\/html|application\/xhtml\+xml/i.test(result.contentType) ||
-      (result.status === 200 && /<html\b/i.test(result.body.slice(0, 1000)));
-    const pageLinks = result.status === 200 && htmlPage ? extractLinks(result.body, result.finalUrl) : [];
-    sitemapOnlyOutboundLinkEdges += pageLinks.length;
-    const record = pageRecord(url, result, result.body, false, inlinks.get(url) || 0, robotsState);
-    pages.set(url, record);
-    for (const link of pageLinks) {
-      links.push({ source: url, target: link.target, nofollow: link.relNofollow });
-      inlinks.set(link.target, (inlinks.get(link.target) || 0) + 1);
-    }
-    if (result.status !== 200) broken.push({ source: "sitemap_audit_only", url, status: result.status, error: result.error });
+    if (await pauseIfTimeLimitReached()) process.exit(0);
   }
+  phase = "audit";
+  await saveCheckpoint();
 }
-await Promise.all(Array.from({ length: CONCURRENCY }, () => auditWorker()));
+
+// Fetch sitemap-only URLs for indexability/status reporting without following
+// their outbound links. Work in checkpointed batches; an interrupted batch retries safely.
+const auditOnly = sitemapUrls.filter(url => !pages.has(url));
+if (phase === "audit") {
+  for (let offset = 0; offset < auditOnly.length; offset += CONCURRENCY) {
+    const batch = auditOnly.slice(offset, offset + CONCURRENCY);
+    await Promise.all(batch.map(async url => {
+      const path = new URL(url).pathname;
+      const robotsState = robotsDecision(path, robots);
+      if (robotsState !== "allowed") {
+        blocked.push({ url, reason: robotsState, source: "sitemap" });
+        pages.set(url, {
+          url, path, type: pathType(path), status: null, finalUrl: url,
+          contentType: "", title: "", h1: "", canonical: "", robots: "",
+          noindex: null, reachableFromHome: false, inlinks: inlinks.get(url) || 0,
+          robotsState, error: ""
+        });
+        return;
+      }
+      const result = await fetchText(url);
+      if (result.finalUrl && result.finalUrl !== url) redirects.push({ source: url, destination: result.finalUrl, status: result.status });
+      const htmlPage = /text\\/html|application\\/xhtml\\+xml/i.test(result.contentType) ||
+        (result.status === 200 && /<html\\b/i.test(result.body.slice(0, 1000)));
+      const pageLinks = result.status === 200 && htmlPage ? extractLinks(result.body, result.finalUrl) : [];
+      // Count links from sitemap-only pages without enqueueing their targets.
+      // This preserves homepage reachability as a separate orphan signal.
+      for (const link of pageLinks) {
+        links.push({ source: url, target: link.target, nofollow: link.relNofollow });
+        inlinks.set(link.target, (inlinks.get(link.target) || 0) + 1);
+      }
+      const record = pageRecord(url, result, result.body, false, inlinks.get(url) || 0, robotsState);
+      pages.set(url, record);
+      if (result.status !== 200) broken.push({ source: "sitemap_audit_only", url, status: result.status, error: result.error });
+    }));
+    completedSinceCheckpoint += batch.length;
+    if (completedSinceCheckpoint >= CHECKPOINT_EVERY) {
+      await saveCheckpoint();
+      console.log("SEO_CRAWLER_PROGRESS " + JSON.stringify({
+        phase, pagesAudited: pages.size, sitemapRemaining: auditOnly.length - offset - batch.length
+      }));
+    }
+    if (await pauseIfTimeLimitReached()) process.exit(0);
+  }
+  phase = "report";
+  await saveCheckpoint();
+}
+
 
 // Refresh final inlink counts after all parallel batches have completed.
 for (const page of pages.values()) page.inlinks = inlinks.get(page.url) || 0;
@@ -331,8 +427,8 @@ const linkRows = links.map(x => [x.source, x.target, x.nofollow]);
 const pageColumns = ["url","path","type","status","finalUrl","contentType","title","h1","canonical","robots","noindex","reachableFromHome","inlinks","robotsState","error"];
 const summary = {
   generatedAt: new Date().toISOString(), origin: ORIGIN, sitemapHtmlUrls: sitemapUrls.length,
+  sitemapDiscoveredHtmlUrls: sitemapDiscoveredUrls.length, sitemapAuditTruncated: sitemapUrls.length < sitemapDiscoveredUrls.length,
   homepageReachablePages: reachable.size, pagesAudited: pages.size,
-  sitemapOnlyPageCandidates: auditOnly.length, sitemapOnlyOutboundLinkEdges,
   sitemapOrphanCandidates: orphanRows.length, sitemapLowInlinkPages: lowInlinkRows.length,
   internalLinksFound: links.length, uniqueInternalTargets: inlinks.size,
   brokenOrUnreachableTargets: broken.length, redirects: redirects.length,
@@ -341,8 +437,8 @@ const summary = {
   crawlTruncated: truncated, maxPages: MAX_PAGES, concurrency: CONCURRENCY,
   robotsHttpStatus: robotsResult.status,
   definitions: {
-    orphan: "A sitemap HTML URL not discovered by following crawlable same-origin HTML links from the homepage. Sitemap-only pages are audited and their outbound links are counted, but they are not recursively followed.",
-    lowInlinks: "A sitemap HTML URL with internal inlink count at or below SEO_LOW_INLINK_THRESHOLD; count includes links found in homepage-reachable pages and fetched sitemap-only HTML pages.",
+    orphan: "A sitemap HTML URL not discovered by following crawlable same-origin HTML links from the homepage. Sitemap-only pages are audited but their outbound links are not followed.",
+    lowInlinks: "A sitemap HTML URL with internal inlink count at or below SEO_LOW_INLINK_THRESHOLD; count is based on links found in homepage-reachable pages.",
     broken: "An HTTP error or fetch failure for a homepage-reachable page or a sitemap audit-only page; robots-blocked URLs are reported separately and are not classified as broken."
   },
   limitations: [
@@ -365,4 +461,5 @@ await writeFile(OUT + "/canonical-mismatches.csv", csv([["url","canonical"], ...
 await writeFile(OUT + "/duplicate-canonicals.json", JSON.stringify(duplicateCanonicals, null, 2) + "\n");
 await writeFile(OUT + "/noindex.csv", csv([["url","robots","status"], ...noindexRows.map(x => [x.url,x.robots,x.status])]));
 await writeFile(OUT + "/robots-blocked.csv", csv([["url","reason","source"], ...blocked.map(x => [x.url,x.reason,x.source])]));
+await saveCheckpoint();
 console.log("SEO_LINK_AUDIT_SUMMARY " + JSON.stringify(summary));
