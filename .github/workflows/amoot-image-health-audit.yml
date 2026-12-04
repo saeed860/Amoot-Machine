@@ -1,9 +1,7 @@
 name: Amoot Full Catalog Image Health Audit
-# Re-run after catalog/product image synchronization updates.
+# Read-only audit on the PR checkout; generated reports are uploaded as artifacts.
 
 on:
-  push:
-    branches: [fix/image-health-ucf205-2026-12-04]
   workflow_dispatch:
   pull_request:
     branches: [main]
@@ -16,11 +14,13 @@ on:
       - ".github/workflows/amoot-image-health-audit.yml"
 
 permissions:
-  contents: write
+  contents: read
 
+# Serialize runs for a PR branch. Do not cancel an audit midway or push generated files
+# back to the same branch: doing so caused concurrent-run rebase conflicts.
 concurrency:
-  group: amoot-full-image-audit-${{ github.event.pull_request.head.ref || github.ref_name }}
-  cancel-in-progress: true
+  group: amoot-full-image-audit-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   image-health:
@@ -45,31 +45,9 @@ jobs:
           if(files.length!==products.length)throw new Error('Product HTML and sitemap counts do not match');
           NODE
       - name: Synchronize catalog images from matching product part numbers
-        run: |
-          node scripts/sync-duplicate-part-image-consistency.mjs
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add parts/items
-          if ! git diff --cached --quiet; then
-            git commit -m "Sync catalog images with matching product part numbers"
-            branch="${{ github.event.pull_request.head.ref || github.ref_name }}"
-            git fetch origin "$branch"
-            git rebase "origin/$branch"
-            git push origin "HEAD:$branch"
-          fi
+        run: node scripts/sync-duplicate-part-image-consistency.mjs
       - name: Discover, verify, and safely register missing part images
-        run: |
-          node scripts/discover-and-verify-part-images.mjs
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add parts/items research/image-discovery
-          if ! git diff --cached --quiet; then
-            git commit -m "Discover and register verified part images"
-            branch="${{ github.event.pull_request.head.ref || github.ref_name }}"
-            git fetch origin "$branch"
-            git rebase "origin/$branch"
-            git push origin "HEAD:$branch"
-          fi
+        run: node scripts/discover-and-verify-part-images.mjs
       - name: Audit every product image URL
         run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=15000 --retries=2
       - name: Audit duplicate part-number image consistency
