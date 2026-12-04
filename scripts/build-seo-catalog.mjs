@@ -503,10 +503,15 @@ for(let page=0;page<count;page++){
 const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'  <url><loc>'+u+'</loc>'+(lastmodByUrl.has(u)?'<lastmod>'+lastmodByUrl.get(u)+'</lastmod>':'')+'</url>').join("\n")+'\n</urlset>\n';
 await writeFile(join(root,"sitemap.xml"),xml,"utf8");
 const xmlEsc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&apos;");
-const imageUrls=items.filter(p=>p.imageUrl||(p.imageGallery||[]).length);
-const imageSitemapAssets=imageUrls.reduce((total,p)=>total+new Set([p.imageUrl,...(p.imageGallery||[])].map(url).filter(Boolean)).size,0);
+// Keep image sitemap entries identical to images actually approved for each product page.
+const imageUrls=items.map(p=>({
+ ...p,
+ approvedImageRefs:[...new Set([p.imageUrl,...(p.imageGallery||[])].map(url).filter(Boolean))]
+  .filter(src=>p.officialCatImageVerified||imageContainsSku(src,p.sku))
+})).filter(p=>p.approvedImageRefs.length);
+const imageSitemapAssets=imageUrls.reduce((total,p)=>total+p.approvedImageRefs.length,0);
 const imageXml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+imageUrls.map(p=>{
- const images=[...new Set([p.imageUrl,...(p.imageGallery||[])].map(url).filter(Boolean))];
+ const images=p.approvedImageRefs;
  return '  <url><loc>https://amootmachine.ir/parts/items/'+slug(p.sku)+'.html</loc>'+images.map(src=>'<image:image><image:loc>'+xmlEsc(src)+'</image:loc><image:title>'+xmlEsc(p.name+' - '+p.sku)+'</image:title></image:image>').join('')+'</url>';
 }).join("\n")+'\n</urlset>\n';
 await writeFile(join(root,"sitemap-images.xml"),imageXml,"utf8");
