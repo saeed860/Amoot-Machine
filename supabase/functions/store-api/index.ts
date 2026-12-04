@@ -211,13 +211,13 @@ Deno.serve(async (req) => {
     }
 
     if (req.method === "GET" && path === "/api/products") {
-      const u = new URL(req.url);
-      if (u.searchParams.get("skuPrefix") === "true") {
-        const rawQuery = clean(u.searchParams.get("q"), 80);
+      const requestUrl = new URL(req.url);
+      if (requestUrl.searchParams.get("skuPrefix") === "true") {
+        const rawQuery = clean(requestUrl.searchParams.get("q"), 80);
         const normalized = rawQuery.toUpperCase().replace(/[^A-Z0-9]/g, "");
         if (normalized.length < 2) return fail(400, "INVALID_PART_NUMBER", "پارت‌نامبر معتبر وارد کنید.");
-        const page = Math.max(0, Math.min(1000, Number.parseInt(u.searchParams.get("page") || "0", 10) || 0));
-        const pageSize = Math.max(10, Math.min(100, Number.parseInt(u.searchParams.get("pageSize") || "50", 10) || 50));
+        const page = Math.max(0, Math.min(1000, Number.parseInt(requestUrl.searchParams.get("page") || "0", 10) || 0));
+        const pageSize = Math.max(10, Math.min(100, Number.parseInt(requestUrl.searchParams.get("pageSize") || "50", 10) || 50));
         const from = page * pageSize, to = from + pageSize - 1;
         const skuPatterns = new Set([normalized + "%"]);
         for (let i = 1; i <= Math.min(6, normalized.length - 1); i++) {
@@ -299,7 +299,7 @@ Deno.serve(async (req) => {
         return json({ items, page, pageSize, hasMore, catalogOnly: true });
       }
 
-      const includeImages = u.searchParams.get("includeImages") !== "false", q = clean(u.searchParams.get("q"), 100).replace(/[,%()_*\\\\]/g, " ").replace(/\\s+/g, " ").trim(), category = clean(u.searchParams.get("category"), 100), brand = clean(u.searchParams.get("brand"), 100), model = clean(u.searchParams.get("model"), 120);
+      const includeImages = requestUrl.searchParams.get("includeImages") !== "false", q = clean(requestUrl.searchParams.get("q"), 100).replace(/[,%()_*\\\\]/g, " ").replace(/\\s+/g, " ").trim(), category = clean(requestUrl.searchParams.get("category"), 100), brand = clean(requestUrl.searchParams.get("brand"), 100), model = clean(requestUrl.searchParams.get("model"), 120);
       const baseProductQuery = () => {
         let productQuery = adminDb.from("products").select("*").eq("status", "ACTIVE").order("created_at", { ascending: false }).limit(100);
         if (category) productQuery = productQuery.eq("category", category);
