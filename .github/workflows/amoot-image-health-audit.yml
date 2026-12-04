@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: amoot-full-image-audit-${{ github.event.pull_request.number }}
+  group: amoot-full-image-audit-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
