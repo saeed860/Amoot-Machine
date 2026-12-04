@@ -12,15 +12,19 @@ function prepareSearchOnly(){
   if(batchPanel){batchPanel.hidden=true;batchPanel.style.display="none";}
   if(filters){filters.hidden=true;filters.style.display="none";}
   const label=document.querySelector('label[for="partQuery"]');
-  if(label)label.textContent="پارت‌نامبر کاترپیلار";
+  if(label)label.textContent="پارت‌نامبر";
   const input=$("#partQuery");
   if(input){input.placeholder="مثلاً 119-2104 یا 1R-1808";input.setAttribute("aria-label","جستجو فقط با پارت‌نامبر");}
   const intro=document.querySelector(".search-intro p");
-  if(intro)intro.textContent="شماره فنی قطعه را وارد کنید. جستجو فقط در کاتالوگ پارت‌نامبرهای آموت انجام می‌شود.";
+  if(intro)intro.textContent="شماره فنی را وارد کنید؛ جستجو هم‌زمان محصولات فعال و مراجع فنی کاتالوگ آموت را بررسی می‌کند.";
   const status=$("#searchStatus");
   if(status)status.hidden=true;
 }
 function card(p){
+  const isProduct=p.kind==="PRODUCT";
+  const verificationStatus=String(p.verificationStatus||"").toUpperCase();
+  const statusLabel=isProduct?"محصول فروشگاه":verificationStatus==="NEEDS_SERIAL_CHECK"?"نیازمند بررسی شماره سریال":verificationStatus==="REFERENCE"?"مرجع فنی ثبت‌شده":"اطلاعات در حال تکمیل";
+  const statusDescription=isProduct?"این پارت‌نامبر در فهرست محصولات فعال فروشگاه ثبت شده است.":verificationStatus==="NEEDS_SERIAL_CHECK"?"اطلاعات این مدخل نیازمند بررسی شماره سریال است؛ سازگاری دستگاه هنوز تأیید نشده است.":"این مدخل مرجع فنی کاتالوگ است و به‌تنهایی به معنی موجودی یا تأیید سازگاری نیست.";
   const image=p.imageUrl
     ?'<img class="part-image" src="'+esc(p.imageUrl)+'" alt="تصویر مرجع '+esc(p.sku)+'" loading="lazy" referrerpolicy="no-referrer">'
     :'<div class="part-image-placeholder">تصویر رسمی Cat<br>در دسترس نیست</div>';
@@ -33,13 +37,13 @@ function card(p){
     }).join("");
   const source=p.sourceUrl?'<a class="text-button" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده مرجع قطعه در Cat / منبع ثبت‌شده ↗</a>':"";
   return '<article class="part-detail-card catalog-reference-card"><div class="part-detail-top">'+image+
-    '<div class="part-detail-title"><div class="part-brand">'+esc(p.brand||"Caterpillar")+' · مرجع کاتالوگ آموت</div>'+
+    '<div class="part-detail-title"><div class="part-brand">'+esc(p.brand||"Caterpillar")+' · '+(isProduct?"محصول فروشگاه":"کاتالوگ آموت")+'</div>'+
     '<h3>'+esc(p.name||"قطعه کاترپیلار")+'</h3><div class="part-number">PART NO: '+esc(p.sku||"—")+'</div>'+
-    '<p>'+esc(p.description||"اطلاعات تکمیلی این پارت‌نامبر هنوز در کاتالوگ تکمیل نشده است.")+'</p></div></div>'+
+    '<p>'+esc(p.description||(isProduct?"اطلاعات تکمیلی محصول در حال بررسی است.":"اطلاعات تکمیلی این پارت‌نامبر هنوز در کاتالوگ تکمیل نشده است."))+'</p></div></div>'+
     '<div class="part-spec-grid"><div><small>مدل‌ها / کاربردهای ثبت‌شده</small><b>'+esc(models)+'</b></div>'+
     '<div><small>گروه فنی</small><b>'+esc(p.technicalGroup||p.category||"ثبت نشده")+'</b></div>'+specs+
-    '<div><small>وضعیت</small><b>مرجع کاتالوگ؛ هنوز محصول فروشگاه نیست</b></div></div>'+
-    '<div class="part-stock-check"><div><b>وضعیت کاتالوگ</b><p>این نتیجه فقط یک مرجع فنی از کاتالوگ آموت است؛ به محصولات فروشگاه یا موجودی انبار اضافه نمی‌شود.</p></div></div>'+
+    '<div><small>وضعیت</small><b>'+esc(statusLabel)+'</b></div></div>'+
+    '<div class="part-stock-check"><div><b>وضعیت کاتالوگ</b><p>'+esc(statusDescription)+'</p></div></div>'+
     (source?'<div class="catalog-source">'+source+'</div>':"")+'</article>';
 }
 function render(rows){
@@ -66,7 +70,7 @@ async function searchPartNumber(value){
   $("#searchStatus").hidden=false;$("#searchStatus").textContent="در حال جستجوی کاتالوگ پارت‌نامبرهای آموت...";
   $("#resultsList").innerHTML="";$("#resultCount").textContent="…";
   try{
-    const url=new URL(apiBase+"/api/catalog/parts");url.searchParams.set("q",query);url.searchParams.set("includeImages","true");
+    const url=new URL(apiBase+"/api/products");url.searchParams.set("q",query);url.searchParams.set("includeImages","true");
     const response=await fetch(url,{headers:{apikey:anon}});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error?.message||"جستجوی کاتالوگ ناموفق بود.");
