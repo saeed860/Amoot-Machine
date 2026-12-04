@@ -96,6 +96,26 @@
   (d.cappedEvents?'<p class="am-report-note">توجه: برای این بازه، تعداد رویدادهای نمایش‌داده‌شده به سقف ۱۰٬۰۰۰ رسیده است.</p>':'');
  };
 
+
+ window.renderAdminQuotes=async()=>{
+  const host=document.getElementById('amootAdminContent');if(!host)return;
+  host.innerHTML='<div class="am-admin-loading"><span></span> در حال دریافت استعلام‌ها…</div>';
+  const d=await window.amootApi('/api/admin/quotes'),items=d.items||[];
+  const fmtDate=v=>v?new Date(v).toLocaleString('fa-IR'):'—';
+  const cards=items.map(q=>{
+   const parts=Array.isArray(q.partNumbers)?q.partNumbers:[q.productSku].filter(Boolean);
+   const attachment=q.attachmentUrl?'<a class="am-link-btn" href="'+esc(q.attachmentUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده عکس پلاک ↗</a>':'<span class="am-muted">پیوست ندارد</span>';
+   return '<article class="am-panel am-quote-card"><div class="am-panel-head"><div><h3>'+esc(q.quoteNumber)+'</h3><small>'+esc(fmtDate(q.createdAt))+'</small></div><select data-quote-status="'+esc(q.quoteNumber)+'"><option value="NEW" '+(q.status==='NEW'?'selected':'')+'>جدید</option><option value="CONTACTED" '+(q.status==='CONTACTED'?'selected':'')+'>در حال پیگیری</option><option value="CLOSED" '+(q.status==='CLOSED'?'selected':'')+'>بسته‌شده</option></select></div><div class="am-quote-grid"><div><small>درخواست‌کننده</small><b>'+esc(q.name)+'</b></div><div><small>شماره تماس</small><b dir="ltr">'+esc(q.phone)+'</b></div><div><small>مدل موتور / دستگاه</small><b>'+esc(q.machineModel||'—')+'</b></div><div><small>شماره سریال</small><b dir="ltr">'+esc(q.serialNumber||'—')+'</b></div><div><small>Arrangement</small><b dir="ltr">'+esc(q.arrangementNumber||'—')+'</b></div></div><div class="am-quote-parts"><b>پارت‌نامبرها</b><p dir="ltr">'+esc(parts.join(' · ')||'ثبت نشده')+'</p></div><p class="am-quote-message">'+esc(q.message||'')+'</p><div class="am-quote-attachment">'+attachment+'</div></article>';
+  }).join('');
+  host.innerHTML='<div class="am-dashboard-intro"><div><span class="am-eyebrow">SALES REQUESTS</span><h2>استعلام‌ها و درخواست‌های تأمین</h2><p>فهرست درخواست‌ها همراه با پارت‌نامبرها، مشخصات دستگاه و تصویر پلاک</p></div><b>'+items.length.toLocaleString('fa-IR')+' درخواست</b></div><div class="am-quote-list">'+(cards||'<p class="am-empty">هنوز استعلامی ثبت نشده است.</p>')+'</div>';
+  host.querySelectorAll('[data-quote-status]').forEach(select=>select.addEventListener('change',async()=>{
+   select.disabled=true;
+   try{await window.amootApi('/api/admin/quotes/'+encodeURIComponent(select.dataset.quoteStatus)+'/status',{method:'PATCH',body:{status:select.value}});window.toast?.('وضعیت استعلام به‌روزرسانی شد.');}
+   catch(error){window.toast?.(error.message||'به‌روزرسانی ناموفق بود.');}
+   finally{select.disabled=false;}
+  }));
+ };
+
  window.amootAdminNavigate=navigate;
  window.openAdmin=async()=>{
   const token=localStorage.getItem(TOKEN);
