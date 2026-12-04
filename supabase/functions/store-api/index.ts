@@ -464,7 +464,7 @@ Deno.serve(async (req) => {
       const { data, error } = await adminDb.from("quotes").insert({
         quote_number: quoteNumber, user_id: quoteUserId, name, phone, message,
         product_sku: normalizedParts[0] || productSku || null, part_numbers: normalizedParts,
-        machine_model: machineModel || null, serial_number: serialNumber || null,
+        machine_model: clean(body.machineModel,120) || null, serial_number: serialNumber || null,
         arrangement_number: arrangementNumber || null, attachment_path: attachmentPath,
         attachment_mime_type: attachment?.type || null, attachment_size_bytes: attachment?.size || null
       }).select("quote_number,status,created_at").single();
