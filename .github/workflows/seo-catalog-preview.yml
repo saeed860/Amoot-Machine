@@ -3,7 +3,7 @@ name: Build SEO catalog preview for PR
 on:
   pull_request:
     branches: [main]
-    # Run only when the generator itself changes. Generated HTML is uploaded as an
+    # Run only when the generator or product SEO quality audit changes. Generated HTML is uploaded as an
     # artifact, never committed back to the PR branch (which would retrigger every
     # pull_request workflow and require repeated approvals).
     paths:
