@@ -9,6 +9,7 @@ on:
     paths:
       - "scripts/build-seo-catalog.mjs"
       - "scripts/audit-product-seo-quality.mjs"
+      - ".github/workflows/seo-catalog-preview.yml"
 
 permissions:
   contents: read
