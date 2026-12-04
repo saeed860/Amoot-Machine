@@ -24,7 +24,7 @@ END $$;
 -- Supabase Storage is available in hosted projects; local Postgres CI may not install
 -- the storage schema. Keep the migration portable while provisioning the private bucket
 -- whenever the Storage schema exists.
-DO $
+DO $bucket$
 BEGIN
   IF to_regclass('storage.buckets') IS NOT NULL THEN
     INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -34,4 +34,4 @@ BEGIN
       file_size_limit = EXCLUDED.file_size_limit,
       allowed_mime_types = EXCLUDED.allowed_mime_types;
   END IF;
-END $;
+END $bucket$;
