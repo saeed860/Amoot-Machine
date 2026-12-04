@@ -26,7 +26,7 @@ for(const file of files){
  const words=strip(body).split(/\s+/).filter(Boolean);
  const sku=basename(file,".html");
  const reasons=[];
- const robotsContent=html.match(/<meta\s+name=["']robots["']\\s+content=["']([^"']*)/i)?.[1]||"";
+ const robotsContent=html.match(/<meta\s+name=["']robots["']\s+content=["']([^"']*)/i)?.[1]||"";
  const aliasCanonical=sku.toUpperCase().startsWith("CAT-")&&canonical.toLowerCase().includes("/parts/items/"+sku.slice(4).toLowerCase()+".html");
  if(aliasCanonical){
   const baseFile=join(dir,sku.slice(4)+".html");
@@ -34,7 +34,7 @@ for(const file of files){
   if(!baseExists)reasons.push("alias_canonical_target_missing");
   if(!/noindex/i.test(robotsContent))reasons.push("alias_not_noindex");
   if(sitemapUrls.has("https://amootmachine.ir/parts/items/"+sku+".html"))reasons.push("alias_in_sitemap");
-  if(/"@type"\\s*:\\s*"Product"/.test(html))reasons.push("alias_has_product_schema");
+  if(/"@type"\s*:\s*"Product"/.test(html))reasons.push("alias_has_product_schema");
   rows.push({sku,title, titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasProductSchema:false,hasReferenceSchema:false,hasPrimaryImage:false,imageCount:imageMatches.length,relatedProductLinks:0,hasCategoryLink:false,hasCatalogPageLink:false,hasEngineGuideLink:false,brokenInternalLinks:[],reasons,aliasPage:true});
   continue;
  }
