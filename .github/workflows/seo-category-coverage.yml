@@ -120,7 +120,7 @@ jobs:
               assigned_category = assignment.get("assigned_category", "").strip()
               # The assignment CSV is optional in the committed snapshot. Validate the
               # actual product-page link and its matching category-page backlink directly.
-              normalized_linked_category_ids = [re.sub(r"-\\d+$", "", category_id) for category_id in linked_category_ids]
+              normalized_linked_category_ids = [re.sub(r"-\d+$", "", category_id) for category_id in linked_category_ids]
               if normalized_linked_category_ids and (not assigned_category or assigned_category in normalized_linked_category_ids):
                   outbound_linked.append(row)
               else:
