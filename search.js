@@ -87,6 +87,7 @@ async function fetchCatalogPage(page,append,version){
   }finally{if(version===requestVersion){isLoading=false;if(activeController===controller)activeController=null;}}
 }
 async function searchPartNumber(value){
+  document.getElementById("batchQuoteForm")?.remove();
   const query=String(value||"").trim(),needle=norm(query);
   activeController?.abort();activeController=null;isLoading=false;
   lastQuery=query;requestVersion++;const version=requestVersion;
@@ -102,6 +103,7 @@ async function searchPartNumber(value){
 }
 
 async function searchBatch(){
+  document.getElementById("batchQuoteForm")?.remove();
   if(!apiBase){$("#searchStatus").hidden=false;$("#searchStatus").textContent="اتصال جستجوی کاتالوگ تنظیم نشده است.";return;}
   const entries=$("#batchNumbers").value.split(/\r?\n/).flatMap(line=>line.split("\t").slice(0,1).flatMap(cell=>cell.split(/[;,؛]+/))).map(x=>x.trim()).filter(Boolean);
   const seen=new Set(),queries=entries.filter(q=>{const key=norm(q);if(key.length<2||seen.has(key))return false;seen.add(key);return true;});
