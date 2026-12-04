@@ -200,3 +200,22 @@
 .parts-search-page .batch-more-note{margin:0}
 .parts-search-page #batchSearch:disabled{opacity:.6;cursor:wait}
 @media(max-width:600px){.parts-search-page .batch-head{align-items:flex-start;flex-direction:column}.parts-search-page .batch-panel{padding:9px}.parts-search-page .batch-panel textarea{font-size:10px}}
+
+
+/* Bulk quote and private machine-plate attachment form */
+.parts-search-page .batch-quote-form{margin-top:14px;padding:17px;border:1px solid #e2e7e9;border-radius:9px;background:#fff;box-shadow:0 4px 14px #17212b08}
+.parts-search-page .batch-quote-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;padding-bottom:11px;border-bottom:1px solid #edf0f1}
+.parts-search-page .batch-quote-head b{font-size:13px;color:#293136}
+.parts-search-page .batch-quote-head p{margin:4px 0 0;color:#7a858b;font-size:9px;line-height:1.8}
+.parts-search-page .batch-quote-head>span{padding:6px 9px;border-radius:18px;background:#f7f8f8;color:#566168;font-size:9px;white-space:nowrap}
+.parts-search-page .batch-quote-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.parts-search-page .batch-quote-grid label{display:grid;gap:6px;color:#394247;font-size:9px;font-weight:800}
+.parts-search-page .batch-quote-grid input,.parts-search-page .batch-quote-grid textarea{width:100%;min-width:0;padding:9px;border:1px solid #dce2e5;border-radius:6px;background:#fafbfb;color:#273137;font:10px "Estedad",Tahoma,sans-serif}
+.parts-search-page .batch-quote-grid input[type=file]{background:#fff}
+.parts-search-page .batch-quote-grid small{color:#7c878d;font-size:8px;font-weight:500;line-height:1.8}
+.parts-search-page .batch-quote-photo,.parts-search-page .batch-quote-notes{grid-column:1/-1}
+.parts-search-page .batch-quote-actions{display:flex;align-items:center;gap:12px;margin-top:12px}
+.parts-search-page .batch-quote-actions button{min-height:38px;padding:0 16px;border:0;border-radius:6px;font:800 10px "Estedad",Tahoma,sans-serif;cursor:pointer}
+.parts-search-page .batch-quote-actions button:disabled{opacity:.6;cursor:wait}
+.parts-search-page #batchQuoteFeedback{color:#187849;font-size:9px;line-height:1.8}
+@media(max-width:600px){.parts-search-page .batch-quote-form{padding:12px}.parts-search-page .batch-quote-head{align-items:flex-start;flex-direction:column}.parts-search-page .batch-quote-grid{grid-template-columns:1fr}.parts-search-page .batch-quote-photo,.parts-search-page .batch-quote-notes{grid-column:1}.parts-search-page .batch-quote-actions{align-items:flex-start;flex-direction:column}}
