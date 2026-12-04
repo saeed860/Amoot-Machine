@@ -17,7 +17,7 @@ function setHero(html, url, sku) {
 }
 function setMeta(html, key, url, attr) {
   const tags = html.match(/<meta\b[^>]*>/gi) || [];
-  const found = tags.find((t) => t.match(new RegExp(attr + '=["\\']([^"\\']+)["\\']', "i"))?.[1] === key);
+  const found = tags.find((t) => (t.match(/(?:property|name)=["']([^"']+)["']/i)?.[1]) === key);
   if (found) return html.replace(found, found.replace(/content=["'][^"']*["']/i, 'content="' + url + '"'));
   return html.replace(/<\/head>/i, '<meta ' + attr + '="' + key + '" content="' + url + '">\n</head>');
 }
