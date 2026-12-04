@@ -7,10 +7,11 @@ on:
       - "parts/items/**/*.html"
       - "scripts/audit-product-image-urls.mjs"
       - "scripts/audit-duplicate-part-image-consistency.mjs"
+      - "scripts/sync-duplicate-part-image-consistency.mjs"
       - ".github/workflows/amoot-image-health-audit.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: amoot-full-image-audit-${{ github.event.pull_request.number }}
@@ -38,6 +39,16 @@ jobs:
           console.log(JSON.stringify({productHtmlPages:files.length,productSitemapUrls:products.length},null,2));
           if(files.length!==products.length)throw new Error('Product HTML and sitemap counts do not match');
           NODE
+      - name: Synchronize catalog images from matching product part numbers
+        run: |
+          node scripts/sync-duplicate-part-image-consistency.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add parts/items
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync catalog images with matching product part numbers"
+            git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          fi
       - name: Audit every product image URL
         run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=15000 --retries=2
       - name: Audit duplicate part-number image consistency
