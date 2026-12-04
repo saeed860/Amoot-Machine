@@ -1,6 +1,9 @@
 name: Amoot Full Catalog Image Health Audit
 
 on:
+  push:
+    branches: [fix/image-health-ucf205-2026-12-04]
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
