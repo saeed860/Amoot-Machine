@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   image-health:
-    if: github.actor != 'github-actions[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -52,7 +52,10 @@ jobs:
           git add parts/items
           if ! git diff --cached --quiet; then
             git commit -m "Sync catalog images with matching product part numbers"
-            git push origin "HEAD:${{ github.event.pull_request.head.ref || github.ref_name }}"
+            branch="${{ github.event.pull_request.head.ref || github.ref_name }}"
+            git fetch origin "$branch"
+            git rebase "origin/$branch"
+            git push origin "HEAD:$branch"
           fi
       - name: Discover, verify, and safely register missing part images
         run: |
@@ -62,9 +65,10 @@ jobs:
           git add parts/items research/image-discovery
           if ! git diff --cached --quiet; then
             git commit -m "Discover and register verified part images"
-            git fetch origin ${branch}
-            git rebase "origin/${{ github.event.pull_request.head.ref || github.ref_name }}"
-            git push origin "HEAD:${{ github.event.pull_request.head.ref || github.ref_name }}"
+            branch="${{ github.event.pull_request.head.ref || github.ref_name }}"
+            git fetch origin "$branch"
+            git rebase "origin/$branch"
+            git push origin "HEAD:$branch"
           fi
       - name: Audit every product image URL
         run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=15000 --retries=2
