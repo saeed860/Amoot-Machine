@@ -24,7 +24,15 @@ const urls=[...byUrl.keys()];
 let cursor=0,completed=0;
 const csv=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\r\n]+/g," ").trim()+'"';
 async function request(url,method){
- return fetch(url,{method,redirect:"follow",headers:method==="GET"?{Range:"bytes=0-0"}:{},signal:AbortSignal.timeout(timeoutMs)});
+ const browserHeaders={
+  "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+  "Sec-Fetch-Dest":"image",
+  "Sec-Fetch-Mode":"no-cors",
+  "Sec-Fetch-Site":"cross-site"
+ };
+ const headers=method==="GET_RANGE"?{Range:"bytes=0-0"}:method==="GET_BROWSER"?browserHeaders:{};
+ return fetch(url,{method:method==="GET_BROWSER"?"GET":method==="GET_RANGE"?"GET":"HEAD",redirect:"follow",headers,signal:AbortSignal.timeout(timeoutMs)});
 }
 async function checkOnce(url){
  let method="HEAD",response=null,error="";
@@ -37,7 +45,13 @@ async function checkOnce(url){
    response=await request(url,"GET");
    type=(response.headers.get("content-type")||"").toLowerCase();
   }
-  if(method==="GET_RANGE"&&response.body)await response.body.cancel().catch(()=>{});
+  if(method==="GET_RANGE"&&response.status===403){
+   if(response.body)await response.body.cancel().catch(()=>{});
+   method="GET_BROWSER";
+   response=await request(url,method);
+   type=(response.headers.get("content-type")||"").toLowerCase();
+  }
+  if((method==="GET_RANGE"||method==="GET_BROWSER")&&response.body)await response.body.cancel().catch(()=>{});
   const contentType=response.headers.get("content-type")||"";
   let result;
   if(response.ok&&contentType.toLowerCase().startsWith("image/"))result="OK";
