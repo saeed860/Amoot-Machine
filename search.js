@@ -109,6 +109,7 @@ async function searchBatch(){
   const seen=new Set(),queries=entries.filter(q=>{const key=norm(q);if(key.length<2||seen.has(key))return false;seen.add(key);return true;});
   lastBatchQueries=queries.slice();
   if(!queries.length){$("#searchStatus").hidden=false;$("#searchStatus").textContent="حداقل یک پارت‌نامبر معتبر وارد کنید.";return;}
+  if(queries.some(q=>q.length>60)){$("#searchStatus").hidden=false;$("#searchStatus").textContent="هر پارت‌نامبر باید حداکثر ۶۰ نویسه باشد؛ ورودی‌ها را بررسی کنید.";return;}
   if(queries.length>20){$("#searchStatus").hidden=false;$("#searchStatus").textContent="حداکثر ۲۰ پارت‌نامبر در هر نوبت مجاز است.";return;}
   const button=$("#batchSearch"),old=button.textContent;button.disabled=true;button.textContent="در حال بررسی…";
   $("#searchStatus").hidden=false;$("#searchStatus").textContent="در حال بررسی فهرست پارت‌نامبرها…";
@@ -148,7 +149,7 @@ async function searchBatch(){
       '<label>شماره تماس<input name="phone" required minlength="8" maxlength="20" inputmode="tel" autocomplete="tel"></label>'+
       '<label>شماره سریال دستگاه (اختیاری)<input name="machineModel" maxlength="120" placeholder="Serial Number / Arrangement"></label>'+
       '<label class="batch-quote-photo">عکس پلاک یا قطعه (اختیاری)<input name="attachment" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG، PNG یا WEBP · حداکثر ۵ مگابایت · فایل به‌صورت خصوصی نگهداری می‌شود.</small></label>'+
-      '<label class="batch-quote-notes">توضیحات تکمیلی (اختیاری)<textarea name="notes" rows="3" maxlength="1200" placeholder="مدل موتور، تعداد موردنیاز یا توضیح فنی…"></textarea></label></div>'+
+      '<label class="batch-quote-notes">توضیحات تکمیلی (اختیاری)<textarea name="notes" rows="3" maxlength="500" placeholder="مدل موتور، تعداد موردنیاز یا توضیح فنی…"></textarea></label></div>'+
       '<div class="batch-quote-actions"><button class="btn yellow" type="submit">ارسال استعلام گروهی</button><span id="batchQuoteFeedback" role="status" aria-live="polite"></span></div>';
     $("#resultsList").insertAdjacentElement("afterend",quoteForm);
     quoteForm.addEventListener("submit",async event=>{
