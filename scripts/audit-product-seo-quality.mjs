@@ -26,9 +26,9 @@ for(const file of files){
  const words=strip(body).split(/\s+/).filter(Boolean);
  const sku=basename(file,".html");
  const reasons=[];
- const forbiddenContactPatterns=[/099[\\s-]*008[\\s-]*008[\\s-]*93/,/0912[\\s-]*073[\\s-]*0331/];
+ const forbiddenContactPatterns=[/099[\s-]*008[\s-]*008[\s-]*93/,/0912[\s-]*073[\s-]*0331/];
  if(forbiddenContactPatterns.some(pattern=>pattern.test(html)))reasons.push("forbidden_contact_number");
- if(!/0935[\\s-]*50[\\s-]*11[\\s-]*994/.test(html))reasons.push("approved_contact_number_missing");
+ if(!/0935[\s-]*50[\s-]*11[\s-]*994/.test(html))reasons.push("approved_contact_number_missing");
  const robotsContent=html.match(/<meta\s+name=["']robots["']\s+content=["']([^"']*)/i)?.[1]||"";
  const aliasCanonical=sku.toUpperCase().startsWith("CAT-")&&canonical.toLowerCase().includes("/parts/items/"+sku.slice(4).toLowerCase()+".html");
  if(aliasCanonical){
