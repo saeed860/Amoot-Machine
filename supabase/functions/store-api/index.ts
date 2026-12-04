@@ -413,7 +413,14 @@ Deno.serve(async (req) => {
     }
 
     if (req.method === "POST" && path === "/api/quotes") {
-      const body = await req.json(), name = clean(body.name,100), phone = clean(body.phone,20), message = clean(body.message,2000);
+      const isMultipart = (req.headers.get("content-type") ?? "").toLowerCase().includes("multipart/form-data");
+      const form = isMultipart ? await req.formData() : null;
+      const body: any = form ?? await req.json();
+      const name = clean(body.get ? body.get("name") : body.name,100);
+      const phone = clean(body.get ? body.get("phone") : body.phone,20);
+      const message = clean(body.get ? body.get("message") : body.message,2000);
+      const productSku = clean(body.get ? body.get("productSku") : body.productSku,80) || null;
+      const machineModel = clean(body.get ? body.get("machineModel") : body.machineModel,120) || null;
       if (name.length < 2 || phone.length < 8 || message.length < 5) return fail(400, "VALIDATION_ERROR", "اطلاعات استعلام معتبر نیست.");
       const authHeader = req.headers.get("Authorization") ?? "";
       let quoteUserId = null;
@@ -422,8 +429,25 @@ Deno.serve(async (req) => {
         const { data } = await userClient.auth.getUser();
         quoteUserId = data.user?.id ?? null;
       }
-      const { data, error } = await adminDb.from("quotes").insert({ quote_number: "AQ-" + crypto.randomUUID().replaceAll("-","").slice(0,10).toUpperCase(), user_id: quoteUserId, name, phone, message, product_sku: clean(body.productSku,80) || null, machine_model: clean(body.machineModel,120) || null }).select("quote_number,status,created_at").single();
-      if (error) return fail(500, "QUOTE_FAILED", "ثبت استعلام ناموفق بود.");
+      let attachmentPath: string | null = null;
+      const attachment = form?.get("attachment");
+      if (attachment instanceof File && attachment.size > 0) {
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+        if (!allowedTypes.includes(attachment.type) || attachment.size > 5 * 1024 * 1024)
+          return fail(400, "INVALID_ATTACHMENT", "تصویر باید JPG، PNG یا WEBP و حداکثر ۵ مگابایت باشد.");
+        const extension = attachment.type === "image/jpeg" ? "jpg" : attachment.type === "image/png" ? "png" : "webp";
+        attachmentPath = crypto.randomUUID() + "/" + crypto.randomUUID() + "." + extension;
+        const { error: uploadError } = await adminDb.storage.from("quote-attachments").upload(attachmentPath, attachment, {
+          contentType: attachment.type, upsert: false
+        });
+        if (uploadError) return fail(500, "ATTACHMENT_UPLOAD_FAILED", "بارگذاری تصویر انجام نشد؛ لطفاً دوباره تلاش کنید.");
+      }
+      const savedMessage = attachmentPath ? message + "\n\nتصویر پلاک/قطعه: quote-attachments/" + attachmentPath : message;
+      const { data, error } = await adminDb.from("quotes").insert({ quote_number: "AQ-" + crypto.randomUUID().replaceAll("-","").slice(0,10).toUpperCase(), user_id: quoteUserId, name, phone, message: savedMessage, product_sku: productSku, machine_model: machineModel }).select("quote_number,status,created_at").single();
+      if (error) {
+        if (attachmentPath) await adminDb.storage.from("quote-attachments").remove([attachmentPath]);
+        return fail(500, "QUOTE_FAILED", "ثبت استعلام ناموفق بود.");
+      }
       return json({ quote: { quoteNumber: data.quote_number, status: data.status, createdAt: data.created_at } }, 201);
     }
 
