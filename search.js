@@ -5,7 +5,7 @@ const anon=String(window.AMOOT_SUPABASE_ANON_KEY||"");
 const norm=v=>String(v??"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const faNum=n=>Number(n||0).toLocaleString("fa-IR");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let lastQuery="",currentPage=0,hasMore=false,isLoading=false,allRows=[],requestVersion=0;
+let lastQuery="",currentPage=0,hasMore=false,isLoading=false,allRows=[],requestVersion=0,activeController=null;
 function prepareSearchOnly(){
   const batch=$(".batch-head"),batchPanel=$("#batchPanel"),filters=$(".filter-area");
   if(batch){batch.hidden=true;batch.style.display="none";}
@@ -63,12 +63,13 @@ function render(rows,append=false){
 async function fetchCatalogPage(page,append,version){
   if(isLoading)return;
   isLoading=true;
+  const controller=new AbortController();activeController=controller;
   const button=$("#loadMoreParts");if(button){button.disabled=true;button.textContent="در حال دریافت...";}
   try{
     const url=new URL(apiBase+"/api/products");
     url.searchParams.set("q",lastQuery);url.searchParams.set("skuPrefix","true");
     url.searchParams.set("page",String(page));url.searchParams.set("pageSize","50");
-    const response=await fetch(url,{headers:{apikey:anon}});
+    const response=await fetch(url,{headers:{apikey:anon},signal:controller.signal});
     const data=await response.json();
     if(version!==requestVersion)return;
     if(!response.ok)throw new Error(data.error?.message||"جستجوی کاتالوگ ناموفق بود.");
@@ -83,10 +84,11 @@ async function fetchCatalogPage(page,append,version){
       $("#searchStatus").hidden=false;$("#searchStatus").textContent=error.message||"خطا در جستجوی کاتالوگ.";
       const retry=$("#loadMoreParts");if(retry){retry.disabled=false;retry.textContent="تلاش دوباره";}
     }
-  }finally{isLoading=false;}
+  }finally{if(version===requestVersion){isLoading=false;if(activeController===controller)activeController=null;}}
 }
 async function searchPartNumber(value){
   const query=String(value||"").trim(),needle=norm(query);
+  activeController?.abort();activeController=null;isLoading=false;
   lastQuery=query;requestVersion++;const version=requestVersion;
   currentPage=0;hasMore=false;allRows=[];
   if(needle.length<2){
