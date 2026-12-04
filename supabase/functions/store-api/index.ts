@@ -869,7 +869,7 @@ Deno.serve(async (req) => {
       const {data,error}=await adminDb.from("quotes").select("quote_number,name,phone,product_sku,machine_model,message,status,created_at").order("created_at",{ascending:false}).limit(300);
       if(error) return fail(500,"QUOTES_FAILED","دریافت استعلام‌ها ناموفق بود.");
       const items = await Promise.all((data??[]).map(async q=>{
-        const match = String(q.message??"").match(/تصویر پلاک\/قطعه: quote-attachments\/([^\\s]+)/);
+        const match = String(q.message??"").match(/تصویر پلاک\/قطعه: quote-attachments\/([^\s]+)/);
         let attachmentUrl = null;
         if (match) {
           const { data: signed } = await adminDb.storage.from("quote-attachments").createSignedUrl(match[1], 600);
