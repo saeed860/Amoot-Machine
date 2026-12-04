@@ -384,8 +384,8 @@ if (phase === "audit") {
       }
       const result = await fetchText(url);
       if (result.finalUrl && result.finalUrl !== url) redirects.push({ source: url, destination: result.finalUrl, status: result.status });
-      const htmlPage = /text\\/html|application\\/xhtml\\+xml/i.test(result.contentType) ||
-        (result.status === 200 && /<html\\b/i.test(result.body.slice(0, 1000)));
+      const htmlPage = /text\/html|application\/xhtml\+xml/i.test(result.contentType) ||
+        (result.status === 200 && /<html\b/i.test(result.body.slice(0, 1000)));
       const pageLinks = result.status === 200 && htmlPage ? extractLinks(result.body, result.finalUrl) : [];
       // Count links from sitemap-only pages without enqueueing their targets.
       // This preserves homepage reachability as a separate orphan signal.
