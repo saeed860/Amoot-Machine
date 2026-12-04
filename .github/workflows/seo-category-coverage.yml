@@ -45,12 +45,9 @@ jobs:
           zf = zipfile.ZipFile(io.BytesIO(archive))
           with zf.open("low-inlinks-product-groups-2026-12-03.csv") as f:
               rows = list(csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")))
-          def canonical_product_path(url):
+                    def canonical_product_path(url):
               path = url.strip().replace("https://amootmachine.ir", "", 1)
-              filename = path.rsplit("/", 1)[-1]
-              if filename.startswith("CAT-"):
-                  filename = filename[4:]
-              return "/parts/items/" + filename
+              return path
           groups = {
               "bearings": "بلبرینگ",
               "cooling": "سیستم خنک‌کاری",
