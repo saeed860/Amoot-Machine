@@ -61,6 +61,15 @@ jobs:
           node --check api-config.js
           node --check offroad-catalog.js
           node --check search.js
+          node --check api-client.js
+          grep -Fq 'path === "/api/quotes"' supabase/functions/store-api/index.ts
+          grep -Fq 'from("quote-attachments").upload' supabase/functions/store-api/index.ts
+          grep -Fq 'createSignedUrl(match[1], 600)' supabase/functions/store-api/index.ts
+          grep -Fq "quote-attachments" supabase/migrations/202612040001_quote_attachments.sql
+          grep -Fq "public = false" supabase/migrations/202612040001_quote_attachments.sql
+          grep -Fq "batchQuoteForm" search.js
+          grep -Fq "lastBatchQueries" search.js
+          grep -Fq "مشاهده عکس پلاک" api-client.js
           node --check scripts/build-seo-catalog.mjs
           node --check scripts/crawl-internal-seo-graph.mjs
           node --check scripts/enrich-cat-official-pages.mjs
