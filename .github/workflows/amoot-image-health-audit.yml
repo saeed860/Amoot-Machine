@@ -39,6 +39,8 @@ jobs:
           NODE
       - name: Audit every product image URL
         run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=15000 --retries=2
+      - name: Audit duplicate part-number image consistency
+        run: node scripts/audit-duplicate-part-image-consistency.mjs
       - name: Upload full catalog image audit
         uses: actions/upload-artifact@v4
         with:
@@ -46,5 +48,7 @@ jobs:
           path: |
             research/image-audit/remote-image-health.csv
             research/image-audit/remote-image-health-summary.json
+            research/image-audit/duplicate-part-image-consistency.csv
+            research/image-audit/duplicate-part-image-consistency.json
           if-no-files-found: error
           retention-days: 30
