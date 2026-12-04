@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T13:47:07.347Z",
+  "generatedAt": "2026-12-04T13:56:22.751Z",
   "totalEligibleProductPages": 6352,
   "withImageUrl": 5116,
   "withoutImageUrl": 1236,
@@ -8,7 +8,7 @@
   "apiProductRowsWithImageUrl": 7092,
   "apiProductImageCoveragePercent": 72.9,
   "catScene7ImageUrlCount": 3873,
-  "officialCatEvidenceFiles": 14,
+  "officialCatEvidenceFiles": 15,
   "officialCatEvidenceSkus": 235,
   "knownInvalidImageUrlsExcluded": 8,
   "officialCatEvidenceApplied": 223,
