@@ -76,7 +76,7 @@ jobs:
           grep -Fq "const imageUrl = null;" scripts/enrich-cat-official-pages.mjs
           ! grep -Fq "const imageMatch = html.match" scripts/enrich-cat-official-pages.mjs
           grep -Fq 'path === "/api/seo-catalog"' supabase/functions/store-api/index.ts
-          grep -q 'machine_model: clean(body.machineModel,120)' supabase/functions/store-api/index.ts
+          grep -Fq 'machine_model: machineModel' supabase/functions/store-api/index.ts
           grep -Fq 'if (req.method === "GET" && path === "/api/catalog/parts")' supabase/functions/store-api/index.ts
           grep -q 'part-stock-check' search.js
           grep -q 'catalog-reference-card' search.js
