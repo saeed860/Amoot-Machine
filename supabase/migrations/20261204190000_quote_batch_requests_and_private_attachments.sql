@@ -21,9 +21,17 @@ BEGIN
   END IF;
 END $$;
 
-INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-VALUES ('quote-attachments', 'quote-attachments', false, 8388608, ARRAY['image/jpeg','image/png','image/webp'])
-ON CONFLICT (id) DO UPDATE SET
-  public = false,
-  file_size_limit = EXCLUDED.file_size_limit,
-  allowed_mime_types = EXCLUDED.allowed_mime_types;
+-- Supabase Storage is available in hosted projects; local Postgres CI may not install
+-- the storage schema. Keep the migration portable while provisioning the private bucket
+-- whenever the Storage schema exists.
+DO $
+BEGIN
+  IF to_regclass('storage.buckets') IS NOT NULL THEN
+    INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+    VALUES ('quote-attachments', 'quote-attachments', false, 8388608, ARRAY['image/jpeg','image/png','image/webp'])
+    ON CONFLICT (id) DO UPDATE SET
+      public = false,
+      file_size_limit = EXCLUDED.file_size_limit,
+      allowed_mime_types = EXCLUDED.allowed_mime_types;
+  END IF;
+END $;
