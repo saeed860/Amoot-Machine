@@ -6,7 +6,8 @@ const itemDir=join(root,"parts","items");
 const reportDir=join(root,"research","image-audit");
 const arg=(name,fallback)=>{const item=process.argv.find(x=>x.startsWith(name+"="));return item?Number(item.slice(name.length+1)):fallback;};
 const concurrency=Math.max(1,Math.min(48,arg("--concurrency",24)));
-const timeoutMs=Math.max(1000,Math.min(30000,arg("--timeout",8000)));
+const timeoutMs=Math.max(1000,Math.min(30000,arg("--timeout",15000)));
+const retries=Math.max(0,Math.min(4,arg("--retries",2)));
 const files=(await readdir(itemDir)).filter(x=>x.endsWith(".html"));
 const byUrl=new Map();
 for(const file of files){
@@ -25,7 +26,7 @@ const csv=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\r\n]+/g," ").trim
 async function request(url,method){
  return fetch(url,{method,redirect:"follow",headers:method==="GET"?{Range:"bytes=0-0"}:{},signal:AbortSignal.timeout(timeoutMs)});
 }
-async function check(url){
+async function checkOnce(url){
  let method="HEAD",response=null,error="";
  try{
   response=await request(url,"HEAD");
@@ -50,6 +51,15 @@ async function check(url){
   error=String(e?.name||"Error")+": "+String(e?.message||e);
   return {url,method,status:"",contentType:"",finalUrl:"",result:/timeout/i.test(error)?"TIMEOUT":"NETWORK_ERROR",error};
  }
+}
+async function check(url){
+ let result;
+ for(let attempt=0;attempt<=retries;attempt++){
+  result=await checkOnce(url);
+  if(!["TIMEOUT","NETWORK_ERROR","TEMPORARY"].includes(result.result)||attempt===retries)return result;
+  await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)));
+ }
+ return result;
 }
 const results=new Array(urls.length);
 async function worker(){
