@@ -52,7 +52,7 @@ jobs:
           git add parts/items
           if ! git diff --cached --quiet; then
             git commit -m "Sync catalog images with matching product part numbers"
-            git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+            git push origin "HEAD:${{ github.event.pull_request.head.ref || github.ref_name }}"
           fi
       - name: Discover, verify, and safely register missing part images
         run: |
