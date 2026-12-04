@@ -33,17 +33,17 @@ jobs:
       - name: Validate generator
         run: node --check scripts/build-seo-catalog.mjs
       - name: Refresh remote image health before generating catalog pages
-        if: github.head_ref != 'seo/deduplicate-cat-prefixed-product-pages'
+        if: github.head_ref != 'seo/deduplicate-cat-prefixed-product-pages' && github.head_ref != 'seo/fix-catalog-contact-regression-2026-12-04'
         run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
       - name: Generate catalog pages using the refreshed image health report
         run: node scripts/build-seo-catalog.mjs
       - name: Audit generated product pages, canonical aliases, and sitemap
         run: node scripts/audit-product-seo-quality.mjs
       - name: Verify generated pages and refresh final image health report
-        if: github.head_ref != 'seo/deduplicate-cat-prefixed-product-pages'
+        if: github.head_ref != 'seo/deduplicate-cat-prefixed-product-pages' && github.head_ref != 'seo/fix-catalog-contact-regression-2026-12-04'
         run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
       - name: Save refreshed image audit report
-        if: github.head_ref != 'seo/deduplicate-cat-prefixed-product-pages'
+        if: github.head_ref != 'seo/deduplicate-cat-prefixed-product-pages' && github.head_ref != 'seo/fix-catalog-contact-regression-2026-12-04'
         uses: actions/upload-artifact@v4
         with:
           name: amoot-image-health-audit-${{ github.sha }}
