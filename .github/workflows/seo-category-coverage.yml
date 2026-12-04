@@ -71,7 +71,7 @@ jobs:
           }
           for file in base.glob("*.html"):
               html = file.read_text(encoding="utf-8", errors="replace")
-              found_links = set(re.findall(r'href="(/parts/items/[^"]+)"', html))
+              found_links = {canonical_product_path(url) for url in re.findall(r'href="(/parts/items/[^"]+)"', html)}
               all_category_links.update(found_links)
               category_id = re.sub(r"-\d+$", "", file.stem)
               page_links_by_category.setdefault(category_id, set()).update(found_links)
