@@ -1,0 +1,23 @@
+name: Supabase Edge Function Syntax Check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "supabase/functions/store-api/index.ts"
+      - ".github/workflows/store-api-syntax-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check-edge-function:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check Supabase Edge Function
+        run: deno check --no-lock supabase/functions/store-api/index.ts
