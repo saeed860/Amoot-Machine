@@ -48,10 +48,12 @@ jobs:
           def canonical_product_path(url):
               path = url.strip().replace("https://amootmachine.ir", "", 1)
               filename = path.rsplit("/", 1)[-1]
-              if filename.startswith("CAT-"):
-                  alternate = pathlib.Path("parts/items") / filename[4:]
-                  if alternate.is_file():
-                      return "/parts/items/" + filename[4:]
+              source = pathlib.Path("parts/items") / filename
+              if source.is_file():
+                  html = source.read_text(encoding="utf-8", errors="replace")
+                  match = re.search(r'<link rel="canonical" href="https://amootmachine\\.ir([^"]+)"', html)
+                  if match:
+                      return match.group(1)
               return path
           groups = {
               "bearings": "بلبرینگ",
