@@ -40,9 +40,22 @@ jobs:
           import { readdir, readFile } from 'node:fs/promises';
           const files=(await readdir('parts/items')).filter(x=>x.endsWith('.html'));
           const sitemap=await readFile('sitemap.xml','utf8');
-          const products=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].filter(x=>x[1].includes('/parts/items/'));
-          console.log(JSON.stringify({productHtmlPages:files.length,productSitemapUrls:products.length},null,2));
-          if(files.length!==products.length)throw new Error('Product HTML and sitemap counts do not match');
+          const sitemapUrls=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]).filter(x=>x.includes('/parts/items/')));
+          const canonicalUrls=new Set();
+          const missingCanonical=[];
+          for (const file of files) {
+            const html=await readFile('parts/items/'+file,'utf8');
+            const canonical=html.match(/<link rel="canonical" href="([^"]+)"/);
+            if (!canonical) { missingCanonical.push(file); continue; }
+            if (canonical[1].includes('/parts/items/')) canonicalUrls.add(canonical[1]);
+          }
+          const missingFromSitemap=[...canonicalUrls].filter(url=>!sitemapUrls.has(url));
+          const unexpectedInSitemap=[...sitemapUrls].filter(url=>!canonicalUrls.has(url));
+          console.log(JSON.stringify({productHtmlPages:files.length,uniqueCanonicalProductUrls:canonicalUrls.size,productSitemapUrls:sitemapUrls.size,missingCanonicalPages:missingCanonical.length,canonicalMissingFromSitemap:missingFromSitemap.length,nonCanonicalUrlsInSitemap:unexpectedInSitemap.length},null,2));
+          if (missingCanonical.length || missingFromSitemap.length || unexpectedInSitemap.length) {
+            console.error(JSON.stringify({missingCanonical:missingCanonical.slice(0,20),missingFromSitemap:missingFromSitemap.slice(0,20),unexpectedInSitemap:unexpectedInSitemap.slice(0,20)},null,2));
+            throw new Error('Canonical product pages and sitemap URLs do not match');
+          }
           NODE
       - name: Synchronize catalog images from matching product part numbers
         run: node scripts/sync-duplicate-part-image-consistency.mjs
