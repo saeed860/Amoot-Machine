@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T13:57:17.830Z",
+  "generatedAt": "2026-12-04T16:19:03.067Z",
   "totalProductPages": 6352,
   "seoAliasPages": 2747,
   "seoAliasPagesCanonicalized": 2747,
@@ -22,7 +22,18 @@
   },
   "schemaAudit": {
     "productSchemaPages": 5837,
-    "catalogReferenceSchemaPages": 515
+    "catalogReferenceSchemaPages": 515,
+    "productSchemaPagesWithSnippetSignal": 0,
+    "productSchemaPagesWithoutSnippetSignal": 5837,
+    "note": "Google product snippets require at least one genuine Offer, Review, or AggregateRating; no prices, stock states, or ratings are fabricated to force eligibility."
+  },
+  "contentDepthAudit": {
+    "productPagesWithSpecificDescription20Plus": 5008,
+    "productPagesWithSpecificDescriptionUnder8": 316,
+    "productPagesWithNoTechnicalFacts": 5876,
+    "productPagesWithModelFact": 5819,
+    "productPagesWithoutPrimaryImage": 1236,
+    "note": "Diagnostic coverage only; short descriptions or missing specifications are enhancement priorities, not automatic reasons to remove or noindex a valid catalog URL."
   },
   "imageChecksExcluded": true,
   "limitations": "Automated HTML/content checks only. Image coverage and image validation are handled separately and excluded from SEO issue counts. This report does not establish factual correctness, search rankings, indexation, product fitment, price, or inventory."
