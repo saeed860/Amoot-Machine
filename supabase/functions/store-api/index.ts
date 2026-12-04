@@ -435,6 +435,11 @@ Deno.serve(async (req) => {
         const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
         if (!allowedTypes.includes(attachment.type) || attachment.size > 5 * 1024 * 1024)
           return fail(400, "INVALID_ATTACHMENT", "تصویر باید JPG، PNG یا WEBP و حداکثر ۵ مگابایت باشد.");
+        const signature = new Uint8Array(await attachment.slice(0, 12).arrayBuffer());
+        const isJpeg = attachment.type === "image/jpeg" && signature[0] === 0xff && signature[1] === 0xd8 && signature[2] === 0xff;
+        const isPng = attachment.type === "image/png" && [137,80,78,71,13,10,26,10].every((byte,index)=>signature[index] === byte);
+        const isWebp = attachment.type === "image/webp" && String.fromCharCode(...signature.slice(0,4)) === "RIFF" && String.fromCharCode(...signature.slice(8,12)) === "WEBP";
+        if (!isJpeg && !isPng && !isWebp) return fail(400, "INVALID_ATTACHMENT", "محتوای فایل با فرمت تصویر اعلام‌شده مطابقت ندارد.");
         const extension = attachment.type === "image/jpeg" ? "jpg" : attachment.type === "image/png" ? "png" : "webp";
         attachmentPath = crypto.randomUUID() + "/" + crypto.randomUUID() + "." + extension;
         const { error: uploadError } = await adminDb.storage.from("quote-attachments").upload(attachmentPath, attachment, {
