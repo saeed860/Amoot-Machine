@@ -868,7 +868,16 @@ Deno.serve(async (req) => {
       if (!canOperate) return fail(403,"FORBIDDEN","دسترسی مدیریت مجاز نیست.");
       const {data,error}=await adminDb.from("quotes").select("quote_number,name,phone,product_sku,machine_model,message,status,created_at").order("created_at",{ascending:false}).limit(300);
       if(error) return fail(500,"QUOTES_FAILED","دریافت استعلام‌ها ناموفق بود.");
-      return json({items:(data??[]).map(q=>({quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,machineModel:q.machine_model,message:q.message,status:q.status,createdAt:q.created_at}))});
+      const items = await Promise.all((data??[]).map(async q=>{
+        const match = String(q.message??"").match(/تصویر پلاک\/قطعه: quote-attachments\/([^\\s]+)/);
+        let attachmentUrl = null;
+        if (match) {
+          const { data: signed } = await adminDb.storage.from("quote-attachments").createSignedUrl(match[1], 600);
+          attachmentUrl = signed?.signedUrl ?? null;
+        }
+        return {quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,machineModel:q.machine_model,message:q.message,status:q.status,createdAt:q.created_at,attachmentUrl};
+      }));
+      return json({items});
     }
 
     const quoteMatch = path.match(/^\/api\/admin\/quotes\/([^/]+)\/status$/);
