@@ -546,7 +546,7 @@ Deno.serve(async (req) => {
       const { data, error } = await adminDb.from("quotes").select("quote_number,name,phone,product_sku,machine_model,message,status,created_at")
         .eq("user_id", profile.id).order("created_at", { ascending:false }).limit(100);
       if (error) return fail(500,"QUOTES_FAILED","دریافت استعلام‌های شما ناموفق بود.");
-      return json({ items:(data??[]).map(q=>({quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,machineModel:q.machine_model,message:q.message,status:q.status,createdAt:q.created_at})) });
+      return json({ items:(data??[]).map(q=>({quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,machineModel:q.machine_model,message:String(q.message??"").split("\n\nتصویر پلاک/قطعه: quote-attachments/")[0],status:q.status,createdAt:q.created_at})) });
     }
 
     if (req.method === "GET" && path === "/api/orders") {
@@ -875,7 +875,7 @@ Deno.serve(async (req) => {
           const { data: signed } = await adminDb.storage.from("quote-attachments").createSignedUrl(match[1], 600);
           attachmentUrl = signed?.signedUrl ?? null;
         }
-        return {quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,machineModel:q.machine_model,message:q.message,status:q.status,createdAt:q.created_at,attachmentUrl};
+        return {quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,machineModel:q.machine_model,message:String(q.message??"").split("\n\nتصویر پلاک/قطعه: quote-attachments/")[0],status:q.status,createdAt:q.created_at,attachmentUrl};
       }));
       return json({items});
     }
