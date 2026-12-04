@@ -261,7 +261,7 @@ Deno.serve(async (req) => {
           name:p.name, brand:p.brand ?? "Caterpillar", category:p.technical_group ?? "قطعات موتور",
           machineModel:(p.engine_models ?? []).join(" / "),
           compatibleModels:p.compatible_models?.length ? p.compatible_models : p.engine_models ?? [],
-          technicalGroup:p.technical_group ?? null, verificationStatus:p.verification_status ?? null,
+          technicalGroup:p.technical_group ?? null, verificationStatus:p.verification_status ?? null, sourceName:p.source_name ?? null,
           applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null,
           applicationSourceUrl:p.application_source_url ?? null, specifications:p.specifications ?? {},
           description:[p.description, p.source_note, "مرجع: " + p.source_name, "وضعیت مرجع: " + p.verification_status].filter(Boolean).join(" · "),
@@ -413,8 +413,44 @@ Deno.serve(async (req) => {
     }
 
     if (req.method === "POST" && path === "/api/quotes") {
-      const body = await req.json(), name = clean(body.name,100), phone = clean(body.phone,20), message = clean(body.message,2000);
-      if (name.length < 2 || phone.length < 8 || message.length < 5) return fail(400, "VALIDATION_ERROR", "اطلاعات استعلام معتبر نیست.");
+      const isMultipart = (req.headers.get("content-type") || "").toLowerCase().includes("multipart/form-data");
+      let body: any = {}, attachment: File | null = null, partNumbers: string[] = [];
+      if (isMultipart) {
+        const form = await req.formData();
+        body = Object.fromEntries(["name","phone","machineModel","serialNumber","arrangementNumber","message","partNumbers","productSku"].map(key => [key, String(form.get(key) ?? "")]));
+        const candidate = form.get("attachment");
+        if (candidate instanceof File && candidate.size > 0) attachment = candidate;
+        try { partNumbers = JSON.parse(String(body.partNumbers || "[]")); } catch { return fail(400,"INVALID_PART_NUMBERS","فهرست پارت‌نامبرها معتبر نیست."); }
+      } else {
+        body = await req.json();
+        partNumbers = Array.isArray(body.partNumbers) ? body.partNumbers : [];
+      }
+      const name = clean(body.name,100), phone = clean(body.phone,20);
+      const message = clean(body.message,2000) || "درخواست بررسی و استعلام قطعات ثبت‌شده.";
+      const machineModel = clean(body.machineModel,120), serialNumber = clean(body.serialNumber,100), arrangementNumber = clean(body.arrangementNumber,100);
+      if (!Array.isArray(partNumbers)) return fail(400,"INVALID_PART_NUMBERS","فهرست پارت‌نامبرها معتبر نیست.");
+      const normalizedParts = [...new Map(partNumbers.map((value: unknown) => {
+        const sku = clean(value,80).replace(/\s+/g," ").trim();
+        return [sku.toUpperCase().replace(/[^A-Z0-9]/g,""),sku] as const;
+      }).filter(([key,sku]) => key && sku)).values()].slice(0,20);
+      const productSku = clean(body.productSku,80);
+      if (!normalizedParts.length && productSku) normalizedParts.push(productSku);
+      if (name.length < 2 || phone.replace(/\D/g,"").length < 8 || message.length < 5)
+        return fail(400, "VALIDATION_ERROR", "نام، شماره تماس و شرح درخواست را کامل کنید.");
+      if (partNumbers.length > 20 || normalizedParts.length > 20)
+        return fail(400,"TOO_MANY_PART_NUMBERS","حداکثر ۲۰ پارت‌نامبر در هر درخواست پذیرفته می‌شود.");
+      if (attachment && (!["image/jpeg","image/png","image/webp"].includes(attachment.type) || attachment.size > 8 * 1024 * 1024))
+        return fail(400,"INVALID_ATTACHMENT","فقط تصویر JPG، PNG یا WebP تا حداکثر ۸ مگابایت پذیرفته می‌شود.");
+      if (attachment) {
+        const signature = new Uint8Array(await attachment.slice(0, 12).arrayBuffer());
+        const isJpeg = attachment.type === "image/jpeg" && signature[0] === 0xff && signature[1] === 0xd8 && signature[2] === 0xff;
+        const isPng = attachment.type === "image/png" && [0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a].every((byte,index) => signature[index] === byte);
+        const isWebp = attachment.type === "image/webp" && signature.length >= 12 &&
+          String.fromCharCode(...signature.slice(0,4)) === "RIFF" &&
+          String.fromCharCode(...signature.slice(8,12)) === "WEBP";
+        if (!isJpeg && !isPng && !isWebp)
+          return fail(400,"INVALID_ATTACHMENT_CONTENT","محتوای فایل با نوع تصویر اعلام‌شده مطابقت ندارد.");
+      }
       const authHeader = req.headers.get("Authorization") ?? "";
       let quoteUserId = null;
       if (authHeader.startsWith("Bearer ")) {
@@ -422,9 +458,32 @@ Deno.serve(async (req) => {
         const { data } = await userClient.auth.getUser();
         quoteUserId = data.user?.id ?? null;
       }
-      const { data, error } = await adminDb.from("quotes").insert({ quote_number: "AQ-" + crypto.randomUUID().replaceAll("-","").slice(0,10).toUpperCase(), user_id: quoteUserId, name, phone, message, product_sku: clean(body.productSku,80) || null, machine_model: clean(body.machineModel,120) || null }).select("quote_number,status,created_at").single();
-      if (error) return fail(500, "QUOTE_FAILED", "ثبت استعلام ناموفق بود.");
-      return json({ quote: { quoteNumber: data.quote_number, status: data.status, createdAt: data.created_at } }, 201);
+      const quoteNumber = "AQ-" + crypto.randomUUID().replaceAll("-","").slice(0,10).toUpperCase();
+      let attachmentPath: string | null = null;
+      if (attachment) {
+        const extension = attachment.type === "image/jpeg" ? "jpg" : attachment.type === "image/png" ? "png" : "webp";
+        attachmentPath = quoteNumber + "/" + crypto.randomUUID() + "." + extension;
+        const { error: uploadError } = await adminDb.storage.from("quote-attachments").upload(attachmentPath, attachment, {
+          contentType: attachment.type, cacheControl: "3600", upsert: false
+        });
+        if (uploadError) {
+          console.error("[quotes] private attachment upload failed",uploadError.message);
+          return fail(500,"ATTACHMENT_UPLOAD_FAILED","بارگذاری تصویر ناموفق بود؛ دوباره تلاش کنید.");
+        }
+      }
+      const { data, error } = await adminDb.from("quotes").insert({
+        quote_number: quoteNumber, user_id: quoteUserId, name, phone, message,
+        product_sku: normalizedParts[0] || productSku || null, part_numbers: normalizedParts,
+        machine_model: clean(body.machineModel,120) || null, serial_number: serialNumber || null,
+        arrangement_number: arrangementNumber || null, attachment_path: attachmentPath,
+        attachment_mime_type: attachment?.type || null, attachment_size_bytes: attachment?.size || null
+      }).select("quote_number,status,created_at").single();
+      if (error) {
+        if (attachmentPath) await adminDb.storage.from("quote-attachments").remove([attachmentPath]);
+        console.error("[quotes] database insert failed",error.code,error.message);
+        return fail(500, "QUOTE_FAILED", "ثبت استعلام ناموفق بود.");
+      }
+      return json({ quote: { quoteNumber: data.quote_number, status: data.status, createdAt: data.created_at, partNumbers: normalizedParts } }, 201);
     }
 
     const authHeader = req.headers.get("Authorization") ?? "";
@@ -519,10 +578,10 @@ Deno.serve(async (req) => {
     }
 
     if (req.method === "GET" && path === "/api/quotes") {
-      const { data, error } = await adminDb.from("quotes").select("quote_number,name,phone,product_sku,machine_model,message,status,created_at")
+      const { data, error } = await adminDb.from("quotes").select("quote_number,name,phone,product_sku,part_numbers,machine_model,serial_number,arrangement_number,message,status,created_at")
         .eq("user_id", profile.id).order("created_at", { ascending:false }).limit(100);
       if (error) return fail(500,"QUOTES_FAILED","دریافت استعلام‌های شما ناموفق بود.");
-      return json({ items:(data??[]).map(q=>({quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,machineModel:q.machine_model,message:q.message,status:q.status,createdAt:q.created_at})) });
+      return json({ items:(data??[]).map(q=>({quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,partNumbers:q.part_numbers??[],machineModel:q.machine_model,serialNumber:q.serial_number,arrangementNumber:q.arrangement_number,message:q.message,status:q.status,createdAt:q.created_at})) });
     }
 
     if (req.method === "GET" && path === "/api/orders") {
@@ -842,9 +901,17 @@ Deno.serve(async (req) => {
 
     if (req.method === "GET" && path === "/api/admin/quotes") {
       if (!canOperate) return fail(403,"FORBIDDEN","دسترسی مدیریت مجاز نیست.");
-      const {data,error}=await adminDb.from("quotes").select("quote_number,name,phone,product_sku,machine_model,message,status,created_at").order("created_at",{ascending:false}).limit(300);
+      const {data,error}=await adminDb.from("quotes").select("quote_number,name,phone,product_sku,part_numbers,machine_model,serial_number,arrangement_number,message,attachment_path,attachment_mime_type,attachment_size_bytes,status,created_at").order("created_at",{ascending:false}).limit(300);
       if(error) return fail(500,"QUOTES_FAILED","دریافت استعلام‌ها ناموفق بود.");
-      return json({items:(data??[]).map(q=>({quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,machineModel:q.machine_model,message:q.message,status:q.status,createdAt:q.created_at}))});
+      const items=await Promise.all((data??[]).map(async q=>{
+        let attachmentUrl=null;
+        if(q.attachment_path){
+          const {data:signed}=await adminDb.storage.from("quote-attachments").createSignedUrl(q.attachment_path,600);
+          attachmentUrl=signed?.signedUrl??null;
+        }
+        return {quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,partNumbers:q.part_numbers??[],machineModel:q.machine_model,serialNumber:q.serial_number,arrangementNumber:q.arrangement_number,message:q.message,attachmentUrl,attachmentMimeType:q.attachment_mime_type,attachmentSizeBytes:q.attachment_size_bytes,status:q.status,createdAt:q.created_at};
+      }));
+      return json({items});
     }
 
     const quoteMatch = path.match(/^\/api\/admin\/quotes\/([^/]+)\/status$/);

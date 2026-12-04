@@ -12,6 +12,7 @@ on:
       - "style.css"
       - "search.html"
       - "search.js"
+      - "batch-quote.js"
       - "search.css"
       - "supabase/functions/store-api/index.ts"
       - "prices.html"
@@ -61,6 +62,7 @@ jobs:
           node --check api-config.js
           node --check offroad-catalog.js
           node --check search.js
+          node --check batch-quote.js
           node --check scripts/build-seo-catalog.mjs
           node --check scripts/crawl-internal-seo-graph.mjs
           node --check scripts/enrich-cat-official-pages.mjs

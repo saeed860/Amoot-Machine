@@ -35,7 +35,9 @@ function card(p){
       const value=Array.isArray(v)?v.map(x=>typeof x==="object"?(x.part_number||"")+(x.quantity?" × "+x.quantity:""):String(x)).join("، "):typeof v==="object"?JSON.stringify(v):typeof v==="boolean"?(v?"بله":"خیر"):String(v);
       return '<div><small>'+esc(k.replace(/_/g," "))+'</small><b>'+esc(value)+'</b></div>';
     }).join("");
-  const source=p.sourceUrl?'<a class="text-button" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده مرجع قطعه در Cat / منبع ثبت‌شده ↗</a>':"";
+  const source=p.sourceUrl?'<a class="text-button" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده منبع ثبت‌شده: '+esc(p.sourceName||"مرجع فنی")+' ↗</a>':"";
+  const imageEvidence=p.imageUrl?'<small class="part-evidence-note">تصویر ثبت‌شده برای این مدخل؛ تطبیق تصویری با پارت‌نامبر هنوز مستقلاً تأیید نشده است.</small>':'<small class="part-evidence-note">تصویر منطبق و قابل‌استناد برای این پارت‌نامبر هنوز ثبت نشده است.</small>';
+  const sourceEvidence=p.sourceName?'<small class="part-evidence-note">منبع مشخصات: '+esc(p.sourceName)+(p.sourceUrl?' · دارای پیوند مرجع':'')+'</small>':'<small class="part-evidence-note">منبع مستند مشخصات فنی در این رکورد ثبت نشده است.</small>';
   return '<article class="part-detail-card catalog-reference-card"><div class="part-detail-top">'+image+
     '<div class="part-detail-title"><div class="part-brand">'+esc(p.brand||"Caterpillar")+' · '+(isProduct?"محصول فروشگاه":"کاتالوگ آموت")+'</div>'+
     '<h3>'+esc(p.name||"قطعه کاترپیلار")+'</h3><div class="part-number">PART NO: '+esc(p.sku||"—")+'</div>'+
@@ -43,8 +45,9 @@ function card(p){
     '<div class="part-spec-grid"><div><small>مدل‌ها / کاربردهای ثبت‌شده</small><b>'+esc(models)+'</b></div>'+
     '<div><small>گروه فنی</small><b>'+esc(p.technicalGroup||p.category||"ثبت نشده")+'</b></div>'+specs+
     '<div><small>وضعیت</small><b>'+esc(statusLabel)+'</b></div></div>'+
-    '<div class="part-stock-check"><div><b>وضعیت کاتالوگ</b><p>'+esc(statusDescription)+'</p></div></div>'+
-    (source?'<div class="catalog-source">'+source+'</div>':"")+'</article>';
+    '<div class="part-stock-check"><div><b>وضعیت کاتالوگ</b><p>'+esc(statusDescription)+'</p>'+imageEvidence+sourceEvidence+'</div></div>'+
+    (source?'<div class="catalog-source">'+source+'</div>':"")+
+    '<div class="part-card-actions"><button type="button" class="btn dark quote-this-part" data-quote-sku="'+esc(p.sku||"")+'">استعلام این پارت‌نامبر</button></div></article>';
 }
 function render(rows,append=false){
   const list=$("#resultsList");
@@ -144,7 +147,15 @@ async function searchBatch(){
 $("#batchToggle").addEventListener("click",()=>{const panel=$("#batchPanel"),open=panel.hidden;panel.hidden=!open;panel.style.display=open?"block":"none";$("#batchToggle").textContent=open?"− بستن ورود گروهی":"＋ ورود گروهی پارت‌نامبرها";});
 $("#batchSearch").addEventListener("click",searchBatch);
 $("#partsSearchForm").addEventListener("submit",e=>{e.preventDefault();searchPartNumber($("#partQuery").value);});
-$("#resultsList").addEventListener("click",e=>{if(e.target?.id==="loadMoreParts"&&!isLoading)fetchCatalogPage(currentPage+1,true,requestVersion);});
+$("#resultsList").addEventListener("click",e=>{
+  if(e.target?.id==="loadMoreParts"&&!isLoading){fetchCatalogPage(currentPage+1,true,requestVersion);return;}
+  const quoteButton=e.target.closest?.(".quote-this-part");if(!quoteButton)return;
+  const sku=quoteButton.dataset.quoteSku;if(!sku)return;
+  $("#batchNumbers").value=sku;
+  const panel=$("#batchPanel");if(panel){panel.hidden=false;panel.style.display="block";}
+  const toggle=$("#batchToggle");if(toggle)toggle.textContent="− بستن ورود گروهی";
+  const section=$("#batchQuoteSection");if(section){section.hidden=false;section.scrollIntoView({behavior:"smooth",block:"start"});}
+});
 const initial=new URLSearchParams(location.search).get("q");
 prepareSearchOnly();
 if(initial){$("#partQuery").value=initial;searchPartNumber(initial);}

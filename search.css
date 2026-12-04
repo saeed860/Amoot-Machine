@@ -200,3 +200,26 @@
 .parts-search-page .batch-more-note{margin:0}
 .parts-search-page #batchSearch:disabled{opacity:.6;cursor:wait}
 @media(max-width:600px){.parts-search-page .batch-head{align-items:flex-start;flex-direction:column}.parts-search-page .batch-panel{padding:9px}.parts-search-page .batch-panel textarea{font-size:10px}}
+
+/* Batch quote and machine identification */
+.parts-search-page .batch-quote-section{margin:0 0 14px;padding:19px;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:0 4px 14px #17212b06}
+.parts-search-page .batch-quote-section[hidden]{display:none!important}
+.parts-search-page .batch-quote-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.parts-search-page .batch-quote-heading h2{margin:0;font-size:15px;font-weight:900}
+.parts-search-page .batch-quote-heading p,.parts-search-page .batch-quote-heading>span{margin:4px 0 0;color:#758087;font-size:9px}
+.parts-search-page .batch-quote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.parts-search-page .batch-quote-grid label,.parts-search-page .batch-attachment-label,.parts-search-page .batch-message-label{display:grid;gap:6px;margin-bottom:11px;color:#465158;font-size:10px;font-weight:800}
+.parts-search-page .batch-quote-grid input,.parts-search-page .batch-message-label textarea,.parts-search-page .batch-attachment-label input{width:100%;min-width:0;padding:10px;border:1px solid #dce2e5;border-radius:6px;background:#fbfcfc;color:#252c30;font:500 11px "Estedad",Tahoma,sans-serif}
+.parts-search-page .batch-quote-grid input{height:39px}
+.parts-search-page .batch-attachment-label small{font-size:9px;color:#7c878d;font-weight:500}
+.parts-search-page .batch-message-label textarea{min-height:76px;resize:vertical}
+.parts-search-page .batch-quote-form>button{min-height:40px;padding:0 18px;border:0;border-radius:6px;font:800 11px "Estedad",Tahoma,sans-serif;cursor:pointer}
+.parts-search-page .batch-quote-form>button:disabled{opacity:.6;cursor:wait}
+.parts-search-page .batch-quote-status{margin:10px 0 0;color:#58646a;font-size:10px;line-height:1.9}
+.parts-search-page #batchQuoteOpen{min-height:35px;padding:0 14px;border:0;border-radius:6px;font:800 10px "Estedad",Tahoma,sans-serif;cursor:pointer}
+@media(max-width:760px){.parts-search-page .batch-quote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.parts-search-page .batch-quote-section{padding:12px}.parts-search-page .batch-quote-heading{align-items:flex-start;flex-direction:column}.parts-search-page .batch-quote-grid{grid-template-columns:1fr}}
+
+.parts-search-page .part-evidence-note{display:block;margin-top:5px;color:#68757b;font-size:9px;line-height:1.8}
+.parts-search-page .part-card-actions{display:flex;justify-content:flex-start;margin-top:10px}
+.parts-search-page .part-card-actions .btn{min-height:34px;padding:0 14px;border:0;border-radius:6px;font:800 10px "Estedad",Tahoma,sans-serif;cursor:pointer}
