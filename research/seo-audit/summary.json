@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-04T12:14:17.486Z",
+  "generatedAt": "2026-12-04T12:23:09.475Z",
   "totalProductPages": 9099,
-  "pagesWithAnyFlag": 854,
-  "cleanByChecks": 8245,
+  "pagesWithAnyFlag": 196,
+  "cleanByChecks": 8903,
   "issueCounts": {
-    "long_title": 854
+    "title_missing_sku": 196
   },
   "internalLinkAudit": {
     "uniqueLocalTargetsChecked": 4103,
