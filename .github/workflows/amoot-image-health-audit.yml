@@ -12,6 +12,7 @@ on:
       - "scripts/audit-product-image-urls.mjs"
       - "scripts/audit-duplicate-part-image-consistency.mjs"
       - "scripts/sync-duplicate-part-image-consistency.mjs"
+      - "scripts/discover-and-verify-part-images.mjs"
       - ".github/workflows/amoot-image-health-audit.yml"
 
 permissions:
@@ -29,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -53,6 +54,16 @@ jobs:
             git commit -m "Sync catalog images with matching product part numbers"
             git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
           fi
+      - name: Discover, verify, and safely register missing part images
+        run: |
+          node scripts/discover-and-verify-part-images.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add parts/items research/image-discovery
+          if ! git diff --cached --quiet; then
+            git commit -m "Discover and register verified part images"
+            git push origin "HEAD:${{ github.event.pull_request.head.ref || github.ref_name }}"
+          fi
       - name: Audit every product image URL
         run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=15000 --retries=2
       - name: Audit duplicate part-number image consistency
@@ -67,5 +78,7 @@ jobs:
             research/image-audit/remote-image-health-summary.json
             research/image-audit/duplicate-part-image-consistency.csv
             research/image-audit/duplicate-part-image-consistency.json
+            research/image-discovery/part-image-discovery.json
+            research/image-discovery/part-image-discovery.csv
           if-no-files-found: warn
           retention-days: 30
