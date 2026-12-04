@@ -50,8 +50,15 @@ for(const file of files){
  const factLabels=[...html.matchAll(/<div class="fact"><b>([\s\S]*?)<\/b>/gi)].map(m=>strip(m[1]).normalize("NFKC").toLocaleLowerCase("fa").replace(/[\s_-]+/g," ").trim()).filter(Boolean);
  if(new Set(factLabels).size!==factLabels.length)reasons.push("duplicate_spec_label");
  if(!title)reasons.push("missing_title");
- else if(title.length<25)reasons.push("short_title");
- else if(title.length>60)reasons.push("long_title");
+ else {
+  const productNameFromH1=h1.split("|")[0].trim();
+  if(productNameFromH1&&!title.includes(productNameFromH1))reasons.push("title_missing_product_name");
+  if(sku&&!title.toUpperCase().includes(sku.toUpperCase()))reasons.push("title_missing_sku");
+  const openParens=(title.match(/\\(/g)||[]).length;
+  const closeParens=(title.match(/\\)/g)||[]).length;
+  if(openParens!==closeParens)reasons.push("title_unbalanced_parentheses");
+  if(/[.…]{1,3}$/.test(title))reasons.push("title_truncated");
+ }
  if(!description)reasons.push("missing_meta_description");
  else if(description.length<100)reasons.push("short_meta_description");
  else if(description.length>160)reasons.push("long_meta_description");
