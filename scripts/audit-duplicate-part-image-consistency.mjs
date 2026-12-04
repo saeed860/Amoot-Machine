@@ -23,9 +23,13 @@ function heroUrl(html) {
   return m ? decode(m[1]) : "";
 }
 function metaUrl(html, property) {
-  const re = new RegExp('<meta\\b[^>]*(?:property|name)=["\\']' + property + '["\\'][^>]*content=["\\']([^"\\']+)["\\']', "i");
-  const m = re.exec(html);
-  return m ? decode(m[1]) : "";
+  const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+  const tag = tags.find((item) => {
+    const key = item.match(/(?:property|name)=["']([^"']+)["']/i)?.[1];
+    return key === property;
+  });
+  const value = tag?.match(/content=["']([^"']+)["']/i)?.[1] || "";
+  return decode(value);
 }
 function jsonLdImages(html) {
   const out = [];
