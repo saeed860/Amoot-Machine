@@ -45,6 +45,12 @@ jobs:
           zf = zipfile.ZipFile(io.BytesIO(archive))
           with zf.open("low-inlinks-product-groups-2026-12-03.csv") as f:
               rows = list(csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")))
+          def canonical_product_path(url):
+              path = url.strip().replace("https://amootmachine.ir", "", 1)
+              filename = path.rsplit("/", 1)[-1]
+              if filename.startswith("CAT-"):
+                  filename = filename[4:]
+              return "/parts/items/" + filename
           groups = {
               "bearings": "بلبرینگ",
               "cooling": "سیستم خنک‌کاری",
@@ -93,7 +99,7 @@ jobs:
           missing_rows = []
           for key, label in groups.items():
               cohort = [r for r in rows if r.get("part_group") == label]
-              linked = [r for r in cohort if re.sub(r"^https://amootmachine\.ir", "", r["url"]) in page_links[key]]
+              linked = [r for r in cohort if canonical_product_path(r["url"]) in page_links[key]]
               missing = [r for r in cohort if r not in linked]
               summary.append({"group": key, "cohort": len(cohort), "linked": len(linked), "missing": len(missing), "category_page_links": len(page_links[key])})
               for r in missing:
@@ -105,16 +111,16 @@ jobs:
           with (out / "missing-skus.csv").open("w", encoding="utf-8-sig", newline="") as f:
               fields = ["group","url","http","title","part_group","brand","model_family","error","source_category","technical_group","assigned_category","assigned_category_title","kind"]
               w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(missing_rows)
-          all_linked = [r for r in rows if re.sub(r"^https://amootmachine\.ir", "", r["url"]) in all_category_links]
+          all_linked = [r for r in rows if canonical_product_path(r["url"]) in all_category_links]
           all_missing = [r for r in rows if r not in all_linked]
           outbound_linked = []
           outbound_missing = []
           assigned_category_missing = []
           category_backlink_missing = []
           for row in rows:
-              product_file = pathlib.Path("parts/items") / row["url"].rsplit("/", 1)[-1]
+              product_file = pathlib.Path("parts/items") / canonical_product_path(row["url"]).rsplit("/", 1)[-1]
               html = product_file.read_text(encoding="utf-8", errors="replace") if product_file.is_file() else ""
-              product_path = re.sub(r"^https://amootmachine\.ir", "", row["url"])
+              product_path = canonical_product_path(row["url"])
               linked_category_ids = re.findall(r'href="/parts/categories/([^"/]+)\.html"', html)
               assignment = assignment_rows.get(row["url"], {})
               assigned_category = assignment.get("assigned_category", "").strip()
