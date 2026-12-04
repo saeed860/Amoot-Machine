@@ -19,6 +19,12 @@ for(const file of files){
  const description=strip(html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1]||"");
  const canonical=html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i)?.[1]||"";
  const h1=strip(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||"");
+ const specificDescription=strip(html.match(/<h2>شرح تخصصی و اطلاعات ثبت‌شده<\/h2>\s*<p>([\s\S]*?)<\/p>/i)?.[1]||"");
+ const specificDescriptionWords=specificDescription.split(/\s+/).filter(Boolean).length;
+ const factBlocks=[...html.matchAll(/<div class="fact"><b>([\s\S]*?)<\/b><div>([\s\S]*?)<\/div><\/div>/gi)].map(m=>[strip(m[1]),strip(m[2])]);
+ const baseFactLabels=new Set(["شماره فنی","برند","گروه قطعه","وضعیت","مدل یا خانواده موتور"]);
+ const technicalFactCount=factBlocks.filter(([label,value])=>!baseFactLabels.has(label)&&Boolean(value)).length;
+ const hasModelFact=factBlocks.some(([label])=>/مدل|خانواده موتور/.test(label));
  const imageMatches=[...html.matchAll(/<img\b([^>]*)>/gi)];
  const hero=html.match(/<img\s+class=["']hero-img["']\s+src=["']([^"']+)["']/i)?.[1]||"";
  const schema=[...html.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
@@ -35,9 +41,12 @@ for(const file of files){
   if(/noindex/i.test(robotsContent))reasons.push("alias_unnecessarily_noindex");
   if(sitemapUrls.has("https://amootmachine.ir/parts/items/"+sku+".html"))reasons.push("alias_in_sitemap");
   if(/"@type"\s*:\s*"Product"/.test(html))reasons.push("alias_has_product_schema");
-  rows.push({sku,title, titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasProductSchema:false,hasReferenceSchema:false,hasPrimaryImage:false,imageCount:imageMatches.length,relatedProductLinks:0,hasCategoryLink:false,hasCatalogPageLink:false,hasEngineGuideLink:false,brokenInternalLinks:[],reasons,aliasPage:true});
+  rows.push({sku,title, titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,specificDescriptionWords:0,technicalFactCount:0,hasModelFact:false,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasProductSchema:false,hasReferenceSchema:false,productRichResultReady:false,hasPrimaryImage:false,imageCount:imageMatches.length,relatedProductLinks:0,hasCategoryLink:false,hasCatalogPageLink:false,hasEngineGuideLink:false,brokenInternalLinks:[],reasons,aliasPage:true});
   continue;
  }
+ const contactDigits=html.replace(/\D/g,"");
+ if(contactDigits.includes("09900800893")||contactDigits.includes("09120730331"))reasons.push("forbidden_contact_number");
+ if(!contactDigits.includes("09355011994"))reasons.push("approved_contact_number_missing");
  const localLinks=[...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
  const relatedProductLinks=localLinks.filter(href=>href.startsWith("/parts/items/")&&!href.endsWith("/"+file));
  const hasCategoryLink=localLinks.some(href=>href.startsWith("/parts/categories/"));
@@ -84,6 +93,7 @@ for(const file of files){
  const schemaTypes=parsedSchema.map(x=>x["@type"]);
  const hasProductSchema=parsedSchema.some(x=>x["@type"]==="Product");
  const hasReferenceSchema=parsedSchema.some(x=>x["@type"]==="WebPage"&&x.about?.["@type"]==="Thing"&&String(x.about.identifier||"").toUpperCase()===sku.toUpperCase());
+ const productRichResultReady=parsedSchema.some(x=>x["@type"]==="Product"&&Boolean(x.offers||x.review||x.aggregateRating));
  if(!schema.length)reasons.push("missing_json_ld");
  else if(!schemaValid)reasons.push("invalid_json_ld");
  else if(!hasProductSchema&&!hasReferenceSchema)reasons.push("missing_catalog_item_schema");
@@ -97,7 +107,7 @@ for(const file of files){
  if(!/[\u0600-\u06FF]/.test(title))reasons.push("title_not_persian");
  if(title){const list=titles.get(title)||[];list.push(sku);titles.set(title,list);}
  if(description){const list=descriptions.get(description)||[];list.push(sku);descriptions.set(description,list);}
- rows.push({sku,title,titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasProductSchema,hasReferenceSchema,hasPrimaryImage:!!hero,imageCount:imageMatches.length,relatedProductLinks:relatedProductLinks.length,hasCategoryLink,hasCatalogPageLink,hasEngineGuideLink,brokenInternalLinks,reasons});
+ rows.push({sku,title,titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,specificDescriptionWords,technicalFactCount,hasModelFact,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasProductSchema,hasReferenceSchema,productRichResultReady,hasPrimaryImage:!!hero,imageCount:imageMatches.length,relatedProductLinks:relatedProductLinks.length,hasCategoryLink,hasCatalogPageLink,hasEngineGuideLink,brokenInternalLinks,reasons});
 }
 for(const [title,skus] of titles)if(skus.length>1)for(const sku of skus){const row=rows.find(x=>x.sku===sku);if(row&&!row.reasons.includes("duplicate_title"))row.reasons.push("duplicate_title");}
 for(const [description,skus] of descriptions)if(skus.length>1)for(const sku of skus){const row=rows.find(x=>x.sku===sku);if(row&&!row.reasons.includes("duplicate_meta_description"))row.reasons.push("duplicate_meta_description");}
@@ -111,6 +121,6 @@ const csvRows=[headers,...issues.map(x=>[x.sku,x.title,x.titleLength,x.descripti
 await writeFile(join(out,"product-page-quality-issues.csv"),"\uFEFF"+csvRows.map(r=>r.map(csv).join(",")).join("\n")+"\n","utf8");
 const sitemapLastmodValues=[...sitemapText.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m=>m[1]);
 const invalidSitemapLastmod=sitemapLastmodValues.filter(value=>Number.isNaN(Date.parse(value))).length;
-const summary={generatedAt:new Date().toISOString(),totalProductPages:rows.filter(x=>!x.aliasPage).length,seoAliasPages:rows.filter(x=>x.aliasPage).length,seoAliasPagesCanonicalized:rows.filter(x=>x.aliasPage&&!x.reasons.length).length,seoAliasPagesWithIssues:rows.filter(x=>x.aliasPage&&x.reasons.length).length,sitemapLastmodUrls:sitemapLastmodValues.length,invalidSitemapLastmod,pagesWithAnyFlag:issues.length,cleanByChecks:rows.length-issues.length,issueCounts:counts,sampleIssues:issues.slice(0,20).map(x=>({sku:x.sku,title:x.title,reasons:x.reasons})),internalLinkAudit:{uniqueLocalTargetsChecked:internalPathChecks.size,brokenLocalLinks:rows.reduce((n,x)=>n+x.brokenInternalLinks.length,0),pagesWithRelatedProductLinks:rows.filter(x=>!x.aliasPage&&x.relatedProductLinks>0).length,pagesWithCategoryLinks:rows.filter(x=>!x.aliasPage&&x.hasCategoryLink).length,pagesWithCatalogPageLinks:rows.filter(x=>!x.aliasPage&&x.hasCatalogPageLink).length,productsMissingCatalogPageLinks:rows.filter(x=>!x.aliasPage&&!x.hasCatalogPageLink).length,pagesWithEngineGuideLinks:rows.filter(x=>!x.aliasPage&&x.hasEngineGuideLink).length,productsMissingFromSitemap:rows.filter(x=>!x.aliasPage&&x.reasons.includes("missing_from_sitemap")).length},schemaAudit:{productSchemaPages:rows.filter(x=>x.hasProductSchema).length,catalogReferenceSchemaPages:rows.filter(x=>x.hasReferenceSchema).length},imageChecksExcluded:true,limitations:"Automated HTML/content checks only. Image coverage and image validation are handled separately and excluded from SEO issue counts. This report does not establish factual correctness, search rankings, indexation, product fitment, price, or inventory."};
+const summary={generatedAt:new Date().toISOString(),totalProductPages:rows.filter(x=>!x.aliasPage).length,seoAliasPages:rows.filter(x=>x.aliasPage).length,seoAliasPagesCanonicalized:rows.filter(x=>x.aliasPage&&!x.reasons.length).length,seoAliasPagesWithIssues:rows.filter(x=>x.aliasPage&&x.reasons.length).length,sitemapLastmodUrls:sitemapLastmodValues.length,invalidSitemapLastmod,pagesWithAnyFlag:issues.length,cleanByChecks:rows.length-issues.length,issueCounts:counts,sampleIssues:issues.slice(0,20).map(x=>({sku:x.sku,title:x.title,reasons:x.reasons})),internalLinkAudit:{uniqueLocalTargetsChecked:internalPathChecks.size,brokenLocalLinks:rows.reduce((n,x)=>n+x.brokenInternalLinks.length,0),pagesWithRelatedProductLinks:rows.filter(x=>!x.aliasPage&&x.relatedProductLinks>0).length,pagesWithCategoryLinks:rows.filter(x=>!x.aliasPage&&x.hasCategoryLink).length,pagesWithCatalogPageLinks:rows.filter(x=>!x.aliasPage&&x.hasCatalogPageLink).length,productsMissingCatalogPageLinks:rows.filter(x=>!x.aliasPage&&!x.hasCatalogPageLink).length,pagesWithEngineGuideLinks:rows.filter(x=>!x.aliasPage&&x.hasEngineGuideLink).length,productsMissingFromSitemap:rows.filter(x=>!x.aliasPage&&x.reasons.includes("missing_from_sitemap")).length},schemaAudit:{productSchemaPages:rows.filter(x=>x.hasProductSchema).length,catalogReferenceSchemaPages:rows.filter(x=>x.hasReferenceSchema).length,productSchemaPagesWithSnippetSignal:rows.filter(x=>x.productRichResultReady).length,productSchemaPagesWithoutSnippetSignal:rows.filter(x=>x.hasProductSchema&&!x.productRichResultReady).length,note:"Google product snippets require at least one genuine Offer, Review, or AggregateRating; no prices, stock states, or ratings are fabricated to force eligibility."},contentDepthAudit:{productPagesWithSpecificDescription20Plus:rows.filter(x=>!x.aliasPage&&x.specificDescriptionWords>=20).length,productPagesWithSpecificDescriptionUnder8:rows.filter(x=>!x.aliasPage&&x.specificDescriptionWords<8).length,productPagesWithNoTechnicalFacts:rows.filter(x=>!x.aliasPage&&x.technicalFactCount===0).length,productPagesWithModelFact:rows.filter(x=>!x.aliasPage&&x.hasModelFact).length,productPagesWithoutPrimaryImage:rows.filter(x=>!x.aliasPage&&!x.hasPrimaryImage).length,note:"Diagnostic coverage only; short descriptions or missing specifications are enhancement priorities, not automatic reasons to remove or noindex a valid catalog URL."},imageChecksExcluded:true,limitations:"Automated HTML/content checks only. Image coverage and image validation are handled separately and excluded from SEO issue counts. This report does not establish factual correctness, search rankings, indexation, product fitment, price, or inventory."};
 await writeFile(join(out,"summary.json"),JSON.stringify(summary,null,2)+"\n","utf8");
 console.log(JSON.stringify(summary,null,2));
