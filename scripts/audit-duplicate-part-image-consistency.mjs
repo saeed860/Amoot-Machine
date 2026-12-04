@@ -1,31 +1,25 @@
 import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
 import { join, basename } from "node:path";
 
-const root = process.cwd();
-const itemDir = join(root, "parts", "items");
-const reportDir = join(root, "research", "image-audit");
+const itemDir = join(process.cwd(), "parts", "items");
+const reportDir = join(process.cwd(), "research", "image-audit");
 const files = (await readdir(itemDir)).filter((name) => name.endsWith(".html"));
 const byName = new Map(files.map((name) => [basename(name, ".html"), name]));
 const pairs = [];
 
-function decode(value) {
-  return value.replaceAll("&amp;", "&").replaceAll("&#38;", "&").trim();
-}
-function attr(html, tag, attribute, pattern = "") {
-  const re = new RegExp("<" + tag + "\\b[^>]*" + attribute + '=["\\']([^"\\']+)["\\'][^>]*' + pattern, "i");
-  return re.exec(html)?.[1] ? decode(re.exec(html)[1]) : "";
-}
+const decode = (value) => value.replaceAll("&amp;", "&").replaceAll("&#38;", "&").trim();
+
 function allImageUrls(html) {
   const urls = [];
-  for (const m of html.matchAll(/<img\\b[^>]*?src=["']([^"']+)["'][^>]*>/gi)) {
+  for (const m of html.matchAll(/<img\b[^>]*?src=["']([^"']+)["'][^>]*>/gi)) {
     const url = decode(m[1]);
-    if (/^https?:\\/\\//i.test(url)) urls.push(url);
+    if (/^https?:\/\//i.test(url)) urls.push(url);
   }
   return [...new Set(urls)];
 }
 function heroUrl(html) {
-  const m = html.match(/<img\\b[^>]*class=["'][^"']*hero-img[^"']*["'][^>]*src=["']([^"']+)["']/i)
-    || html.match(/<img\\b[^>]*src=["']([^"']+)["'][^>]*class=["'][^"']*hero-img[^"']*["']/i);
+  const m = html.match(/<img\b[^>]*class=["'][^"']*hero-img[^"']*["'][^>]*src=["']([^"']+)["']/i)
+    || html.match(/<img\b[^>]*src=["']([^"']+)["'][^>]*class=["'][^"']*hero-img[^"']*["']/i);
   return m ? decode(m[1]) : "";
 }
 function metaUrl(html, property) {
@@ -35,7 +29,7 @@ function metaUrl(html, property) {
 }
 function jsonLdImages(html) {
   const out = [];
-  for (const m of html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+  for (const m of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
       const data = JSON.parse(m[1]);
       const visit = (value) => {
@@ -50,7 +44,7 @@ function jsonLdImages(html) {
       visit(data);
     } catch {}
   }
-  return [...new Set(out.filter((x) => /^https?:\\/\\//i.test(x)))];
+  return [...new Set(out.filter((x) => /^https?:\/\//i.test(x)))];
 }
 
 for (const [name, catalogFile] of byName) {
@@ -68,16 +62,14 @@ for (const [name, catalogFile] of byName) {
   const catalogImages = new Set([...allImageUrls(catalogHtml), ...jsonLdImages(catalogHtml)]);
   const catalogHeroInProductGallery = Boolean(catalogHero && productImages.has(catalogHero));
   const productHeroInCatalogGallery = Boolean(productHero && catalogImages.has(productHero));
-  const productOg = metaUrl(productHtml, "og:image");
-  const productTwitter = metaUrl(productHtml, "twitter:image");
-  const catalogOg = metaUrl(catalogHtml, "og:image");
-  const catalogTwitter = metaUrl(catalogHtml, "twitter:image");
   const productJsonLd = jsonLdImages(productHtml);
   const catalogJsonLd = jsonLdImages(catalogHtml);
   const metadataConsistent =
     Boolean(productHero && catalogHero) &&
-    productOg === productHero && productTwitter === productHero &&
-    catalogOg === catalogHero && catalogTwitter === catalogHero &&
+    metaUrl(productHtml, "og:image") === productHero &&
+    metaUrl(productHtml, "twitter:image") === productHero &&
+    metaUrl(catalogHtml, "og:image") === catalogHero &&
+    metaUrl(catalogHtml, "twitter:image") === catalogHero &&
     (!productJsonLd.length || productJsonLd.includes(productHero)) &&
     (!catalogJsonLd.length || catalogJsonLd.includes(catalogHero));
   const sameHero = productHero === catalogHero;
@@ -104,12 +96,12 @@ const summary = {
   duplicatePartNumberPairs: pairs.length,
   pass: pairs.filter((p) => p.status === "PASS").length,
   mismatch: pairs.filter((p) => p.status !== "PASS").length,
-  rule: "For a CAT-<part-number> page paired with <part-number>, the catalog hero must equal the product hero or be present in the product page image gallery; each page's OG/Twitter and Product JSON-LD image must agree with its own hero."
+  rule: "For each CAT-<part-number> page paired with <part-number>, the catalog hero must equal the product hero or appear in the product page image set; each page's OG/Twitter and Product JSON-LD image must agree with its own hero."
 };
-await writeFile(join(reportDir, "duplicate-part-image-consistency.json"), JSON.stringify({ summary, pairs }, null, 2) + "\\n");
-const fields = ["status","partNumber","productPage","catalogPage","sameHero","galleryCompatible","metadataConsistent","productHero","catalogHero"];
-const csv = (v) => '"' + String(v ?? "").replaceAll('"', '""').replace(/[\\r\\n]+/g, " ").trim() + '"';
+await writeFile(join(reportDir, "duplicate-part-image-consistency.json"), JSON.stringify({ summary, pairs }, null, 2) + "\n");
+const fields = ["status", "partNumber", "productPage", "catalogPage", "sameHero", "galleryCompatible", "metadataConsistent", "productHero", "catalogHero"];
+const csv = (v) => '"' + String(v ?? "").replaceAll('"', '""').replace(/[\r\n]+/g, " ").trim() + '"';
 await writeFile(join(reportDir, "duplicate-part-image-consistency.csv"),
-  "\\uFEFF" + [fields, ...pairs.map((p) => fields.map((f) => p[f]))].map((row) => row.map(csv).join(",")).join("\\n") + "\\n");
+  "\uFEFF" + [fields, ...pairs.map((p) => fields.map((f) => p[f]))].map((row) => row.map(csv).join(",")).join("\n") + "\n");
 console.log(JSON.stringify(summary, null, 2));
 if (summary.mismatch > 0) process.exitCode = 1;
