@@ -175,7 +175,6 @@ for(const item of map.values()){
  removedKnownInvalidImageRefs+=before-item.imageGallery.length;
 }
 console.log("Known invalid image URLs loaded: "+knownInvalidImageUrls.size+"; product image references removed: "+removedKnownInvalidImageRefs);
-console.log("Image references excluded because the URL did not identify the exact SKU and no official exact-SKU evidence existed: "+imageRefsExcludedForSkuMismatch);
 const items=[...map.values()].sort((a,b)=>a.sku.localeCompare(b.sku,"en")), dir=join(root,"parts");
 await rm(join(dir,"items"),{recursive:true,force:true});await rm(join(dir,"categories"),{recursive:true,force:true});
 await rm(join(dir,"series"),{recursive:true,force:true});
@@ -285,6 +284,7 @@ for(const p of items){
  urls.add(productUrl);
  if(p.updatedAt){const updated=new Date(p.updatedAt);if(!Number.isNaN(updated.getTime()))lastmodByUrl.set(productUrl,updated.toISOString());}
 }
+console.log("Image references excluded because the URL did not identify the exact SKU and no official exact-SKU evidence existed: "+imageRefsExcludedForSkuMismatch);
 // Keep legacy CAT-prefixed URLs reachable without making duplicate product pages indexable.
 for(const [aliasKey,alias] of seoAliasPages){
  const aliasId=slug(alias.aliasSku),canonical="/parts/items/"+slug(alias.canonicalSku)+".html";
