@@ -51,7 +51,7 @@ jobs:
               source = pathlib.Path("parts/items") / filename
               if source.is_file():
                   html = source.read_text(encoding="utf-8", errors="replace")
-                  match = re.search(r'<link rel="canonical" href="https://amootmachine\\.ir([^"]+)"', html)
+                  match = re.search(r'<link rel="canonical" href="https://amootmachine\.ir([^"]+)"', html)
                   if match:
                       return match.group(1)
               return path
