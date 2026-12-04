@@ -62,6 +62,8 @@ jobs:
           git add parts/items research/image-discovery
           if ! git diff --cached --quiet; then
             git commit -m "Discover and register verified part images"
+            git fetch origin ${branch}
+            git rebase "origin/${{ github.event.pull_request.head.ref || github.ref_name }}"
             git push origin "HEAD:${{ github.event.pull_request.head.ref || github.ref_name }}"
           fi
       - name: Audit every product image URL
