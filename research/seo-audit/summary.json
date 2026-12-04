@@ -1,24 +1,28 @@
 {
-  "generatedAt": "2026-12-04T12:56:00.906Z",
-  "totalProductPages": 9099,
-  "pagesWithAnyFlag": 196,
-  "cleanByChecks": 8903,
-  "issueCounts": {
-    "title_missing_sku": 196
-  },
+  "generatedAt": "2026-12-04T13:20:48.335Z",
+  "totalProductPages": 6352,
+  "seoAliasPages": 2747,
+  "seoAliasPagesCanonicalized": 2747,
+  "seoAliasPagesWithIssues": 0,
+  "sitemapLastmodUrls": 5837,
+  "invalidSitemapLastmod": 0,
+  "pagesWithAnyFlag": 0,
+  "cleanByChecks": 9099,
+  "issueCounts": {},
+  "sampleIssues": [],
   "internalLinkAudit": {
-    "uniqueLocalTargetsChecked": 4103,
+    "uniqueLocalTargetsChecked": 2862,
     "brokenLocalLinks": 0,
-    "pagesWithRelatedProductLinks": 8060,
-    "pagesWithCategoryLinks": 9098,
-    "pagesWithCatalogPageLinks": 9099,
+    "pagesWithRelatedProductLinks": 5323,
+    "pagesWithCategoryLinks": 6340,
+    "pagesWithCatalogPageLinks": 6352,
     "productsMissingCatalogPageLinks": 0,
-    "pagesWithEngineGuideLinks": 2589,
+    "pagesWithEngineGuideLinks": 1991,
     "productsMissingFromSitemap": 0
   },
   "schemaAudit": {
-    "productSchemaPages": 8556,
-    "catalogReferenceSchemaPages": 543
+    "productSchemaPages": 5837,
+    "catalogReferenceSchemaPages": 515
   },
   "imageChecksExcluded": true,
   "limitations": "Automated HTML/content checks only. Image coverage and image validation are handled separately and excluded from SEO issue counts. This report does not establish factual correctness, search rankings, indexation, product fitment, price, or inventory."
