@@ -183,3 +183,20 @@
   flex-basis:100px;
  }
 }
+
+/* Safe batch part-number search */
+.parts-search-page .batch-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.parts-search-page .batch-toggle{padding:9px 13px;border:1px solid #e7dba9;border-radius:7px;background:#fffaf0;color:#6d5508;font:800 10px "Estedad",Tahoma,sans-serif;cursor:pointer}
+.parts-search-page .batch-head>span{color:#7b858b;font-size:9px}
+.parts-search-page .batch-panel{margin-top:10px;padding:12px;border:1px solid #e5e9eb;border-radius:8px;background:#fafbfb}
+.parts-search-page .batch-panel[hidden]{display:none!important}
+.parts-search-page .batch-panel label{display:block;margin-bottom:7px;font-size:10px;font-weight:800}
+.parts-search-page .batch-panel textarea{width:100%;min-height:105px;padding:10px;border:1px solid #dce2e5;border-radius:6px;background:#fff;font:11px/2 ui-monospace,monospace;direction:ltr;text-align:left}
+.parts-search-page .batch-panel button{margin-top:9px}
+.parts-search-page .batch-result-group{display:grid;gap:9px;margin-bottom:13px;padding:12px;border:1px solid #e5e9eb;border-radius:8px;background:#fff}
+.parts-search-page .batch-result-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:7px;border-bottom:1px solid #edf0f1;font-size:10px}
+.parts-search-page .batch-result-heading b{font:800 12px ui-monospace,monospace;direction:ltr}
+.parts-search-page .batch-result-heading span,.parts-search-page .batch-more-note{color:#78838a;font-size:9px}
+.parts-search-page .batch-more-note{margin:0}
+.parts-search-page #batchSearch:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.parts-search-page .batch-head{align-items:flex-start;flex-direction:column}.parts-search-page .batch-panel{padding:9px}.parts-search-page .batch-panel textarea{font-size:10px}}
