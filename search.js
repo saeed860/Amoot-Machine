@@ -5,7 +5,7 @@ const anon=String(window.AMOOT_SUPABASE_ANON_KEY||"");
 const norm=v=>String(v??"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const faNum=n=>Number(n||0).toLocaleString("fa-IR");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let lastQuery="";
+let lastQuery="",currentPage=0,hasMore=false,isLoading=false,allRows=[],requestVersion=0;
 function prepareSearchOnly(){
   const batch=$(".batch-head"),batchPanel=$("#batchPanel"),filters=$(".filter-area");
   if(batch){batch.hidden=true;batch.style.display="none";}
@@ -46,22 +46,49 @@ function card(p){
     '<div class="part-stock-check"><div><b>وضعیت کاتالوگ</b><p>'+esc(statusDescription)+'</p></div></div>'+
     (source?'<div class="catalog-source">'+source+'</div>':"")+'</article>';
 }
-function render(rows){
-  $("#resultCount").textContent=faNum(rows.length)+" نتیجه";
+function render(rows,append=false){
+  const list=$("#resultsList");
+  $("#resultCount").textContent=faNum(allRows.length)+" نتیجه";
   $("#resultsMeta").textContent=lastQuery?"پارت‌نامبر جستجوشده: "+lastQuery:"برای مشاهده نتایج، پارت‌نامبر را وارد کنید.";
-  if(rows.length){
-    $("#resultsList").innerHTML=rows.map(card).join("");
-    $("#resultsList").querySelectorAll("img.part-image").forEach(img=>img.addEventListener("error",()=>{
-      const fallback=document.createElement("div");fallback.className="part-image-placeholder";
-      fallback.textContent="تصویر مرجع در دسترس نیست";img.replaceWith(fallback);
-    },{once:true}));
-  }else{
-    $("#resultsList").innerHTML='<div class="search-empty">این پارت‌نامبر در کاتالوگ آموت پیدا نشد. هیچ محصولی ساخته یا به فروشگاه اضافه نشده است.</div>';
-  }
+  $("#loadMoreParts")?.remove();
+  if(!append)list.innerHTML="";
+  if(rows.length)list.insertAdjacentHTML("beforeend",rows.map(card).join(""));
+  if(!allRows.length)list.innerHTML='<div class="search-empty">این پارت‌نامبر در کاتالوگ آموت پیدا نشد. هیچ محصولی ساخته یا به فروشگاه اضافه نشده است.</div>';
+  if(hasMore)list.insertAdjacentHTML("beforeend",'<button id="loadMoreParts" class="btn dark" type="button" style="display:block;margin:20px auto">نمایش نتایج بیشتر</button>');
+  list.querySelectorAll("img.part-image").forEach(img=>img.addEventListener("error",()=>{
+    const fallback=document.createElement("div");fallback.className="part-image-placeholder";
+    fallback.textContent="تصویر مرجع در دسترس نیست";img.replaceWith(fallback);
+  },{once:true}));
+}
+async function fetchCatalogPage(page,append,version){
+  if(isLoading)return;
+  isLoading=true;
+  const button=$("#loadMoreParts");if(button){button.disabled=true;button.textContent="در حال دریافت...";}
+  try{
+    const url=new URL(apiBase+"/api/products");
+    url.searchParams.set("q",lastQuery);url.searchParams.set("skuPrefix","true");
+    url.searchParams.set("page",String(page));url.searchParams.set("pageSize","50");
+    const response=await fetch(url,{headers:{apikey:anon}});
+    const data=await response.json();
+    if(version!==requestVersion)return;
+    if(!response.ok)throw new Error(data.error?.message||"جستجوی کاتالوگ ناموفق بود.");
+    const incoming=(data.items||[]).filter(p=>norm(p.sku).startsWith(norm(lastQuery)));
+    const seen=new Set(allRows.map(p=>norm(p.sku)));
+    const fresh=incoming.filter(p=>!seen.has(norm(p.sku)));
+    allRows.push(...fresh);currentPage=page;hasMore=Boolean(data.hasMore);
+    $("#searchStatus").hidden=true;render(fresh,append);
+    window.amootTrack?.("part_number_search",{searchQuery:lastQuery,resultCount:allRows.length});
+  }catch(error){
+    if(version===requestVersion){
+      $("#searchStatus").hidden=false;$("#searchStatus").textContent=error.message||"خطا در جستجوی کاتالوگ.";
+      const retry=$("#loadMoreParts");if(retry){retry.disabled=false;retry.textContent="تلاش دوباره";}
+    }
+  }finally{isLoading=false;}
 }
 async function searchPartNumber(value){
   const query=String(value||"").trim(),needle=norm(query);
-  lastQuery=query;
+  lastQuery=query;requestVersion++;const version=requestVersion;
+  currentPage=0;hasMore=false;allRows=[];
   if(needle.length<2){
     $("#searchStatus").hidden=false;$("#searchStatus").textContent="حداقل دو نویسه از پارت‌نامبر را وارد کنید.";
     $("#resultsList").innerHTML="";$("#resultCount").textContent="۰ نتیجه";return;
@@ -69,23 +96,10 @@ async function searchPartNumber(value){
   if(!apiBase){$("#searchStatus").hidden=false;$("#searchStatus").textContent="اتصال جستجوی کاتالوگ تنظیم نشده است.";return;}
   $("#searchStatus").hidden=false;$("#searchStatus").textContent="در حال جستجوی کاتالوگ پارت‌نامبرهای آموت...";
   $("#resultsList").innerHTML="";$("#resultCount").textContent="…";
-  try{
-    const url=new URL(apiBase+"/api/products");url.searchParams.set("q",query);url.searchParams.set("includeImages","true");
-    const response=await fetch(url,{headers:{apikey:anon}});
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error?.message||"جستجوی کاتالوگ ناموفق بود.");
-    const rows=(data.items||[])
-      .filter(p=>norm(p.sku).startsWith(needle))
-      .sort((a,b)=>(norm(a.sku)===needle?-1:0)-(norm(b.sku)===needle?-1:0)||norm(a.sku).localeCompare(norm(b.sku)));
-    const unique=[...new Map(rows.map(p=>[norm(p.sku),p])).values()];
-    $("#searchStatus").hidden=true;render(unique);
-    window.amootTrack?.("part_number_search",{searchQuery:query,resultCount:unique.length});
-  }catch(error){
-    $("#searchStatus").hidden=false;$("#searchStatus").textContent=error.message||"خطا در جستجوی کاتالوگ.";
-    $("#resultsList").innerHTML="";$("#resultCount").textContent="۰ نتیجه";
-  }
+  await fetchCatalogPage(0,false,version);
 }
 $("#partsSearchForm").addEventListener("submit",e=>{e.preventDefault();searchPartNumber($("#partQuery").value);});
+$("#resultsList").addEventListener("click",e=>{if(e.target?.id==="loadMoreParts"&&!isLoading)fetchCatalogPage(currentPage+1,true,requestVersion);});
 const initial=new URLSearchParams(location.search).get("q");
 prepareSearchOnly();
 if(initial){$("#partQuery").value=initial;searchPartNumber(initial);}
