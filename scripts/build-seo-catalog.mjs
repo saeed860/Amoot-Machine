@@ -391,11 +391,26 @@ for(const [group,count] of dynamicGroupCounts){
  if(categoryProfiles.some(profile=>profile.id===id))continue;
  categoryProfiles.push({id,sourceCategory:group,patterns:[],title:"قطعات "+group,description:"فهرست قطعات ثبت‌شده در گروه "+group+" از کاتالوگ آموت ماشین؛ بررسی شماره فنی و تطبیق با مدل و شماره سریال دستگاه پیش از استعلام.",intro:"این صفحه قطعاتی را نمایش می‌دهد که در داده‌های کاتالوگ سازنده در گروه "+group+" ثبت شده‌اند. گروه‌بندی منبع برای کشف و مرور قطعات است و به‌تنهایی تأیید سازگاری یا موجودی نیست.",checks:["شماره فنی کامل و نام قطعه را با کاتالوگ همان مدل تطبیق دهید.","مدل دستگاه، شماره سریال و محل نصب قطعه را هنگام استعلام اعلام کنید.","برای قطعات حساس، ابعاد و مشخصات فنی را با مستندات سازنده بررسی کنید."],guide:"/guides/caterpillar-engine-parts.html"});
 }
+const explicitCategoryOverrides = new Map([
+ ["0R-9043","drivetrain"],
+ ["106-0933","drivetrain"],
+ ["109-6507","electrical"],
+ ["150-8355","drivetrain"],
+ ["163-9366","drivetrain"],
+ ["276-2332","electrical"],
+ ["308-9770","electrical"],
+ ["308-9773","electrical"],
+ ["313-8923","electrical"],
+ ["8W-0212","drivetrain"],
+ ["CAT-124-3176","cab-controls"],
+ ["CAT-2A-6946","drivetrain"]
+]);
 const assigned=new Set(),categoryAudit=[],productCategoryLinks=new Map();
 const categoryPageSize=100;
 for(const profile of categoryProfiles){
  const list=items.filter(p=>{
   if(assigned.has(p.sku))return false;
+  if(explicitCategoryOverrides.has(p.sku))return profile.id===explicitCategoryOverrides.get(p.sku);
   const name=clean(p.name),category=clean(p.category),both=name+" "+category;
   if(profile.sourceCategory)return category===profile.sourceCategory;
   if(profile.id==="bearings")return /^(?:SKF|TIMKEN)-/i.test(p.sku)||/bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(name)||(/bearing|یاتاقان|بلبرینگ|رولبرینگ/i.test(category)&&!/piston|cylinder pack/i.test(category));
@@ -450,6 +465,8 @@ if(profile.id==="fuel")return /injector|fuel pump|fuel filter|fuel rail|fuel lin
  }
  categoryCards.push('<a href="/parts/categories/'+profile.id+'.html"><b>'+esc(profile.title)+'</b><small>'+list.length+' شماره فنی · '+pageCount+' صفحه</small></a>');
 }
+const missingExplicitCategoryOverrides=[...explicitCategoryOverrides].filter(([sku,id])=>productCategoryLinks.get(sku)?.id!==id);
+if(missingExplicitCategoryOverrides.length)throw new Error("Explicit product category assignment failed: "+missingExplicitCategoryOverrides.map(([sku,id])=>sku+"=>"+id).join(", "));
 // Emit SKU-level category assignment evidence for the CI coverage audit.
 const categoryAuditDir=join(root,"research","seo-audit");
 await mkdir(categoryAuditDir,{recursive:true});
