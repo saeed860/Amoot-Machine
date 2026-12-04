@@ -8,7 +8,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let lastQuery="",currentPage=0,hasMore=false,isLoading=false,allRows=[],requestVersion=0,activeController=null;
 function prepareSearchOnly(){
   const batch=$(".batch-head"),batchPanel=$("#batchPanel"),filters=$(".filter-area");
-  if(batch){batch.hidden=true;batch.style.display="none";}
+  if(batch){batch.hidden=false;batch.style.display="flex";}
   if(batchPanel){batchPanel.hidden=true;batchPanel.style.display="none";}
   if(filters){filters.hidden=true;filters.style.display="none";}
   const label=document.querySelector('label[for="partQuery"]');
@@ -100,6 +100,49 @@ async function searchPartNumber(value){
   $("#resultsList").innerHTML="";$("#resultCount").textContent="…";
   await fetchCatalogPage(0,false,version);
 }
+
+async function searchBatch(){
+  if(!apiBase){$("#searchStatus").hidden=false;$("#searchStatus").textContent="اتصال جستجوی کاتالوگ تنظیم نشده است.";return;}
+  const entries=$("#batchNumbers").value.split(/\r?\n/).flatMap(line=>line.split("\t").slice(0,1).flatMap(cell=>cell.split(/[;,؛]+/))).map(x=>x.trim()).filter(Boolean);
+  const seen=new Set(),queries=entries.filter(q=>{const key=norm(q);if(key.length<2||seen.has(key))return false;seen.add(key);return true;});
+  if(!queries.length){$("#searchStatus").hidden=false;$("#searchStatus").textContent="حداقل یک پارت‌نامبر معتبر وارد کنید.";return;}
+  if(queries.length>20){$("#searchStatus").hidden=false;$("#searchStatus").textContent="حداکثر ۲۰ پارت‌نامبر در هر نوبت مجاز است.";return;}
+  const button=$("#batchSearch"),old=button.textContent;button.disabled=true;button.textContent="در حال بررسی…";
+  $("#searchStatus").hidden=false;$("#searchStatus").textContent="در حال بررسی فهرست پارت‌نامبرها…";
+  $("#resultsList").innerHTML="";$("#resultCount").textContent="…";
+  const results=new Array(queries.length);let cursor=0,done=0;
+  async function worker(){
+    while(cursor<queries.length){
+      const i=cursor++,query=queries[i];
+      try{
+        const url=new URL(apiBase+"/api/products");url.searchParams.set("q",query);url.searchParams.set("skuPrefix","true");url.searchParams.set("page","0");url.searchParams.set("pageSize","50");
+        const response=await fetch(url,{headers:{apikey:anon}}),data=await response.json();
+        if(!response.ok)throw new Error(data.error?.message||"جستجو ناموفق بود.");
+        const rows=(data.items||[]).filter(p=>norm(p.sku).startsWith(norm(query)));
+        results[i]={query,rows,hasMore:Boolean(data.hasMore)};
+      }catch(error){results[i]={query,rows:[],error:error.message||"خطای نامشخص"};}
+      done++;$("#searchStatus").textContent="بررسی گروهی: "+faNum(done)+" از "+faNum(queries.length);
+    }
+  }
+  try{
+    await Promise.all(Array.from({length:Math.min(3,queries.length)},()=>worker()));
+    const total=results.reduce((n,x)=>n+x.rows.length,0);
+    $("#resultCount").textContent=faNum(total)+" نتیجه";
+    $("#resultsMeta").textContent=faNum(queries.length)+" شماره بررسی شد · "+faNum(results.filter(x=>x.rows.length).length)+" شماره دارای نتیجه";
+    $("#resultsList").innerHTML=results.map(item=>{
+      const heading='<div class="batch-result-heading"><b dir="ltr">'+esc(item.query)+'</b><span>'+ (item.error?"خطا":item.rows.length?faNum(item.rows.length)+" نتیجه":"بدون نتیجه")+'</span></div>';
+      const note=item.error?'<div class="search-empty">'+esc(item.error)+'</div>':item.rows.length?item.rows.map(card).join(""):'<div class="search-empty">نتیجه‌ای پیدا نشد.</div>';
+      const more=item.hasMore?'<p class="batch-more-note">برای این شماره بیش از ۵۰ نتیجه وجود دارد؛ جستجوی تکی را برای مشاهده ادامه باز کنید.</p>':"";
+      return '<section class="batch-result-group">'+heading+note+more+'</section>';
+    }).join("");
+    $("#resultsList").querySelectorAll("img.part-image").forEach(img=>img.addEventListener("error",()=>{const f=document.createElement("div");f.className="part-image-placeholder";f.textContent="تصویر مرجع در دسترس نیست";img.replaceWith(f);},{once:true}));
+    $("#searchStatus").hidden=true;
+    window.amootTrack?.("batch_part_number_search",{queryCount:queries.length,resultCount:total});
+  }finally{button.disabled=false;button.textContent=old;}
+}
+
+$("#batchToggle").addEventListener("click",()=>{const panel=$("#batchPanel"),open=panel.hidden;panel.hidden=!open;panel.style.display=open?"block":"none";$("#batchToggle").textContent=open?"− بستن ورود گروهی":"＋ ورود گروهی پارت‌نامبرها";});
+$("#batchSearch").addEventListener("click",searchBatch);
 $("#partsSearchForm").addEventListener("submit",e=>{e.preventDefault();searchPartNumber($("#partQuery").value);});
 $("#resultsList").addEventListener("click",e=>{if(e.target?.id==="loadMoreParts"&&!isLoading)fetchCatalogPage(currentPage+1,true,requestVersion);});
 const initial=new URLSearchParams(location.search).get("q");
