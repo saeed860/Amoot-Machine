@@ -8,6 +8,7 @@ on:
     # pull_request workflow and require repeated approvals).
     paths:
       - "scripts/build-seo-catalog.mjs"
+      - "scripts/audit-product-seo-quality.mjs"
 
 permissions:
   contents: read
@@ -34,6 +35,8 @@ jobs:
         run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
       - name: Generate catalog pages using the refreshed image health report
         run: node scripts/build-seo-catalog.mjs
+      - name: Audit generated product pages, canonical aliases, and sitemap
+        run: node scripts/audit-product-seo-quality.mjs
       - name: Verify generated pages and refresh final image health report
         run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
       - name: Save refreshed image audit report
@@ -54,5 +57,7 @@ jobs:
             parts/items/**/*.html
             sitemap.xml
             sitemap-images.xml
+            research/seo-audit/summary.json
+            research/seo-audit/product-page-quality-issues.csv
           if-no-files-found: error
           retention-days: 30
