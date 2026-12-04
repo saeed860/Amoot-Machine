@@ -70,7 +70,26 @@ for(const p of parts){
  if(!sku||!clean(p.name)||p.verificationStatus!=="REFERENCE"||!(desc.length>=110||(clean(p.machineModel).length>0&&Object.keys(p.specifications??{}).length>=2)))continue;
  if(existing){
   const imageGallery=[...new Set([...safeExistingGallery,...(img?[img]:[])])];
-  map.set(k,{...existing,imageUrl:safeExistingImage||img,imageGallery,sourceUrl:existing.sourceUrl||p.sourceUrl||"",technicalGroup:existing.technicalGroup||p.technicalGroup||null});
+  const existingModels=Array.isArray(existing.compatibleModels)?existing.compatibleModels:[];
+  const partModels=Array.isArray(p.compatibleModels)?p.compatibleModels:[];
+  map.set(k,{
+   ...existing,
+   description:clean(existing.description).length>=clean(p.description).length?existing.description:p.description,
+   machineModel:existing.machineModel||p.machineModel||"",
+   compatibleModels:[...new Set([...existingModels,...partModels])],
+   specifications:{...(p.specifications||{}),...(existing.specifications||{})},
+   imageUrl:safeExistingImage||img,
+   imageGallery,
+   sourceUrl:existing.sourceUrl||p.sourceUrl||"",
+   sourceSerialNumber:existing.sourceSerialNumber||p.sourceSerialNumber||"",
+   arrangementNumber:existing.arrangementNumber||p.arrangementNumber||"",
+   sourceDocumentRef:existing.sourceDocumentRef||p.sourceDocumentRef||"",
+   sourceAccessedAt:existing.sourceAccessedAt||p.sourceAccessedAt||"",
+   applicationSourceUrl:existing.applicationSourceUrl||p.applicationSourceUrl||"",
+   applicationEvidence:existing.applicationEvidence||p.applicationEvidence||"",
+   technicalGroup:existing.technicalGroup||p.technicalGroup||null,
+   verificationStatus:existing.verificationStatus||p.verificationStatus||""
+  });
   continue;
  }
  map.set(k,{...p,sku,description:desc,imageUrl:img,imageGallery:img?[img]:[],kind:"PART_REFERENCE"});
