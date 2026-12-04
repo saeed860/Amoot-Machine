@@ -75,13 +75,49 @@ for(const p of parts){
  }
  map.set(k,{...p,sku,description:desc,imageUrl:img,imageGallery:img?[img]:[],kind:"PART_REFERENCE"});
 }
+// Collapse duplicate SEO identities where CAT- is only a source/brand prefix and the
+// unprefixed Caterpillar record has the same brand and exact product name. Keep the
+// alias URL as noindex + canonical so old links still resolve; database rows remain untouched.
+const seoAliasPages=new Map();
+const identityText=value=>clean(value).normalize("NFKC").toLocaleLowerCase("fa").replace(/[\\s\\p{P}\\p{S}]+/gu," ").trim();
+const identityBrand=value=>clean(value).normalize("NFKC").toUpperCase().replace(/[^A-Z0-9]+/g,"");
+for(const [key,alias] of [...map.entries()]){
+ if(!key.startsWith("CAT-"))continue;
+ const baseKey=key.slice(4),primary=map.get(baseKey);
+ if(!primary)continue;
+ const aliasBrand=identityBrand(alias.brand),primaryBrand=identityBrand(primary.brand);
+ if(!aliasBrand||aliasBrand!==primaryBrand)continue;
+ if(!identityText(alias.name)||identityText(alias.name)!==identityText(primary.name))continue;
+ const aliasSku=alias.sku,canonicalSku=primary.sku;
+ const aliasDescription=clean(alias.description),primaryDescription=clean(primary.description);
+ map.set(baseKey,{
+  ...alias,
+  ...primary,
+  sku:canonicalSku,
+  name:primary.name,
+  brand:primary.brand,
+  category:primary.category||alias.category,
+  machineModel:primary.machineModel||alias.machineModel,
+  compatibleModels:(primary.compatibleModels?.length?primary.compatibleModels:alias.compatibleModels)||[],
+  description:primaryDescription.length>=aliasDescription.length?primary.description:alias.description,
+  imageUrl:primary.imageUrl||alias.imageUrl,
+  imageGallery:[...new Set([...(primary.imageGallery||[]),...(alias.imageGallery||[])])],
+  specifications:{...(alias.specifications||{}),...(primary.specifications||{})},
+  sourceUrl:primary.sourceUrl||alias.sourceUrl||"",
+  technicalGroup:primary.technicalGroup||alias.technicalGroup||null,
+  kind:primary.kind==="PRODUCT"||alias.kind==="PRODUCT"?"PRODUCT":(primary.kind||alias.kind)
+ });
+ seoAliasPages.set(key,{aliasSku,canonicalSku});
+ map.delete(key);
+}
+console.log("Duplicate CAT-prefixed SEO aliases consolidated: "+seoAliasPages.size);
 // Retain previously published product pages when the current API snapshot omits or temporarily fails the strict eligibility filter.
 const previousItemDir=join(root,"parts","items");
 let retainedPreviousPages=0;
 for(const file of await readdir(previousItemDir).catch(()=>[])){
  if(!file.endsWith(".html"))continue;
  const sku=file.slice(0,-5),key=slug(sku);
- if(!sku||map.has(key))continue;
+ if(!sku||map.has(key)||seoAliasPages.has(key))continue;
  const html=await readFile(join(previousItemDir,file),"utf8");
  const decode=v=>String(v??"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)));
  const title=decode((html.match(/<title>(.*?)<\/title>/i)||[])[1]||"");
@@ -231,6 +267,14 @@ for(const p of items){
  const body='<main class="seo-part"><p><a href="/">خانه</a> ← <a href="/parts/index.html">کاتالوگ قطعات</a> ← <a href="'+catalogPageHref+'">فهرست شماره‌فنی‌ها، صفحه '+catalogPage+'</a> ← '+esc(p.sku)+'</p><h1>'+esc(h1)+'</h1><p class="muted">'+esc(displayName)+'</p><p class="muted">'+esc(intro)+'</p>'+(p.imageUrl?'<img class="hero-img" src="'+esc(p.imageUrl)+'" alt="تصویر '+esc(displayName)+'، شماره فنی '+esc(p.sku)+'" width="480" height="360" loading="eager" fetchpriority="high" decoding="async">':'')+galleryHtml+'<div class="facts">'+facts.map(x=>'<div class="fact"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>').join("")+'</div><h2>شرح تخصصی و اطلاعات ثبت‌شده</h2><p>'+esc(desc||intro)+'</p>'+(specEntries.length?'<h2>مشخصات فنی ثبت‌شده</h2><p>موارد زیر از اطلاعات موجود برای همین شماره فنی استخراج شده‌اند؛ در صورت نبود داده، مشخصه‌ای حدس زده نشده است.</p>':'')+'<h2>راهنمای تطبیق پیش از سفارش</h2><ul><li>شماره فنی کامل را با نوشته روی قطعه یا کاتالوگ همان سازنده تطبیق دهید.</li><li>مدل و شماره سریال موتور یا دستگاه را برای کنترل نسخه و پیکربندی ارائه کنید.</li><li>ابعاد، اتصالات و مشخصات فنی را فقط در صورت درج در اطلاعات این صفحه، با قطعه موجود مقایسه کنید.</li><li>جایگزینی با شماره فنی دیگر باید بر اساس مرجع سازنده تأیید شود؛ شباهت ظاهری به‌تنهایی کافی نیست.</li></ul><p class="muted">این صفحه مرجع شناسایی و استعلام است و به‌تنهایی تضمین‌کننده سازگاری، موجودی انبار یا قیمت قطعی نیست.</p>'+relatedHtml+'<h2>استعلام قیمت و تطبیق قطعه</h2><p>برای بررسی قیمت روز، موجودی، زمان تأمین و تطبیق دقیق شماره فنی '+esc(p.sku)+' درخواست استعلام ثبت کنید.</p><a class="cta" href="/search.html?q='+encodeURIComponent(p.sku)+'">استعلام این پارت‌نامبر</a><p><a href="/guides/index.html">مطالعه راهنماهای فنی آموت ماشین</a></p>'+modelGuideHtml+modelSeriesHtml+'</main><script type="application/ld+json">'+JSON.stringify([schema,{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://amootmachine.ir/"},{"@type":"ListItem","position":2,"name":"کاتالوگ قطعات","item":"https://amootmachine.ir/parts/index.html"},{"@type":"ListItem","position":3,"name":p.sku,"item":"https://amootmachine.ir"+canonical}]}]).replace(/</g,"\\u003c")+'</script>';
  await writeFile(join(dir,"items",id+".html"),shell(title,intro,canonical,body,p.imageUrl),"utf8");
  urls.add("https://amootmachine.ir"+canonical);
+}
+// Keep legacy CAT-prefixed URLs reachable without making duplicate product pages indexable.
+for(const [aliasKey,alias] of seoAliasPages){
+ const aliasId=slug(alias.aliasSku),canonical="/parts/items/"+slug(alias.canonicalSku)+".html";
+ const title="شماره ثبت‌شده "+alias.aliasSku+" | شماره فنی مرجع "+alias.canonicalSku+" | آموت ماشین";
+ const aliasBody='<main class="seo-part"><p><a href="/">خانه</a> ← <a href="/parts/index.html">کاتالوگ قطعات</a></p><h1>'+esc(title)+'</h1><p>این شناسه با پیشوند منبع CAT در داده‌های قبلی ثبت شده است. برای مشاهده صفحه اصلی همان شماره فنی، از پیوند زیر استفاده کنید.</p><p><a href="'+canonical+'">مشاهده قطعه با شماره فنی '+esc(alias.canonicalSku)+'</a></p></main>';
+ const aliasHtml='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://amootmachine.ir'+canonical+'"><link rel="icon" type="image/png" sizes="512x512" href="/assets/amoot-logo.png"><link rel="stylesheet" href="/style.css"></head><body>'+aliasBody+'</body></html>';
+ await writeFile(join(dir,"items",aliasId+".html"),aliasHtml,"utf8");
 }
 const seriesCards=[];
 const seriesProfiles=[
