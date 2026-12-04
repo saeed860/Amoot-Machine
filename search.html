@@ -33,7 +33,7 @@
 <section class="search-panel">
 <form id="partsSearchForm" class="parts-search-form"><label for="partQuery">پارت‌نامبر</label><div class="search-input-row"><input id="partQuery" autocomplete="off" placeholder="مثلاً 119-2104 یا 1R-1808"><button class="btn yellow" type="submit">جستجو <span>⌕</span></button></div></form>
 <div class="batch-head"><button type="button" id="batchToggle" class="batch-toggle">＋ ورود گروهی پارت‌نامبرها</button><span>هر خط یک شماره فنی · حداکثر ۲۰ مورد در هر نوبت</span></div>
-<div id="batchPanel" class="batch-panel" hidden><label for="batchNumbers">فهرست پارت‌نامبرها</label><textarea id="batchNumbers" rows="4" placeholder="392-0217&#10;392-0205&#10;359-4020"></textarea><button type="button" id="batchSearch" class="btn dark">جستجوی گروهی</button></div>
+<div id="batchPanel" class="batch-panel" hidden><label for="batchNumbers">فهرست پارت‌نامبرها</label><textarea id="batchNumbers" rows="4" placeholder="392-0217&#10;392-0205&#10;359-4020"></textarea><button type="button" id="batchSearch" class="btn dark">جستجوی گروهی</button><button type="button" id="batchQuoteOpen" class="btn yellow">ثبت استعلام همین فهرست</button></div>
 </section>
 <section class="filter-area">
 <div class="filter-title"><h2>فیلترها</h2><button type="button" id="clearFilters" class="text-button">پاک‌کردن فیلترها</button></div>
@@ -51,6 +51,27 @@
 <div id="searchStatus" class="search-status" hidden></div>
 <div id="resultsList" class="results-list"><div class="search-empty">پارت‌نامبر موردنظر را در کادر بالا وارد کنید.</div></div>
 </section>
+
+<section id="batchQuoteSection" class="batch-quote-section" hidden>
+  <div class="batch-quote-heading"><div><h2>ثبت یک‌جای درخواست استعلام</h2><p>فهرست پارت‌نامبرها از کادر ورود گروهی خوانده می‌شود.</p></div><span>اطلاعات دستگاه به تطبیق دقیق‌تر کمک می‌کند</span></div>
+  <form id="batchQuoteForm" class="batch-quote-form">
+    <div class="batch-quote-grid">
+      <label>نام و نام خانوادگی<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>شماره تماس<input name="phone" required maxlength="20" autocomplete="tel" inputmode="tel"></label>
+      <label>مدل موتور / دستگاه<input name="machineModel" maxlength="120" placeholder="مثلاً C18 یا 3512"></label>
+      <label>شماره سریال دستگاه<input name="serialNumber" maxlength="100" dir="ltr" placeholder="Serial Number"></label>
+      <label>شماره Arrangement<input name="arrangementNumber" maxlength="100" dir="ltr" placeholder="Arrangement Number"></label>
+    </div>
+    <label class="batch-attachment-label">عکس پلاک یا برچسب مشخصات دستگاه (اختیاری)
+      <input name="attachment" type="file" accept="image/jpeg,image/png,image/webp">
+      <small>JPG، PNG یا WebP · حداکثر ۸ مگابایت · تصویر در فضای خصوصی ذخیره می‌شود.</small>
+    </label>
+    <label class="batch-message-label">توضیحات تکمیلی<textarea name="message" rows="3" maxlength="2000" placeholder="شرح نیاز، تعداد موردنیاز یا نکته‌ای که به شناسایی قطعه کمک می‌کند…"></textarea></label>
+    <button class="btn yellow" type="submit">ثبت یک‌جای درخواست استعلام</button>
+    <p id="batchQuoteStatus" class="batch-quote-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
 <section class="search-help"><b>راهنمای کاتالوگ آموت</b><p>نتیجه‌های این بخش فقط مرجع پارت‌نامبر و اطلاعات فنی هستند؛ نمایش در جستجو به معنی تأیید فروش یا افزودن به محصولات نیست. هر قطعه فقط پس از تأیید جداگانه وارد محصولات فروشگاه می‌شود. برای اطمینان از سازگاری، شماره سریال و Arrangement دستگاه باید بررسی شود.</p></section>
 </main>
 <footer class="site-footer" id="contact"><div class="wrap footer">
@@ -64,6 +85,7 @@
 <div class="footer-contact-row"><a href="./index.html#contact">تماس با آموت ماشین</a><a href="./sitemap.html">نقشه سایت</a><a href="./index.html#products">مرور کاتالوگ محصولات</a></div>
 <div class="footer-bottom"><small>© تمامی حقوق برای آموت ماشین محفوظ است.</small><small>AMOOT MACHINE · HEAVY EQUIPMENT & INDUSTRIAL PARTS</small></div>
 </div></footer>
-<script src="./api-config.js?v=20261122h"></script><script src="./analytics.js?v=20261125analytics1"></script><script src="./search.js?v=20261204batchsearch2"></script>
+<script src="./api-config.js?v=20261122h"></script><script src="./analytics.js?v=20261125analytics1"></script><script src="./search.js?v=20261204batchsearch3"></script>
+<script src="./batch-quote.js?v=20261204batchquote1"></script>
 <script src="./pwa.js?v=1" defer></script>
 </body></html>
