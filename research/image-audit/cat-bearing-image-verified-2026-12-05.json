@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-05",
+  "scope": "Image-only evidence for two Caterpillar bearing-related SKUs. No prices, stock, compatibility, or product descriptions changed.",
+  "policy": "Exact official Cat product page plus direct image link and visual inspection. These are exact SKU page images, not generic family substitutes.",
+  "verifiedImages": [
+    {
+      "sku": "8G-4189",
+      "name": "Bearing-Aligning / Self-Aligning Spherical Plain Bearing",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/8G-4189",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-1ec9f-efa18",
+      "source": "Caterpillar official Parts Store / Scene7",
+      "evidence": "The official 8G-4189 product page exposes this image under Product Images and labels it 8G-4189. The opened image visually shows a spherical plain bearing. Exact SKU image, not a family representative.",
+      "imageStatus": "VERIFIED_EXACT_SKU",
+      "imagePageCheck": "Opened and visually inspected on 2026-12-05",
+      "refs": [
+        "https://parts.cat.com/en/catcorp/product/8G-4189",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20200812-1ec9f-efa18"
+      ]
+    },
+    {
+      "sku": "7T-1664",
+      "name": "182mm Outer Diameter Torque Converter Needle Roller Cage",
+      "sourceUrl": "https://parts.cat.com/en/catcorp/product/7T-1664",
+      "imageUrl": "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210421-8a01a-bd8bf",
+      "source": "Caterpillar official Parts Store / Scene7",
+      "evidence": "The official 7T-1664 product page exposes this image under Product Images and labels it 7T-1664. The opened image visually shows the needle roller cage. Exact SKU image, not a family representative.",
+      "imageStatus": "VERIFIED_EXACT_SKU",
+      "imagePageCheck": "Opened and visually inspected on 2026-12-05",
+      "refs": [
+        "https://parts.cat.com/en/catcorp/product/7T-1664",
+        "https://caterpillar.scene7.com/is/image/Caterpillar/CM20210421-8a01a-bd8bf"
+      ]
+    }
+  ],
+  "excludedCandidates": [
+    {
+      "sku": "556-0415",
+      "reason": "Official Cat page currently exposes a fallback-image asset rather than a part-specific product image. Rejected; do not apply."
+    }
+  ],
+  "databaseChange": "A separate conditional migration is staged. It updates only products/part_catalog rows whose image_url is currently NULL or blank. Migration is not applied to production."
+}
