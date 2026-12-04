@@ -158,8 +158,8 @@ async function searchBatch(){
       if(file instanceof File && file.size>5*1024*1024){feedback.textContent="حجم تصویر بیشتر از ۵ مگابایت است.";return;}
       const notes=String(fd.get("notes")||"").trim();
       const serial=String(fd.get("machineModel")||"").trim();
-      const skuBlock=lastBatchQueries.map((q,i)=>(i+1)+". "+q).join("\\n");
-      fd.set("message","استعلام گروهی پارت‌نامبرها:\\n"+skuBlock+(serial?"\\nشماره سریال دستگاه: "+serial:"")+(notes?"\\nتوضیحات: "+notes:""));
+      const skuBlock=lastBatchQueries.map((q,i)=>(i+1)+". "+q).join("\n");
+      fd.set("message","استعلام گروهی پارت‌نامبرها:\n"+skuBlock+(serial?"\nشماره سریال دستگاه: "+serial:"")+(notes?"\nتوضیحات: "+notes:""));
       submit.disabled=true;submit.textContent="در حال ارسال…";feedback.textContent="";
       try{
         const response=await fetch(apiBase+"/api/quotes",{method:"POST",headers:{apikey:anon},body:fd});
