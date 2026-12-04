@@ -219,3 +219,7 @@
 .parts-search-page #batchQuoteOpen{min-height:35px;padding:0 14px;border:0;border-radius:6px;font:800 10px "Estedad",Tahoma,sans-serif;cursor:pointer}
 @media(max-width:760px){.parts-search-page .batch-quote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.parts-search-page .batch-quote-section{padding:12px}.parts-search-page .batch-quote-heading{align-items:flex-start;flex-direction:column}.parts-search-page .batch-quote-grid{grid-template-columns:1fr}}
+
+.parts-search-page .part-evidence-note{display:block;margin-top:5px;color:#68757b;font-size:9px;line-height:1.8}
+.parts-search-page .part-card-actions{display:flex;justify-content:flex-start;margin-top:10px}
+.parts-search-page .part-card-actions .btn{min-height:34px;padding:0 14px;border:0;border-radius:6px;font:800 10px "Estedad",Tahoma,sans-serif;cursor:pointer}
