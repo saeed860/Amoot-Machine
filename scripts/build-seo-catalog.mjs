@@ -164,10 +164,10 @@ for(const p of items){
  const model=clean(p.machineModel||(p.compatibleModels||[]).join("، "));
  const persianBrand=/^caterpillar$/i.test(brand)?"کاترپیلار":brand;
  const intro=["مشخصات کاتالوگی "+displayName,"شماره فنی "+p.sku,persianBrand?"برند "+persianBrand:"",category?"گروه قطعه "+category:"",model?"خانواده موتور "+model:"","برای بررسی قیمت، موجودی و تطبیق شماره سریال از آموت ماشین استعلام بگیرید"].filter(Boolean).join("؛ ")+".";
- const modelTitle=model?" "+model:"";
- const titleCore=persianBrand?"قطعه "+persianBrand+modelTitle+" کد "+p.sku:"قطعه یدکی با کد "+p.sku;
+ const modelTitle=model?" | موتور "+clipMeta(model,14):"";
+ const titleCore=(persianBrand?"قطعه "+persianBrand:"قطعه یدکی")+" کد "+p.sku+modelTitle;
  const title=clipMeta(titleCore+" | آموت ماشین",60);
- const h1=(persianBrand?"قطعه "+persianBrand:"قطعه یدکی")+(model?" موتور "+model:"")+" با شماره فنی "+p.sku;
+ const h1=(persianBrand?"قطعه "+persianBrand:"قطعه یدکی")+(model?" موتور "+clipMeta(model,40):"")+" با شماره فنی "+p.sku;
  const specValue=v=>Array.isArray(v)?v.map(clean).filter(Boolean).join("، "):(v&&typeof v==="object"?"":clean(v));
  const specLabels={type:"نوع قطعه",part_type:"رده فنی",material:"جنس",dimensions:"ابعاد",weight:"وزن",length:"طول",width:"عرض",height:"ارتفاع",inner_diameter:"قطر داخلی",outer_diameter:"قطر خارجی",thread_size:"اندازه رزوه",voltage:"ولتاژ",power:"توان",flow_rate:"دبی",pressure:"فشار کاری",engine_model:"مدل موتور",application:"کاربرد",position:"محل نصب"};
  const rawSpecEntries=Object.entries(p.specifications&&typeof p.specifications==="object"?p.specifications:{}).map(([k,v])=>[clean(k),specValue(v)]).filter(([k,v])=>k&&v&&!/^(source|source_evidence|source_url|source_review|cat_source|cat_source_reviewed_on|cat_source_review_status|confidence|verification_status|internal_notes|last_checked|evidence)$/i.test(k)).map(([k,v])=>[specLabels[k.toLowerCase()]||k.replace(/[_-]+/g," "),v]);
