@@ -211,6 +211,94 @@ Deno.serve(async (req) => {
     }
 
     if (req.method === "GET" && path === "/api/products") {
+      const u = new URL(req.url);
+      if (u.searchParams.get("skuPrefix") === "true") {
+        const rawQuery = clean(u.searchParams.get("q"), 80);
+        const normalized = rawQuery.toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (normalized.length < 2) return fail(400, "INVALID_PART_NUMBER", "پارت‌نامبر معتبر وارد کنید.");
+        const page = Math.max(0, Math.min(1000, Number.parseInt(u.searchParams.get("page") || "0", 10) || 0));
+        const pageSize = Math.max(10, Math.min(100, Number.parseInt(u.searchParams.get("pageSize") || "50", 10) || 50));
+        const from = page * pageSize, to = from + pageSize - 1;
+        const skuPatterns = new Set([normalized + "%"]);
+        for (let i = 1; i <= Math.min(6, normalized.length - 1); i++) {
+          skuPatterns.add(normalized.slice(0, i) + "-" + normalized.slice(i) + "%");
+        }
+        const productFields = "id,sku,name,brand,category,machine_model,description,image_url,image_gallery,price_irr,price_usd,stock,application_type,application_evidence,application_source_url,is_featured";
+        const partFields = "id,part_number,part_number_normalized,name,brand,description,engine_models,technical_group,source_name,source_url,source_note,verification_status,image_url,specifications,compatible_models,application_type,application_evidence,application_source_url";
+        const productQueries = [...skuPatterns].map(pattern => adminDb.from("products").select(productFields)
+          .eq("status", "ACTIVE").ilike("sku", pattern).order("sku", { ascending: true }).range(from, to));
+        const [productResults, partsResult, aliasResult] = await Promise.all([
+          Promise.all(productQueries),
+          adminDb.from("part_catalog").select(partFields).eq("is_active", true)
+            .ilike("part_number_normalized", normalized + "%").order("part_number", { ascending: true }).range(from, to),
+          adminDb.from("part_catalog").select(partFields).eq("is_active", true)
+            .ilike("part_number_normalized", "CAT" + normalized + "%").order("part_number", { ascending: true }).range(from, to)
+        ]);
+        const productFailure = productResults.find(result => result.error);
+        const partFailure = partsResult.error || aliasResult.error;
+        if (productFailure || partFailure) {
+          const error = productFailure?.error || partFailure;
+          console.error("[store-api/products] SKU prefix search failed", error.code, error.message);
+          return fail(500, "CATALOG_SEARCH_FAILED", "جستجوی پارت‌نامبر ناموفق بود.");
+        }
+        const productMap = new Map<string, any>();
+        for (const result of productResults) for (const product of result.data ?? []) productMap.set(String(product.id), product);
+        const productItems = [...productMap.values()].map(p => ({
+          id:p.id, kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category,
+          machineModel:p.machine_model, description:p.description, imageUrl:p.image_url,
+          imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr),
+          priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock,
+          applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null,
+          applicationSourceUrl:p.application_source_url ?? null, isFeatured:p.is_featured === true
+        }));
+        const partMap = new Map<string, any>();
+        for (const part of [...(partsResult.data ?? []), ...(aliasResult.data ?? [])]) {
+          const key = String(part.part_number_normalized || part.part_number).toUpperCase().replace(/[^A-Z0-9]/g, "");
+          if (!partMap.has(key)) partMap.set(key, part);
+        }
+        const partItems = [...partMap.values()].map(p => ({
+          id:p.id, kind:"PART_REFERENCE", sku:String(p.part_number).toUpperCase().startsWith("CAT-") ? String(p.part_number).slice(4) : p.part_number,
+          name:p.name, brand:p.brand ?? "Caterpillar", category:p.technical_group ?? "قطعات موتور",
+          machineModel:(p.engine_models ?? []).join(" / "),
+          compatibleModels:p.compatible_models?.length ? p.compatible_models : p.engine_models ?? [],
+          technicalGroup:p.technical_group ?? null, verificationStatus:p.verification_status ?? null,
+          applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null,
+          applicationSourceUrl:p.application_source_url ?? null, specifications:p.specifications ?? {},
+          description:[p.description, p.source_note, "مرجع: " + p.source_name, "وضعیت مرجع: " + p.verification_status].filter(Boolean).join(" · "),
+          imageUrl:p.image_url ?? null, priceIrr:null, stock:0, sourceUrl:p.source_url ?? null
+        }));
+        const mergedBySku = new Map<string, any>();
+        for (const item of [...partItems, ...productItems]) {
+          const key = String(item.sku ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+          if (!key || !key.startsWith(normalized)) continue;
+          const existing = mergedBySku.get(key);
+          if (!existing) { mergedBySku.set(key, item); continue; }
+          const primary = existing.kind === "PRODUCT" ? existing : item.kind === "PRODUCT" ? item : existing;
+          const secondary = primary === existing ? item : existing;
+          mergedBySku.set(key, {
+            ...secondary, ...primary,
+            sourceUrl:primary.sourceUrl ?? secondary.sourceUrl ?? null,
+            technicalGroup:primary.technicalGroup ?? secondary.technicalGroup ?? null,
+            specifications:primary.specifications ?? secondary.specifications ?? {},
+            compatibleModels:primary.compatibleModels?.length ? primary.compatibleModels : secondary.compatibleModels ?? [],
+            verificationStatus:primary.verificationStatus ?? secondary.verificationStatus ?? null,
+            applicationType:primary.applicationType && primary.applicationType !== "UNVERIFIED" ? primary.applicationType : secondary.applicationType ?? "UNVERIFIED",
+            applicationEvidence:primary.applicationEvidence || secondary.applicationEvidence || null,
+            applicationSourceUrl:primary.applicationSourceUrl || secondary.applicationSourceUrl || null,
+            imageUrl:primary.imageUrl || secondary.imageUrl || null,
+            imageGallery:primary.imageGallery?.length ? primary.imageGallery : secondary.imageGallery ?? []
+          });
+        }
+        const items = [...mergedBySku.values()].sort((a,b) =>
+          (String(a.sku).toUpperCase().replace(/[^A-Z0-9]/g, "") === normalized ? -1 : 0) -
+          (String(b.sku).toUpperCase().replace(/[^A-Z0-9]/g, "") === normalized ? -1 : 0) ||
+          String(a.sku).localeCompare(String(b.sku))
+        );
+        const hasMore = productResults.some(result => (result.data ?? []).length === pageSize) ||
+          (partsResult.data ?? []).length === pageSize || (aliasResult.data ?? []).length === pageSize;
+        return json({ items, page, pageSize, hasMore, catalogOnly: true });
+      }
+
       const u = new URL(req.url), includeImages = u.searchParams.get("includeImages") !== "false", q = clean(u.searchParams.get("q"), 100).replace(/[,%()_*\\\\]/g, " ").replace(/\\s+/g, " ").trim(), category = clean(u.searchParams.get("category"), 100), brand = clean(u.searchParams.get("brand"), 100), model = clean(u.searchParams.get("model"), 120);
       const baseProductQuery = () => {
         let productQuery = adminDb.from("products").select("*").eq("status", "ACTIVE").order("created_at", { ascending: false }).limit(100);
