@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:57:33.671Z",
+  "generatedAt": "2026-12-04T20:37:27.734Z",
   "totalProductPages": 6352,
   "seoAliasPages": 2747,
   "seoAliasPagesCanonicalized": 2747,
@@ -11,13 +11,13 @@
   "issueCounts": {},
   "sampleIssues": [],
   "internalLinkAudit": {
-    "uniqueLocalTargetsChecked": 2951,
+    "uniqueLocalTargetsChecked": 2956,
     "brokenLocalLinks": 0,
     "pagesWithRelatedProductLinks": 5323,
     "pagesWithCategoryLinks": 6340,
     "pagesWithCatalogPageLinks": 6352,
     "productsMissingCatalogPageLinks": 0,
-    "pagesWithEngineGuideLinks": 1991,
+    "pagesWithEngineGuideLinks": 2007,
     "productsMissingFromSitemap": 0
   },
   "schemaAudit": {
@@ -28,10 +28,10 @@
     "note": "Google product snippets require at least one genuine Offer, Review, or AggregateRating; no prices, stock states, or ratings are fabricated to force eligibility."
   },
   "contentDepthAudit": {
-    "productPagesWithSpecificDescription20Plus": 5008,
+    "productPagesWithSpecificDescription20Plus": 5013,
     "productPagesWithSpecificDescriptionUnder8": 316,
-    "productPagesWithNoTechnicalFacts": 5876,
-    "productPagesWithModelFact": 5819,
+    "productPagesWithNoTechnicalFacts": 3758,
+    "productPagesWithModelFact": 5861,
     "productPagesWithoutPrimaryImage": 5550,
     "note": "Diagnostic coverage only; short descriptions or missing specifications are enhancement priorities, not automatic reasons to remove or noindex a valid catalog URL."
   },
