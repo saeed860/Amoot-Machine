@@ -1,16 +1,15 @@
 {
-  "generatedAt": "2026-12-04T18:52:22.525Z",
+  "generatedAt": "2026-12-04T18:57:27.667Z",
   "productPagesScanned": 9099,
-  "productPagesWithImageUrl": 5113,
-  "uniqueImageUrls": 4492,
-  "checkedUniqueImageUrls": 4492,
+  "productPagesWithImageUrl": 802,
+  "uniqueImageUrls": 801,
+  "checkedUniqueImageUrls": 801,
   "concurrency": 24,
   "timeoutMs": 8000,
   "resultCounts": {
-    "NETWORK_ERROR": 3,
-    "OK": 4469,
-    "BLOCKED": 19,
-    "TIMEOUT": 1
+    "NETWORK_ERROR": 2,
+    "OK": 794,
+    "BLOCKED": 5
   },
   "note": "HTTP/content-type availability only. This does not validate whether an image visually depicts the exact part, stock, price, condition, or machine fitment."
 }
