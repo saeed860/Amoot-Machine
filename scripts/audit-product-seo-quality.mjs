@@ -44,9 +44,9 @@ for(const file of files){
   rows.push({sku,title, titleLength:title.length,descriptionLength:description.length,visibleWords:words.length,specificDescriptionWords:0,technicalFactCount:0,hasModelFact:false,hasH1:!!h1,hasCanonical:!!canonical,hasSchema:!!schema.length,hasProductSchema:false,hasReferenceSchema:false,productRichResultReady:false,hasPrimaryImage:false,imageCount:imageMatches.length,relatedProductLinks:0,hasCategoryLink:false,hasCatalogPageLink:false,hasEngineGuideLink:false,brokenInternalLinks:[],reasons,aliasPage:true});
   continue;
  }
- const forbiddenContactPatterns=[/099[\s-]*008[\s-]*008[\s-]*93/,/0912[\s-]*073[\s-]*0331/];
- if(forbiddenContactPatterns.some(pattern=>pattern.test(html)))reasons.push("forbidden_contact_number");
- if(!/0935[\s-]*50[\s-]*11[\s-]*994/.test(html))reasons.push("approved_contact_number_missing");
+ const contactDigits=html.replace(/\D/g,"");
+ if(contactDigits.includes("09900800893")||contactDigits.includes("09120730331"))reasons.push("forbidden_contact_number");
+ if(!contactDigits.includes("09355011994"))reasons.push("approved_contact_number_missing");
  const localLinks=[...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
  const relatedProductLinks=localLinks.filter(href=>href.startsWith("/parts/items/")&&!href.endsWith("/"+file));
  const hasCategoryLink=localLinks.some(href=>href.startsWith("/parts/categories/"));
