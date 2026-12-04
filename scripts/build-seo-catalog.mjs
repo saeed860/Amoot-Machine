@@ -175,6 +175,7 @@ for(const item of map.values()){
  removedKnownInvalidImageRefs+=before-item.imageGallery.length;
 }
 console.log("Known invalid image URLs loaded: "+knownInvalidImageUrls.size+"; product image references removed: "+removedKnownInvalidImageRefs);
+console.log("Image references excluded because the URL did not identify the exact SKU and no official exact-SKU evidence existed: "+imageRefsExcludedForSkuMismatch);
 const items=[...map.values()].sort((a,b)=>a.sku.localeCompare(b.sku,"en")), dir=join(root,"parts");
 await rm(join(dir,"items"),{recursive:true,force:true});await rm(join(dir,"categories"),{recursive:true,force:true});
 await rm(join(dir,"series"),{recursive:true,force:true});
@@ -190,8 +191,15 @@ for(const p of items){const cat=clean(p.category||"سایر قطعات");if(!gro
 // Keep every product connected to the exact paginated catalog page that lists it.
 const catalogPageSize=200;
 const catalogPageBySku=new Map(items.map((item,index)=>[item.sku,Math.floor(index/catalogPageSize)+1]));
+const imageContainsSku=(src,sku)=>{const token=slug(sku).replaceAll("-","");if(token.length<4)return false;return String(src??"").toUpperCase().replace(/[^A-Z0-9]/g,"").includes(token);};
+let imageRefsExcludedForSkuMismatch=0;
 for(const p of items){
  const id=slug(p.sku);if(!id)continue;
+ const candidateImageRefs=[...new Set([p.imageUrl,...(p.imageGallery||[])].map(url).filter(Boolean))];
+ const approvedImageRefs=p.officialCatImageVerified?candidateImageRefs:candidateImageRefs.filter(src=>imageContainsSku(src,p.sku));
+ imageRefsExcludedForSkuMismatch+=candidateImageRefs.length-approvedImageRefs.length;
+ const pageImageUrl=approvedImageRefs[0]||"";
+ const pageGalleryImages=approvedImageRefs.filter(src=>src!==pageImageUrl);
  const canonical="/parts/items/"+id+".html";
  const brand=clean(p.brand),category=clean(p.category);
  const desc=publicDescription(p.description);
@@ -259,20 +267,20 @@ for(const p of items){
  if(model)facts.push(["مدل یا خانواده موتور",esc(model)]);
  for(const [k,v] of specEntries)facts.push([esc(k),esc(v)]);
  facts.push(["وضعیت",p.kind==="PART_REFERENCE"?"مرجع کاتالوگی؛ کنترل سریال الزامی":(Number(p.stock)>0?"موجودی ثبت‌شده؛ تأیید هنگام سفارش":"استعلام موجودی و زمان تأمین")]);
- const galleryImages=[...new Set((p.imageGallery||[]).map(url).filter(Boolean).filter(src=>src!==p.imageUrl))];
+ const galleryImages=pageGalleryImages;
  const galleryHtml=galleryImages.length?'<div class="seo-gallery" aria-label="گالری تصاویر '+esc(p.sku)+'">'+galleryImages.map((src,i)=>'<img src="'+esc(src)+'" alt="نمای '+(i+2)+' از قطعه '+esc(displayName)+'، شماره فنی '+esc(p.sku)+'" width="480" height="360" loading="lazy" decoding="async">').join("")+'</div>':"";
-  const primaryImageHtml=p.imageUrl?'<figure class="hero-image-wrap"><img class="hero-img" src="'+esc(p.imageUrl)+'" alt="تصویر مرجع ثبت‌شده برای '+esc(displayName)+'، شماره فنی '+esc(p.sku)+'" width="480" height="360" loading="eager" fetchpriority="high" decoding="async"><figcaption>تصویر مرجع ثبت‌شده در کاتالوگ برای شماره فنی '+esc(p.sku)+'؛ تطبیق نهایی با پلاک و آرایش دستگاه الزامی است.</figcaption></figure>':'<div class="image-unavailable" role="note">تصویر اختصاصی و قابل استناد برای شماره فنی '+esc(p.sku)+' در داده فعلی ثبت نشده است؛ تصویر عمومی گروه قطعه جایگزین نشده است.</div>';
+  const primaryImageHtml=pageImageUrl?'<figure class="hero-image-wrap"><img class="hero-img" src="'+esc(pageImageUrl)+'" alt="تصویر مرجع ثبت‌شده برای '+esc(displayName)+'، شماره فنی '+esc(p.sku)+'" width="480" height="360" loading="eager" fetchpriority="high" decoding="async"><figcaption>تصویر مرجع ثبت‌شده در کاتالوگ برای شماره فنی '+esc(p.sku)+'؛ تطبیق نهایی با پلاک و آرایش دستگاه الزامی است.</figcaption></figure>':'<div class="image-unavailable" role="note">تصویر اختصاصی و قابل استناد برای شماره فنی '+esc(p.sku)+' در داده فعلی ثبت نشده است؛ تصویر عمومی گروه قطعه جایگزین نشده است.</div>';
   const evidenceFields=[];
   if(p.sourceDocumentRef)evidenceFields.push(["شناسه سند",p.sourceDocumentRef]);
   if(p.sourceSerialNumber)evidenceFields.push(["بازه سریال ثبت‌شده در مرجع",p.sourceSerialNumber]);
   if(p.arrangementNumber)evidenceFields.push(["شماره آرایش (Arrangement)",p.arrangementNumber]);
   const evidenceUrl=url(p.applicationSourceUrl||p.sourceUrl);
   const evidenceHtml=(evidenceFields.length||p.applicationEvidence||evidenceUrl)?'<section class="evidence-box"><h2>مستندات فنی و محدوده تطبیق</h2>'+(evidenceFields.length?'<div class="facts">'+evidenceFields.map(([label,value])=>'<div class="fact"><b>'+esc(label)+'</b><div>'+esc(value)+'</div></div>').join("")+'</div>':'')+(p.applicationEvidence?'<p>'+esc(p.applicationEvidence)+'</p>':'')+(evidenceUrl?'<p><a href="'+esc(evidenceUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده مرجع فنی ثبت‌شده ↗</a></p>':'')+'<p class="muted">این مستندات برای راهنمایی اولیه‌اند؛ تأیید سازگاری نهایی به شماره سریال و Arrangement واقعی موتور وابسته است.</p></section>':"";
- const schema=p.kind==="PRODUCT"?{"@context":"https://schema.org","@type":"Product",name:displayName,alternateName:h1,sku:p.sku,mpn:p.sku,category:category||undefined,brand:brand?{"@type":"Brand",name:brand}:undefined,description:(intro+" "+desc).slice(0,1500),image:(p.imageGallery?.length?p.imageGallery:(p.imageUrl||undefined)),additionalProperty:specEntries.length?specEntries.map(([name,value])=>({"@type":"PropertyValue",name,value})):undefined}:{"@context":"https://schema.org","@type":"WebPage",name:title,url:"https://amootmachine.ir"+canonical,inLanguage:"fa-IR",about:{"@type":"Thing",name:clean(p.name),identifier:p.sku,description:desc.slice(0,1500)}};
+ const schema=p.kind==="PRODUCT"?{"@context":"https://schema.org","@type":"Product",name:displayName,alternateName:h1,sku:p.sku,mpn:p.sku,category:category||undefined,brand:brand?{"@type":"Brand",name:brand}:undefined,description:(intro+" "+desc).slice(0,1500),image:(pageImageUrl?[pageImageUrl,...pageGalleryImages]:undefined),additionalProperty:specEntries.length?specEntries.map(([name,value])=>({"@type":"PropertyValue",name,value})):undefined}:{"@context":"https://schema.org","@type":"WebPage",name:title,url:"https://amootmachine.ir"+canonical,inLanguage:"fa-IR",about:{"@type":"Thing",name:clean(p.name),identifier:p.sku,description:desc.slice(0,1500)}};
  const catalogPage=catalogPageBySku.get(p.sku)||1;
  const catalogPageHref="/parts/index"+(catalogPage===1?"":"-"+catalogPage)+".html";
  const body='<main class="seo-part"><p><a href="/">خانه</a> ← <a href="/parts/index.html">کاتالوگ قطعات</a> ← <a href="'+catalogPageHref+'">فهرست شماره‌فنی‌ها، صفحه '+catalogPage+'</a> ← '+esc(p.sku)+'</p><h1>'+esc(h1)+'</h1><p class="muted">'+esc(displayName)+'</p><p class="muted">'+esc(intro)+'</p>'+primaryImageHtml+galleryHtml+'<div class="facts">'+facts.map(x=>'<div class="fact"><b>'+x[0]+'</b><div>'+x[1]+'</div></div>').join("")+'</div><h2>شرح تخصصی و اطلاعات ثبت‌شده</h2><p>'+esc(desc||intro)+'</p>'+(specEntries.length?'<h2>مشخصات فنی ثبت‌شده</h2><p>موارد زیر از اطلاعات موجود برای همین شماره فنی استخراج شده‌اند؛ در صورت نبود داده، مشخصه‌ای حدس زده نشده است.</p>':'')+evidenceHtml+'<h2>راهنمای تطبیق پیش از سفارش</h2><ul><li>شماره فنی کامل را با نوشته روی قطعه یا کاتالوگ همان سازنده تطبیق دهید.</li><li>مدل و شماره سریال موتور یا دستگاه را برای کنترل نسخه و پیکربندی ارائه کنید.</li><li>ابعاد، اتصالات و مشخصات فنی را فقط در صورت درج در اطلاعات این صفحه، با قطعه موجود مقایسه کنید.</li><li>جایگزینی با شماره فنی دیگر باید بر اساس مرجع سازنده تأیید شود؛ شباهت ظاهری به‌تنهایی کافی نیست.</li></ul><p class="muted">این صفحه مرجع شناسایی و استعلام است و به‌تنهایی تضمین‌کننده سازگاری، موجودی انبار یا قیمت قطعی نیست.</p>'+relatedHtml+'<h2>استعلام قیمت و تطبیق قطعه</h2><p>برای بررسی قیمت روز، موجودی، زمان تأمین و تطبیق دقیق شماره فنی '+esc(p.sku)+' درخواست استعلام ثبت کنید.</p><a class="cta" href="/search.html?q='+encodeURIComponent(p.sku)+'">استعلام این پارت‌نامبر</a><p><a href="/guides/index.html">مطالعه راهنماهای فنی آموت ماشین</a></p>'+modelGuideHtml+modelSeriesHtml+'</main><script type="application/ld+json">'+JSON.stringify([schema,{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://amootmachine.ir/"},{"@type":"ListItem","position":2,"name":"کاتالوگ قطعات","item":"https://amootmachine.ir/parts/index.html"},{"@type":"ListItem","position":3,"name":p.sku,"item":"https://amootmachine.ir"+canonical}]}]).replace(/</g,"\\u003c")+'</script>';
- await writeFile(join(dir,"items",id+".html"),shell(title,intro,canonical,body,p.imageUrl),"utf8");
+ await writeFile(join(dir,"items",id+".html"),shell(title,intro,canonical,body,pageImageUrl),"utf8");
  const productUrl="https://amootmachine.ir"+canonical;
  urls.add(productUrl);
  if(p.updatedAt){const updated=new Date(p.updatedAt);if(!Number.isNaN(updated.getTime()))lastmodByUrl.set(productUrl,updated.toISOString());}
