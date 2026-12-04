@@ -5,7 +5,7 @@ const UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari
 const files=(await readdir(DIR)).filter(n=>n.endsWith(".html")), byName=new Map(files.map(n=>[basename(n,".html"),n]));
 const dec=s=>(s||"").replaceAll("&amp;","&").replaceAll("&quot;",'"').replaceAll("&#39;","'").trim();
 const strip=s=>dec((s||"").replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<style\b[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," "));
-const attr=(t,k)=>t.match(new RegExp("\\b"+k+"=[\\"']([^\\"']+)","i"))?.[1]||"";
+const attr=(t,k)=>{const m=t.match(new RegExp("\\b"+k+"=([^\\s>]+)","i"));return (m?.[1]||"").replace(/^["']|["']$/g,"")};
 const hero=h=>{const t=(h.match(/<img\b[^>]*>/gi)||[]).find(x=>/\bclass=["'][^"']*\bhero-img\b/i.test(x));return dec(attr(t||"","src"));};
 const meta=(h,k)=>{const t=(h.match(/<meta\b[^>]*>/gi)||[]).find(x=>attr(x,"property")===k||attr(x,"name")===k);return dec(attr(t||"","content"));};
 const title=h=>strip(h.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||h.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||"");
