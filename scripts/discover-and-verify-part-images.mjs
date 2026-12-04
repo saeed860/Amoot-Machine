@@ -14,7 +14,19 @@ const skuRe=s=>new RegExp(s.replace(/[.*+?^\${}()|[\]\\]/g,"\\$&").split("-").jo
 const toks=s=>(s.toLowerCase().match(/[a-z0-9]{3,}/g)||[]).filter(x=>!["cat","caterpillar","part","parts","genuine","product","number","item"].includes(x));
 const official=u=>{try{return /(^|\.)(parts\.)?(cat\.com|caterpillar\.com|scene7\.com)$/i.test(new URL(u).hostname)||/\.scene7\.com$/i.test(new URL(u).hostname)}catch{return false}};
 async function get(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);try{const r=await fetch(u,{headers:{"user-agent":UA,accept:"text/html,application/xhtml+xml,*/*"},signal:c.signal,redirect:"follow"});return r.ok?await r.text():null}catch{return null}finally{clearTimeout(t)}}
-function results(h){const a=[];for(const m of h.matchAll(/"murl":"([^"]+)"/g)){try{const im=JSON.parse('"'+m[1].replaceAll('"','\\"')+'"'),b=h.slice(Math.max(0,m.index-1800),m.index+200),pr=b.match(/"purl":"([^"]+)"/)?.[1]||"",tr=b.match(/"t":"([^"]+)"/)?.[1]||"";let page="",t="";try{page=JSON.parse('"'+pr.replaceAll('"','\\"')+'"')}catch{}try{t=JSON.parse('"'+tr.replaceAll('"','\\"')+'"')}catch{}if(/^https?:\/\//.test(im)&&/^https?:\/\//.test(page))a.push({image:im,page,title:t})}catch{}}return a}
+function results(h){
+ const out=[];
+ for(const m of h.matchAll(/<a\b[^>]*class=["'][^"']*\biusc\b[^"']*["'][^>]*>/gi)){
+  const tag=m[0],raw=tag.match(/\bm=["']([^"']+)["']/i)?.[1]||"";
+  if(!raw)continue;
+  try{
+   const data=JSON.parse(dec(raw.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/&amp;quot;/g,"&quot;")));
+   if(/^https?:\/\//i.test(data.murl||"")&&/^https?:\/\//i.test(data.purl||""))
+    out.push({image:data.murl,page:data.purl,title:data.t||""});
+  }catch{}
+ }
+ return out;
+}
 function pageImage(h){const x=meta(h,"og:image")||meta(h,"twitter:image");if(/^https?:\/\//i.test(x))return x;return imgs(h).find(u=>!/logo|icon|avatar|banner|placeholder|sprite/i.test(u))||""}
 function evaluate(sku,name,brand,page,pt,h,image){const text=strip(h||""),re=skuRe(sku),pageSku=re.test(page+" "+pt+" "+text.slice(0,15000)),titleSku=re.test(pt),off=official(page),brandOk=!brand||new RegExp(brand,"i").test(pt+" "+text.slice(0,9000)),want=toks(name),have=toks(pt+" "+text.slice(0,3500)),over=want.filter(x=>have.includes(x)).length,ns=want.length?Math.min(15,Math.round(15*over/Math.min(3,want.length))):0,score=(pageSku?35:0)+(titleSku?25:0)+(brandOk?15:0)+ns+(image?10:0)+(off?15:0);return {score,auto:!!image&&titleSku&&(off||(brandOk&&over>=1))&&score>=90,pageSku,titleSku,brandOk,over,off}}
 const targets=[];
