@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'supabase/**'
+      - 'supabase/migrations/**'
       - '.github/workflows/supabase-deploy.yml'
   workflow_dispatch:
 
