@@ -38,5 +38,32 @@
       "reason": "Official Cat page currently exposes a fallback-image asset rather than a part-specific product image. Rejected; do not apply."
     }
   ],
-  "databaseChange": "A separate conditional migration is staged. It updates only products/part_catalog rows whose image_url is currently NULL or blank. Migration is not applied to production."
+  "databaseChange": "Applied successfully to production Supabase project on 2026-12-05 via Supabase migration API (recorded version 20261204233321). Conditional updates filled only NULL/blank image_url values in matching products/part_catalog rows; existing non-empty image URLs, prices, stock, fitment, and descriptions were not changed.",
+  "databaseVerification": {
+    "migrationVersion": "20261204233321",
+    "status": "APPLIED",
+    "verifiedRows": [
+      {
+        "table": "part_catalog",
+        "partNumber": "8G-4189",
+        "imageStatus": "VERIFIED_EXACT_SKU"
+      },
+      {
+        "table": "part_catalog",
+        "partNumber": "7T-1664",
+        "imageStatus": "VERIFIED_EXACT_SKU"
+      },
+      {
+        "table": "part_catalog",
+        "partNumber": "CAT-7T-1664",
+        "imageStatus": "VERIFIED_EXACT_SKU"
+      },
+      {
+        "table": "products",
+        "partNumber": "7T-1664",
+        "imageStatus": "VERIFIED_EXACT_SKU"
+      }
+    ],
+    "note": "No products row existed for 8G-4189 at verification time; CAT-7T-1664 product alias remained blank and was not part of the original migration predicate. Canonical catalog records were populated."
+  }
 }
