@@ -65,14 +65,19 @@ jobs:
           grep -Fq 'path === "/api/quotes"' supabase/functions/store-api/index.ts
           grep -Fq 'from("quote-attachments").upload' supabase/functions/store-api/index.ts
           grep -Fq 'createSignedUrl(match[1], 600)' supabase/functions/store-api/index.ts
-          grep -Fq "quote-attachments" supabase/migrations/202612040001_quote_attachments.sql
-          grep -Fq "public = false" supabase/migrations/202612040001_quote_attachments.sql
+          grep -Fq "quote-attachments" supabase/migrations/20261204184117_quote_attachments.sql
+          grep -Fq "public = false" supabase/migrations/20261204184117_quote_attachments.sql
           grep -Fq "batchQuoteForm" search.js
           grep -Fq "queries.some(q=>q.length>60)" search.js
           grep -Fq "signature.slice(8,12)" supabase/functions/store-api/index.ts
           grep -Fq "lastBatchQueries" search.js
           grep -Fq "مشاهده عکس پلاک" api-client.js
           node --check scripts/build-seo-catalog.mjs
+          grep -Fq 'source_document_ref,source_accessed_at' supabase/functions/store-api/index.ts
+          grep -Fq 'sourceDocumentRef:p.source_document_ref' supabase/functions/store-api/index.ts
+          grep -Fq 'const evidenceHtml=' scripts/build-seo-catalog.mjs
+          grep -Fq 'const imageContainsSku=' scripts/build-seo-catalog.mjs
+          grep -Fq 'تصویر عمومی گروه قطعه جایگزین نشده است' scripts/build-seo-catalog.mjs
           node --check scripts/crawl-internal-seo-graph.mjs
           node --check scripts/enrich-cat-official-pages.mjs
           grep -Fq "const imageUrl = null;" scripts/enrich-cat-official-pages.mjs
