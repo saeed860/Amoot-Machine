@@ -40,7 +40,7 @@ jobs:
           import { readdir, readFile } from 'node:fs/promises';
           const files=(await readdir('parts/items')).filter(x=>x.endsWith('.html'));
           const sitemap=await readFile('sitemap.xml','utf8');
-          const sitemapUrls=new Set([...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map(x=>x[1]).filter(x=>x.includes('/parts/items/')));
+          const sitemapUrls=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]).filter(x=>x.includes('/parts/items/')));
           const canonicalUrls=new Set();
           const missingCanonical=[];
           for (const file of files) {
