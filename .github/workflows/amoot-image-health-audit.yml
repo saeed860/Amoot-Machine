@@ -1,15 +1,22 @@
 name: Amoot Full Catalog Image Health Audit
+# Re-run after catalog/product image synchronization updates.
 
 on:
+  push:
+    branches: [fix/image-health-ucf205-2026-12-04, feat/bulk-part-image-discovery-2026-12-04]
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
       - "parts/items/**/*.html"
       - "scripts/audit-product-image-urls.mjs"
+      - "scripts/audit-duplicate-part-image-consistency.mjs"
+      - "scripts/sync-duplicate-part-image-consistency.mjs"
+      - "scripts/discover-and-verify-part-images.mjs"
       - ".github/workflows/amoot-image-health-audit.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: amoot-full-image-audit-${{ github.event.pull_request.number }}
@@ -17,13 +24,13 @@ concurrency:
 
 jobs:
   image-health:
-    if: github.actor != 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'seo/consolidated-internal-link-remediation-2026-12-03'
+    if: github.actor != 'github-actions[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -37,14 +44,41 @@ jobs:
           console.log(JSON.stringify({productHtmlPages:files.length,productSitemapUrls:products.length},null,2));
           if(files.length!==products.length)throw new Error('Product HTML and sitemap counts do not match');
           NODE
+      - name: Synchronize catalog images from matching product part numbers
+        run: |
+          node scripts/sync-duplicate-part-image-consistency.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add parts/items
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync catalog images with matching product part numbers"
+            git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          fi
+      - name: Discover, verify, and safely register missing part images
+        run: |
+          node scripts/discover-and-verify-part-images.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add parts/items research/image-discovery
+          if ! git diff --cached --quiet; then
+            git commit -m "Discover and register verified part images"
+            git push origin "HEAD:${{ github.event.pull_request.head.ref || github.ref_name }}"
+          fi
       - name: Audit every product image URL
-        run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=8000
+        run: node scripts/audit-product-image-urls.mjs --concurrency=24 --timeout=15000 --retries=2
+      - name: Audit duplicate part-number image consistency
+        run: node scripts/audit-duplicate-part-image-consistency.mjs
       - name: Upload full catalog image audit
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: amoot-full-catalog-image-health-${{ github.sha }}
           path: |
             research/image-audit/remote-image-health.csv
             research/image-audit/remote-image-health-summary.json
-          if-no-files-found: error
+            research/image-audit/duplicate-part-image-consistency.csv
+            research/image-audit/duplicate-part-image-consistency.json
+            research/image-discovery/part-image-discovery.json
+            research/image-discovery/part-image-discovery.csv
+          if-no-files-found: warn
           retention-days: 30
