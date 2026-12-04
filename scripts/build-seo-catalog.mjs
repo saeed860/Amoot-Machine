@@ -79,8 +79,8 @@ for(const p of parts){
 // unprefixed Caterpillar record has the same brand and exact product name. Keep the
 // alias URL as noindex + canonical so old links still resolve; database rows remain untouched.
 const seoAliasPages=new Map();
-const identityText=value=>clean(value).normalize("NFKC").toLocaleLowerCase("fa").replace(/[\\s\\p{P}\\p{S}]+/gu," ").trim();
-const identityBrand=value=>clean(value).normalize("NFKC").toUpperCase().replace(/[^A-Z0-9]+/g,"");
+const identityText=value=>clean(value).normalize("NFKC").toLocaleLowerCase("fa").replace(/[\s\p{P}\p{S}]+/gu," ").trim();
+const identityBrand=value=>{const brand=clean(value).normalize("NFKC").toUpperCase().replace(/[^A-Z0-9]+/g,"");return brand==="CAT"||brand==="CATERPILLAR"?"CATERPILLAR":brand;};
 for(const [key,alias] of [...map.entries()]){
  if(!key.startsWith("CAT-"))continue;
  const baseKey=key.slice(4),primary=map.get(baseKey);
