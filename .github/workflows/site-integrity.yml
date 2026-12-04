@@ -73,6 +73,11 @@ jobs:
           grep -Fq "lastBatchQueries" search.js
           grep -Fq "مشاهده عکس پلاک" api-client.js
           node --check scripts/build-seo-catalog.mjs
+          grep -Fq 'source_document_ref,source_accessed_at' supabase/functions/store-api/index.ts
+          grep -Fq 'sourceDocumentRef:p.source_document_ref' supabase/functions/store-api/index.ts
+          grep -Fq 'const evidenceHtml=' scripts/build-seo-catalog.mjs
+          grep -Fq 'const imageContainsSku=' scripts/build-seo-catalog.mjs
+          grep -Fq 'تصویر عمومی گروه قطعه جایگزین نشده است' scripts/build-seo-catalog.mjs
           node --check scripts/crawl-internal-seo-graph.mjs
           node --check scripts/enrich-cat-official-pages.mjs
           grep -Fq "const imageUrl = null;" scripts/enrich-cat-official-pages.mjs
