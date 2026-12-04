@@ -1,0 +1,247 @@
+{
+  "generatedAt": "2026-12-04",
+  "auditSource": "research/image-audit/remote-image-health.csv",
+  "auditResult": "9 confirmed BROKEN URL groups; 30 affected product SKUs",
+  "verifiedImages": [
+    {
+      "sku": "TIMKEN-31307",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/31307",
+      "status": "OFFICIAL_FAMILY_REPRESENTATIVE",
+      "sourceNote": "The exact Timken product page links this official single-row tapered-roller-bearing family image; representative illustration, not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-31330X",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/31330x",
+      "status": "OFFICIAL_FAMILY_REPRESENTATIVE",
+      "sourceNote": "The exact Timken product page links this official single-row tapered-roller-bearing family image; representative illustration, not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-32240",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/32240",
+      "status": "OFFICIAL_FAMILY_REPRESENTATIVE",
+      "sourceNote": "The exact Timken product page links this official single-row tapered-roller-bearing family image; representative illustration, not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-32936",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/32936",
+      "status": "OFFICIAL_FAMILY_REPRESENTATIVE",
+      "sourceNote": "The exact Timken product page links this official single-row tapered-roller-bearing family image; representative illustration, not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-33114",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/33114",
+      "status": "OFFICIAL_FAMILY_REPRESENTATIVE",
+      "sourceNote": "The exact Timken product page links this official single-row tapered-roller-bearing family image; representative illustration, not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-33214",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/x33214-y33214",
+      "status": "OFFICIAL_FAMILY_REPRESENTATIVE",
+      "sourceNote": "The exact Timken product page links this official single-row tapered-roller-bearing family image; representative illustration, not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-N-210-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-205-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-206-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-207-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-208-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-209-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-210-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-211-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-212-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-213-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-214-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-215-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-216-ETP",
+      "imageUrl": "https://cad.timken.com/ImgMedium/timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is",
+      "status": "OFFICIAL_ETP_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken ETP polymer-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-217-EJ",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Single-Row-CRB-EJ-Steel-Cage-Product-Image.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is?pagenum=18&pagesize=25",
+      "status": "OFFICIAL_EJ_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken EJ steel-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-218-EJ",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Single-Row-CRB-EJ-Steel-Cage-Product-Image.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is?pagenum=18&pagesize=25",
+      "status": "OFFICIAL_EJ_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken EJ steel-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-219-EJ",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Single-Row-CRB-EJ-Steel-Cage-Product-Image.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is?pagenum=18&pagesize=25",
+      "status": "OFFICIAL_EJ_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken EJ steel-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-220-EJ",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Single-Row-CRB-EJ-Steel-Cage-Product-Image.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is?pagenum=18&pagesize=25",
+      "status": "OFFICIAL_EJ_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken EJ steel-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-222-EJ",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Single-Row-CRB-EJ-Steel-Cage-Product-Image.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is?pagenum=18&pagesize=25",
+      "status": "OFFICIAL_EJ_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken EJ steel-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-224-EJ",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Single-Row-CRB-EJ-Steel-Cage-Product-Image.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is?pagenum=18&pagesize=25",
+      "status": "OFFICIAL_EJ_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken EJ steel-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-226-EJ",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Single-Row-CRB-EJ-Steel-Cage-Product-Image.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is?pagenum=18&pagesize=25",
+      "status": "OFFICIAL_EJ_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken EJ steel-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-228-EJ",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Single-Row-CRB-EJ-Steel-Cage-Product-Image.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is?pagenum=18&pagesize=25",
+      "status": "OFFICIAL_EJ_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken EJ steel-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-NU-230-EJ",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Single-Row-CRB-EJ-Steel-Cage-Product-Image.jpg",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/viewitems/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is?pagenum=18&pagesize=25",
+      "status": "OFFICIAL_EJ_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken EJ steel-cage cylindrical-roller-bearing family illustration; not a size-specific photograph."
+    },
+    {
+      "sku": "TIMKEN-UCF205",
+      "imageUrl": "https://www.ekugellager.de/15725419-large_default/ucf205.jpg",
+      "sourceName": "eKugellager exact product page",
+      "sourceUrl": "https://www.ekugellager.de/en/flange-units/240367-ucf205.html",
+      "status": "VERIFIED_EXACT_SKU",
+      "sourceNote": "Exact TIMKEN UCF205 product page and matching product photograph; 25 mm bore, four-bolt square flange."
+    },
+    {
+      "sku": "TIMKEN-UCT210",
+      "imageUrl": "https://cad.timken.com/ImgMedium/Housed_Unit_U-Series_UCT305.JPG",
+      "sourceName": "Timken official CAD catalog",
+      "sourceUrl": "https://cad.timken.com/item/u-series---take-up-mounted-bearings--uct-200--uct/uct-take-up-units/uct210",
+      "status": "OFFICIAL_FAMILY_REPRESENTATIVE",
+      "sourceNote": "Official Timken UCT210 page links this take-up mounted-bearing family illustration; not a size-specific photograph."
+    }
+  ]
+}
