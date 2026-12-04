@@ -36,6 +36,7 @@ jobs:
           SEO_TIMEOUT_MS: "20000"
           SEO_REQUEST_GAP_MS: "250"
           SEO_LOW_INLINK_THRESHOLD: "1"
+          SEO_MAX_RUNTIME_MS: "7200000"
           SEO_OUTPUT_DIR: seo-link-audit-output
         run: node scripts/crawl-internal-seo-graph.mjs
       - name: Upload internal SEO audit reports
