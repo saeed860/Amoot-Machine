@@ -73,7 +73,7 @@ for (const [name, catalogFile] of byName) {
     (!productJsonLd.length || productJsonLd.includes(productHero)) &&
     (!catalogJsonLd.length || catalogJsonLd.includes(catalogHero));
   const sameHero = productHero === catalogHero;
-  const galleryCompatible = sameHero || catalogHeroInProductGallery || productHeroInCatalogGallery;
+  const galleryCompatible = sameHero || catalogHeroInProductGallery;
   pairs.push({
     partNumber: baseName,
     productPage: "parts/items/" + productFile,
