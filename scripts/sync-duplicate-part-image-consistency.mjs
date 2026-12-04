@@ -42,12 +42,14 @@ for (const catalog of names.filter((n) => n.startsWith("CAT-") && n.endsWith(".h
   report.pairs++;
   const pp = join(dir, product), cp = join(dir, catalog);
   let [p, c] = await Promise.all([readFile(pp, "utf8"), readFile(cp, "utf8")]);
-  const url = getHero(p), catalogUrl = getHero(c);
+  let url = getHero(p);
+  const catalogUrl = getHero(c);
   if (!url) {
     // Backfill a missing product hero only from Caterpillar's official Scene7 image CDN.
     // Do not promote third-party catalog imagery into the product record without verification.
     if (catalogUrl && /^https:\/\/(?:caterpillar\.scene7\.com|s7d2\.scene7\.com)\//i.test(catalogUrl)) {
-      p = setMeta(setMeta(setJsonLd(setHero(p, catalogUrl, sku), catalogUrl), "og:image", catalogUrl, "property"), "twitter:image", catalogUrl, "name");
+      url = catalogUrl;
+      p = setMeta(setMeta(setJsonLd(setHero(p, url, sku), url), "og:image", url, "property"), "twitter:image", url, "name");
       await writeFile(pp, p);
       report.productPagesUpdatedFromOfficialCatalog++;
     } else {
