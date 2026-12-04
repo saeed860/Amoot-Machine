@@ -273,7 +273,7 @@ for(const [aliasKey,alias] of seoAliasPages){
  const aliasId=slug(alias.aliasSku),canonical="/parts/items/"+slug(alias.canonicalSku)+".html";
  const title="شماره ثبت‌شده "+alias.aliasSku+" | شماره فنی مرجع "+alias.canonicalSku+" | آموت ماشین";
  const aliasBody='<main class="seo-part"><p><a href="/">خانه</a> ← <a href="/parts/index.html">کاتالوگ قطعات</a></p><h1>'+esc(title)+'</h1><p>این شناسه با پیشوند منبع CAT در داده‌های قبلی ثبت شده است. برای مشاهده صفحه اصلی همان شماره فنی، از پیوند زیر استفاده کنید.</p><p><a href="'+canonical+'">مشاهده قطعه با شماره فنی '+esc(alias.canonicalSku)+'</a></p></main>';
- const aliasHtml='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://amootmachine.ir'+canonical+'"><link rel="icon" type="image/png" sizes="512x512" href="/assets/amoot-logo.png"><link rel="stylesheet" href="/style.css"></head><body>'+aliasBody+'</body></html>';
+ const aliasHtml='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="canonical" href="https://amootmachine.ir'+canonical+'"><link rel="icon" type="image/png" sizes="512x512" href="/assets/amoot-logo.png"><link rel="stylesheet" href="/style.css"></head><body>'+aliasBody+'</body></html>';
  await writeFile(join(dir,"items",aliasId+".html"),aliasHtml,"utf8");
 }
 const seriesCards=[];
