@@ -26,7 +26,7 @@ for(const file of files){
  const words=strip(body).split(/\s+/).filter(Boolean);
  const sku=basename(file,".html");
  const reasons=[];
- const robotsContent=html.match(/<meta\\s+name=["']robots["']\\s+content=["']([^"']*)/i)?.[1]||"";
+ const robotsContent=html.match(/<meta\s+name=["']robots["']\\s+content=["']([^"']*)/i)?.[1]||"";
  const aliasCanonical=sku.toUpperCase().startsWith("CAT-")&&canonical.toLowerCase().includes("/parts/items/"+sku.slice(4).toLowerCase()+".html");
  if(aliasCanonical){
   const baseFile=join(dir,sku.slice(4)+".html");
