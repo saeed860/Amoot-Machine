@@ -77,7 +77,7 @@ for(const p of parts){
 }
 // Collapse duplicate SEO identities where CAT- is only a source/brand prefix and the
 // unprefixed Caterpillar record has the same brand and exact product name. Keep the
-// alias URL as noindex + canonical so old links still resolve; database rows remain untouched.
+// legacy URL reachable with a canonical link to the primary SKU; database rows stay untouched.
 const seoAliasPages=new Map();
 const identityText=value=>clean(value).normalize("NFKC").toLocaleLowerCase("fa").replace(/[\s\p{P}\p{S}]+/gu," ").trim();
 const identityBrand=value=>{const brand=clean(value).normalize("NFKC").toUpperCase().replace(/[^A-Z0-9]+/g,"");return brand==="CAT"||brand==="CATERPILLAR"?"CATERPILLAR":brand;};
