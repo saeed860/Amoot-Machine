@@ -441,6 +441,16 @@ Deno.serve(async (req) => {
         return fail(400,"TOO_MANY_PART_NUMBERS","حداکثر ۲۰ پارت‌نامبر در هر درخواست پذیرفته می‌شود.");
       if (attachment && (!["image/jpeg","image/png","image/webp"].includes(attachment.type) || attachment.size > 8 * 1024 * 1024))
         return fail(400,"INVALID_ATTACHMENT","فقط تصویر JPG، PNG یا WebP تا حداکثر ۸ مگابایت پذیرفته می‌شود.");
+      if (attachment) {
+        const signature = new Uint8Array(await attachment.slice(0, 12).arrayBuffer());
+        const isJpeg = attachment.type === "image/jpeg" && signature[0] === 0xff && signature[1] === 0xd8 && signature[2] === 0xff;
+        const isPng = attachment.type === "image/png" && [0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a].every((byte,index) => signature[index] === byte);
+        const isWebp = attachment.type === "image/webp" && signature.length >= 12 &&
+          String.fromCharCode(...signature.slice(0,4)) === "RIFF" &&
+          String.fromCharCode(...signature.slice(8,12)) === "WEBP";
+        if (!isJpeg && !isPng && !isWebp)
+          return fail(400,"INVALID_ATTACHMENT_CONTENT","محتوای فایل با نوع تصویر اعلام‌شده مطابقت ندارد.");
+      }
       const authHeader = req.headers.get("Authorization") ?? "";
       let quoteUserId = null;
       if (authHeader.startsWith("Bearer ")) {
