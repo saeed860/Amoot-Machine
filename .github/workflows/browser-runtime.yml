@@ -210,20 +210,31 @@ jobs:
                 arrangementNumber:url.searchParams.get('arrangementNumber'),
                 model:url.searchParams.get('model')
               });
-              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({
-                exactMatch:true,count:1,items:[{
-                  id:'machine-part-1',kind:'PART_REFERENCE',sku:'195-0329',name:'Engine oil lines',
-                  brand:'Caterpillar',category:'Lubrication system',machineModel:'C9',
-                  compatibleModels:['C9'],sourceSerialNumber:'C9A1-245; C9A246-UP',arrangementNumber:'3930595',
-                  verificationStatus:'REFERENCE',description:'بازه سریال مرجع: C9A1-245; C9A246-UP · Arrangement مرجع: 3930595 · منبع: Cat manual',
-                  imageUrl:null,priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/'
-                }]
-              })});
+              const model = url.searchParams.get('model');
+              if (!model) {
+                await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({
+                  exactMatch:true,count:0,items:[],modelRequired:true,candidateModels:['C18','C32','C9 Marine']
+                })});
+              } else {
+                await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({
+                  exactMatch:true,count:1,items:[{
+                    id:'machine-part-1',kind:'PART_REFERENCE',sku:'195-0329',name:'Engine oil lines',
+                    brand:'Caterpillar',category:'Lubrication system',machineModel:'C9 Marine',
+                    compatibleModels:['C9 Marine'],sourceSerialNumber:'C9A1-245; C9A246-UP',arrangementNumber:'3930595',
+                    verificationStatus:'REFERENCE',description:'بازه سریال مرجع: C9A1-245; C9A246-UP · Arrangement مرجع: 3930595 · منبع: Cat manual',
+                    imageUrl:null,priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/'
+                  }]
+                })});
+              }
             });
             await machinePage.goto('http://127.0.0.1:4173/search.html?mode=machine',{waitUntil:'domcontentloaded',timeout:8000});
             await machinePage.waitForSelector('#machineIdentifierForm',{timeout:8000});
             await machinePage.locator('#machineIdentifierForm input[name="serialNumber"]').fill('C9A300');
             await machinePage.locator('#machineIdentifierForm input[name="arrangementNumber"]').fill('3930595');
+            await machinePage.locator('#machineIdentifierForm button[type="submit"]').click();
+            await machinePage.waitForSelector('.machine-model-required',{timeout:5000});
+            const modelRequiredState=await machinePage.locator('#machineIdentifierForm input[name="machineModel"]').evaluate(el=>el.required);
+            if(!modelRequiredState) throw new Error('Ambiguous serial lookup did not require engine model');
             await machinePage.locator('#machineIdentifierForm input[name="machineModel"]').fill('C9');
             await machinePage.locator('#machineIdentifierForm button[type="submit"]').click();
             await machinePage.waitForSelector('.part-detail-card .part-number',{timeout:5000});
@@ -236,11 +247,12 @@ jobs:
             }));
             if(machineState.count!==1 || !machineState.partNumber.includes('195-0329') ||
                !machineState.description.includes('C9A1-245; C9A246-UP') || !machineState.description.includes('3930595') ||
-               machineQueries.length!==1 || machineQueries[0].serialNumber!=='C9A300' ||
-               machineQueries[0].arrangementNumber!=='3930595' || machineQueries[0].model!=='C9' || machineErrors.length) {
+               !modelRequiredState || machineQueries.length!==2 || machineQueries[0].serialNumber!=='C9A300' ||
+               machineQueries[0].arrangementNumber!=='3930595' || machineQueries[0].model!==null ||
+               machineQueries[1].model!=='C9' || machineErrors.length) {
               throw new Error('Machine serial / arrangement search failed: '+JSON.stringify({machineState,machineQueries,machineErrors}));
             }
-            checks.push({mode:'machine-identifier-search',state:machineState,queries:machineQueries,errors:machineErrors});
+            checks.push({mode:'machine-identifier-search',state:machineState,modelRequiredState,queries:machineQueries,errors:machineErrors});
             await machinePage.close();
 
             // Production checks are meaningful only after a push deployment; PR builds are not live yet.
