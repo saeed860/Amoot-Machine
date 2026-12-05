@@ -32,8 +32,8 @@
 <section class="search-intro"><div class="eyebrow">AMOOT MACHINE · PARTS FINDER</div><h1>جستجوی قطعات و پارت‌نامبر</h1><p>شماره فنی قطعه را وارد کنید؛ جستجو فقط در کاتالوگ پارت‌نامبرهای آموت انجام می‌شود.</p></section>
 <section class="search-panel">
 <form id="partsSearchForm" class="parts-search-form"><label for="partQuery">پارت‌نامبر</label><div class="search-input-row"><input id="partQuery" autocomplete="off" placeholder="مثلاً 119-2104 یا 1R-1808"><button class="btn yellow" type="submit">جستجو <span>⌕</span></button></div></form>
-<div class="batch-head"><button type="button" id="batchToggle" class="batch-toggle">＋ ورود گروهی پارت‌نامبرها</button><span>هر خط یک شماره فنی · حداکثر ۲۰ مورد در هر نوبت</span></div>
-<div id="batchPanel" class="batch-panel" hidden><label for="batchNumbers">فهرست پارت‌نامبرها</label><textarea id="batchNumbers" rows="4" placeholder="392-0217&#10;392-0205&#10;359-4020"></textarea><button type="button" id="batchSearch" class="btn dark">جستجوی گروهی</button></div>
+<div class="batch-head"><button type="button" id="batchToggle" class="batch-toggle">＋ ورود گروهی پارت‌نامبرها</button><a class="plate-inquiry-link" href="./search.html?mode=plate">استعلام با عکس پلاک</a><span>هر خط یک شماره فنی · حداکثر ۲۰ مورد در هر نوبت</span></div>
+<div id="batchPanel" class="batch-panel" hidden><label for="batchNumbers">فهرست پارت‌نامبرها</label><textarea id="batchNumbers" rows="4" placeholder="392-0217&#10;392-0205&#10;359-4020"></textarea><label class="batch-file-label" for="batchFile">یا بارگذاری فایل فهرست (.CSV / .TXT)<input id="batchFile" type="file" accept=".csv,.txt,text/csv,text/plain"><small>حداکثر ۲۰ پارت‌نامبر؛ در فایل CSV ستون اول خوانده می‌شود.</small></label><button type="button" id="batchSearch" class="btn dark">جستجوی گروهی</button></div>
 </section>
 <section class="filter-area">
 <div class="filter-title"><h2>فیلترها</h2><button type="button" id="clearFilters" class="text-button">پاک‌کردن فیلترها</button></div>
