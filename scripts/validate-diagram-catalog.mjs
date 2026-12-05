@@ -18,6 +18,7 @@ entries.forEach((entry, index) => {
     if (!String(entry[field] ?? "").trim()) add(index, field + " is required");
   }
   if (entry.assetType !== "ORIGINAL_AMOOT") add(index, "assetType must be ORIGINAL_AMOOT");
+  if (!["EXPLODED", "SCHEMATIC"].includes(entry.diagramType)) add(index, "diagramType must be EXPLODED or SCHEMATIC");
   if (entry.rights?.status !== "AMOOT_CREATED") add(index, "rights.status must be AMOOT_CREATED");
   if (entry.review?.status !== "VERIFIED") add(index, "review.status must be VERIFIED");
   if (!Array.isArray(entry.review?.evidenceRefs) || !entry.review.evidenceRefs.some(value => String(value ?? "").trim())) {
