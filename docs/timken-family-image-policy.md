@@ -30,6 +30,7 @@
 - `20261205150000_add_timken_ucp_pillow_block_image_metadata.sql` annotates the existing `TIMKEN-UCP205` row only when its image URL is exactly the official `UCP.jpg` asset.
 - `20261205153000_replace_reused_timken_302_series_generic_image.sql` replaces one reused Timken news image on 15 specifically named 302-series SKUs with the official TS family image and records family-level provenance.
 - `20261205160000_replace_timken_mounted_unit_family_images.sql` replaces third-party generic images only on eight UCP and five UCF SKUs with the corresponding official Timken family assets.
-- `20261205161000_replace_timken_ucfl_family_images.sql` replaces the same reused third-party image on eight UCFL SKUs with the official UCFL two-bolt oval-flange family asset. UCP, UCF, and UCFL are kept separate by housing construction.
+- `20261205161000_replace_timken_ucfl_family_images.sql` replaces the same reused third-party image on eight UCFL SKUs with the official UCFL two-bolt oval-flange family asset.
+- `20261205162000_replace_reused_timken_tapered_images.sql` replaces one reused third-party image on three SKUs that Timken independently lists in the TS single-row tapered family: 32310, 33208, and 594/592.
 
 These migrations do not change prices, stock, fitment, or descriptions. Image changes use exact SKU and previous-image guards.
