@@ -39,5 +39,6 @@
 - `20261205171000_add_timken_22206_family_image.sql` records the official Timken 22206EJW33 steel-cage family image.
 - `20261205172000_replace_timken_ts_302_series_family_images.sql` replaces third-party images on eleven 302-series SKUs with the official TS family image after Timken product pages confirmed their family classification.
 - `20261205173000_add_timken_ts_30219_30238_family_images.sql` records official TS family images for 30219 (official Timken catalog listing) and 30238 (official Timken product page).
+- `20261205174000_replace_timken_ts_303_322_323_family_images.sql` replaces third-party images on eight exact SKUs (30303, 30304, 30305, 30306, 30307, 32204, 32205, 32304) after official Timken product pages or the official TS catalog independently confirmed their family classification.
 
 These migrations do not change prices, stock, fitment, or descriptions. Image changes use exact SKU and previous-image guards.
