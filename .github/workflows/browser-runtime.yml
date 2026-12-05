@@ -532,3 +532,141 @@ jobs:
             await new Promise(resolve => server.close(resolve));
           }
           NODE
+      - name: Verify admin batch quotes rendering with mocked data
+        timeout-minutes: 3
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          import { createServer } from 'node:http';
+          import { readFile, stat } from 'node:fs/promises';
+          import { resolve, extname, sep } from 'node:path';
+
+          const root = process.cwd();
+          const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'};
+          const server = createServer(async (req,res) => {
+            try {
+              const url = new URL(req.url,'http://localhost');
+              const file = resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
+              if (file !== root && !file.startsWith(root + sep)) throw new Error('invalid path');
+              const info = await stat(file);
+              if (!info.isFile()) throw new Error('not a file');
+              let body = await readFile(file);
+              if (url.pathname === '/' || url.pathname.endsWith('/index.html')) {
+                const mode = url.searchParams.get('scripts') || 'all';
+                let html = body.toString();
+                html = html.replace(/<script src="\.\/([^"]+)"[^>]*><\/script>/g, (tag,name) => {
+                  const base = name.split('?')[0];
+                  return mode === 'all' || mode === base ? tag : '';
+                });
+                body = Buffer.from(html);
+              }
+              res.writeHead(200, {'Content-Type':types[extname(file)] || 'application/octet-stream','Cache-Control':'no-store'});
+              res.end(body);
+            } catch (error) { res.writeHead(404); res.end(String(error)); }
+          });
+          await new Promise(resolve => server.listen(4174,'127.0.0.1',resolve));
+          const browser = await chromium.launch({headless:true});
+          try {
+            const page = await browser.newPage({viewport:{width:390,height:844}});
+            const errors = [];
+            page.on('pageerror',error=>errors.push(error.message));
+            await page.addInitScript(()=>{
+              window.AMOOT_API_BASE_URL='https://mzcvmgxfcbspkyfqtjry.supabase.co/functions/v1/store-api';
+              window.AMOOT_SUPABASE_ANON_KEY='test-public-key';
+              localStorage.setItem('amoot_api_token_v1','mock-admin-token');
+              window.showModal=html=>{const modal=document.getElementById('modal');modal.classList.add('open');document.getElementById('modalBody').innerHTML=html;};
+              window.toast=()=>{};
+            });
+            const longBatch=Array.from({length:22},(_,i)=>String(1000000+i).replace(/(\d{3})(\d{4})/,'$1-$2'));
+            const fixture={items:[
+              {quoteNumber:'Q-TEST-BATCH',name:'مشتری آزمایشی',phone:'09000000000',productSku:null,status:'NEW',
+               message:'استعلام گروهی پارت‌نامبرها:\n1. 392-0217\n2. 195-0329\n3. 195-0762\nمدل دستگاه/موتور: C18\nشماره سریال دستگاه: REH10281\nشماره Arrangement: 123-4567\nمتن OCR پلاک (نیازمند بازبینی):\nCAT C18\nتوضیحات: بررسی نمونه',
+               machineModel:'C18',serialNumber:'REH10281',arrangementNumber:'123-4567',plateOcrText:'CAT C18',
+               attachmentUrl:'https://example.invalid/private-signed-image'},
+              {quoteNumber:'Q-TEST-LIMIT',name:'مشتری آزمایشی',phone:'09000000001',status:'NEW',
+               message:'استعلام گروهی پارت‌نامبرها:\n'+longBatch.map((part,i)=>(i+1)+'. '+part).join('\n')+'\nتوضیحات: سقف ۲۰ مورد',
+               machineModel:'C9'},
+              {quoteNumber:'Q-TEST-SINGLE',name:'مشتری آزمایشی',phone:'09000000002',productSku:'195-5168',status:'NEW',
+               message:'درخواست بررسی قطعه تکی',machineModel:'C32'}
+            ]};
+            await page.route('**/api/admin/quotes',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixture)}));
+            await page.goto('http://127.0.0.1:4174/?scripts=api-client.js',{waitUntil:'domcontentloaded',timeout:8000});
+            const baselineDocumentWidths={};
+            for(const width of [390,1280]){
+              await page.setViewportSize({width,height:844});
+              baselineDocumentWidths[width]=await page.evaluate(()=>document.documentElement.scrollWidth);
+            }
+            await page.setViewportSize({width:390,height:844});
+            await page.evaluate(async()=>{
+              if(typeof window.renderAdminQuotes!=='function')throw new Error('renderAdminQuotes was not exposed');
+              await window.renderAdminQuotes();
+            });
+            const result=await page.evaluate(()=>({
+              headers:[...document.querySelectorAll('thead th')].map(x=>x.textContent.trim()),
+              rows:[...document.querySelectorAll('tbody tr')].map(row=>({
+                quote:row.cells[0]?.textContent||'',
+                parts:[...row.querySelectorAll('.quote-part-list li')].map(x=>x.textContent.trim()),
+                partCell:row.cells[2]?.textContent||'',
+                details:row.cells[3]?.textContent||'',
+                html:row.cells[3]?.innerHTML||'',
+                status:row.querySelector('[data-quote-status]')?.value||''
+              })),
+              signedAttachment:document.querySelector('a[href^="https://example.invalid/"]')?.getAttribute('href')||'',
+              listColumns:getComputedStyle(document.querySelector('.quote-part-list')||document.body).gridTemplateColumns
+            }));
+            const batch=result.rows.find(row=>row.quote.includes('Q-TEST-BATCH'));
+            const limited=result.rows.find(row=>row.quote.includes('Q-TEST-LIMIT'));
+            const single=result.rows.find(row=>row.quote.includes('Q-TEST-SINGLE'));
+            if(!result.headers.includes('پارت‌نامبرهای درخواست')||batch?.parts.join(',')!=='392-0217,195-0329,195-0762'||
+               batch.details.includes('استعلام گروهی پارت‌نامبرها')||batch.html.includes('مدل دستگاه/موتور:')||batch.html.includes('شماره سریال دستگاه:')||batch.html.includes('متن OCR پلاک')||!batch.details.includes('REH10281')||
+               !batch.details.includes('123-4567')||!batch.details.includes('CAT C18')||
+               result.signedAttachment!=='https://example.invalid/private-signed-image'||
+               limited?.parts.length!==20||single?.partCell!=='195-5168'||
+               result.rows.some(row=>row.status!=='NEW')||errors.length) {
+              throw new Error('Admin quote rendering assertion failed: '+JSON.stringify({result,errors}));
+            }
+            const layoutChecks=[];
+            for (const width of [390,1280]) {
+              await page.setViewportSize({width,height:844});
+              const layout=await page.evaluate(()=> {
+                const root=document.documentElement;
+                const wrapper=document.querySelector('.table-wrap');
+                const table=document.querySelector('.table-wrap table');
+                const admin=document.querySelector('.modal-card');
+                return {
+                  viewportWidth:innerWidth,
+                  htmlClientWidth:root.clientWidth,htmlScrollWidth:root.scrollWidth,
+                  bodyClientWidth:document.body.clientWidth,bodyScrollWidth:document.body.scrollWidth,
+                  modalRect:(()=>{const r=document.querySelector('.modal').getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}})(),
+                  cardRect:(()=>{const r=document.querySelector('.modal-card').getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,clientWidth:document.querySelector('.modal-card').clientWidth,scrollWidth:document.querySelector('.modal-card').scrollWidth}})(),
+                  documentWidth:root.scrollWidth,
+                  wrapperClientWidth:wrapper?.clientWidth||0,
+                  wrapperScrollWidth:wrapper?.scrollWidth||0,
+                  wrapperOverflowX:wrapper?getComputedStyle(wrapper).overflowX:'',
+                  tableWidth:table?.getBoundingClientRect().width||0,
+                  adminFont:getComputedStyle(admin).fontFamily,
+                  headerWhiteSpace:getComputedStyle(document.querySelector('.quote-admin-table thead th')).whiteSpace,
+                  overflowers:[...document.querySelectorAll('body *')].map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right),width:Math.round(el.getBoundingClientRect().width),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth})).filter(x=>x.right>innerWidth+1||x.left< -1).slice(0,15)
+                };
+              });
+              layoutChecks.push(layout);
+            }
+            const mobile=layoutChecks[0],desktop=layoutChecks[1];
+            if(mobile.documentWidth>mobile.viewportWidth||mobile.wrapperOverflowX!=='auto'||
+               mobile.wrapperScrollWidth<=mobile.wrapperClientWidth||
+               !mobile.adminFont.includes('Estedad')||
+               mobile.headerWhiteSpace!=='normal'||desktop.headerWhiteSpace!=='normal'||
+               desktop.cardRect.left<0||desktop.cardRect.right>desktop.viewportWidth+1||
+               desktop.documentWidth>baselineDocumentWidths[1280]+1||
+               desktop.wrapperScrollWidth>desktop.wrapperClientWidth+1||
+               desktop.tableWidth>desktop.wrapperClientWidth+1) {
+              throw new Error('Admin quote responsive layout assertion failed: '+JSON.stringify(layoutChecks));
+            }
+            console.log(JSON.stringify({test:'admin-batch-quote-rendering',result,baselineDocumentWidths,layoutChecks,errors},null,2));
+            await page.close();
+          } finally {
+            await browser.close().catch(()=>{});
+            server.closeAllConnections();
+            await new Promise(resolve=>server.close(resolve));
+          }
+          NODE
