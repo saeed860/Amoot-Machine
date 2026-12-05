@@ -1,0 +1,4 @@
+-- Historical migration marker only.
+-- This version is already recorded as applied in the linked production Supabase project.
+-- Original SQL is absent from the current repository history.
+-- This marker is not a fresh-project bootstrap migration; reconstruct the original operation before provisioning a new project.
