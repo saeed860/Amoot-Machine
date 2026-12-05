@@ -87,6 +87,56 @@ jobs:
             const full = checks.find(x=>x.mode==='all');
             if (!full || full.state?.blocked || !['interactive','complete'].includes(full.state?.ready) || full.state?.catalogTotal<500 || full.state?.catalogGroups<1 || full.state?.products<1 || full.errors?.length) throw new Error('Full storefront failed startup test');
 
+            // Verify the customer equipment garage, saved parts list, and machine-search handoff.
+            const garagePage = await browser.newPage({ viewport:{width:390,height:844} });
+            const garageErrors = [];
+            garagePage.on('pageerror',e=>garageErrors.push(e.message));
+            await garagePage.goto('http://127.0.0.1:4173/my-equipment.html',{waitUntil:'domcontentloaded',timeout:8000});
+            await garagePage.locator('input[name="nickname"]').fill('لودر تست');
+            await garagePage.locator('input[name="model"]').fill('980H');
+            await garagePage.locator('input[name="serialNumber"]').fill('AAX01234');
+            await garagePage.locator('input[name="arrangementNumber"]').fill('3930595');
+            await garagePage.locator('#saveEquipment').click();
+            await garagePage.waitForSelector('.equipment-card');
+            const garageSaved = await garagePage.evaluate(()=>({
+              card:document.querySelector('.equipment-card')?.textContent||'',
+              count:document.querySelector('#equipmentCount')?.textContent||'',
+              mobileOverflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,
+              privacy:document.querySelector('.equipment-privacy')?.textContent||''
+            }));
+            if(!garageSaved.card.includes('لودر تست')||!garageSaved.card.includes('AAX01234')||garageSaved.mobileOverflow||!garageSaved.privacy.includes('همین مرورگر')) {
+              throw new Error('Equipment garage save/mobile/privacy check failed: '+JSON.stringify(garageSaved));
+            }
+            await garagePage.route('**/api/machine-parts**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[{kind:'PART_REFERENCE',sku:'195-0329',name:'Engine oil line',brand:'Caterpillar',compatibleModels:['C9'],verificationStatus:'REFERENCE'}]})}));
+            await garagePage.locator('.equipment-card-actions a').click();
+            await garagePage.waitForURL('**/search.html?mode=machine**',{timeout:8000});
+            await garagePage.waitForSelector('#machineIdentifierForm');
+            const machinePrefill=await garagePage.evaluate(()=>({
+              serial:document.querySelector('#machineIdentifierForm [name="serialNumber"]')?.value||'',
+              arrangement:document.querySelector('#machineIdentifierForm [name="arrangementNumber"]')?.value||'',
+              model:document.querySelector('#machineIdentifierForm [name="machineModel"]')?.value||'',
+              cards:document.querySelectorAll('.part-detail-card').length
+            }));
+            if(machinePrefill.serial!=='AAX01234'||machinePrefill.arrangement!=='3930595'||machinePrefill.model!=='980H'||machinePrefill.cards!==1||garageErrors.length) {
+              throw new Error('Equipment-to-machine-search handoff failed: '+JSON.stringify({machinePrefill,garageErrors}));
+            }
+            await garagePage.close();
+
+            const savedPartsPage=await browser.newPage();
+            await savedPartsPage.addInitScript(()=>localStorage.setItem('amoot:saved-parts:v1',JSON.stringify([{sku:'195-0329',name:'Engine oil line',brand:'Caterpillar',category:'Lubrication'}])));
+            await savedPartsPage.goto('http://127.0.0.1:4173/my-equipment.html',{waitUntil:'domcontentloaded',timeout:8000});
+            await savedPartsPage.waitForSelector('.saved-part-row');
+            const savedPartsState=await savedPartsPage.evaluate(()=>({
+              rows:document.querySelectorAll('.saved-part-row').length,
+              sku:document.querySelector('.saved-part-sku')?.textContent||'',
+              quoteHidden:document.querySelector('#savedPartsQuote')?.hidden
+            }));
+            if(savedPartsState.rows!==1||savedPartsState.sku!=='195-0329'||savedPartsState.quoteHidden) {
+              throw new Error('Saved-parts list check failed: '+JSON.stringify(savedPartsState));
+            }
+            await savedPartsPage.close();
+            checks.push({mode:'customer-equipment-garage-and-saved-parts',garageSaved,machinePrefill,savedPartsState,errors:garageErrors});
+
             // Verify that the homepage search bar routes to the full parts catalog.
             const homeSearchPage = await browser.newPage();
             let homeApiMockHits = 0;
