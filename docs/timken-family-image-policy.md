@@ -221,3 +221,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Timken's official Fafnir pages confirm 209K and 210K as open deep-groove ball bearings and display the official ball-family collage asset.
 - The ETP image is restricted to NU205ETP; the deep-groove collage is restricted to 209K and 210K. Both are marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photos.
 - Migration `20261205223000_replace_timken_nu205etp_209k_210k_images.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional TS imperial/metric image batch (2026-12-05)
+
+- Official Timken TS product pages individually confirm 15115 / 15245, 32038X, 32040X, 387A / 382, and HM212049 / HM212011.
+- All five use the official Timken TS family assembly illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
+- Migration `20261205223000_replace_timken_ts_15115_32038x_hm_pairs.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
