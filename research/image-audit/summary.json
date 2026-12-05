@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T15:15:25.328Z",
+  "generatedAt": "2026-12-05T15:17:49.046Z",
   "totalEligibleProductPages": 6352,
   "withApprovedImage": 701,
   "withoutApprovedImage": 5651,
@@ -12,7 +12,7 @@
   "catScene7ApprovedImageAssets": 703,
   "officialCatEvidenceFiles": 15,
   "officialCatEvidenceSkus": 235,
-  "knownInvalidImageUrlsExcluded": 7,
+  "knownInvalidImageUrlsExcluded": 6,
   "officialCatEvidenceApplied": 223,
   "officialCatEvidenceAssetsApplied": 703,
   "priorityCounts": {
