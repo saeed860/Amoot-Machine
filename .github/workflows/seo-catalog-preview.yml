@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   build-preview:
-    if: github.actor != 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'seo/consolidated-internal-link-remediation-2026-12-03' || github.head_ref == 'seo/long-tail-product-metadata-2026-12-04' || github.head_ref == 'fix/seo-product-title-integrity' || github.head_ref == 'seo/deduplicate-cat-prefixed-product-pages' || github.head_ref == 'seo/category-intent-audit-2026-12-04' || github.head_ref == 'seo/fix-catalog-contact-regression-2026-12-04' || github.head_ref == 'seo/model-technical-depth-and-authority')
+    if: github.actor != 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'seo/consolidated-internal-link-remediation-2026-12-03' || github.head_ref == 'seo/long-tail-product-metadata-2026-12-04' || github.head_ref == 'fix/seo-product-title-integrity' || github.head_ref == 'seo/deduplicate-cat-prefixed-product-pages' || github.head_ref == 'seo/category-intent-audit-2026-12-04' || github.head_ref == 'seo/fix-catalog-contact-regression-2026-12-04' || github.head_ref == 'seo/model-technical-depth-and-authority' || github.head_ref == 'fix/product-specs-structure-20261205')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
