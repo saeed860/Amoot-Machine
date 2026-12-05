@@ -313,3 +313,5 @@
 .parts-search-page .cat-diagram-link-secondary:hover{background:#343a3e;color:#ffc400}
 .parts-search-page .cat-diagram-tools small{color:#6f777c;font-size:9px;line-height:1.8}
 @media(max-width:600px){.parts-search-page .cat-diagram-actions{align-items:stretch;flex-direction:column;gap:6px}.parts-search-page .cat-diagram-link{width:100%;min-height:38px}.parts-search-page .cat-diagram-tools small{font-size:8px}}
+
+.parts-search-page .saved-part-action{margin-top:8px;padding-top:8px;border-top:1px solid #edf0f1}.parts-search-page .saved-part-button{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border:1px solid #f0df9e;border-radius:5px;background:#fff9e7;color:#705600;font:800 9px "Estedad",Tahoma,sans-serif}.parts-search-page .saved-part-button:disabled{border-color:#dce8df;background:#f0f7f2;color:#32734d;cursor:default}.saved-parts-quote[hidden]{display:none!important}
