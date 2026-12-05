@@ -218,7 +218,7 @@ async function runPlateOcr(){
   finally{button.disabled=false;}
 }
 $("#batchSearch").addEventListener("click",searchBatch);
-$(document).addEventListener("click",e=>{if(e.target?.id==="runPlateOcr")runPlateOcr();});
+document.addEventListener("click",e=>{if(e.target?.id==="runPlateOcr")runPlateOcr();});
 $("#partsSearchForm").addEventListener("submit",e=>{e.preventDefault();searchPartNumber($("#partQuery").value);});
 $("#resultsList").addEventListener("click",async e=>{
   if(e.target?.id==="loadMoreParts"&&!isLoading){fetchCatalogPage(currentPage+1,true,requestVersion);return;}

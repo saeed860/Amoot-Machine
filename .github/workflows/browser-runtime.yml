@@ -83,15 +83,19 @@ jobs:
             // Verify that the homepage search bar routes to the full parts catalog.
             const homeSearchPage = await browser.newPage();
             let homeApiMockHits = 0;
-            await homeSearchPage.route('**/api/products**', async route => {
-              homeApiMockHits++;
-              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[{id:'p1',kind:'PART_REFERENCE',verificationStatus:'REFERENCE',sku:'392-0217',name:'Fuel injector',brand:'Caterpillar',category:'قطعات موتور',machineModel:'3512B / 3516B',compatibleModels:['3508B','3512B','3516B'],technicalGroup:'Fuel system · Injector group',specifications:{length:{value:14.8,unit:'in'},height:{value:3,unit:'in'}},imageUrl:'https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-59fa0-8c001?fmt=WebP&wid=960',priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/en/catcorp/product/392-0217'}],partReferenceCount:1})});
-            });
+            const homeSearchErrors = [];
+            homeSearchPage.on('pageerror', e => homeSearchErrors.push(e.message));
             await homeSearchPage.goto('http://127.0.0.1:4173/', {waitUntil:'domcontentloaded',timeout:8000});
             await homeSearchPage.locator('#search').fill('392-0217');
             await homeSearchPage.locator('#quickSearchForm button[type=submit]').click();
             await homeSearchPage.waitForURL('**/search.html?q=392-0217', {timeout:8000});
-            await homeSearchPage.waitForSelector('.part-detail-card .part-number', {timeout:8000}).catch(async error => { console.log('Homepage search diagnostic', JSON.stringify({url:homeSearchPage.url(),mockHits:homeApiMockHits,body:(await homeSearchPage.locator('#resultsList').textContent().catch(()=>'')),status:(await homeSearchPage.locator('#searchStatus').textContent().catch(()=>'')),apiBase:await homeSearchPage.evaluate(()=>window.AMOOT_API_BASE_URL||'')})); throw error; });
+            await homeSearchPage.route('**/api/products**', async route => {
+              homeApiMockHits++;
+              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[{id:'p1',kind:'PART_REFERENCE',verificationStatus:'REFERENCE',sku:'392-0217',name:'Fuel injector',brand:'Caterpillar',category:'قطعات موتور',machineModel:'3512B / 3516B',compatibleModels:['3508B','3512B','3516B'],technicalGroup:'Fuel system · Injector group',specifications:{length:{value:14.8,unit:'in'},height:{value:3,unit:'in'}},imageUrl:'https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-59fa0-8c001?fmt=WebP&wid=960',priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/en/catcorp/product/392-0217'}],partReferenceCount:1})});
+            });
+            await homeSearchPage.locator('#partQuery').fill('392-0217');
+            await homeSearchPage.locator('#partsSearchForm button[type=submit]').click();
+            await homeSearchPage.waitForSelector('.part-detail-card .part-number', {timeout:8000}).catch(async error => { console.log('Homepage search diagnostic', JSON.stringify({url:homeSearchPage.url(),mockHits:homeApiMockHits,errors:homeSearchErrors,body:(await homeSearchPage.locator('#resultsList').textContent().catch(()=>'')),status:(await homeSearchPage.locator('#searchStatus').textContent().catch(()=>'')),apiBase:await homeSearchPage.evaluate(()=>window.AMOOT_API_BASE_URL||'')})); throw error; });
             const homeSearchState = await homeSearchPage.evaluate(() => ({
               path:location.pathname,query:new URLSearchParams(location.search).get('q'),
               cards:document.querySelectorAll('.part-detail-card').length,
@@ -100,7 +104,7 @@ jobs:
               fontFamily:getComputedStyle(document.querySelector('.search-intro h1')).fontFamily
             }));
             checks.push({mode:'homepage-quick-search',state:homeSearchState});
-            if (!homeSearchState.path.endsWith('/search.html') || homeSearchState.query!=='392-0217' || homeSearchState.cards<1 || !homeSearchState.part.includes('392-0217') || !homeSearchState.fontLink.includes('Estedad')) throw new Error('Homepage quick search did not open the styled parts catalog');
+            if (!homeSearchState.path.endsWith('/search.html') || homeSearchState.query!=='392-0217' || homeSearchState.cards<1 || !homeSearchState.part.includes('392-0217') || !homeSearchState.fontLink.includes('Estedad') || homeApiMockHits<1 || homeSearchErrors.length) throw new Error('Homepage quick search did not open the styled parts catalog');
             await homeSearchPage.close();
             const searchPage = await browser.newPage();
             const searchErrors = [], searched = [];
@@ -132,26 +136,36 @@ jobs:
             if (unknownState.cards!==0 || !unknownState.message.includes('هیچ محصولی ساخته')) throw new Error('Unknown part number was not kept catalog-only');
             await unknownPage.close();
 
-            // Verify the actual GitHub Pages site against the deployed Supabase API.
-            // This deliberately has no route mocks: browser origin, CORS, scripts and live data are exercised.
-            const livePage = await browser.newPage();
-            const liveErrors = [];
-            livePage.on('pageerror', e => liveErrors.push(e.message));
-            const liveResponse = await livePage.goto('https://saeed860.github.io/Amoot-Machine/search.html?q=392-0217', {waitUntil:'domcontentloaded',timeout:25000});
-            await livePage.waitForSelector('.part-detail-card .part-number', {timeout:25000});
-            const liveState = await livePage.evaluate(() => ({
-              title: document.title,
-              cards: document.querySelectorAll('.part-detail-card').length,
-              partNumbers: [...document.querySelectorAll('.part-detail-card .part-number')].map(x => x.textContent.trim()),
-              sourceLinks: document.querySelectorAll('.part-detail-card .catalog-source a').length,
-              inquiryButtons: document.querySelectorAll('.part-detail-card [data-open-quote]').length,
-              partImages:[...document.querySelectorAll('.part-detail-card .part-image')].map(img=>img.src)
-            }));
-            checks.push({mode:'live-production-search',http:liveResponse?.status(),state:liveState,errors:liveErrors});
-            if (liveResponse?.status()!==200 || liveState.cards<1 || !liveState.partNumbers.some(x=>x.includes('392-0217')) || !liveState.partImages.some(x=>x.includes('caterpillar.scene7.com')) || liveState.inquiryButtons!==0 || liveErrors.length) {
-              throw new Error('Live production search did not render the 392-0217 part card');
+            // Production checks are meaningful only after a push deployment; PR builds are not live yet.
+            if (process.env.GITHUB_EVENT_NAME === 'push') {
+              // Verify the actual GitHub Pages site against the deployed Supabase API.
+              // This deliberately has no route mocks: browser origin, CORS, scripts and live data are exercised.
+              const livePage = await browser.newPage();
+              const liveErrors = [], liveConsoleErrors = [], liveFailedRequests = [], liveApiResponses = [];
+              livePage.on('pageerror', e => liveErrors.push(e.message));
+              livePage.on('console', m => { if (m.type()==='error') liveConsoleErrors.push(m.text()); });
+              livePage.on('requestfailed', r => liveFailedRequests.push({url:r.url(),error:r.failure()?.errorText||''}));
+              livePage.on('response', r => { if (r.url().includes('/api/products')) liveApiResponses.push({url:r.url(),status:r.status()}); });
+              const liveResponse = await livePage.goto('https://saeed860.github.io/Amoot-Machine/search.html?q=392-0217', {waitUntil:'domcontentloaded',timeout:25000});
+              await livePage.waitForSelector('.part-detail-card .part-number', {timeout:25000}).catch(async error => {
+                console.log('Live search diagnostic', JSON.stringify({pageUrl:livePage.url(),apiBase:await livePage.evaluate(()=>window.AMOOT_API_BASE_URL||''),results:await livePage.locator('#resultsList').textContent().catch(()=>''),errors:liveErrors,consoleErrors:liveConsoleErrors,failedRequests:liveFailedRequests,apiResponses:liveApiResponses}));
+                throw error;
+              });
+              const liveState = await livePage.evaluate(() => ({
+                title: document.title,
+                cards: document.querySelectorAll('.part-detail-card').length,
+                partNumbers: [...document.querySelectorAll('.part-detail-card .part-number')].map(x => x.textContent.trim()),
+                sourceLinks: document.querySelectorAll('.part-detail-card .catalog-source a').length,
+                inquiryButtons: document.querySelectorAll('.part-detail-card [data-open-quote]').length,
+                partImages:[...document.querySelectorAll('.part-detail-card .part-image')].map(img=>img.src)
+              }));
+              checks.push({mode:'live-production-search',http:liveResponse?.status(),state:liveState,errors:liveErrors,consoleErrors:liveConsoleErrors,failedRequests:liveFailedRequests,apiResponses:liveApiResponses});
+              if (liveResponse?.status()!==200 || liveState.cards<1 || !liveState.partNumbers.some(x=>x.includes('392-0217')) || !liveState.partImages.some(x=>x.includes('caterpillar.scene7.com')) || liveState.inquiryButtons!==0 || liveErrors.length) {
+                throw new Error('Live production search did not render the 392-0217 part card');
+              }
+              await livePage.close();
             }
-            await livePage.close();
+
           } finally {
             await browser.close().catch(()=>{});
             server.closeAllConnections();
