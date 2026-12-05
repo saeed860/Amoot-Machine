@@ -243,3 +243,11 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Timken's official TS Engineering PDF, page 11, identifies both 32311 and 32311B in the TS tapered-roller bearing series.
 - Both use the official Timken TS family assembly illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
 - Migration `20261205225000_replace_timken_ts_32311_32311b.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional verified UCF/UCP mounted-unit image batch (2026-12-05)
+
+- Official Timken UCF205/UCF207/UCF208 product pages confirm the UCF 200 four-bolt square-flange housing family and display the official `Housed_Unit_U-Series_UCF305.JPG` asset.
+- Official Timken UCP205 product page confirms the UCP 200 two-bolt pillow-block family and its official `UCP.jpg` asset.
+- The family-specific assets are recorded for TIMKEN-UCF205, TIMKEN-UCF207, TIMKEN-UCF208, and UCP205 as `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
+- Migration `20261205230000_replace_timken_remaining_ucf_ucp_images.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
