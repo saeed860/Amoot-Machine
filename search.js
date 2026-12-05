@@ -261,7 +261,7 @@ async function searchMachineIdentifiers(event) {
     status.hidden = false; status.textContent = "شماره سریال یا Arrangement دستگاه را وارد کنید."; return;
   }
   button.disabled = true; button.textContent = "در حال جستجو…";
-  status.hidden = false; status.textContent = "در حال جستجوی شناسه دقیق در مراجع فنی آموت…";
+  status.hidden = false; status.textContent = "در حال جستجوی شماره یا بازه سریال در مراجع فنی آموت…";
   list.innerHTML = ""; $("#resultCount").textContent = "…";
   try {
     const url = new URL(apiBase + "/api/machine-parts");
@@ -273,7 +273,7 @@ async function searchMachineIdentifiers(event) {
     if (!response.ok) throw new Error(data.error?.message || "جستجوی شناسه دستگاه ناموفق بود.");
     const rows = Array.isArray(data.items) ? data.items : [];
     $("#resultCount").textContent = faNum(rows.length) + " نتیجه";
-    $("#resultsMeta").textContent = "جستجوی دقیق بر اساس شناسه ثبت‌شده در مرجع فنی؛ بدون تأیید خودکار سازگاری قطعه.";
+    $("#resultsMeta").textContent = "جستجو بر اساس شناسه دقیق یا بازه سریال ثبت‌شده در مرجع فنی؛ بدون تأیید خودکار سازگاری قطعه.";
     list.innerHTML = rows.length
       ? rows.map(card).join("")
       : '<div class="search-empty">برای این شناسه، مرجع قطعه‌ای ثبت نشده است. می‌توانید از <a href="./search.html?mode=plate">استعلام با عکس پلاک</a> استفاده کنید.</div>';
@@ -296,12 +296,12 @@ function setupMachineSearch() {
   if (intro) {
     const title = intro.querySelector("h1"), copy = intro.querySelector("p");
     if (title) title.textContent = "جستجوی قطعه با شماره سریال دستگاه";
-    if (copy) copy.textContent = "شماره سریال یا Arrangement درج‌شده روی پلاک موتور/دستگاه را وارد کنید. فقط مراجع فنی دارای همان شناسه دقیق نمایش داده می‌شوند.";
+    if (copy) copy.textContent = "شماره سریال یا Arrangement درج‌شده روی پلاک موتور/دستگاه را وارد کنید. مراجع دارای شماره دقیق یا بازه سریال منطبق نمایش داده می‌شوند؛ این نتیجه تأیید سازگاری قطعه نیست.";
   }
   const form = document.createElement("form");
   form.id = "machineIdentifierForm";
   form.className = "machine-identifier-form";
-  form.innerHTML = '<div class="machine-identifier-heading"><b>شناسه‌های درج‌شده روی پلاک</b><span>جستجوی دقیق، نه حدس سازگاری</span></div>' +
+  form.innerHTML = '<div class="machine-identifier-heading"><b>شناسه‌های درج‌شده روی پلاک</b><span>جستجوی دقیق و بازه‌ای، نه حدس سازگاری</span></div>' +
     '<div class="machine-identifier-grid">' +
     '<label>شماره سریال دستگاه<input name="serialNumber" maxlength="120" dir="ltr" placeholder="مثلاً REH10281"></label>' +
     '<label>شماره Arrangement<input name="arrangementNumber" maxlength="120" dir="ltr" placeholder="مثلاً 3930595"></label>' +
