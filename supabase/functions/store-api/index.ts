@@ -83,6 +83,41 @@ Deno.serve(async (req) => {
       return json({ items: data ?? [] });
     }
 
+    if (req.method === "GET" && path === "/api/cross-references") {
+      const u = new URL(req.url);
+      const rawPartNumber = clean(u.searchParams.get("partNumber"), 80);
+      const normalized = rawPartNumber.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (normalized.length < 2) return fail(400, "INVALID_PART_NUMBER", "پارت‌نامبر معتبر وارد کنید.");
+      const candidates = new Set<string>([rawPartNumber, "CAT-" + rawPartNumber, "CAT" + normalized, normalized]);
+      for (let i = 1; i < Math.min(7, normalized.length); i++) {
+        candidates.add(normalized.slice(0, i) + "-" + normalized.slice(i));
+        candidates.add("CAT-" + normalized.slice(0, i) + "-" + normalized.slice(i));
+      }
+      const { data, error } = await adminDb.from("cat_part_cross_references")
+        .select("cat_part_number,alternate_brand,alternate_part_number,source_name,source_url,source_note,verification_status,source_accessed_at")
+        .in("cat_part_number", [...candidates])
+        .order("alternate_brand", { ascending: true })
+        .order("alternate_part_number", { ascending: true })
+        .limit(30);
+      if (error) {
+        console.error("[store-api/cross-references] lookup failed", error.code, error.message);
+        return fail(500, "CROSS_REFERENCE_LOOKUP_FAILED", "دریافت مراجع جایگزین ناموفق بود.");
+      }
+      return json({
+        partNumber: rawPartNumber,
+        items: (data ?? []).map(row => ({
+          catPartNumber: row.cat_part_number,
+          alternateBrand: row.alternate_brand,
+          alternatePartNumber: row.alternate_part_number,
+          sourceName: row.source_name,
+          sourceUrl: row.source_url,
+          sourceNote: row.source_note,
+          verificationStatus: row.verification_status,
+          sourceAccessedAt: row.source_accessed_at
+        }))
+      });
+    }
+
     if (req.method === "GET" && path === "/api/seo-catalog") {
       const u = new URL(req.url);
       const page = Math.max(0, Math.min(200, Number.parseInt(u.searchParams.get("page") || "0", 10) || 0));
