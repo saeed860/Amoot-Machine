@@ -215,15 +215,15 @@ jobs:
                 exactMatch:true,count:1,items:[{
                   id:'machine-part-1',kind:'PART_REFERENCE',sku:'195-0329',name:'Engine oil lines',
                   brand:'Caterpillar',category:'Lubrication system',machineModel:'C9',
-                  compatibleModels:['C9'],sourceSerialNumber:'REH10281',arrangementNumber:'3930595',
-                  verificationStatus:'REFERENCE',description:'شماره سریال مرجع: REH10281 · Arrangement مرجع: 3930595 · منبع: Cat manual',
+                  compatibleModels:['C9'],sourceSerialNumber:'C9A1-245; C9A246-UP',arrangementNumber:'3930595',
+                  verificationStatus:'REFERENCE',description:'بازه سریال مرجع: C9A1-245; C9A246-UP · Arrangement مرجع: 3930595 · منبع: Cat manual',
                   imageUrl:null,priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/'
                 }]
               })});
             });
             await machinePage.goto('http://127.0.0.1:4173/search.html?mode=machine',{waitUntil:'domcontentloaded',timeout:8000});
             await machinePage.waitForSelector('#machineIdentifierForm',{timeout:8000});
-            await machinePage.locator('#machineIdentifierForm input[name="serialNumber"]').fill('REH10281');
+            await machinePage.locator('#machineIdentifierForm input[name="serialNumber"]').fill('C9A300');
             await machinePage.locator('#machineIdentifierForm input[name="arrangementNumber"]').fill('3930595');
             await machinePage.locator('#machineIdentifierForm input[name="machineModel"]').fill('C9');
             await machinePage.locator('#machineIdentifierForm button[type="submit"]').click();
@@ -236,8 +236,8 @@ jobs:
               description:document.querySelector('.part-detail-card p')?.textContent||''
             }));
             if(machineState.count!==1 || !machineState.partNumber.includes('195-0329') ||
-               !machineState.description.includes('REH10281') || !machineState.description.includes('3930595') ||
-               machineQueries.length!==1 || machineQueries[0].serialNumber!=='REH10281' ||
+               !machineState.description.includes('C9A1-245; C9A246-UP') || !machineState.description.includes('3930595') ||
+               machineQueries.length!==1 || machineQueries[0].serialNumber!=='C9A300' ||
                machineQueries[0].arrangementNumber!=='3930595' || machineQueries[0].model!=='C9' || machineErrors.length) {
               throw new Error('Machine serial / arrangement search failed: '+JSON.stringify({machineState,machineQueries,machineErrors}));
             }
