@@ -1,107 +1,178 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const registry=Array.isArray(window.AMOOT_DIAGRAM_CATALOG)?window.AMOOT_DIAGRAM_CATALOG:[];
+const apiBase=String(window.AMOOT_API_BASE_URL||"").replace(/\/$/,"");
+const anon=String(window.AMOOT_SUPABASE_ANON_KEY||"");
 const params=new URLSearchParams(location.search);
-let matches=[],currentDiagram=null,scale=1,panX=0,panY=0,drag=null,activeIndex=-1,parts=[];
 const norm=v=>String(v??"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
-const setStatus=v=>{$("diagramStatus").textContent=v;};
-const assetAllowed=v=>typeof v==="string"&&/^\.\/assets\/diagrams\/amoot\/[A-Za-z0-9._/-]+\.(?:svg|png|jpe?g|webp)$/i.test(v)&&!v.split("/").includes("..")&&!/[?#]/.test(v);
-function verified(d){
- return !!d&&d.assetType==="ORIGINAL_AMOOT"&&d.rights?.status==="AMOOT_CREATED"&&
-  d.review?.status==="VERIFIED"&&Array.isArray(d.review.evidenceRefs)&&d.review.evidenceRefs.length>0&&
-  Array.isArray(d.models)&&d.models.some(x=>norm(x))&&Array.isArray(d.serialPrefixes)&&d.serialPrefixes.some(x=>norm(x))&&
-  assetAllowed(d.imageUrl)&&Array.isArray(d.parts)&&d.parts.length>0;
-}
+let groups=[],activeGroup=null,parts=[],scale=1,panX=0,panY=0,drag=null,activeIndex=-1,controller=null;
 $("diagramSku").value=params.get("sku")||"";
 $("diagramModel").value=params.get("model")||"";
 $("diagramSerial").value=params.get("serial")||"";
-function showEmpty(title,message){
- currentDiagram=null;parts=[];activeIndex=-1;
- $("diagramTitle").textContent=title;
- $("diagramSubtitle").textContent=message;
- $("diagramCanvas").innerHTML='<div class="diagram-empty"><span class="diagram-empty-icon">⌕</span><b>نقشه اختصاصی منطبق ثبت نشده است</b><p>در حال حاضر برای این مشخصات، نقشه‌ای با مالکیت آموت و بازبینی فنی ثبت نشده است. نقشه حدسی یا تصویر خارجی جایگزین نمی‌شود.</p><div class="diagram-empty-actions"><a class="btn dark" href="./search.html?mode=machine">استعلام فنی از آموت</a></div></div>';
- $("diagramPartsList").innerHTML='<div class="diagram-parts-empty">فهرست قطعات تا زمان ثبت نقشه معتبر در دسترس نیست.</div>';
- $("diagramPartsCount").textContent="۰ مورد";$("diagramPartsFilter").value="";$("diagramPartsFilter").disabled=true;
- ["zoomIn","zoomOut","zoomReset"].forEach(id=>$(id).disabled=true);$("zoomReset").textContent="۱۰۰٪";setStatus("نقشه ثبت نشده");
+const groupLabels={
+ "COOLING SYSTEM":"سیستم خنک‌کاری",
+ "LUBRICATION SYSTEM":"سیستم روغن‌کاری",
+ "FUEL SYSTEM":"سیستم سوخت‌رسانی",
+ "ELECTRICAL AND STARTING SYSTEM":"سیستم برق و استارت",
+ "OPERATOR STATION / ELECTRICAL":"کابین و برق"
+};
+function groupLabel(value){const key=String(value||"").trim().toUpperCase();return groupLabels[key]||value||"سایر قطعات";}
+function statusLabel(item){
+ const status=String(item.verificationStatus||"").toUpperCase();
+ if(status==="OEM_VERIFIED")return "تأییدشده در مرجع OEM";
+ if(status==="REFERENCE")return "مرجع ثبت‌شده · نیازمند تأیید نهایی";
+ if(status==="NEEDS_SERIAL_CHECK")return "نیازمند بررسی فنی";
+ return "وضعیت تأییدنشده";
 }
-function findMatches(){
- currentDiagram=null;parts=[];activeIndex=-1;
+function serialLabel(item){
+ const kind=String(item.serialMatchType||"").toUpperCase();
+ return kind==="EXACT"?"تطبیق شماره دقیق":kind==="RANGE"?"داخل بازه سریال مرجع":"تطبیق سریال ثبت نشده";
+}
+function statusClass(item){
+ const status=String(item.verificationStatus||"").toUpperCase();
+ return status==="OEM_VERIFIED"?"verified":status==="REFERENCE"?"reference":"pending";
+}
+function setStatus(value){$("diagramStatus").textContent=value;}
+function resetViewer(){
+ activeGroup=null;parts=[];activeIndex=-1;scale=1;panX=0;panY=0;
+ $("diagramPartsFilter").value="";$("diagramPartsFilter").disabled=true;
+ $("diagramPartsList").innerHTML='<div class="diagram-parts-empty">پس از انتخاب یک گروه، فهرست قطعات اینجا نمایش داده می‌شود.</div>';
+ $("diagramPartsCount").textContent="۰ مورد";
  ["zoomIn","zoomOut","zoomReset"].forEach(id=>$(id).disabled=true);
- $("zoomReset").textContent="۱۰۰٪";$("diagramPartsFilter").value="";$("diagramPartsFilter").disabled=true;
- const sku=norm($("diagramSku").value),models=$("diagramModel").value.split(",").map(norm).filter(Boolean),serial=norm($("diagramSerial").value);
- if(!models.length||!serial){matches=[];renderMatches();showEmpty("مدل و شماره سریال لازم است","برای تطبیق دقیق، مدل موتور/دستگاه و شماره سریال کامل را وارد کنید. پارت‌نامبر اختیاری است.");setStatus("اطلاعات ناقص");return;}
- matches=registry.filter(d=>{
-  if(!verified(d))return false;
-  const modelOk=d.models.some(m=>models.includes(norm(m)));
-  const serialOk=d.serialPrefixes.some(prefix=>{const p=norm(prefix);return p.length>0&&serial.startsWith(p);});
-  const skuOk=!sku||(d.partNumbers||[]).some(x=>norm(x)===sku)||(d.parts||[]).some(p=>norm(p.partNumber)===sku);
-  return modelOk&&serialOk&&skuOk;
- });
- renderMatches();
- if(!matches.length){showEmpty("نقشه‌ای پیدا نشد","هیچ نقشه اختصاصیِ بازبینی‌شده‌ای با مدل، سریال و پارت‌نامبر واردشده تطبیق نداشت.");return;}
- $("diagramTitle").textContent="یک مجموعه را انتخاب کنید";
- $("diagramSubtitle").textContent="فقط نقشه‌هایی نمایش داده می‌شوند که مالکیت آموت، شواهد فنی و تطبیق سریال آن‌ها ثبت شده باشد.";
- $("diagramCanvas").innerHTML='<div class="diagram-empty"><span class="diagram-empty-icon">▦</span><b>'+matches.length.toLocaleString("fa-IR")+' مجموعه منطبق پیدا شد</b><p>از فهرست مجموعه‌های فنی بالا، یکی را انتخاب کنید.</p></div>';
- $("diagramPartsList").innerHTML='<div class="diagram-parts-empty">پس از انتخاب مجموعه، فهرست قطعات اینجا نمایش داده می‌شود.</div>';
- $("diagramPartsCount").textContent="۰ مورد";$("diagramPartsFilter").disabled=true;["zoomIn","zoomOut","zoomReset"].forEach(id=>$(id).disabled=true);
- setStatus(matches.length.toLocaleString("fa-IR")+" مجموعه منطبق");
+ $("zoomReset").textContent="۱۰۰٪";
 }
-function renderMatches(){
+function showEmpty(title,message){
+ resetViewer();
+ $("diagramTitle").textContent=title;$("diagramSubtitle").textContent=message;
+ $("diagramCanvas").innerHTML='<div class="diagram-empty"><span class="diagram-empty-icon">⌕</span><b>داده منطبق پیدا نشد</b><p>'+message+'</p><div class="diagram-empty-actions"><a class="btn dark" href="./search.html?mode=machine">استعلام فنی از آموت</a></div></div>';
+}
+function renderGroups(){
  const host=$("diagramMatches");host.replaceChildren();
- $("diagramMatchCount").textContent=matches.length.toLocaleString("fa-IR")+" مجموعه";
- $("diagramMatchSummary").textContent=matches.length?"مجموعه‌های منطبق با مدل و پیشوند سریال واردشده":"برای این مشخصات مجموعه‌ای ثبت نشده است.";
- if(!matches.length){const p=document.createElement("div");p.className="diagram-parts-empty";p.textContent="نتیجه‌ای برای نمایش وجود ندارد.";host.append(p);return;}
- matches.forEach((d,index)=>{
+ $("diagramMatchCount").textContent=groups.length.toLocaleString("fa-IR")+" گروه";
+ $("diagramMatchSummary").textContent=groups.length?"گروه‌های بازیابی‌شده با مدل و شماره سریال واردشده":"گروهی برای نمایش وجود ندارد.";
+ if(!groups.length){const p=document.createElement("div");p.className="diagram-parts-empty";p.textContent="برای این شناسه، گروه فنی دارای قطعات مرجع پیدا نشد.";host.append(p);return;}
+ groups.forEach((group,index)=>{
   const b=document.createElement("button");b.type="button";b.className="diagram-match-card";b.setAttribute("aria-pressed","false");
-  const title=document.createElement("b");title.textContent=d.title||d.group||"مجموعه قطعات";
-  const meta=document.createElement("small");meta.textContent=[d.modelLabel||d.models.join(" / "),d.group,d.parts.length.toLocaleString("fa-IR")+" قطعه"].filter(Boolean).join(" · ");
+  const title=document.createElement("b");title.textContent=groupLabel(group.name);
+  const verified=group.items.filter(x=>String(x.verificationStatus||"").toUpperCase()==="OEM_VERIFIED").length;
+  const meta=document.createElement("small");meta.textContent=group.items.length.toLocaleString("fa-IR")+" قطعه · "+verified.toLocaleString("fa-IR")+" مدخل تأییدشده OEM";
   const arrow=document.createElement("span");arrow.className="diagram-match-arrow";arrow.textContent="‹";b.append(title,meta,arrow);
-  b.addEventListener("click",()=>renderDiagram(d,index));host.append(b);
+  b.addEventListener("click",()=>renderGroup(group,index));host.append(b);
  });
 }
-function setZoom(value){if(!currentDiagram)return;scale=Math.max(.5,Math.min(4,value));applyTransform();}
-function applyTransform(){const stage=$("diagramStage");if(stage)stage.style.transform="translate("+panX+"px,"+panY+"px) scale("+scale+")";$("zoomReset").textContent=Math.round(scale*100).toLocaleString("fa-IR")+"٪";}
-function selectPart(index){
- if(!parts[index])return;activeIndex=index;
- $("diagramPartsList").querySelectorAll(".diagram-part-row").forEach((row,i)=>row.classList.toggle("active",i===index));
- $("diagramStage")?.querySelectorAll(".diagram-hotspot").forEach((mark,i)=>mark.classList.toggle("active",i===index));
+async function search(){
+ const sku=norm($("diagramSku").value),model=$("diagramModel").value.trim(),serial=$("diagramSerial").value.trim();
+ if(!model||!serial){showEmpty("مدل و شماره سریال لازم است","برای جستجو، مدل دستگاه/موتور و شماره سریال کامل را وارد کنید. پارت‌نامبر اختیاری است.");setStatus("اطلاعات ناقص");return;}
+ if(!apiBase||!anon){showEmpty("اتصال کاتالوگ تنظیم نشده","تنظیمات اتصال امن کاتالوگ در دسترس نیست. از استعلام فنی آموت استفاده کنید.");setStatus("اتصال برقرار نیست");return;}
+ controller?.abort();controller=new AbortController();resetViewer();groups=[];
+ $("diagramMatches").innerHTML='<div class="diagram-parts-empty">در حال دریافت گروه‌ها و قطعات منطبق…</div>';
+ $("diagramMatchCount").textContent="…";$("diagramMatchSummary").textContent="در حال بررسی مدل و شماره سریال";
+ $("diagramTitle").textContent="در حال جستجوی کاتالوگ";$("diagramSubtitle").textContent="در حال دریافت اطلاعات فنی ثبت‌شده.";
+ $("diagramCanvas").innerHTML='<div class="diagram-empty"><span class="diagram-empty-icon">⌕</span><b>در حال جستجو…</b><p>اطلاعات مرجع با مدل و سریال واردشده تطبیق داده می‌شود.</p></div>';setStatus("در حال جستجو");
+ try{
+  const url=new URL(apiBase+"/api/machine-parts");
+  url.searchParams.set("serialNumber",serial);url.searchParams.set("model",model);url.searchParams.set("page","0");url.searchParams.set("pageSize","200");
+  let data=null,items=[];
+  for(let page=0;page<5;page++){
+   url.searchParams.set("page",String(page));
+   const response=await fetch(url.toString(),{headers:{apikey:anon},signal:controller.signal});
+   const payload=await response.json();
+   if(!response.ok)throw new Error(payload.error?.message||"دریافت اطلاعات فنی ناموفق بود.");
+   data=payload;items.push(...(Array.isArray(payload.items)?payload.items:[]));
+   if(!payload.hasMore)break;
+  }
+  if(controller.signal.aborted)return;
+  if(sku)items=items.filter(item=>norm(item.sku)===sku);
+  const grouped=new Map();
+  items.forEach(item=>{
+   const name=String(item.technicalGroup||item.category||"سایر قطعات").trim();
+   if(!grouped.has(name))grouped.set(name,[]);
+   grouped.get(name).push(item);
+  });
+  groups=[...grouped.entries()].map(([name,rows])=>({name,items:rows})).sort((a,b)=>b.items.length-a.items.length);
+  renderGroups();
+  const total=Number(data?.totalCount??items.length);
+  if(!groups.length){showEmpty("قطعه‌ای پیدا نشد",sku?"این پارت‌نامبر در نتایج منطبق با مدل و سریال واردشده وجود ندارد.":"در کاتالوگ فعلی قطعه‌ای با این ترکیب مدل و سریال ثبت نشده است.");setStatus("بدون نتیجه");return;}
+  $("diagramTitle").textContent="گروه فنی را انتخاب کنید";
+  $("diagramSubtitle").textContent=items.length.toLocaleString("fa-IR")+" مدخل از مراجع فنی بازیابی شد؛ وضعیت هر مدخل در فهرست مشخص است.";
+  $("diagramCanvas").innerHTML='<div class="diagram-empty"><span class="diagram-empty-icon">▦</span><b>'+groups.length.toLocaleString("fa-IR")+' گروه فنی پیدا شد</b><p>برای مشاهده شماره‌ها و اطلاعات هر قطعه، یکی از گروه‌های بالا را انتخاب کنید.</p></div>';
+  setStatus(items.length.toLocaleString("fa-IR")+" قطعه مرجع");
+  $("diagramMatchSummary").textContent=items.length.toLocaleString("fa-IR")+" مدخل بازیابی‌شده از کاتالوگ";
+ }catch(error){
+  if(error.name==="AbortError")return;
+  groups=[];renderGroups();showEmpty("خطا در دریافت کاتالوگ",error.message||"ارتباط با کاتالوگ فنی برقرار نشد.");setStatus("خطای دریافت");
+ }finally{if(controller&&!controller.signal.aborted)controller=null;}
+}
+function renderGroup(group,index){
+ activeGroup=group;parts=group.items;activeIndex=-1;scale=1;panX=0;panY=0;
+ $("diagramMatches").querySelectorAll(".diagram-match-card").forEach((b,i)=>{b.classList.toggle("active",i===index);b.setAttribute("aria-pressed",i===index?"true":"false");});
+ $("diagramTitle").textContent=groupLabel(group.name);
+ $("diagramSubtitle").textContent=$("diagramModel").value.trim()+" · سریال "+$("diagramSerial").value.trim()+" · "+parts.length.toLocaleString("fa-IR")+" مدخل مرجع";
+ $("diagramPartsFilter").disabled=false;$("diagramPartsFilter").value="";renderParts();
+ $("diagramCanvas").replaceChildren();
+ const map=document.createElement("div");map.className="diagram-structure-map";
+ const head=document.createElement("div");head.className="diagram-structure-head";
+ const name=document.createElement("b");name.textContent=groupLabel(group.name);
+ const count=document.createElement("span");count.textContent=parts.length.toLocaleString("fa-IR")+" قطعه";head.append(name,count);
+ const note=document.createElement("p");note.className="diagram-structure-note";note.textContent="نمای ساختاری داده‌های کاتالوگ؛ چیدمان کارت‌ها محل فیزیکی قطعات، ارتباط مونتاژی یا ترتیب باز و بسته‌کردن را نشان نمی‌دهد.";
+ const nodes=document.createElement("div");nodes.className="diagram-structure-nodes";nodes.id="diagramStructureNodes";
+ map.append(head,note,nodes);$("diagramCanvas").append(map);renderMapNodes();
+ ["zoomIn","zoomOut","zoomReset"].forEach(id=>$(id).disabled=false);setZoom(1);setStatus("نمای ساختاری · مرجع فنی");
+}
+function filteredParts(){
+ const query=norm($("diagramPartsFilter").value);
+ return parts.map((part,index)=>({part,index})).filter(({part})=>!query||norm([part.sku,part.name,part.sourceDocumentRef,part.arrangementNumber].join(" ")).includes(query));
+}
+function renderMapNodes(){
+ const host=$("diagramStructureNodes");if(!host)return;host.replaceChildren();
+ filteredParts().forEach(({part,index})=>{
+  const b=document.createElement("button");b.type="button";b.className="diagram-structure-node";b.dataset.index=String(index);
+  const n=document.createElement("span");n.className="diagram-structure-node-index";n.textContent=String(index+1).padStart(2,"0");
+  const body=document.createElement("span");body.className="diagram-structure-node-body";
+  const sku=document.createElement("b");sku.dir="ltr";sku.textContent=part.sku||"شماره ثبت نشده";
+  const label=document.createElement("small");label.textContent=part.name||"شرح ثبت نشده";
+  const badge=document.createElement("em");badge.className="diagram-status-pill "+statusClass(part);badge.textContent=statusLabel(part);
+  body.append(sku,label,badge);b.append(n,body);b.addEventListener("click",()=>selectPart(index));host.append(b);
+ });
+ if(!host.children.length){const p=document.createElement("p");p.className="diagram-parts-empty";p.textContent="قطعه‌ای با این عبارت پیدا نشد.";host.append(p);}
 }
 function renderParts(){
- const query=norm($("diagramPartsFilter").value),host=$("diagramPartsList");host.replaceChildren();let shown=0;
- parts.forEach((part,index)=>{
-  if(query&&!norm([part.partNumber,part.name,part.position].join(" ")).includes(query))return;
-  shown++;const row=document.createElement("button");row.type="button";row.className="diagram-part-row";row.dataset.index=String(index);
-  const number=document.createElement("span");number.className="diagram-part-number";number.textContent=String(part.position??index+1);
-  const detail=document.createElement("span"),name=document.createElement("b"),sku=document.createElement("small");
-  name.textContent=part.name||"قطعه";sku.textContent=part.partNumber||"شماره فنی ثبت نشده";detail.append(name,sku);row.append(number,detail);row.addEventListener("click",()=>selectPart(index));host.append(row);
+ const host=$("diagramPartsList");host.replaceChildren();
+ filteredParts().forEach(({part,index})=>{
+  const row=document.createElement("button");row.type="button";row.className="diagram-part-row";row.dataset.index=String(index);
+  const number=document.createElement("span");number.className="diagram-part-number";number.textContent=String(index+1);
+  const detail=document.createElement("span");detail.className="diagram-part-row-detail";
+  const name=document.createElement("b");name.textContent=part.name||"قطعه";
+  const sku=document.createElement("small");sku.dir="ltr";sku.textContent=part.sku||"شماره فنی ثبت نشده";
+  const badge=document.createElement("em");badge.className="diagram-status-pill "+statusClass(part);badge.textContent=statusLabel(part);
+  detail.append(name,sku,badge);row.append(number,detail);row.addEventListener("click",()=>selectPart(index));host.append(row);
  });
- $("diagramPartsCount").textContent=shown.toLocaleString("fa-IR")+" از "+parts.length.toLocaleString("fa-IR")+" مورد";
- if(!shown){const p=document.createElement("div");p.className="diagram-parts-empty";p.textContent="قطعه‌ای با این عبارت پیدا نشد.";host.append(p);}
+ $("diagramPartsCount").textContent=filteredParts().length.toLocaleString("fa-IR")+" از "+parts.length.toLocaleString("fa-IR")+" مورد";
+ if(!filteredParts().length){const p=document.createElement("div");p.className="diagram-parts-empty";p.textContent="قطعه‌ای با این عبارت پیدا نشد.";host.append(p);}
 }
-function renderDiagram(d,index){
- if(!verified(d))return;currentDiagram=d;parts=d.parts;scale=1;panX=0;panY=0;activeIndex=-1;
- $("diagramMatches").querySelectorAll(".diagram-match-card").forEach((b,i)=>{b.classList.toggle("active",i===index);b.setAttribute("aria-pressed",i===index?"true":"false");});
- $("diagramTitle").textContent=d.title||d.group||"نقشه قطعات";
- $("diagramSubtitle").textContent=[d.modelLabel,d.serialLabel,d.group].filter(Boolean).join(" · ");
- const stage=document.createElement("div");stage.className="diagram-image-stage";stage.id="diagramStage";
- const image=document.createElement("img");image.src=d.imageUrl;image.alt="نقشه اختصاصی آموت "+String(d.title||"قطعات");image.draggable=false;
- image.addEventListener("error",()=>{showEmpty("فایل نقشه در دسترس نیست","فایل ثبت‌شده در مخزن نقشه‌های اختصاصی آموت پیدا نشد؛ برای جلوگیری از نمایش محتوای اشتباه، نقشه بارگذاری نشد.");});
- stage.append(image);
- d.parts.forEach((part,i)=>{
-  const x=Number(part.x),y=Number(part.y);if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>100||y<0||y>100)return;
-  const mark=document.createElement("button");mark.className="diagram-hotspot";mark.type="button";mark.textContent=String(part.position??i+1);mark.style.left=x+"%";mark.style.top=y+"%";mark.setAttribute("aria-label","قطعه شماره "+String(part.position??i+1));mark.addEventListener("click",e=>{e.stopPropagation();selectPart(i);});stage.append(mark);
- });
- $("diagramCanvas").replaceChildren(stage);$("diagramPartsFilter").disabled=false;$("diagramPartsFilter").value="";renderParts();
- ["zoomIn","zoomOut","zoomReset"].forEach(id=>$(id).disabled=false);setZoom(1);setStatus("نقشه اختصاصی بازبینی‌شده");
+function selectPart(index){
+ const part=parts[index];if(!part)return;activeIndex=index;
+ document.querySelectorAll(".diagram-part-row,.diagram-structure-node").forEach(el=>el.classList.toggle("active",Number(el.dataset.index)===index));
+ let detail=$("diagramPartDetail");if(detail)detail.remove();
+ detail=document.createElement("div");detail.id="diagramPartDetail";detail.className="diagram-part-detail";
+ const title=document.createElement("b");title.textContent=part.name||"قطعه";
+ const sku=document.createElement("strong");sku.dir="ltr";sku.textContent=part.sku||"—";
+ const status=document.createElement("p");status.textContent=statusLabel(part)+" · "+serialLabel(part);
+ const refs=document.createElement("p");refs.textContent=[part.sourceSerialNumber?"بازه سریال مرجع: "+part.sourceSerialNumber:"",part.arrangementNumber?"Arrangement: "+part.arrangementNumber:"",part.sourceDocumentRef?"سند مرجع: "+part.sourceDocumentRef:""].filter(Boolean).join(" · ")||"جزئیات مرجع تکمیلی ثبت نشده است.";
+ const link=document.createElement("a");link.href="./search.html?q="+encodeURIComponent(part.sku||"");link.textContent="جستجوی این شماره فنی ↗";
+ detail.append(title,sku,status,refs,link);
+ const source=String(part.sourceUrl||"");if(/^https?:\/\//i.test(source)){const a=document.createElement("a");a.href=source;a.target="_blank";a.rel="noopener noreferrer";a.textContent="مشاهده منبع ثبت‌شده ↗";detail.append(a);}
+ $("diagramPartsList").append(detail);
 }
-$("diagramSearch").addEventListener("click",findMatches);
-["diagramSku","diagramModel","diagramSerial"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")findMatches();}));
-$("diagramPartsFilter").addEventListener("input",renderParts);
+function setZoom(value){if(!activeGroup)return;scale=Math.max(.6,Math.min(3,value));applyTransform();}
+function applyTransform(){const node=$("diagramStructureNodes");if(node)node.style.transform="translate("+panX+"px,"+panY+"px) scale("+scale+")";$("zoomReset").textContent=Math.round(scale*100).toLocaleString("fa-IR")+"٪";}
+$("diagramSearch").addEventListener("click",search);
+["diagramSku","diagramModel","diagramSerial"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")search();}));
+$("diagramPartsFilter").addEventListener("input",()=>{renderParts();renderMapNodes();});
 $("zoomIn").addEventListener("click",()=>setZoom(scale+.2));$("zoomOut").addEventListener("click",()=>setZoom(scale-.2));$("zoomReset").addEventListener("click",()=>{panX=0;panY=0;setZoom(1);});
-$("diagramCanvas").addEventListener("wheel",e=>{if(!currentDiagram)return;e.preventDefault();setZoom(scale+(e.deltaY<0?.1:-.1));},{passive:false});
-$("diagramCanvas").addEventListener("pointerdown",e=>{if(!currentDiagram||e.target.closest("button"))return;drag={x:e.clientX-panX,y:e.clientY-panY};$("diagramCanvas").setPointerCapture(e.pointerId);});
+$("diagramCanvas").addEventListener("wheel",e=>{if(!activeGroup)return;e.preventDefault();setZoom(scale+(e.deltaY<0?.1:-.1));},{passive:false});
+$("diagramCanvas").addEventListener("pointerdown",e=>{if(!activeGroup||e.target.closest("button"))return;drag={x:e.clientX-panX,y:e.clientY-panY};$("diagramCanvas").setPointerCapture(e.pointerId);});
 $("diagramCanvas").addEventListener("pointermove",e=>{if(!drag)return;panX=e.clientX-drag.x;panY=e.clientY-drag.y;applyTransform();});
 ["pointerup","pointercancel","lostpointercapture"].forEach(name=>$("diagramCanvas").addEventListener(name,()=>{drag=null;}));
-if(params.get("sku")||params.get("model")||params.get("serial"))findMatches();
+if(params.get("sku")&&params.get("model")&&params.get("serial"))search();
 })();
