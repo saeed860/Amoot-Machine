@@ -506,10 +506,6 @@ await writeFile(join(root,"sitemap.xml"),xml,"utf8");
 const xmlEsc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&apos;");
 // Keep image sitemap entries identical to images actually approved for each product page.
 const imageUrls=items.map(p=>({...p,approvedImageRefs:approvedImageRefsForProduct(p)})).filter(p=>p.approvedImageRefs.length);
- ...p,
- approvedImageRefs:[...new Set([p.imageUrl,...(p.imageGallery||[])].map(url).filter(Boolean))]
-  .filter(src=>p.officialCatImageVerified||imageContainsSku(src,p.sku))
-})).filter(p=>p.approvedImageRefs.length);
 const imageSitemapAssets=imageUrls.reduce((total,p)=>total+p.approvedImageRefs.length,0);
 const imageXml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+imageUrls.map(p=>{
  const images=p.approvedImageRefs;
