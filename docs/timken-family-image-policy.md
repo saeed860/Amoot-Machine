@@ -37,6 +37,7 @@
 - `20261205165000_replace_timken_ts_family_images_batch.sql` replaces third-party images on five additional SKUs independently listed by Timken in the TS metric single-row family: 31316, 32008X, 32018X, 32924, and 33013.
 - `20261205170000_replace_timken_spherical_family_images.sql` records official family-level images for verified EJW33 steel-cage and EMW33 brass-cage spherical roller bearings.
 - `20261205171000_add_timken_22206_family_image.sql` records the official Timken 22206EJW33 steel-cage family image.
-- `20261205172000_replace_timken_ts_302_series_family_images.sql` replaces third-party images on eleven 302-series SKUs (30215, 30220, 30221, 30222, 30224, 30228, 30230, 30232, 30234, 30236, 30240) with the official TS family image after Timken product pages confirmed their family classification.
+- `20261205172000_replace_timken_ts_302_series_family_images.sql` replaces third-party images on eleven 302-series SKUs with the official TS family image after Timken product pages confirmed their family classification.
+- `20261205173000_add_timken_ts_30219_30238_family_images.sql` records official TS family images for 30219 (official Timken catalog listing) and 30238 (official Timken product page).
 
 These migrations do not change prices, stock, fitment, or descriptions. Image changes use exact SKU and previous-image guards.
