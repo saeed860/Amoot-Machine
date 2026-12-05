@@ -4,7 +4,7 @@
  *
  * Entry schema:
  * {
- *   title, group, modelLabel, models: ["C18 MARINE"],
+ *   title, group, modelLabel, diagramType: "EXPLODED", models: ["C18 MARINE"],
  *   partNumbers: ["195-0329"], serialPrefixes: ["CKH"],
  *   imageUrl: "assets/owned-diagrams/c18-lubrication.svg",
  *   assetType: "ORIGINAL_AMOOT",
