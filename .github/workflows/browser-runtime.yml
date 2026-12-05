@@ -634,7 +634,8 @@ jobs:
                   wrapperScrollWidth:wrapper?.scrollWidth||0,
                   wrapperOverflowX:wrapper?getComputedStyle(wrapper).overflowX:'',
                   tableWidth:table?.getBoundingClientRect().width||0,
-                  adminFont:getComputedStyle(admin).fontFamily,\n                  headerWhiteSpace:getComputedStyle(document.querySelector('.quote-admin-table thead th')).whiteSpace
+                  adminFont:getComputedStyle(admin).fontFamily,\n                  headerWhiteSpace:getComputedStyle(document.querySelector('.quote-admin-table thead th')).whiteSpace,
+                  overflowers:[...document.querySelectorAll('body *')].map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right),width:Math.round(el.getBoundingClientRect().width),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth})).filter(x=>x.right>innerWidth+1||x.left< -1).slice(0,15)
                 };
               });
               layoutChecks.push(layout);
