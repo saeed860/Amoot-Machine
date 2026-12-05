@@ -65,3 +65,125 @@
 .diagram-review-item{display:grid;gap:4px;padding:9px 10px;border:1px solid #eee1b5;border-radius:8px;background:#fff}
 .diagram-review-item b{font-size:10px;overflow-wrap:anywhere}
 .diagram-review-item small,.diagram-review-more{color:#72706a;font-size:9px;line-height:1.8}
+
+
+/* AMOOT DIAGRAM VIEWER — consistent catalogue visual system */
+.diagram-viewer-page{--am-yellow:#ffc400;--am-charcoal:#202326;--am-ink:#202629;--am-muted:#778187;--am-line:#e4e9eb;background:#f3f5f6;color:var(--am-ink);font-family:"Estedad",Tahoma,sans-serif}
+.diagram-viewer-page .diagram-main{width:calc(100% - 40px);max-width:1180px;padding:25px 0 52px}
+.diagram-viewer-page .diagram-intro{position:relative;isolation:isolate;overflow:hidden;min-height:142px;margin:0 0 14px;padding:24px 30px;display:flex;flex-direction:column;justify-content:center;border-radius:11px;background:linear-gradient(112deg,#1b2023,#30393e);color:#fff;box-shadow:0 8px 22px #17212b12}
+.diagram-viewer-page .diagram-intro:before{content:"";position:absolute;z-index:-1;width:270px;height:270px;left:-80px;top:-145px;border:1px solid #ffffff14;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.diagram-viewer-page .diagram-intro:after{content:"";position:absolute;z-index:-1;left:17%;bottom:-100px;width:180px;height:180px;border-radius:50%;background:#ffc400;opacity:.1;filter:blur(35px)}
+.diagram-viewer-page .diagram-intro .eyebrow{font-size:9px;letter-spacing:1.1px;color:#ffe27a}
+.diagram-viewer-page .diagram-intro h1{margin:6px 0 3px;color:#fff;font-size:clamp(22px,2.3vw,29px);line-height:1.5}
+.diagram-viewer-page .diagram-intro p{max-width:760px;margin:0;color:#cbd1d4;font-size:10px;line-height:1.95}
+.diagram-viewer-page .diagram-lookup,.diagram-viewer-page .diagram-matches,.diagram-viewer-page .diagram-workspace,.diagram-viewer-page .diagram-note{margin:0 0 13px;padding:17px 19px;border:1px solid var(--am-line);border-radius:9px;background:#fff;box-shadow:0 4px 14px #17212b06}
+.diagram-viewer-page .diagram-lookup{border-top:3px solid var(--am-yellow)}
+.diagram-viewer-page .diagram-lookup-grid{gap:11px}
+.diagram-viewer-page .diagram-lookup label{gap:6px;color:#394247;font-size:10px;font-weight:800}
+.diagram-viewer-page .diagram-lookup label small{margin-right:4px;color:#8a6b00;font-size:9px}
+.diagram-viewer-page .diagram-lookup input{height:43px;min-height:43px;padding:0 12px;border:1px solid #dce2e5;border-radius:6px;background:#fafbfb;color:#242b2f;font:500 11px "Estedad",Tahoma,sans-serif}
+.diagram-viewer-page .diagram-lookup input:focus,.diagram-viewer-page .diagram-parts-filter input:focus{outline:0;border-color:#d5ad19;box-shadow:0 0 0 3px #ffc40025;background:#fff}
+.diagram-viewer-page .diagram-lookup-actions{gap:12px;margin-top:13px}
+.diagram-viewer-page .diagram-lookup-actions .btn{min-height:40px;padding:0 18px;border-radius:6px;font:800 10px "Estedad",Tahoma,sans-serif}
+.diagram-viewer-page .diagram-lookup-actions .btn.yellow{background:#ffc400;color:#202326}
+.diagram-viewer-page .diagram-lookup-actions>a{color:#806300;font-size:10px;font-weight:800;text-decoration:none}
+.diagram-viewer-page .diagram-lookup-actions>a:hover{text-decoration:underline}
+.diagram-viewer-page .diagram-lookup-hint{margin:10px 0 0;padding-top:9px;border-top:1px solid #eef0f1;color:#788187;font-size:9px;line-height:1.9}
+.diagram-viewer-page .diagram-matches{padding:17px 19px}
+.diagram-viewer-page .diagram-matches-head{margin-bottom:12px;padding-bottom:11px;border-bottom:1px solid #eef0f1}
+.diagram-viewer-page .diagram-matches-head h2,.diagram-viewer-page .diagram-workspace-head h2{display:flex;align-items:center;gap:8px;margin:0;color:#252c30;font-size:15px;font-weight:900}
+.diagram-viewer-page .diagram-matches-head h2:before,.diagram-viewer-page .diagram-workspace-head h2:before{content:"";width:4px;height:18px;border-radius:3px;background:var(--am-yellow)}
+.diagram-viewer-page .diagram-matches-head p,.diagram-viewer-page .diagram-workspace-head p{margin:4px 0 0;color:#828b90;font-size:9px;line-height:1.9}
+.diagram-viewer-page .diagram-matches-head>span{padding:5px 10px;border:1px solid #f0e3b6;border-radius:20px;background:#fffbef;color:#806300;font-size:9px;font-weight:900}
+.diagram-viewer-page .diagram-match-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.diagram-viewer-page .diagram-match-card{min-height:68px;padding:12px 44px 12px 12px;border:1px solid #e2e7e9;border-radius:7px;background:linear-gradient(145deg,#fff,#fafbfb);box-shadow:0 2px 8px #20232605;transition:border-color .16s,background .16s,box-shadow .16s}
+.diagram-viewer-page .diagram-match-card:hover,.diagram-viewer-page .diagram-match-card:focus-visible,.diagram-viewer-page .diagram-match-card.active{border-color:#e0b21c;background:#fff9e7;box-shadow:0 5px 14px #2023260b}
+.diagram-viewer-page .diagram-match-card b{font-size:11px;font-weight:900}
+.diagram-viewer-page .diagram-match-card small{font-size:9px;line-height:1.8}
+.diagram-viewer-page .diagram-match-arrow{right:11px;width:25px;height:25px;border-radius:5px;background:#ffc400;color:#202326;font-size:18px}
+.diagram-viewer-page .diagram-review{margin-top:12px;padding:13px 15px;border:1px solid #eadcae;border-right:3px solid #ffc400;border-radius:7px;background:#fffaf0}
+.diagram-viewer-page .diagram-review-title{font-size:10px;color:#493a0b}
+.diagram-viewer-page .diagram-review>p{font-size:9px;line-height:1.9}
+.diagram-viewer-page .diagram-review-item{border-color:#eee8d6;border-radius:6px}
+.diagram-viewer-page .diagram-workspace{padding:17px 19px}
+.diagram-viewer-page .diagram-workspace-head{padding-bottom:12px;border-bottom:1px solid #eef0f1}
+.diagram-viewer-page .diagram-status{padding:5px 10px;border:1px solid #e8ecee;border-radius:20px;background:#f7f8f8;color:#59636a;font-size:9px;font-weight:800}
+.diagram-viewer-page .diagram-view-grid{grid-template-columns:minmax(0,1fr) 320px;gap:12px;margin-top:13px;align-items:stretch}
+.diagram-viewer-page .diagram-canvas-wrap{border:1px solid #e1e6e8;border-radius:7px;background:#f7f8f8}
+.diagram-viewer-page .diagram-toolbar{min-height:43px;padding:6px 10px;background:#202326}
+.diagram-viewer-page .diagram-toolbar>span{color:#e4e7e9;font-size:9px;font-weight:700}
+.diagram-viewer-page .diagram-toolbar button{width:33px;height:30px;border:1px solid #535a5e;border-radius:5px;background:#30363a;color:#ffc400;font-size:15px}
+.diagram-viewer-page .diagram-canvas{height:540px;padding:18px;background:radial-gradient(circle at 1px 1px,#dfe3e5 1px,transparent 0);background-size:18px 18px}
+.diagram-viewer-page .diagram-structure-map{max-width:980px;padding:4px}
+.diagram-viewer-page .diagram-structure-head{min-height:48px;padding:11px 14px;border-radius:6px;border-right:4px solid #ffc400;background:#202326;color:#ffc400}
+.diagram-viewer-page .diagram-structure-head b{font-size:11px;font-weight:900}
+.diagram-viewer-page .diagram-structure-head span{font-size:9px;color:#f3f4f4}
+.diagram-viewer-page .diagram-structure-note{margin:8px 2px 12px;padding:7px 10px;border-right:2px solid #ffc400;background:#fff;color:#687177;font-size:9px;line-height:1.9}
+.diagram-viewer-page .diagram-structure-nodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.diagram-viewer-page .diagram-structure-node{min-height:86px;gap:8px;padding:9px;border:1px solid #e1e6e8;border-radius:6px;background:#fff;box-shadow:0 2px 7px #20232605;transition:border-color .16s,background .16s}
+.diagram-viewer-page .diagram-structure-node:hover,.diagram-viewer-page .diagram-structure-node.active{border-color:#e0b21c;background:#fff9e7;box-shadow:0 4px 12px #2023260b}
+.diagram-viewer-page .diagram-structure-node-index{flex-basis:27px;height:27px;border-radius:5px;background:#ffc400;color:#202326;font-size:9px}
+.diagram-viewer-page .diagram-structure-node-body{gap:4px}
+.diagram-viewer-page .diagram-structure-node-body b{font-size:10px;font-weight:900}
+.diagram-viewer-page .diagram-structure-node-body small{font-size:8px;line-height:1.7}
+.diagram-viewer-page .diagram-status-pill{padding:2px 6px;border-radius:4px;font-size:8px}
+.diagram-viewer-page .diagram-parts-panel{border:1px solid #e1e6e8;border-radius:7px;background:#fff}
+.diagram-viewer-page .diagram-parts-head{min-height:44px;padding:11px 13px;background:#202326;color:#fff}
+.diagram-viewer-page .diagram-parts-head b{font-size:10px;font-weight:900}
+.diagram-viewer-page .diagram-parts-head span{color:#ffc400;font-size:9px}
+.diagram-viewer-page .diagram-parts-filter{padding:9px;border-bottom:1px solid #edf0f1}
+.diagram-viewer-page .diagram-parts-filter input{height:36px;min-height:36px;padding:0 10px;border:1px solid #dce2e5;border-radius:5px;background:#fafbfb;font:10px "Estedad",Tahoma,sans-serif}
+.diagram-viewer-page .diagram-parts-list{max-height:460px}
+.diagram-viewer-page .diagram-part-row{gap:9px;padding:10px;border-bottom:1px solid #edf0f1;background:#fff;transition:background .15s}
+.diagram-viewer-page .diagram-part-row:hover,.diagram-viewer-page .diagram-part-row.active{background:#fff9e7}
+.diagram-viewer-page .diagram-part-number{flex-basis:27px;height:27px;border-radius:5px;background:#202326;color:#ffc400;font-size:9px}
+.diagram-viewer-page .diagram-part-row b{font-size:10px;font-weight:850;line-height:1.7}
+.diagram-viewer-page .diagram-part-row small{font-size:9px;color:#69747a}
+.diagram-viewer-page .diagram-part-detail{margin:9px;padding:11px;border:1px solid #f0e3b6;border-radius:6px;background:#fffbef;font-size:9px}
+.diagram-viewer-page .diagram-part-detail strong{font-size:11px}
+.diagram-viewer-page .diagram-part-detail a{font-size:9px;color:#806300}
+.diagram-viewer-page .diagram-empty{max-width:470px;padding:28px 20px;border:1px solid #e5e9eb;border-radius:8px;background:#fff;box-shadow:0 4px 14px #20232608}
+.diagram-viewer-page .diagram-empty-icon{width:48px;height:48px;border-radius:9px;background:#fff0b8;color:#202326;font-size:28px}
+.diagram-viewer-page .diagram-empty b{font-size:14px}
+.diagram-viewer-page .diagram-empty p{font-size:10px;line-height:2}
+.diagram-viewer-page .diagram-note{padding:14px 17px;border-right:3px solid #ffc400;background:#fff}
+.diagram-viewer-page .diagram-note b{font-size:10px;font-weight:900}
+.diagram-viewer-page .diagram-note p{font-size:9px;line-height:2}
+.diagram-viewer-page .site-footer{margin-top:0;border-top:3px solid #ffc400}
+.diagram-viewer-page a:focus-visible,.diagram-viewer-page button:focus-visible{outline:2px solid #b88b00;outline-offset:2px}
+@media(max-width:980px){
+ .diagram-viewer-page .diagram-view-grid{grid-template-columns:minmax(0,1fr) 290px}
+ .diagram-viewer-page .diagram-match-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .diagram-viewer-page .diagram-main{width:calc(100% - 28px);padding:18px 0 38px}
+ .diagram-viewer-page .diagram-intro{min-height:130px;padding:19px 17px;border-radius:8px}
+ .diagram-viewer-page .diagram-intro h1{font-size:21px}
+ .diagram-viewer-page .diagram-intro p{font-size:9px}
+ .diagram-viewer-page .diagram-lookup,.diagram-viewer-page .diagram-matches,.diagram-viewer-page .diagram-workspace,.diagram-viewer-page .diagram-note{padding:13px 12px;border-radius:7px}
+ .diagram-viewer-page .diagram-lookup-grid{grid-template-columns:1fr;gap:9px}
+ .diagram-viewer-page .diagram-lookup input{height:41px;min-height:41px}
+ .diagram-viewer-page .diagram-lookup-actions{align-items:stretch;flex-direction:column;gap:9px}
+ .diagram-viewer-page .diagram-lookup-actions .btn{width:100%}
+ .diagram-viewer-page .diagram-lookup-actions>a{text-align:center;padding:5px}
+ .diagram-viewer-page .diagram-matches-head{align-items:flex-start}
+ .diagram-viewer-page .diagram-match-list{grid-template-columns:1fr}
+ .diagram-viewer-page .diagram-workspace-head{align-items:flex-start;flex-direction:column;gap:8px}
+ .diagram-viewer-page .diagram-view-grid{grid-template-columns:1fr;gap:10px}
+ .diagram-viewer-page .diagram-canvas{height:420px;padding:10px}
+ .diagram-viewer-page .diagram-structure-nodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .diagram-viewer-page .diagram-structure-node{min-height:80px;padding:8px}
+ .diagram-viewer-page .diagram-parts-list{max-height:340px}
+ .diagram-viewer-page .diagram-part-detail{margin:8px}
+ .diagram-viewer-page .diagram-note{margin-bottom:0}
+ .diagram-viewer-page .search-header{gap:10px}
+ .diagram-viewer-page .search-header .brand{gap:7px}
+ .diagram-viewer-page .search-header .brand-name{font-size:15px}
+ .diagram-viewer-page .search-header nav{width:100%;height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #edf0f1}
+ .diagram-viewer-page .search-header nav a{height:38px;justify-content:center;padding:0 4px;border-bottom:2px solid transparent;font-size:9px;white-space:nowrap}
+}
+@media(max-width:380px){
+ .diagram-viewer-page .diagram-structure-nodes{grid-template-columns:1fr}
+ .diagram-viewer-page .diagram-canvas{height:390px}
+ .diagram-viewer-page .diagram-intro h1{font-size:19px}
+}
