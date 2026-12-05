@@ -46,7 +46,7 @@ function search(){
  const d=findDiagram();
  if(d){renderDiagram(d);return;}
  currentDiagram=null;$("diagramTitle").textContent="نقشه‌ای پیدا نشد";$("diagramSubtitle").textContent="برای این ترکیب پارت‌نامبر، مدل و شماره سریال، نقشه معتبر و دارای مجوز در کاتالوگ آموت ثبت نشده است.";
- $("diagramCanvas").innerHTML='<div class="diagram-empty"><span class="diagram-empty-icon">⌕</span><b>نقشه معتبر در کاتالوگ آموت موجود نیست</b><p>اطلاعات جستجو ذخیره یا به‌عنوان سازگاری تأییدشده تلقی نمی‌شود. برای بررسی فنی، مدل و شماره سریال را از مسیر جستجوی شناسه دستگاه ارسال کنید.</p><a class="btn yellow" href="./search.html?mode=machine">رفتن به استعلام شماره سریال</a></div>';
+ $("diagramCanvas").innerHTML='<div class="diagram-empty"><span class="diagram-empty-icon">⌕</span><b>نقشه دارای مجوز در کاتالوگ آموت ثبت نشده است</b><p>فعلاً برای این مدل نقشه‌ای با حق نمایش تأییدشده در آموت نداریم. برای دیدن نقشه اصلی، جست‌وجو را در درگاه رسمی Cat ادامه دهید؛ این لینک به سایت Cat می‌رود و نقشه را داخل آموت نمایش نمی‌دهد.</p><div class="diagram-empty-actions"><a class="btn yellow" href="https://parts.cat.com/en/catcorp/parts-diagram" target="_blank" rel="noopener noreferrer">مشاهده نقشه در سایت رسمی Cat ↗</a><a class="btn dark" href="./search.html?mode=machine">استعلام از تیم آموت</a></div></div>';
  $("diagramPartsList").innerHTML='<div class="diagram-parts-empty">فهرست قطعات تا زمان ثبت نقشه معتبر در دسترس نیست.</div>';$("diagramPartsCount").textContent="۰ مورد";["zoomIn","zoomOut","zoomReset"].forEach(id=>$(id).disabled=true);setStatus("نقشه ثبت نشده");
 }
 $("diagramSearch").addEventListener("click",search);
