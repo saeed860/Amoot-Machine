@@ -46,3 +46,9 @@
 - The 31310, 31311, 31312, 32206, 32207, 32208, and 32305 product-page evidence was rechecked against Timken's TS Metric family catalog on 2026-12-05.
 
 These migrations do not change prices, stock, fitment, or descriptions. Image changes use exact SKU and previous-image guards.
+
+
+## Additional verified TS family image batch
+
+- `20261205180000_replace_timken_ts_303_313_322_323_family_images.sql` replaces third-party images on ten exact SKUs (30314, 30316, 30317, 30318, 31313, 32211, 32212, 32213, 32214, and 32309) after official Timken TS Metric product pages or catalog listings confirmed their family classification.
+- These ten SKUs use the official TS family representative image and are labeled as family-level illustrations, not exact-SKU photographs.
