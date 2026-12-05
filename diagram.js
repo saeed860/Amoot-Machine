@@ -1,0 +1,23 @@
+(()=>{"use strict";
+const params=new URLSearchParams(location.search);
+const sku=(params.get("sku")||"").trim();
+const initialModel=(params.get("model")||"").trim();
+const initialSerial=(params.get("serial")||"").trim();
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const validAsset=v=>typeof v==="string"&&v.startsWith("./")&&!v.split("/").includes("..")&&!/^\.\/https?:/i.test(v);
+$("#diagramSku").textContent=sku||"بدون پارت‌نامبر";
+$("#diagramModel").value=initialModel;
+$("#diagramSerial").value=initialSerial;
+$("#diagramSearchLink").href=sku?"./search.html?q="+encodeURIComponent(sku):"./search.html";
+$("#diagramLookupForm").addEventListener("submit",e=>{e.preventDefault();const next=new URLSearchParams();if(sku)next.set("sku",sku);const model=$("#diagramModel").value.trim(),serial=$("#diagramSerial").value.trim();if(model)next.set("model",model);if(serial)next.set("serial",serial);location.search=next.toString();});
+function showEmpty(message){$("#diagramCanvas").innerHTML='<div class="diagram-empty"><span class="diagram-empty-icon">⌕</span><h2>نقشه‌ای برای این شناسه ثبت نشده است</h2><p>'+esc(message)+'</p><a class="btn dark" href="'+(sku?"./search.html?q="+encodeURIComponent(sku):"./search.html")+'">بازگشت به جستجوی قطعه</a></div>';$("#diagramPartsList").innerHTML='<p class="diagram-parts-empty">پس از ثبت نقشه معتبر، شماره قطعات و نقاط قابل انتخاب در این بخش نمایش داده می‌شوند.</p>';$("#diagramPartsCount").textContent="۰ قطعه";}
+function matches(d){if(String(d.sku||"").toUpperCase()!==sku.toUpperCase())return false;if(initialModel&&String(d.model||"").toUpperCase()!==initialModel.toUpperCase())return false;if(initialSerial){const prefixes=Array.isArray(d.serialPrefixes)?d.serialPrefixes:[];if(!prefixes.some(p=>initialSerial.toUpperCase().startsWith(String(p).toUpperCase())))return false;}return true;}
+function render(d){if(!validAsset(d.asset))return false;const parts=Array.isArray(d.parts)?d.parts:[];$("#diagramCanvas").innerHTML='<div class="diagram-svg-wrap"><img src="'+esc(d.asset)+'" alt="'+esc(d.title||"نقشه قطعات")+'" draggable="false"><div id="diagramHotspots"></div></div>';
+const list=$("#diagramPartsList");list.innerHTML="";$("#diagramPartsCount").textContent=parts.length.toLocaleString("fa-IR")+" قطعه";
+const choose=index=>{const p=parts[index];if(!p)return;list.querySelectorAll(".diagram-part-row").forEach((el,i)=>el.classList.toggle("active",i===index));const details=$("#diagramPartDetails");if(details)details.remove();list.insertAdjacentHTML("beforeend",'<div class="diagram-part-details" id="diagramPartDetails"><b dir="ltr">'+esc(p.partNumber||"شماره ثبت نشده")+'</b><div>'+esc(p.label||"شرح قطعه ثبت نشده")+'</div><a href="./search.html?q='+encodeURIComponent(p.partNumber||sku)+'">جستجوی این شماره فنی ↗</a></div>');};
+parts.forEach((p,i)=>{const row=document.createElement("button");row.type="button";row.className="diagram-part-row";row.innerHTML='<span class="diagram-part-index">'+esc(p.callout??i+1)+'</span><span><b dir="ltr">'+esc(p.partNumber||"—")+'</b><small>'+esc(p.label||"")+'</small></span>';row.addEventListener("click",()=>choose(i));list.appendChild(row);
+const x=Number(p.x),y=Number(p.y);if(Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=100&&y>=0&&y<=100){const dot=document.createElement("button");dot.type="button";dot.className="diagram-hotspot";dot.style.left=x+"%";dot.style.top=y+"%";dot.textContent=String(p.callout??i+1);dot.setAttribute("aria-label","قطعه "+(p.partNumber||"شماره "+(i+1)));dot.addEventListener("click",()=>choose(i));$("#diagramHotspots").appendChild(dot);}});
+return true;}
+(async()=>{if(!sku){showEmpty("برای مشاهده نقشه، ابتدا از صفحه جستجو یک پارت‌نامبر انتخاب کنید.");return;}try{const r=await fetch("./data/diagrams/index.json",{cache:"no-store"});if(!r.ok)throw new Error("manifest");const data=await r.json();const diagrams=Array.isArray(data.diagrams)?data.diagrams:[];const found=diagrams.find(matches);if(found&&render(found))return;showEmpty("هنوز نقشه‌ای با مجوز نمایش داخل آموت و تطبیق دقیق پارت‌نامبر"+(initialModel?"، مدل "+initialModel:"")+(initialSerial?" و سریال واردشده":"")+" در کاتالوگ ثبت نشده است. پس از دریافت مجوز و ثبت داده معتبر، نقشه و شماره قطعات همین‌جا نمایش داده می‌شوند.");}catch(_){showEmpty("دریافت فهرست نقشه‌ها ممکن نشد. لطفاً بعداً دوباره تلاش کنید.");}})();
+})();
