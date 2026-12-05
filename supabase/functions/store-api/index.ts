@@ -26,6 +26,49 @@ Deno.serve(async (req) => {
   const apiPathIndex = requestPath.indexOf("/api/");
   const path = apiPathIndex >= 0 ? requestPath.slice(apiPathIndex) : requestPath.replace(/^\/store-api/, "").replace(/^\/functions\/v1\/store-api/, "") || "/";
   try {
+    if (req.method === "POST" && path === "/api/analytics/events") {
+      const raw = await req.text();
+      if (raw.length > 12000) return fail(413, "EVENT_TOO_LARGE", "رویداد ارسالی بیش از حد مجاز است.");
+      let body:any;
+      try { body = JSON.parse(raw); } catch { return fail(400, "INVALID_EVENT", "ساختار رویداد معتبر نیست."); }
+      const eventType = clean(body.eventType, 32);
+      const sessionId = clean(body.sessionId, 36);
+      if (!["page_view","product_view","search","quote_submitted"].includes(eventType) ||
+          !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId)) {
+        return fail(400, "INVALID_EVENT", "نوع رویداد یا شناسه نشست معتبر نیست.");
+      }
+      const pagePath = clean(body.pagePath, 300).split(/[?#]/)[0] || "/";
+      if (!pagePath.startsWith("/") || pagePath.startsWith("//")) return fail(400, "INVALID_EVENT", "مسیر صفحه معتبر نیست.");
+      const meta:any = {};
+      const sourceMeta = body.metadata && typeof body.metadata === "object" && !Array.isArray(body.metadata) ? body.metadata : {};
+      for (const key of ["pageTitle","language","timezone","screen","viewport","platform"]) {
+        if (typeof sourceMeta[key] === "string") meta[key] = clean(sourceMeta[key], key === "pageTitle" ? 160 : 80);
+      }
+      if (typeof sourceMeta.referrer === "string" && sourceMeta.referrer) {
+        try { meta.referrerOrigin = new URL(sourceMeta.referrer).origin; } catch { /* discard malformed referrer */ }
+      }
+      let userId = null;
+      const authHeader = req.headers.get("Authorization") ?? "";
+      if (authHeader.startsWith("Bearer ")) {
+        const userClient = createClient(url, anonKey, { global: { headers: { Authorization: authHeader } }, auth: { persistSession: false } });
+        const { data } = await userClient.auth.getUser();
+        userId = data.user?.id ?? null;
+      }
+      const resultCount = body.resultCount == null ? null : Number(body.resultCount);
+      if (resultCount != null && (!Number.isInteger(resultCount) || resultCount < 0 || resultCount > 1000000))
+        return fail(400, "INVALID_EVENT", "تعداد نتایج معتبر نیست.");
+      const { error } = await adminDb.from("analytics_events").insert({
+        event_type:eventType, session_id:sessionId, user_id:userId, page_path:pagePath,
+        product_sku:clean(body.productSku,80)||null, product_name:clean(body.productName,160)||null,
+        search_query:clean(body.searchQuery,160)||null, result_count:resultCount, metadata:meta
+      });
+      if (error) {
+        console.error("[analytics/events] insert failed", error.code, error.message);
+        return fail(500, "ANALYTICS_WRITE_FAILED", "ثبت رویداد ناموفق بود.");
+      }
+      return json({ success:true }, 201);
+    }
+
     if (req.method === "POST" && path === "/api/auth/register") {
       const body = await req.json();
       const identifier = clean(body.identifier, 190).toLowerCase();
@@ -623,6 +666,57 @@ Deno.serve(async (req) => {
     if (!profile?.is_active) return fail(403, "ACCOUNT_DISABLED", "این حساب غیرفعال است.");
     const isAdmin = profile.role === "ADMIN";
     const canOperate = ["ADMIN", "OPERATOR"].includes(profile.role);
+
+    if (req.method === "GET" && path === "/api/admin/analytics") {
+      if (!isAdmin) return fail(403, "FORBIDDEN", "دسترسی مدیر اصلی لازم است.");
+      const u = new URL(req.url);
+      const requestedRange = clean(u.searchParams.get("range"), 8);
+      const days = requestedRange === "7d" ? 7 : requestedRange === "90d" ? 90 : requestedRange === "365d" ? 365 : 30;
+      const range = days + "d";
+      const since = new Date(Date.now() - days * 86400000).toISOString();
+      const [events, products, activeProducts, lowStock, parts, categories, quotes, orders] = await Promise.all([
+        adminDb.from("analytics_events").select("event_type,session_id,product_sku,product_name,search_query,result_count,created_at").gte("created_at",since).order("created_at",{ascending:true}).limit(10000),
+        adminDb.from("products").select("id",{count:"exact",head:true}),
+        adminDb.from("products").select("id",{count:"exact",head:true}).eq("status","ACTIVE"),
+        adminDb.from("products").select("id",{count:"exact",head:true}).eq("status","ACTIVE").lte("stock",5),
+        adminDb.from("part_catalog").select("id",{count:"exact",head:true}),
+        adminDb.from("products").select("category").eq("status","ACTIVE").limit(20000),
+        adminDb.from("quotes").select("id",{count:"exact",head:true}),
+        adminDb.from("orders").select("status,total_irr").limit(10000)
+      ]);
+      const failed = [events,products,activeProducts,lowStock,parts,categories,quotes,orders].find(x=>x.error);
+      if (failed?.error) {
+        console.error("[admin/analytics] query failed",failed.error.code,failed.error.message);
+        return fail(500,"ANALYTICS_READ_FAILED","دریافت گزارش‌های تحلیلی ناموفق بود.");
+      }
+      const rows:any[] = events.data ?? [];
+      const countBy=(items:any[],key:(x:any)=>string)=>{const m=new Map<string,number>();for(const x of items){const k=key(x)||"نامشخص";m.set(k,(m.get(k)||0)+1)}return [...m.entries()].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count).slice(0,12)};
+      const productViews=countBy(rows.filter(x=>x.event_type==="product_view"),x=>x.product_sku||x.product_name);
+      const productNames=new Map<string,string>();
+      for(const x of rows) if(x.product_sku) productNames.set(x.product_sku,x.product_name||x.product_sku);
+      const topProducts=productViews.map(x=>({name:productNames.get(x.name)||x.name,sku:x.name,views:x.count}));
+      const searchRows=rows.filter(x=>x.event_type==="search");
+      const searchMap=new Map<string,{count:number;zeroResults:number;totalResults:number}>();
+      for(const x of searchRows){const q=clean(x.search_query,160)||"نامشخص";const v=searchMap.get(q)||{count:0,zeroResults:0,totalResults:0};v.count++;if(Number(x.result_count||0)===0)v.zeroResults++;v.totalResults+=Number(x.result_count||0);searchMap.set(q,v)}
+      const topSearches=[...searchMap.entries()].map(([query,v])=>({query,...v})).sort((a,b)=>b.count-a.count).slice(0,12);
+      const dailyMap=new Map<string,{date:string;pageViews:number;productViews:number}>();
+      for(const x of rows){const day=String(x.created_at).slice(0,10);const v=dailyMap.get(day)||{date:day,pageViews:0,productViews:0};if(x.event_type==="page_view")v.pageViews++;if(x.event_type==="product_view")v.productViews++;dailyMap.set(day,v)}
+      const orderRows:any[]=orders.data??[];
+      const orderStatus:Record<string,number>={};let orderValue=0;
+      for(const x of orderRows){const status=clean(x.status,60)||"نامشخص";orderStatus[status]=(orderStatus[status]||0)+1;orderValue+=Number(x.total_irr||0)}
+      const totals={
+        products:products.count??0,activeProducts:activeProducts.count??0,partNumbers:parts.count??0,activePartNumbers:parts.count??0,
+        pageViews:rows.filter(x=>x.event_type==="page_view").length,productViews:rows.filter(x=>x.event_type==="product_view").length,
+        searches:searchRows.length,uniqueVisitors:new Set(rows.map(x=>x.session_id)).size,quotes:quotes.count??0,
+        orders:orderRows.length,lowStockProducts:lowStock.count??0,productCategories:new Set((categories.data??[]).map(x=>x.category).filter(Boolean)).size,
+        orderValueIrr:orderValue
+      };
+      return json({
+        range,generatedAt:new Date().toISOString(),totals,daily:[...dailyMap.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-90),
+        topProducts,topSearches,partGroups:[],productCategories:countBy(categories.data??[],x=>x.category),
+        orderStatus,cappedEvents:rows.length===10000
+      });
+    }
 
     if (req.method === "GET" && path === "/api/me")
       return json(userDto(profile));
