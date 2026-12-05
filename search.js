@@ -157,9 +157,9 @@ async function searchBatch(){
       '<label>مدل دستگاه / موتور (اختیاری)<input name="machineModel" maxlength="120" placeholder="مثلاً C18 یا 797F"></label>'+
       '<label>شماره سریال دستگاه (اختیاری)<input name="serialNumber" maxlength="120" dir="ltr" placeholder="Serial Number"></label>'+
       '<label>شماره Arrangement (اختیاری)<input name="arrangementNumber" maxlength="120" dir="ltr" placeholder="Arrangement Number"></label>'+
-      '<label class="batch-quote-photo">'+(plateOnlyMode?"عکس پلاک دستگاه (الزامی)":"عکس پلاک یا قطعه (اختیاری"))+'<input name="attachment" type="file" accept="image/jpeg,image/png,image/webp" '+(plateOnlyMode?"required":"")+'><small>JPG، PNG یا WEBP · حداکثر ۵ مگابایت · فایل به‌صورت خصوصی نگهداری می‌شود.</small><button type="button" class="text-button" id="runPlateOcr">خواندن متن پلاک (OCR)</button><small id="plateOcrStatus" role="status" aria-live="polite"></small><textarea name="ocrText" id="plateOcrText" rows="3" maxlength="2000" placeholder="متن استخراج‌شده؛ قبل از ارسال بررسی و اصلاح کنید…" dir="auto"></textarea></label>'+
+      '<label class="batch-quote-photo">'+(plateOnlyMode?"عکس پلاک دستگاه (الزامی)":"عکس پلاک یا قطعه (اختیاری)"))+'<input name="attachment" type="file" accept="image/jpeg,image/png,image/webp" '+(plateOnlyMode?"required":"")+'><small>JPG، PNG یا WEBP · حداکثر ۵ مگابایت · فایل به‌صورت خصوصی نگهداری می‌شود.</small><button type="button" class="text-button" id="runPlateOcr">خواندن متن پلاک (OCR)</button><small id="plateOcrStatus" role="status" aria-live="polite"></small><textarea name="ocrText" id="plateOcrText" rows="3" maxlength="2000" placeholder="متن استخراج‌شده؛ قبل از ارسال بررسی و اصلاح کنید…" dir="auto"></textarea></label>'+
       '<label class="batch-quote-notes">توضیحات تکمیلی (اختیاری)<textarea name="notes" rows="3" maxlength="500" placeholder="تعداد موردنیاز یا توضیح فنی…"></textarea></label></div>'+
-      '<div class="batch-quote-actions"><button class="btn yellow" type="submit">ارسال استعلام گروهی</button><span id="batchQuoteFeedback" role="status" aria-live="polite"></span></div>';
+      '<div class="batch-quote-actions"><button class="btn yellow" type="submit">'+(plateOnlyMode?"ارسال استعلام با پلاک":"ارسال استعلام گروهی")+'</button><span id="batchQuoteFeedback" role="status" aria-live="polite"></span></div>';
     $("#resultsList").insertAdjacentElement("afterend",quoteForm);
     quoteForm.addEventListener("submit",async event=>{
       event.preventDefault();
@@ -182,7 +182,7 @@ async function searchBatch(){
         quoteForm.reset();
         window.amootTrack?.(plateOnlyMode?"plate_quote_submitted":"batch_quote_submitted",{queryCount:lastBatchQueries.length,hasAttachment:file instanceof File&&file.size>0});
       }catch(error){feedback.textContent=error.message||"خطا در ثبت استعلام.";}
-      finally{submit.disabled=false;submit.textContent="ارسال استعلام گروهی";}
+      finally{submit.disabled=false;submit.textContent=plateOnlyMode?"ارسال استعلام با پلاک":"ارسال استعلام گروهی";}
     });
     $("#searchStatus").hidden=true;
     window.amootTrack?.("batch_part_number_search",{queryCount:queries.length,resultCount:total});
@@ -190,7 +190,17 @@ async function searchBatch(){
 }
 
 $("#batchToggle").addEventListener("click",()=>{const panel=$("#batchPanel"),open=panel.hidden;panel.hidden=!open;panel.style.display=open?"block":"none";$("#batchToggle").textContent=open?"− بستن ورود گروهی":"＋ ورود گروهی پارت‌نامبرها";});
-$("#batchFile").addEventListener("change",async event=>{const file=event.target.files?.[0];if(!file)return;if(file.size>256*1024){$("#searchStatus").hidden=false;$("#searchStatus").textContent="حجم فایل فهرست باید حداکثر ۲۵۶ کیلوبایت باشد.";event.target.value="";return;}try{let lines=(await file.text()).split(/\\r?\\n/).map(line=>line.split(/[\\t,;]/,1)[0].trim().replace(/^["\']|["\']$/g,"")).filter(Boolean);if(lines.length&&/^(part.?number|part.?no|sku|پارت.?نامبر|شماره.?فنی)$/i.test(lines[0]))lines.shift();$("#batchNumbers").value=lines.slice(0,20).join("\\n");$("#searchStatus").hidden=false;$("#searchStatus").textContent=lines.length>20?"بیش از ۲۰ مورد در فایل بود؛ ۲۰ مورد اول بارگذاری شد.":"فهرست فایل بارگذاری شد؛ برای بررسی روی جستجوی گروهی بزنید.";}catch(error){$("#searchStatus").hidden=false;$("#searchStatus").textContent="خواندن فایل ناموفق بود.";} });
+$("#batchFile").addEventListener("change",async event=>{
+  const file=event.target.files?.[0];if(!file)return;
+  if(file.size>256*1024){$("#searchStatus").hidden=false;$("#searchStatus").textContent="حجم فایل فهرست باید حداکثر ۲۵۶ کیلوبایت باشد.";event.target.value="";return;}
+  try{
+    let lines=(await file.text()).split(/\r?\n/).map(line=>line.split(/[\t,;]/,1)[0].trim().replace(/^["']|["']$/g,"")).filter(Boolean);
+    if(lines.length&&/^(part.?number|part.?no|sku|پارت.?نامبر|شماره.?فنی)$/i.test(lines[0]))lines.shift();
+    $("#batchNumbers").value=lines.slice(0,20).join("\n");
+    $("#searchStatus").hidden=false;
+    $("#searchStatus").textContent=lines.length>20?"بیش از ۲۰ مورد در فایل بود؛ ۲۰ مورد اول بارگذاری شد.":"فهرست فایل بارگذاری شد؛ برای بررسی روی جستجوی گروهی بزنید.";
+  }catch(error){$("#searchStatus").hidden=false;$("#searchStatus").textContent="خواندن فایل ناموفق بود.";}
+});
 async function runPlateOcr(){
   const input=document.querySelector('#batchQuoteForm input[name="attachment"]');
   const status=$("#plateOcrStatus"),output=$("#plateOcrText"),file=input?.files?.[0];
