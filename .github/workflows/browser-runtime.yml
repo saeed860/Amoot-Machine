@@ -357,7 +357,7 @@ jobs:
             }));
             if(!mapState.title.includes('سیستم روغن‌کاری') || mapState.nodes!==2 || mapState.rows!==2 ||
                !mapState.detail.includes('SEBP4001-40') ||
-               !mapState.note.includes('موقعیت فیزیکی') || beforeZoom===afterZoom ||
+               !mapState.note.includes('محل فیزیکی') || beforeZoom===afterZoom ||
                !mapState.zoom.includes('۱۲۰') || !mapState.status.includes('نمای ساختاری')) {
               throw new Error('Structural map, part details or zoom failed: '+JSON.stringify({mapState,beforeZoom,afterZoom}));
             }
