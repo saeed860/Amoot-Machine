@@ -72,3 +72,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Verified Timken TS Metric references for 32006X, 32007X, 32009X, and 32010X.
 - All four use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
 - Migration `20261205191000_replace_timken_ts_3200x_next_4_family_images.sql` uses exact SKU, exact previous-image URL, and unclassified-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional 3201-series TS family image batch (2026-12-05)
+
+- Verified Timken TS Metric references for 32011X, 32012X, 32013X, 32014X, and 32015X.
+- All five use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
+- Migration `20261205192000_replace_timken_ts_3201x_next_5_family_images.sql` uses exact SKU, exact previous-image URL, and unclassified-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
