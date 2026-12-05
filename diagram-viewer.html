@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202326">
+<title>نقشه قطعات و نمای انفجاری | آموت ماشین</title>
+<meta name="description" content="نمایش نقشه‌های فنی و نمای انفجاری قطعات ماشین‌آلات سنگین در کاتالوگ آموت ماشین.">
+<link rel="icon" href="./assets/amoot-logo.png">
+<link rel="stylesheet" href="./pwa.css?v=2">
+<link rel="stylesheet" href="./style.css?v=20261205yellowbulk2">
+<link rel="stylesheet" href="./diagram-viewer.css?v=20261205viewer1">
+</head>
+<body class="parts-search-page diagram-viewer-page">
+<div class="topline"><div class="wrap top-inner"><div class="top-left"><a href="./search.html">بازگشت به جستجوی قطعات</a><span>نمایش نقشه فنی</span></div><div class="top-right">AMOOT MACHINE <b></b></div></div></div>
+<header class="header"><div class="wrap search-header"><a class="brand" href="./index.html"><span class="brand-mark"><img src="./assets/amoot-logo.png" alt="آموت ماشین"></span><span class="brand-name">آموت ماشین<small>AMOOT MACHINE</small></span></a><nav><a href="./index.html">صفحه اصلی</a><a class="selected" href="./search.html">جستجوی قطعات</a></nav></div></header>
+<main class="wrap diagram-main">
+<section class="diagram-intro"><div class="eyebrow">AMOOT MACHINE · PARTS DIAGRAM</div><h1>نقشه قطعات و نمای انفجاری</h1><p>مدل و شماره سریال دستگاه را مشخص کنید تا نقشه‌های فنی معتبر و متناسب با تجهیز نمایش داده شوند.</p></section>
+<section class="diagram-lookup">
+<div class="diagram-lookup-grid">
+<label>پارت‌نامبر قطعه<input id="diagramSku" dir="ltr" autocomplete="off" placeholder="مثلاً 392-0217"></label>
+<label>مدل دستگاه / موتور<input id="diagramModel" dir="ltr" autocomplete="off" placeholder="مثلاً C18 Marine"></label>
+<label>شماره سریال دستگاه<input id="diagramSerial" dir="ltr" autocomplete="off" placeholder="شماره سریال درج‌شده روی پلاک"></label>
+</div>
+<div class="diagram-lookup-actions"><button class="btn yellow" id="diagramSearch" type="button">بررسی نقشه‌های موجود</button><a href="./search.html?mode=machine">جستجوی اطلاعات با شماره سریال</a></div>
+</section>
+<section class="diagram-workspace" aria-label="نمایشگر نقشه قطعات">
+<div class="diagram-workspace-head"><div><h2 id="diagramTitle">نمایشگر نقشه</h2><p id="diagramSubtitle">پس از انتخاب یک نقشه معتبر، تصویر و فهرست شماره قطعات در این بخش نمایش داده می‌شود.</p></div><span class="diagram-status" id="diagramStatus">در انتظار جستجو</span></div>
+<div class="diagram-view-grid">
+<div class="diagram-canvas-wrap">
+<div class="diagram-toolbar"><button type="button" id="zoomOut" aria-label="کوچک‌نمایی" disabled>−</button><button type="button" id="zoomReset" disabled>۱۰۰٪</button><button type="button" id="zoomIn" aria-label="بزرگ‌نمایی" disabled>+</button></div>
+<div class="diagram-canvas" id="diagramCanvas"><div class="diagram-empty"><span class="diagram-empty-icon">⌕</span><b>هنوز نقشه‌ای برای این شناسه ثبت نشده است</b><p>آموت فقط نقشه‌ای را نمایش می‌دهد که منبع و مجوز استفاده از آن مشخص و تطبیق آن با مدل/سریال بررسی شده باشد. نقشه‌های سایت Cat بدون مجوز، کپی یا در این صفحه بازنشر نمی‌شوند.</p></div></div>
+</div>
+<aside class="diagram-parts-panel"><div class="diagram-parts-head"><b>فهرست قطعات نقشه</b><span id="diagramPartsCount">۰ مورد</span></div><div id="diagramPartsList" class="diagram-parts-list"><div class="diagram-parts-empty">پس از بارگذاری نقشه معتبر، شماره‌های قطعات اینجا فهرست می‌شوند.</div></div></aside>
+</div>
+</section>
+<section class="diagram-note"><b>دقت فنی و اعتبار نقشه</b><p>نقشه عمومی یا تصویر نمونه جایگزین نقشه اختصاصی دستگاه نیست. برای تطبیق دقیق، شماره سریال، مدل و در صورت نیاز Arrangement باید بررسی شوند. هیچ شماره‌ای صرفاً بر اساس شباهت ظاهری، سازگار اعلام نمی‌شود.</p></section>
+</main>
+<footer class="site-footer"><div class="wrap footer"><div class="footer-bottom"><small>© تمامی حقوق برای آموت ماشین محفوظ است.</small><small>AMOOT MACHINE · HEAVY EQUIPMENT & INDUSTRIAL PARTS</small></div></div></footer>
+<script src="./diagram-catalog.js?v=20261205catalog1"></script>
+<script src="./diagram-viewer.js?v=20261205viewer1"></script>
+<script src="./pwa.js?v=1" defer></script>
+</body></html>
