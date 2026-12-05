@@ -574,7 +574,7 @@ jobs:
               window.AMOOT_API_BASE_URL='https://mzcvmgxfcbspkyfqtjry.supabase.co/functions/v1/store-api';
               window.AMOOT_SUPABASE_ANON_KEY='test-public-key';
               localStorage.setItem('amoot_api_token_v1','mock-admin-token');
-              window.showModal=html=>{document.body.innerHTML='<main class="am-admin-content">'+html+'</main>';};
+              window.showModal=html=>{const modal=document.getElementById('modal');modal.classList.add('open');document.getElementById('modalBody').innerHTML=html;};
               window.toast=()=>{};
             });
             const longBatch=Array.from({length:22},(_,i)=>String(1000000+i).replace(/(\d{3})(\d{4})/,'$1-$2'));
