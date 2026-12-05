@@ -364,6 +364,15 @@ function setupMachineSearch() {
   const results = document.querySelector(".results-section");
   results?.insertAdjacentElement("beforebegin", form);
   form.addEventListener("submit", searchMachineIdentifiers);
+  const params = new URLSearchParams(location.search);
+  if (params.has("serialNumber") || params.has("arrangementNumber") || params.has("model")) {
+    form.elements.serialNumber.value = params.get("serialNumber") || "";
+    form.elements.arrangementNumber.value = params.get("arrangementNumber") || "";
+    form.elements.machineModel.value = params.get("model") || "";
+    if (form.elements.serialNumber.value || form.elements.arrangementNumber.value) {
+      form.requestSubmit();
+    }
+  }
 }
 const params=new URLSearchParams(location.search),initial=params.get("q"),mode=params.get("mode");
 prepareSearchOnly();
