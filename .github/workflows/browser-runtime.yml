@@ -2,6 +2,8 @@ name: Amoot Browser Runtime Test
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
     paths:
       - "index.html"
       - "app.js"
@@ -80,14 +82,16 @@ jobs:
 
             // Verify that the homepage search bar routes to the full parts catalog.
             const homeSearchPage = await browser.newPage();
-            await homeSearchPage.route('**/functions/v1/store-api/api/products*', async route => {
+            let homeApiMockHits = 0;
+            await homeSearchPage.route('**/api/products**', async route => {
+              homeApiMockHits++;
               await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[{id:'p1',kind:'PART_REFERENCE',verificationStatus:'REFERENCE',sku:'392-0217',name:'Fuel injector',brand:'Caterpillar',category:'قطعات موتور',machineModel:'3512B / 3516B',compatibleModels:['3508B','3512B','3516B'],technicalGroup:'Fuel system · Injector group',specifications:{length:{value:14.8,unit:'in'},height:{value:3,unit:'in'}},imageUrl:'https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-59fa0-8c001?fmt=WebP&wid=960',priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/en/catcorp/product/392-0217'}],partReferenceCount:1})});
             });
             await homeSearchPage.goto('http://127.0.0.1:4173/', {waitUntil:'domcontentloaded',timeout:8000});
             await homeSearchPage.locator('#search').fill('392-0217');
             await homeSearchPage.locator('#quickSearchForm button[type=submit]').click();
             await homeSearchPage.waitForURL('**/search.html?q=392-0217', {timeout:8000});
-            await homeSearchPage.waitForSelector('.part-detail-card .part-number', {timeout:8000});
+            await homeSearchPage.waitForSelector('.part-detail-card .part-number', {timeout:8000}).catch(async error => { console.log('Homepage search diagnostic', JSON.stringify({url:homeSearchPage.url(),mockHits:homeApiMockHits,body:(await homeSearchPage.locator('#resultsList').textContent().catch(()=>'')),status:(await homeSearchPage.locator('#searchStatus').textContent().catch(()=>'')),apiBase:await homeSearchPage.evaluate(()=>window.AMOOT_API_BASE_URL||'')})); throw error; });
             const homeSearchState = await homeSearchPage.evaluate(() => ({
               path:location.pathname,query:new URLSearchParams(location.search).get('q'),
               cards:document.querySelectorAll('.part-detail-card').length,
@@ -101,7 +105,7 @@ jobs:
             const searchPage = await browser.newPage();
             const searchErrors = [], searched = [];
             searchPage.on('pageerror', e => searchErrors.push(e.message));
-            await searchPage.route('**/functions/v1/store-api/api/products*', async route => {
+            await searchPage.route('**/api/products**', async route => {
               const url = new URL(route.request().url());
               searched.push(url.searchParams.get('q'));
               await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[{id:'p1',kind:'PART_REFERENCE',verificationStatus:'REFERENCE',sku:'392-0217',name:'Fuel injector',brand:'Caterpillar',category:'قطعات موتور',machineModel:'3512B / 3516B',compatibleModels:['3508B','3512B','3516B'],technicalGroup:'Fuel system · Injector group',specifications:{length:{value:14.8,unit:'in'},height:{value:3,unit:'in'}},imageUrl:'https://caterpillar.scene7.com/is/image/Caterpillar/CM20231128-59fa0-8c001?fmt=WebP&wid=960',priceIrr:null,stock:0,sourceUrl:'https://parts.cat.com/en/catcorp/product/392-0217'}],partReferenceCount:1})});
@@ -118,7 +122,7 @@ jobs:
 
             // Unknown part numbers must stay out of the catalog and must not create store products.
             const unknownPage = await browser.newPage();
-            await unknownPage.route('**/functions/v1/store-api/api/products*', async route => {
+            await unknownPage.route('**/api/products**', async route => {
               await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[],catalogOnly:true,exactMatch:false})});
             });
             await unknownPage.goto('http://127.0.0.1:4173/search.html?q=UNKNOWN-TEST',{waitUntil:'domcontentloaded',timeout:8000});
