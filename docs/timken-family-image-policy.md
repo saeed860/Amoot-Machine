@@ -223,8 +223,9 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Migration `20261205223000_replace_timken_nu205etp_209k_210k_images.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
 
 
-## Additional TS imperial/metric image batch (2026-12-05)
+## Additional imperial and metric TS family batch (2026-12-05)
 
-- Official Timken TS product pages individually confirm 15115 / 15245, 32038X, 32040X, 387A / 382, and HM212049 / HM212011.
-- All five use the official Timken TS family assembly illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
-- Migration `20261205223000_replace_timken_ts_15115_32038x_hm_pairs.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+- Official Timken's TS Imperial product page confirms the combined 15115 / 15245 bearing.
+- Official Timken TS Metric pages individually confirm 32038X, 32040X, and 33030.
+- All four use the official TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
+- Migration `20261205224000_replace_timken_ts_15115_32038x_32040x_33030.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
