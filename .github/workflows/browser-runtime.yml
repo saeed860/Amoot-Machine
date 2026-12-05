@@ -342,9 +342,9 @@ jobs:
             }
             await diagramPage.locator('.diagram-match-card').first().click();
             await diagramPage.waitForSelector('.diagram-structure-node',{timeout:5000});
-            const beforeZoom=await diagramPage.locator('#diagramStructureNodes').evaluate(el=>getComputedStyle(el).transform);
+            const beforeZoom=await diagramPage.locator('#diagramStructureNodes').evaluate(el=>el.style.transform);
             await diagramPage.locator('#zoomIn').click();
-            const afterZoom=await diagramPage.locator('#diagramStructureNodes').evaluate(el=>getComputedStyle(el).transform);
+            const afterZoom=await diagramPage.locator('#diagramStructureNodes').evaluate(el=>el.style.transform);
             await diagramPage.locator('.diagram-structure-node').first().click();
             const mapState=await diagramPage.evaluate(()=>({
               title:document.querySelector('#diagramTitle')?.textContent||'',
