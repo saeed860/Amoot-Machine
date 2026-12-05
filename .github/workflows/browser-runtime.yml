@@ -580,7 +580,7 @@ jobs:
             const longBatch=Array.from({length:22},(_,i)=>String(1000000+i).replace(/(\d{3})(\d{4})/,'$1-$2'));
             const fixture={items:[
               {quoteNumber:'Q-TEST-BATCH',name:'مشتری آزمایشی',phone:'09000000000',productSku:null,status:'NEW',
-               message:'استعلام گروهی پارت‌نامبرها:\n1. 392-0217\n2. 195-0329\n3. 195-0762\nمدل دستگاه/موتور: C18\nشماره سریال دستگاه: REH10281\nشماره Arrangement: 123-4567\nمتن OCR پلاک (نیازمند بازبینی):\\nCAT C18\nتوضیحات: بررسی نمونه',
+               message:'استعلام گروهی پارت‌نامبرها:\n1. 392-0217\n2. 195-0329\n3. 195-0762\nمدل دستگاه/موتور: C18\nشماره سریال دستگاه: REH10281\nشماره Arrangement: 123-4567\nمتن OCR پلاک (نیازمند بازبینی):\nCAT C18\nتوضیحات: بررسی نمونه',
                machineModel:'C18',serialNumber:'REH10281',arrangementNumber:'123-4567',plateOcrText:'CAT C18',
                attachmentUrl:'https://example.invalid/private-signed-image'},
               {quoteNumber:'Q-TEST-LIMIT',name:'مشتری آزمایشی',phone:'09000000001',status:'NEW',
