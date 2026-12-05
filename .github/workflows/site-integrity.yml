@@ -15,6 +15,10 @@ on:
       - "search.html"
       - "search.js"
       - "search.css"
+      - "diagram-viewer.html"
+      - "diagram-viewer.js"
+      - "diagram-viewer.css"
+      - "diagram-catalog.js"
       - "supabase/functions/store-api/index.ts"
       - "prices.html"
       - "assets/**"
@@ -39,6 +43,10 @@ on:
       - "search.html"
       - "search.js"
       - "search.css"
+      - "diagram-viewer.html"
+      - "diagram-viewer.js"
+      - "diagram-viewer.css"
+      - "diagram-catalog.js"
       - "supabase/functions/store-api/index.ts"
       - "prices.html"
       - "assets/**"
@@ -65,6 +73,7 @@ jobs:
           node --check api-config.js
           node --check offroad-catalog.js
           node --check search.js
+          node --check diagram-viewer.js
           node --check api-client.js
           grep -Fq 'path === "/api/quotes"' supabase/functions/store-api/index.ts
           grep -Fq 'from("quote-attachments").upload' supabase/functions/store-api/index.ts
@@ -91,6 +100,10 @@ jobs:
           grep -Fq 'if (req.method === "GET" && path === "/api/catalog/parts")' supabase/functions/store-api/index.ts
           grep -q 'part-stock-check' search.js
           grep -q 'catalog-reference-card' search.js
+          grep -Fq 'diagram-viewer.html?sku=' search.js
+          grep -Fq 'usageRightsConfirmed===true' diagram-viewer.js
+          grep -Fq 'parts.cat.com/en/catcorp/parts-diagram' diagram-viewer.js
+          grep -Fq 'AMOOT_DIAGRAM_CATALOG' diagram-catalog.js
       - name: Verify approved public contact number
         run: |
           node --input-type=module <<'NODE'
@@ -204,9 +217,9 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
-          const files = ['index.html','app.js','cart.js','api-client.js','api-config.js','offroad-catalog.js','style.css','search.html','search.js','search.css'];
+          const files = ['index.html','app.js','cart.js','api-client.js','api-config.js','offroad-catalog.js','style.css','search.html','search.js','search.css','diagram-viewer.html','diagram-viewer.js','diagram-viewer.css','diagram-catalog.js'];
           const text = files.map(f => fs.readFileSync(f,'utf8')).join('\n');
-          const refs = new Set([...text.matchAll(/(?:\.\/assets\/[A-Za-z0-9._/-]+|\.\/style\.css|\.\/app\.js|\.\/cart\.js|\.\/api-client\.js|\.\/api-config\.js|\.\/offroad-catalog\.js|\.\/search\.js|\.\/search\.css)/g)].map(m=>m[0]));
+          const refs = new Set([...text.matchAll(/(?:\.\/assets\/[A-Za-z0-9._/-]+|\.\/style\.css|\.\/app\.js|\.\/cart\.js|\.\/api-client\.js|\.\/api-config\.js|\.\/offroad-catalog\.js|\.\/search\.js|\.\/search\.css|\.\/diagram-viewer\.js|\.\/diagram-viewer\.css|\.\/diagram-catalog\.js)/g)].map(m=>m[0]));
           const missing = [...refs].filter(p => !fs.existsSync(p.slice(2)));
           if (missing.length) { console.error('Missing local assets:', missing); process.exit(1); }
           console.log('Verified', refs.size, 'local asset references.');
