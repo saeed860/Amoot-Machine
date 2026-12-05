@@ -40,32 +40,26 @@
 - `20261205172000_replace_timken_ts_302_series_family_images.sql` replaces third-party images on eleven 302-series SKUs with the official TS family image after Timken product pages confirmed their family classification.
 - `20261205173000_add_timken_ts_30219_30238_family_images.sql` records official TS family images for 30219 (official Timken catalog listing) and 30238 (official Timken product page).
 - `20261205174000_replace_timken_ts_303_322_323_family_images.sql` replaces third-party images on eight exact SKUs (30303, 30304, 30305, 30306, 30307, 32204, 32205, 32304) after official Timken product pages or the official TS catalog independently confirmed their family classification.
-
 - `20261205175000_replace_timken_ts_313_322_323_family_images.sql` replaces third-party images on seven exact SKUs (31310, 31311, 31312, 32206, 32207, 32208, 32305) after official Timken product pages confirmed their TS single-row tapered family classification.
-
 - The 31310, 31311, 31312, 32206, 32207, 32208, and 32305 product-page evidence was rechecked against Timken's TS Metric family catalog on 2026-12-05.
 
 These migrations do not change prices, stock, fitment, or descriptions. Image changes use exact SKU and previous-image guards.
-
 
 ## Additional verified TS family image batch
 
 - `20261205180000_replace_timken_ts_303_313_322_323_family_images.sql` replaces third-party images on ten exact SKUs (30314, 30316, 30317, 30318, 31313, 32211, 32212, 32213, 32214, and 32309) after official Timken TS Metric product pages or catalog listings confirmed their family classification.
 - These ten SKUs use the official TS family representative image and are labeled as family-level illustrations, not exact-SKU photographs.
 
-
 ## Additional verified TS family image batch
 
 - `20261205181000_replace_timken_ts_303_313_family_images.sql` replaces third-party images on seven exact SKUs (30313, 30319, 30320, 30322, 31309, 31317, and 31318) after official Timken TS Metric catalog or product pages confirmed their family classification.
 - These seven SKUs use the official TS family representative image and are labeled as family-level illustrations, not exact-SKU photographs.
 
-
 ## Additional TS family image batch (2026-12-05)
 
 - The next five verified SKUs are 32004X, 31320X, 31324X, 31326X, and 31328X. Each official Timken TS Metric product page confirms its single-row tapered roller bearing family.
-- All five use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; the image is not an exact-SKU photograph.
+- All five use the official TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; the image is not an exact-SKU photograph.
 - Migration `20261205190000_replace_timken_ts_next_5_family_images.sql` uses exact-SKU, exact-previous-image, and unclassified-provenance guards. It does not alter prices, stock, fitment, dimensions, or descriptions.
-
 
 ## Additional 3200-series TS family image batch (2026-12-05)
 
@@ -73,9 +67,15 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - All four use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
 - Migration `20261205191000_replace_timken_ts_3200x_next_4_family_images.sql` uses exact SKU, exact previous-image URL, and unclassified-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
 
-
 ## Additional 3201-series TS family image batch (2026-12-05)
 
 - Verified Timken TS Metric references for 32011X, 32012X, 32013X, 32014X, and 32015X.
 - All five use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
 - Migration `20261205192000_replace_timken_ts_3201x_next_5_family_images.sql` uses exact SKU, exact previous-image URL, and unclassified-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+## Additional verified spherical EJW33 family image batch (2026-12-05)
+
+- Timken's official product page identifies `22208EJW33` as a spherical roller bearing in the steel-cage family and displays the official `Timken_SRB_Steel-EJW33.jpg` asset.
+- Timken's official product page identifies `22211KEJW33` as a spherical roller bearing in the steel-cage family; the official steel-cage catalog lists the part number in the same EJW33 family.
+- Both SKUs use the official Timken EJW33 family illustration at `https://cad.timken.com/ImgMedium/Timken_SRB_Steel-EJW33.jpg`, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`. It is not an exact-SKU photograph.
+- Migration `20261205193000_add_timken_srb_ejw33_family_images.sql` uses exact SKU, exact previous-image URL, and unclassified-provenance guards. It changes no prices, stock, fitment, dimensions, or descriptions.
