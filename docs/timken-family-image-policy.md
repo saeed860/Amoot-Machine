@@ -251,3 +251,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Official Timken UCP205 product page confirms the UCP 200 two-bolt pillow-block family and its official `UCP.jpg` asset.
 - The family-specific assets are recorded for TIMKEN-UCF205, TIMKEN-UCF207, TIMKEN-UCF208, and UCP205 as `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
 - Migration `20261205230000_replace_timken_remaining_ucf_ucp_images.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional verified TS Imperial assembly image (2026-12-05)
+
+- Timken's official TS Imperial product page identifies the exact combined bearing number LM11949 / LM11910 and displays the TS single-row tapered assembly image.
+- The catalog row TIMKEN-LM11949/LM11910 uses the official TS family illustration marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; this is not an exact-SKU photograph.
+- Migration `20261205231000_replace_timken_lm11949_lm11910_image.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
