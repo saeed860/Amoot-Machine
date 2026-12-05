@@ -258,3 +258,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Timken's official TS Imperial product page identifies the exact combined bearing number LM11949 / LM11910 and displays the TS single-row tapered assembly image.
 - The catalog row TIMKEN-LM11949/LM11910 uses the official TS family illustration marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; this is not an exact-SKU photograph.
 - Migration `20261205231000_replace_timken_lm11949_lm11910_image.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional verified 32005X TS family image (2026-12-05)
+
+- Timken's official TS Metric catalog/product record for the 32005X family confirms the single-row tapered roller bearing family and links the official TS assembly image.
+- TIMKEN-32005X uses the official TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
+- Migration `20261205230000_replace_timken_32005x_ts_family_image.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
