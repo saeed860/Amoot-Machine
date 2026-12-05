@@ -177,3 +177,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Timken's official TS Metric catalog listing page 2 explicitly lists 33207 and the combined part number JHM88540 / JHM88513.
 - Both use the official TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
 - Migration `20261205215000_replace_timken_ts_catalog_page2_33207_jhm88540.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional TS imperial/metric paired-bearing image batch (2026-12-05)
+
+- Official Timken TS product pages individually confirm LM11949 / LM11910, 33275 / 33472, 3780 / 3720, 48290 / 48220, and JF4049 / JF4010.
+- All five pages display the official TS Metric/Imperial family assembly illustration. Images are recorded as `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
+- Migration `20261205220000_replace_timken_ts_imperial_metric_pairs.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
