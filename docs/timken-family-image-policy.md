@@ -34,5 +34,6 @@
 - `20261205162000_replace_reused_timken_tapered_images.sql` replaces one reused third-party image on three SKUs that Timken independently lists in the TS single-row tapered family: 32310, 33208, and 594/592.
 - `20261205163000_replace_reused_timken_ts_news_images.sql` replaces one reused Timken news image on two more SKUs independently listed in the TS single-row tapered family: 15101/15243 and 25580/25520.
 - `20261205164000_replace_timken_30302_family_image.sql` replaces a third-party image for 30302 after its official Timken page confirmed the TS single-row tapered family and official family asset.
+- `20261205165000_replace_timken_ts_family_images_batch.sql` replaces third-party images on five additional SKUs independently listed by Timken in the TS metric single-row family: 31316, 32008X, 32018X, 32924, and 33013.
 
 These migrations do not change prices, stock, fitment, or descriptions. Image changes use exact SKU and previous-image guards.
