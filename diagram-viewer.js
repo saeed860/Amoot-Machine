@@ -175,5 +175,5 @@ $("diagramCanvas").addEventListener("wheel",e=>{if(!activeGroup)return;e.prevent
 $("diagramCanvas").addEventListener("pointerdown",e=>{if(!activeGroup||e.target.closest("button"))return;drag={x:e.clientX-panX,y:e.clientY-panY};$("diagramCanvas").setPointerCapture(e.pointerId);});
 $("diagramCanvas").addEventListener("pointermove",e=>{if(!drag)return;panX=e.clientX-drag.x;panY=e.clientY-drag.y;applyTransform();});
 ["pointerup","pointercancel","lostpointercapture"].forEach(name=>$("diagramCanvas").addEventListener(name,()=>{drag=null;}));
-if(params.get("sku")&&params.get("model")&&params.get("serial"))search();
+if(params.get("sku")||params.get("model")||params.get("serial"))search();
 })();
