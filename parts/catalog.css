@@ -59,3 +59,20 @@
 .site-footer a:focus-visible,.seo-part a:focus-visible{outline:3px solid var(--catalog-yellow);outline-offset:3px}
 @media(max-width:900px){.seo-part .facts,.seo-list{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-page-head{padding:25px 27px}.seo-part{width:min(100% - 32px,1240px)}}
 @media(max-width:600px){.seo-part{width:calc(100% - 28px);margin:18px auto 48px}.catalog-page-head{margin-bottom:22px;padding:21px 19px 20px;border-radius:9px}.catalog-page-head:before{width:5px}.catalog-page-head h1{font-size:22px;line-height:1.7}.catalog-page-head>p{font-size:11px}.catalog-head-actions a{flex:1}.seo-part h2{margin-top:24px;font-size:17px}.seo-part p,.seo-part li{font-size:12px}.seo-part .facts,.seo-list{grid-template-columns:1fr;gap:8px}.seo-list a{min-height:70px;padding:12px 14px}.seo-part ul{padding:12px 30px 12px 12px}.seo-part nav[aria-label^="صفحه‌بندی"]{gap:5px!important;padding:8px}.seo-part nav[aria-label^="صفحه‌بندی"] a{min-width:31px;height:31px}.hero-image-wrap{padding:8px}.seo-part table{display:block;overflow-x:auto;white-space:nowrap}}
+
+/* Unified catalog landing header for generated category, engine-family and paginated index pages. */
+main.seo-part>h1{
+ position:relative;isolation:isolate;overflow:hidden;margin:0 0 22px;padding:27px 32px 25px;
+ border-radius:11px;background:linear-gradient(110deg,#292e32 0%,#202326 72%,#171a1c 100%);
+ color:#fff;font-size:clamp(22px,2.8vw,31px);font-weight:900;line-height:1.75;
+ box-shadow:0 10px 26px #20232612
+}
+main.seo-part>h1:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:7px;background:#ffc400}
+main.seo-part>h1:after{content:"";position:absolute;z-index:-1;left:7%;top:-100px;width:220px;height:220px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+main.seo-part>h1+p{margin:0 0 18px;color:#626d73;font-size:12px;line-height:2.1}
+main.seo-part nav[aria-label^="صفحه‌بندی"]{gap:7px!important;margin:18px 0 22px!important;padding:10px;border:1px solid #e4e8ea;border-radius:9px;background:#fafbfb}
+@media(max-width:600px){
+ main.seo-part>h1{margin-bottom:15px;padding:20px 18px;border-radius:9px;font-size:21px;line-height:1.8}
+ main.seo-part>h1:before{width:5px}
+ main.seo-part>h1+p{font-size:12px}
+}
