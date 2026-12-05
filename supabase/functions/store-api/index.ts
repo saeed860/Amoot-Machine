@@ -178,7 +178,7 @@ Deno.serve(async (req) => {
           (arrangementNumber && !safeIdentifier(arrangementNumber))) {
         return fail(400, "INVALID_MACHINE_IDENTIFIER", "شماره سریال یا Arrangement معتبر وارد کنید.");
       }
-      const fields = "id,brand,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,source_serial_number,arrangement_number,verification_status,image_url,image_source_type,image_match_level,image_source_url,image_source_note,specifications,compatible_models,application_type,application_evidence,application_source_url";
+      const fields = "id,brand,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,source_serial_number,arrangement_number,source_document_ref,source_accessed_at,verification_status,image_url,image_source_type,image_match_level,image_source_url,image_source_note,specifications,compatible_models,application_type,application_evidence,application_source_url";
       let lookup = adminDb.from("part_catalog").select(fields).eq("is_active", true);
       if (arrangementNumber) lookup = lookup.ilike("arrangement_number", arrangementNumber);
       if (serialNumber) lookup = lookup.not("source_serial_number", "is", null);
@@ -215,7 +215,10 @@ Deno.serve(async (req) => {
           candidateModels:candidateModels.slice(0,20)
         });
       }
-      const items = matched.slice(0,40).map(({part:p,serialMatch}:any) => {
+      const page = Math.max(0, Math.min(100, Number.parseInt(u.searchParams.get("page") || "0", 10) || 0));
+      const pageSize = Math.max(1, Math.min(200, Number.parseInt(u.searchParams.get("pageSize") || "200", 10) || 200));
+      const totalMatched = matched.length;
+      const items = matched.slice(page * pageSize, (page + 1) * pageSize).map(({part:p,serialMatch}:any) => {
         const models = [...new Set((p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
         const compatibleModels = [...new Set((p.compatible_models?.length ? p.compatible_models : p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
         const evidence = [
@@ -234,6 +237,8 @@ Deno.serve(async (req) => {
           sourceSerialNumber:p.source_serial_number ?? null,
           serialMatchType:serialMatch,
           arrangementNumber:p.arrangement_number ?? null,
+          sourceDocumentRef:p.source_document_ref ?? null,
+          sourceAccessedAt:p.source_accessed_at ?? null,
           verificationStatus:p.verification_status ?? null,
           applicationType:p.application_type ?? "UNVERIFIED",
           applicationEvidence:p.application_evidence ?? null,
@@ -245,7 +250,12 @@ Deno.serve(async (req) => {
           sourceUrl:p.source_url ?? null
         };
       });
-      return json({ serialNumber:serialNumber || null, arrangementNumber:arrangementNumber || null, model:model || null, items, count:items.length, identifierMatch:true, serialRangeAware:true });
+      return json({
+        serialNumber:serialNumber || null, arrangementNumber:arrangementNumber || null, model:model || null,
+        items, count:items.length, totalCount:totalMatched, page, pageSize,
+        hasMore:(page * pageSize + items.length) < totalMatched,
+        identifierMatch:true, serialRangeAware:true
+      });
     }
 
     if (req.method === "GET" && path === "/api/catalog/parts") {
