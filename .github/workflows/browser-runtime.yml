@@ -87,7 +87,7 @@ jobs:
             const full = checks.find(x=>x.mode==='all');
             if (!full || full.state?.blocked || !['interactive','complete'].includes(full.state?.ready) || full.state?.catalogTotal<500 || full.state?.catalogGroups<1 || full.state?.products<1 || full.errors?.length) throw new Error('Full storefront failed startup test');
 
-            // Customer equipment garage: local-only profiles, service due status and serial-search handoff.
+            // Customer equipment garage: local-only profiles, visible service history, due status and serial-search handoff.
             const equipmentPage=await browser.newPage({viewport:{width:390,height:844}});
             const equipmentErrors=[];
             equipmentPage.on('pageerror',e=>equipmentErrors.push(e.message));
