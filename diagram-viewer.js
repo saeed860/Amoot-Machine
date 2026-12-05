@@ -9,10 +9,10 @@ $("diagramModel").value=params.get("model")||"";
 function norm(v){return String(v||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");}
 function setStatus(text){$("diagramStatus").textContent=text;}
 function findDiagram(){
- const sku=norm($("diagramSku").value),model=norm($("diagramModel").value),serial=norm($("diagramSerial").value);
+ const sku=norm($("diagramSku").value),models=$("diagramModel").value.split(",").map(norm).filter(Boolean),serial=norm($("diagramSerial").value);
  return registry.find(d=>{
   const skuOk=!sku||(d.partNumbers||[]).some(x=>norm(x)===sku);
-  const modelOk=!model||(d.models||[]).some(x=>norm(x)===model);
+  const modelOk=!models.length||(d.models||[]).some(x=>models.includes(norm(x)));
   const prefixOk=!d.serialPrefixes?.length||(serial&&d.serialPrefixes.some(x=>serial.startsWith(norm(x))));
   return skuOk&&modelOk&&prefixOk&&d.verified===true&&d.usageRightsConfirmed===true&&d.imageUrl;
  });
@@ -21,9 +21,11 @@ function renderDiagram(d){
  currentDiagram=d;scale=1;activePart=null;
  $("diagramTitle").textContent=d.title||"نقشه قطعات";
  $("diagramSubtitle").textContent=[d.modelLabel,d.serialLabel,d.sourceLabel].filter(Boolean).join(" · ");
- $("diagramCanvas").innerHTML='<div class="diagram-image-stage" id="diagramStage"><img src="'+String(d.imageUrl).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" alt="نقشه فنی '+String(d.title||"قطعات").replace(/"/g,"")+'"></div>';
- const stage=$("diagramStage");
- stage.querySelector("img").addEventListener("error",()=>{ $("diagramCanvas").textContent="تصویر نقشه در دسترس نیست.";setStatus("خطای بارگذاری");});
+ const imageUrl=new URL(String(d.imageUrl),location.href);
+ if(!["https:","http:"].includes(imageUrl.protocol)){setStatus("نشانی تصویر نامعتبر");return;}
+ const stage=document.createElement("div");stage.className="diagram-image-stage";stage.id="diagramStage";
+ const image=document.createElement("img");image.src=imageUrl.href;image.alt="نقشه فنی "+String(d.title||"قطعات");image.addEventListener("error",()=>{$("diagramCanvas").textContent="تصویر نقشه در دسترس نیست.";setStatus("خطای بارگذاری");});
+ stage.append(image);$("diagramCanvas").replaceChildren(stage);
  (d.parts||[]).forEach(part=>{
   if(Number.isFinite(part.x)&&Number.isFinite(part.y)){
    const mark=document.createElement("button");mark.className="diagram-hotspot";mark.type="button";mark.textContent=part.position;mark.style.left=part.x+"%";mark.style.top=part.y+"%";mark.setAttribute("aria-label","قطعه شماره "+part.position);mark.addEventListener("click",()=>selectPart(part.position));stage.append(mark);
