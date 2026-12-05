@@ -6,7 +6,7 @@
  * {
  *   title, group, modelLabel, models: ["C18 MARINE"],
  *   partNumbers: ["195-0329"], serialPrefixes: ["CKH"],
- *   imageUrl: "./assets/diagrams/amoot/c18-lubrication.svg",
+ *   imageUrl: "<relative path to an Amoot-owned local drawing>",
  *   assetType: "ORIGINAL_AMOOT",
  *   rights: { status: "AMOOT_CREATED" },
  *   review: { status: "VERIFIED", evidenceRefs: ["AMOOT-TECH-REVIEW-0001"] },
