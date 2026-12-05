@@ -153,9 +153,11 @@ async function searchBatch(){
       '<div class="batch-quote-grid">'+
       '<label>نام و نام خانوادگی<input name="name" required minlength="2" maxlength="100" autocomplete="name"></label>'+
       '<label>شماره تماس<input name="phone" required minlength="8" maxlength="20" inputmode="tel" autocomplete="tel"></label>'+
-      '<label>شماره سریال دستگاه (اختیاری)<input name="machineModel" maxlength="120" placeholder="Serial Number / Arrangement"></label>'+
-      '<label class="batch-quote-photo">عکس پلاک یا قطعه (اختیاری)<input name="attachment" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG، PNG یا WEBP · حداکثر ۵ مگابایت · فایل به‌صورت خصوصی نگهداری می‌شود.</small></label>'+
-      '<label class="batch-quote-notes">توضیحات تکمیلی (اختیاری)<textarea name="notes" rows="3" maxlength="500" placeholder="مدل موتور، تعداد موردنیاز یا توضیح فنی…"></textarea></label></div>'+
+      '<label>مدل دستگاه / موتور (اختیاری)<input name="machineModel" maxlength="120" placeholder="مثلاً C18 یا 797F"></label>'+
+      '<label>شماره سریال دستگاه (اختیاری)<input name="serialNumber" maxlength="120" dir="ltr" placeholder="Serial Number"></label>'+
+      '<label>شماره Arrangement (اختیاری)<input name="arrangementNumber" maxlength="120" dir="ltr" placeholder="Arrangement Number"></label>'+
+      '<label class="batch-quote-photo">عکس پلاک یا قطعه (اختیاری)<input name="attachment" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG، PNG یا WEBP · حداکثر ۵ مگابایت · فایل به‌صورت خصوصی نگهداری می‌شود.</small><button type="button" class="text-button" id="runPlateOcr">خواندن متن پلاک (OCR)</button><small id="plateOcrStatus" role="status" aria-live="polite"></small><textarea name="ocrText" id="plateOcrText" rows="3" maxlength="2000" placeholder="متن استخراج‌شده؛ قبل از ارسال بررسی و اصلاح کنید…" dir="auto"></textarea></label>'+
+      '<label class="batch-quote-notes">توضیحات تکمیلی (اختیاری)<textarea name="notes" rows="3" maxlength="500" placeholder="تعداد موردنیاز یا توضیح فنی…"></textarea></label></div>'+
       '<div class="batch-quote-actions"><button class="btn yellow" type="submit">ارسال استعلام گروهی</button><span id="batchQuoteFeedback" role="status" aria-live="polite"></span></div>';
     $("#resultsList").insertAdjacentElement("afterend",quoteForm);
     quoteForm.addEventListener("submit",async event=>{
@@ -164,9 +166,12 @@ async function searchBatch(){
       const fd=new FormData(quoteForm),file=fd.get("attachment");
       if(file instanceof File && file.size>5*1024*1024){feedback.textContent="حجم تصویر بیشتر از ۵ مگابایت است.";return;}
       const notes=String(fd.get("notes")||"").trim();
-      const serial=String(fd.get("machineModel")||"").trim();
+      const machineModel=String(fd.get("machineModel")||"").trim();
+      const serial=String(fd.get("serialNumber")||"").trim();
+      const arrangement=String(fd.get("arrangementNumber")||"").trim();
+      const ocrText=String(fd.get("ocrText")||"").trim();
       const skuBlock=lastBatchQueries.map((q,i)=>(i+1)+". "+q).join("\n");
-      fd.set("message","استعلام گروهی پارت‌نامبرها:\n"+skuBlock+(serial?"\nشماره سریال دستگاه: "+serial:"")+(notes?"\nتوضیحات: "+notes:""));
+      fd.set("message","استعلام گروهی پارت‌نامبرها:\n"+skuBlock+(machineModel?"\nمدل دستگاه/موتور: "+machineModel:"")+(serial?"\nشماره سریال دستگاه: "+serial:"")+(arrangement?"\nشماره Arrangement: "+arrangement:"")+(ocrText?"\nمتن OCR پلاک (نیازمند بازبینی):\n"+ocrText:"")+(notes?"\nتوضیحات: "+notes:""));
       submit.disabled=true;submit.textContent="در حال ارسال…";feedback.textContent="";
       try{
         const response=await fetch(apiBase+"/api/quotes",{method:"POST",headers:{apikey:anon},body:fd});
@@ -184,7 +189,23 @@ async function searchBatch(){
 }
 
 $("#batchToggle").addEventListener("click",()=>{const panel=$("#batchPanel"),open=panel.hidden;panel.hidden=!open;panel.style.display=open?"block":"none";$("#batchToggle").textContent=open?"− بستن ورود گروهی":"＋ ورود گروهی پارت‌نامبرها";});
+async function runPlateOcr(){
+  const input=document.querySelector('#batchQuoteForm input[name="attachment"]');
+  const status=$("#plateOcrStatus"),output=$("#plateOcrText"),file=input?.files?.[0];
+  if(!file){status.textContent="ابتدا عکس پلاک را انتخاب کنید.";return;}
+  if(file.size>5*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type)){status.textContent="فایل باید JPG، PNG یا WEBP و حداکثر ۵ مگابایت باشد.";return;}
+  const button=$("#runPlateOcr");button.disabled=true;status.textContent="در حال آماده‌سازی OCR محلی…";
+  try{
+    if(!window.Tesseract) await new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";script.onload=resolve;script.onerror=()=>reject(new Error("بارگذاری موتور OCR ناموفق بود."));document.head.appendChild(script);});
+    status.textContent="در حال خواندن تصویر روی دستگاه شما؛ ممکن است کمی زمان ببرد…";
+    const result=await window.Tesseract.recognize(file,"eng",{logger:m=>{if(m.status==="recognizing text")status.textContent="استخراج متن پلاک: "+Math.round((m.progress||0)*100)+"٪";}});
+    output.value=String(result.data?.text||"").trim().slice(0,2000);
+    status.textContent=output.value?"متن استخراج شد. آن را بررسی و اصلاح کنید؛ OCR به‌تنهایی مدل یا سازگاری را تأیید نمی‌کند.":"متنی خوانا پیدا نشد؛ تصویر واضح‌تر یا ورود دستی را امتحان کنید.";
+  }catch(error){status.textContent=error.message||"خواندن تصویر ناموفق بود.";}
+  finally{button.disabled=false;}
+}
 $("#batchSearch").addEventListener("click",searchBatch);
+$(document).addEventListener("click",e=>{if(e.target?.id==="runPlateOcr")runPlateOcr();});
 $("#partsSearchForm").addEventListener("submit",e=>{e.preventDefault();searchPartNumber($("#partQuery").value);});
 $("#resultsList").addEventListener("click",async e=>{
   if(e.target?.id==="loadMoreParts"&&!isLoading){fetchCatalogPage(currentPage+1,true,requestVersion);return;}
