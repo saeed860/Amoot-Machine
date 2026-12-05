@@ -392,6 +392,39 @@ jobs:
               await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:diagramFixtureItems,count:3,totalCount:3,reviewItems:diagramReviewFixture,reviewCount:1,page:0,pageSize:200,hasMore:false,identifierMatch:true,serialRangeAware:true})});
             });
             await diagramPage.goto('http://127.0.0.1:4173/diagram-viewer.html?model=C9%20Marine',{waitUntil:'domcontentloaded',timeout:8000});
+            const diagramHeaderState=await diagramPage.evaluate(()=>({
+              navLinks:[...document.querySelectorAll('.search-header nav a')].map(a=>({text:a.textContent.trim(),href:a.getAttribute('href'),active:a.getAttribute('aria-current')})),
+              navDisplay:getComputedStyle(document.querySelector('.search-header nav')).display,
+              introBackground:getComputedStyle(document.querySelector('.diagram-intro')).backgroundImage,
+              lookupBorder:getComputedStyle(document.querySelector('.diagram-lookup')).borderTopColor,
+              font:getComputedStyle(document.querySelector('.diagram-intro h1')).fontFamily,
+              horizontalOverflow:document.documentElement.scrollWidth>document.documentElement.clientWidth
+            }));
+            if(diagramHeaderState.navLinks.length!==4 ||
+               !diagramHeaderState.navLinks.some(x=>x.text==='کاتالوگ فنی'&&x.active==='page') ||
+               diagramHeaderState.navLinks.some(x=>!x.href) ||
+               diagramHeaderState.navDisplay!=='flex' ||
+               !diagramHeaderState.introBackground.includes('gradient') ||
+               diagramHeaderState.lookupBorder!=='rgb(255, 196, 0)' ||
+               !diagramHeaderState.font.includes('Estedad') || diagramHeaderState.horizontalOverflow) {
+              throw new Error('Diagram viewer desktop brand/header layout failed: '+JSON.stringify(diagramHeaderState));
+            }
+            const diagramMobile=await browser.newPage({viewport:{width:390,height:844}});
+            await diagramMobile.goto('http://127.0.0.1:4173/diagram-viewer.html',{waitUntil:'domcontentloaded',timeout:8000});
+            const mobileHeaderState=await diagramMobile.evaluate(()=>({
+              navLinks:document.querySelectorAll('.search-header nav a').length,
+              navDisplay:getComputedStyle(document.querySelector('.search-header nav')).display,
+              navColumns:getComputedStyle(document.querySelector('.search-header nav')).gridTemplateColumns,
+              navWidth:Math.round(document.querySelector('.search-header nav').getBoundingClientRect().width),
+              viewportWidth:document.documentElement.clientWidth,
+              overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,
+              cardsColumns:getComputedStyle(document.querySelector('.diagram-match-list')).gridTemplateColumns
+            }));
+            if(mobileHeaderState.navLinks!==4 || mobileHeaderState.navDisplay!=='grid' ||
+               mobileHeaderState.navWidth<300 || mobileHeaderState.overflow) {
+              throw new Error('Diagram viewer mobile header/nav layout failed: '+JSON.stringify(mobileHeaderState));
+            }
+            await diagramMobile.close();
             await diagramPage.locator('#diagramSerial').fill('C9A300');
             await diagramPage.locator('#diagramSearch').click();
             await diagramPage.waitForSelector('.diagram-match-card',{timeout:5000});
