@@ -38,7 +38,7 @@ jobs:
           import { readFile, stat } from 'node:fs/promises';
           import { resolve, extname, sep } from 'node:path';
           const root = process.cwd();
-          const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png'};
+          const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};
           const server = createServer(async (req,res) => {
             try {
               const url = new URL(req.url,'http://localhost');
@@ -254,6 +254,80 @@ jobs:
             }
             checks.push({mode:'machine-identifier-search',state:machineState,modelRequiredState,queries:machineQueries,errors:machineErrors});
             await machinePage.close();
+
+            // Amoot-native diagram browser: empty state, strict evidence gate, model/serial match,
+            // interactive part list/hotspots, search filtering and zoom controls.
+            const diagramPage = await browser.newPage();
+            const diagramErrors = [];
+            diagramPage.on('pageerror', e => diagramErrors.push(e.message));
+            const fixtureDiagram = {
+              id:'fixture-c18-lube',model:'C18',group:'Lubrication system',title:'Oil pump assembly',
+              serialPrefixes:['CKH'],asset:'./assets/diagrams/amoot/fixture-oil-pump.svg',
+              assetType:'ORIGINAL_AMOOT',rights:{status:'AMOOT_CREATED'},
+              review:{status:'VERIFIED',evidenceRefs:['AMOOT-ENG-REVIEW-001']},
+              parts:[
+                {callout:1,partNumber:'195-0329',label:'Oil line assembly',x:28,y:42},
+                {callout:2,partNumber:'195-0762',label:'Spacer',x:68,y:64}
+              ]
+            };
+            await diagramPage.route('**/data/diagrams/index.json', async route => route.fulfill({
+              status:200,contentType:'application/json',
+              body:JSON.stringify({version:2,diagrams:[fixtureDiagram,
+                {...fixtureDiagram,id:'unverified-fixture',model:'C18',serialPrefixes:['CKH'],review:{status:'PENDING',evidenceRefs:[]},title:'Unverified should not show'}
+              ]})
+            }));
+            await diagramPage.route('**/assets/diagrams/amoot/fixture-oil-pump.svg', async route => route.fulfill({
+              status:200,contentType:'image/svg+xml',
+              body:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240"><rect x="20" y="20" width="360" height="200" fill="#f5f6f6" stroke="#202326" stroke-width="4"/><circle cx="112" cy="110" r="45" fill="#ffc400" stroke="#202326" stroke-width="4"/><rect x="220" y="75" width="95" height="70" fill="#ddd" stroke="#202326" stroke-width="4"/></svg>'
+            }));
+            await diagramPage.goto('http://127.0.0.1:4173/diagram.html?model=C18&serial=CKH12345',{waitUntil:'domcontentloaded',timeout:8000});
+            await diagramPage.waitForSelector('.diagram-group-card',{timeout:5000});
+            const groupState = await diagramPage.evaluate(()=>({
+              groups:document.querySelectorAll('.diagram-group-card').length,
+              title:document.querySelector('.diagram-group-card b')?.textContent||'',
+              count:document.querySelector('#diagramGroupCount')?.textContent||''
+            }));
+            if(groupState.groups!==1 || !groupState.title.includes('Lubrication') || !groupState.count.includes('۱')) {
+              throw new Error('Diagram registry did not filter exact model/serial or allowed unverified data: '+JSON.stringify(groupState));
+            }
+            await diagramPage.locator('.diagram-group-card').click();
+            await diagramPage.waitForSelector('.diagram-hotspot',{timeout:5000});
+            const beforeZoom=await diagramPage.locator('.diagram-svg-wrap').evaluate(el=>getComputedStyle(el).transform);
+            await diagramPage.locator('#diagramZoomIn').click();
+            const afterZoom=await diagramPage.locator('.diagram-svg-wrap').evaluate(el=>getComputedStyle(el).transform);
+            await diagramPage.locator('.diagram-hotspot').first().click();
+            const hotspotState=await diagramPage.evaluate(()=>({
+              parts:document.querySelectorAll('.diagram-part-row').length,
+              activePart:document.querySelector('.diagram-part-row.active b')?.textContent||'',
+              detail:document.querySelector('#diagramPartDetails')?.textContent||'',
+              zoom:document.querySelector('#diagramZoomReset')?.textContent||''
+            }));
+            if(hotspotState.parts!==2 || !hotspotState.activePart.includes('195-0329') ||
+               !hotspotState.detail.includes('195-0329') || beforeZoom===afterZoom || !hotspotState.zoom.includes('۱۲۵')) {
+              throw new Error('Diagram hotspots, part selection or zoom controls failed: '+JSON.stringify({hotspotState,beforeZoom,afterZoom}));
+            }
+            await diagramPage.locator('#diagramPartsFilter').fill('spacer');
+            const filterState=await diagramPage.locator('.diagram-part-row').count();
+            if(filterState!==1 || !(await diagramPage.locator('.diagram-part-row').first().textContent()).includes('195-0762') || diagramErrors.length) {
+              throw new Error('Diagram part filtering failed: '+JSON.stringify({filterState,diagramErrors}));
+            }
+            await diagramPage.close();
+
+            const mismatchPage=await browser.newPage();
+            await mismatchPage.route('**/data/diagrams/index.json', async route=>route.fulfill({
+              status:200,contentType:'application/json',body:JSON.stringify({version:2,diagrams:[fixtureDiagram]})
+            }));
+            await mismatchPage.goto('http://127.0.0.1:4173/diagram.html?model=C18&serial=RSD123',{waitUntil:'domcontentloaded',timeout:8000});
+            await mismatchPage.waitForSelector('.diagram-empty h2',{timeout:5000});
+            const mismatchState=await mismatchPage.evaluate(()=>({
+              groups:document.querySelectorAll('.diagram-group-card').length,
+              message:document.querySelector('#diagramMatchSummary')?.textContent||''
+            }));
+            if(mismatchState.groups!==0 || !mismatchState.message.includes('پیدا نشد')) {
+              throw new Error('Diagram viewer accepted a mismatched serial prefix: '+JSON.stringify(mismatchState));
+            }
+            checks.push({mode:'amoot-diagram-browser',groupState,hotspotState,filteredParts:filterState,mismatchState,errors:diagramErrors});
+            await mismatchPage.close();
 
             // Production checks are meaningful only after a push deployment; PR builds are not live yet.
             if (process.env.GITHUB_EVENT_NAME === 'push') {
