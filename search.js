@@ -58,6 +58,7 @@ function card(p){
   const singleCompatibleModel=Array.isArray(p.compatibleModels)&&p.compatibleModels.length===1?String(p.compatibleModels[0]||"").trim():"";
   const diagramModel=/^(C9|C15|C18|C32|3406|3408|3512|3516)(?:[A-Z0-9 -]{0,48})?$/i.test(directDiagramModel)?directDiagramModel:/^(C9|C15|C18|C32|3406|3408|3512|3516)(?:[A-Z0-9 -]{0,48})?$/i.test(singleCompatibleModel)?singleCompatibleModel:"";
   const catDiagramTools=/^(?:CAT|CATERPILLAR)$/i.test(String(p.brand||"Caterpillar").trim())&&/^[A-Z0-9]{1,4}-[A-Z0-9]{2,6}$/i.test(String(p.sku||"").trim())?'<div class="cat-diagram-tools"><a class="cat-diagram-link" href="./diagram-viewer.html?sku='+encodeURIComponent(String(p.sku).trim())+(diagramModel?'&model='+encodeURIComponent(diagramModel):'')+'">نمایش گروه‌ها و قطعات در آموت ↗</a><small>نمای ساختاری از داده‌های فنی ثبت‌شده؛ موقعیت فیزیکی قطعات را نشان نمی‌دهد. برای تطبیق، مدل و سریال را وارد کنید.</small></div>':"";
+  const savedPartButton=p.sku?'<button type="button" class="text-button saved-part-button" data-save-part="'+esc(p.sku)+'" data-save-name="'+esc(p.name||"")+'" data-save-brand="'+esc(p.brand||"")+'" data-save-category="'+esc(p.technicalGroup||p.category||"")+'">افزودن به فهرست قطعات من</button>':"";
   const crossReferenceTools=p.sku?'<div class="cross-reference-tools"><button type="button" class="text-button cross-reference-toggle" data-crossref="'+esc(p.sku)+'">بررسی شماره‌های جایگزین <span>＋</span></button><div class="cross-reference-results" data-crossref-panel="'+esc(p.sku)+'" hidden></div></div>':"";
   return '<article class="part-detail-card catalog-reference-card"><div class="part-detail-top">'+image+
     '<div class="part-detail-title"><div class="part-brand">'+esc(p.brand||"Caterpillar")+' · '+(isProduct?"محصول فروشگاه":"کاتالوگ آموت")+'</div>'+
@@ -67,7 +68,7 @@ function card(p){
     '<div><small>گروه فنی</small><b>'+esc(p.technicalGroup||p.category||"ثبت نشده")+'</b></div>'+fitmentFields+specs+
     '<div><small>وضعیت</small><b>'+esc(statusLabel)+'</b></div></div>'+fitmentNote+
     '<div class="part-stock-check"><div><b>وضعیت کاتالوگ</b><p>'+esc(statusDescription)+'</p></div></div>'+
-    (source?'<div class="catalog-source">'+source+'</div>':"")+(catDiagramTools?catDiagramTools:"")+crossReferenceTools+'</article>';
+    (source?'<div class="catalog-source">'+source+'</div>':"")+(catDiagramTools?catDiagramTools:"")+(savedPartButton?'<div class="saved-part-action">'+savedPartButton+'</div>':"")+crossReferenceTools+'</article>';
 }
 function render(rows,append=false){
   const list=$("#resultsList");
@@ -264,6 +265,19 @@ document.addEventListener("click",e=>{if(e.target?.id==="runPlateOcr")runPlateOc
 $("#partsSearchForm").addEventListener("submit",e=>{e.preventDefault();searchPartNumber($("#partQuery").value);});
 $("#resultsList").addEventListener("click",async e=>{
   if(e.target?.id==="loadMoreParts"&&!isLoading){fetchCatalogPage(currentPage+1,true,requestVersion);return;}
+  const saveTrigger=e.target.closest?.("[data-save-part]");
+  if(saveTrigger){
+    const sku=String(saveTrigger.getAttribute("data-save-part")||"").trim();
+    if(!sku)return;
+    try{
+      const key="amoot:saved-parts:v1",stored=JSON.parse(localStorage.getItem(key)||"[]"),next=Array.isArray(stored)?stored:[];
+      if(next.some(x=>norm(x.sku)===norm(sku))){saveTrigger.textContent="قبلاً ذخیره شده";saveTrigger.disabled=true;return;}
+      next.unshift({sku,name:saveTrigger.getAttribute("data-save-name")||"",brand:saveTrigger.getAttribute("data-save-brand")||"",category:saveTrigger.getAttribute("data-save-category")||"",savedAt:new Date().toISOString()});
+      localStorage.setItem(key,JSON.stringify(next.slice(0,500)));
+      saveTrigger.textContent="به فهرست اضافه شد ✓";saveTrigger.disabled=true;
+    }catch(_){saveTrigger.textContent="ذخیره در این مرورگر ممکن نیست";}
+    return;
+  }
   const trigger=e.target.closest?.("[data-crossref]");
   if(!trigger)return;
   const sku=trigger.getAttribute("data-crossref"),panel=trigger.parentElement.querySelector("[data-crossref-panel]");
@@ -367,6 +381,13 @@ function setupMachineSearch() {
   const results = document.querySelector(".results-section");
   results?.insertAdjacentElement("beforebegin", form);
   form.addEventListener("submit", searchMachineIdentifiers);
+  const params=new URLSearchParams(location.search);
+  if(params.has("serialNumber")||params.has("arrangementNumber")||params.has("model")){
+    form.elements.serialNumber.value=params.get("serialNumber")||"";
+    form.elements.arrangementNumber.value=params.get("arrangementNumber")||"";
+    form.elements.machineModel.value=params.get("model")||"";
+    if(form.elements.serialNumber.value||form.elements.arrangementNumber.value)form.requestSubmit();
+  }
 }
 const params=new URLSearchParams(location.search),initial=params.get("q"),mode=params.get("mode");
 prepareSearchOnly();
