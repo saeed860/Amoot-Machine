@@ -286,7 +286,8 @@ Deno.serve(async (req) => {
             applicationEvidence:primary.applicationEvidence || secondary.applicationEvidence || null,
             applicationSourceUrl:primary.applicationSourceUrl || secondary.applicationSourceUrl || null,
             imageUrl:primary.imageUrl || secondary.imageUrl || null,
-            imageMatchLevel:primary.imageMatchLevel || secondary.imageMatchLevel || null,\n            imageSourceNote:primary.imageSourceNote || secondary.imageSourceNote || null,
+            imageMatchLevel:primary.imageMatchLevel || secondary.imageMatchLevel || null,
+            imageSourceNote:primary.imageSourceNote || secondary.imageSourceNote || null,
             imageGallery:primary.imageGallery?.length ? primary.imageGallery : secondary.imageGallery ?? []
           });
         }
@@ -406,7 +407,8 @@ Deno.serve(async (req) => {
           applicationEvidence: primary.applicationEvidence || secondary.applicationEvidence || null,
           applicationSourceUrl: primary.applicationSourceUrl || secondary.applicationSourceUrl || null,
           imageUrl: primary.imageUrl || secondary.imageUrl || null,
-          imageMatchLevel: primary.imageMatchLevel || secondary.imageMatchLevel || null,\n          imageSourceNote: primary.imageSourceNote || secondary.imageSourceNote || null,
+          imageMatchLevel: primary.imageMatchLevel || secondary.imageMatchLevel || null,
+          imageSourceNote: primary.imageSourceNote || secondary.imageSourceNote || null,
           imageGallery: primary.imageGallery?.length ? primary.imageGallery : secondary.imageGallery ?? []
         });
       }
