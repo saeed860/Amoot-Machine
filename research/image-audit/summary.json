@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-05T12:38:09.017Z",
+  "generatedAt": "2026-12-05T13:36:24.871Z",
   "totalEligibleProductPages": 6352,
-  "withApprovedImage": 717,
-  "withoutApprovedImage": 5635,
+  "withApprovedImage": 716,
+  "withoutApprovedImage": 5636,
   "approvedImageCoveragePercent": 11.3,
   "rawImageUrlPresentPages": 5116,
-  "rawImageRefsRejectedForSkuMismatch": 5523,
+  "rawImageRefsRejectedForSkuMismatch": 5524,
   "apiProductRows": 9732,
   "apiProductRowsWithRawImageUrl": 7091,
   "apiProductRawImageUrlCoveragePercent": 72.9,
@@ -16,7 +16,7 @@
   "officialCatEvidenceApplied": 223,
   "officialCatEvidenceAssetsApplied": 703,
   "priorityCounts": {
-    "P1": 2484,
+    "P1": 2485,
     "P2": 369,
     "P3": 2782
   },
