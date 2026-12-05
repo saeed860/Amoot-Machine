@@ -268,15 +268,15 @@
    const items=data.items||[];
    const detail=(label,value)=>value?'<div class="quote-meta-item"><small>'+label+'</small><b>'+escHtml(value)+'</b></div>':'';
    const parseBatchParts=message=>{
-    const block=String(message||'').match(/استعلام گروهی پارت‌نامبرها:\\s*([\\s\\S]*?)(?=\\n(?:مدل دستگاه\\/موتور:|شماره سریال دستگاه:|شماره Arrangement:|متن OCR پلاک|توضیحات:)|$)/);
+    const block=String(message||'').match(/استعلام گروهی پارت‌نامبرها:\s*([\s\S]*?)(?=\n(?:مدل دستگاه\/موتور:|شماره سریال دستگاه:|شماره Arrangement:|متن OCR پلاک|توضیحات:)|$)/);
     if(!block)return [];
-    return block[1].split(/\\r?\\n/).map(line=>line.replace(/^\\s*\\d+\\.\\s*/, '').trim()).filter(Boolean).slice(0,20);
+    return block[1].split(/\r?\n/).map(line=>line.replace(/^\s*\d+\.\s*/, '').trim()).filter(Boolean).slice(0,20);
    };
    window.showModal('<div class="admin-head"><div><div class="eyebrow">AMOOT MACHINE · QUOTES</div><h3>مدیریت استعلام‌ها ('+items.length+')</h3><small>اطلاعات دستگاه، شماره‌های شناسایی و متن OCR برای بررسی اپراتور</small></div><button class="mini" onclick="window.renderAdminOrders()">بازگشت</button></div><div class="table-wrap"><table><thead><tr><th>شماره</th><th>مشتری / تماس</th><th>پارت‌نامبرهای درخواست</th><th>مشخصات درخواست و دستگاه</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>'+items.map(q=>{
     const synthetic=String(q.quoteNumber||'').includes('TEST')||String(q.name||'').includes('ساختگی')||String(q.message||'').includes('ساختگی');
     const rawMessage=String(q.message||'');
     const parts=parseBatchParts(rawMessage);
-    const message=rawMessage.replace(/استعلام گروهی پارت‌نامبرها:\\s*[\\s\\S]*?(?=\\n(?:مدل دستگاه\\/موتور:|شماره سریال دستگاه:|شماره Arrangement:|متن OCR پلاک|توضیحات:)|$)/,'').trim();
+    const message=rawMessage.replace(/استعلام گروهی پارت‌نامبرها:\s*[\s\S]*?(?=\n(?:مدل دستگاه\/موتور:|شماره سریال دستگاه:|شماره Arrangement:|متن OCR پلاک|توضیحات:)|$)/,'').trim();
     const partCell=parts.length?'<ol class="quote-part-list">'+parts.map(part=>'<li dir="ltr">'+escHtml(part)+'</li>').join('')+'</ol>':escHtml(q.productSku||'—');
     const details='<div class="quote-machine-meta">'+detail('مدل دستگاه',q.machineModel)+detail('شماره سریال',q.serialNumber)+detail('Arrangement',q.arrangementNumber)+detail('متن استخراج‌شده OCR',q.plateOcrText)+'</div>';
     const attachment=q.attachmentUrl?'<p><a href="'+escHtml(q.attachmentUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده عکس پلاک (لینک موقت)</a></p>':'';
