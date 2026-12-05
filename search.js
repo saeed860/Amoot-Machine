@@ -54,6 +54,7 @@ function card(p){
       return '<div><small>'+esc(k.replace(/_/g," "))+'</small><b>'+esc(value)+'</b></div>';
     }).join("");
   const source=p.sourceUrl?'<a class="text-button" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده مرجع قطعه در Cat / منبع ثبت‌شده ↗</a>':"";
+  const catDiagramTools=/^(?:CAT|CATERPILLAR)$/i.test(String(p.brand||"Caterpillar").trim())&&/^[A-Z0-9]{1,4}-[A-Z0-9]{2,6}$/i.test(String(p.sku||"").trim())?'<div class="cat-diagram-tools"><a class="cat-diagram-link" href="https://parts.cat.com/en/catcorp/product/'+encodeURIComponent(String(p.sku).trim())+'" target="_blank" rel="noopener noreferrer">مشاهده نقشه و جزئیات رسمی Cat ↗</a><small>برای نمایش نقشه دقیق، تجهیز و شماره سریال را در سایت رسمی Cat انتخاب کنید.</small></div>':"";
   const crossReferenceTools=p.sku?'<div class="cross-reference-tools"><button type="button" class="text-button cross-reference-toggle" data-crossref="'+esc(p.sku)+'">بررسی شماره‌های جایگزین <span>＋</span></button><div class="cross-reference-results" data-crossref-panel="'+esc(p.sku)+'" hidden></div></div>':"";
   return '<article class="part-detail-card catalog-reference-card"><div class="part-detail-top">'+image+
     '<div class="part-detail-title"><div class="part-brand">'+esc(p.brand||"Caterpillar")+' · '+(isProduct?"محصول فروشگاه":"کاتالوگ آموت")+'</div>'+
@@ -63,7 +64,7 @@ function card(p){
     '<div><small>گروه فنی</small><b>'+esc(p.technicalGroup||p.category||"ثبت نشده")+'</b></div>'+fitmentFields+specs+
     '<div><small>وضعیت</small><b>'+esc(statusLabel)+'</b></div></div>'+fitmentNote+
     '<div class="part-stock-check"><div><b>وضعیت کاتالوگ</b><p>'+esc(statusDescription)+'</p></div></div>'+
-    (source?'<div class="catalog-source">'+source+'</div>':"")+crossReferenceTools+'</article>';
+    (source?'<div class="catalog-source">'+source+'</div>':"")+(catDiagramTools?catDiagramTools:"")+crossReferenceTools+'</article>';
 }
 function render(rows,append=false){
   const list=$("#resultsList");
