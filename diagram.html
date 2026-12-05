@@ -3,30 +3,43 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#202326"><title>نقشه قطعات در آموت ماشین</title>
-<meta name="description" content="نمایش نقشه‌های قطعات دارای مرجع مجاز در کاتالوگ آموت ماشین، با تطبیق مدل و شماره سریال دستگاه.">
+<meta name="description" content="جستجو و مشاهده نقشه‌های فنی اختصاصی آموت با تطبیق مدل و شماره سریال دستگاه.">
 <link rel="icon" href="./assets/amoot-logo.png">
 <link rel="stylesheet" href="./style.css?v=20261205yellowbulk2">
-<link rel="stylesheet" href="./diagram.css?v=20261205viewer1">
+<link rel="stylesheet" href="./diagram.css?v=20261205viewer2">
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@100..900&display=swap" rel="stylesheet">
 </head>
 <body class="amoot-diagram-page">
 <div class="topline"><div class="wrap top-inner"><div class="top-left"><a href="./search.html">بازگشت به جستجوی قطعات</a><span>کاتالوگ فنی آموت</span></div><div class="top-right">AMOOT MACHINE <b></b></div></div></div>
 <header class="header"><div class="wrap search-header"><a class="brand" href="./index.html"><span class="brand-mark"><img src="./assets/amoot-logo.png" alt="آموت ماشین"></span><span class="brand-name">آموت ماشین<small>AMOOT MACHINE</small></span></a><nav><a href="./index.html">صفحه اصلی</a><a href="./search.html">جستجوی قطعات</a></nav></div></header>
 <main class="wrap diagram-main">
-<section class="diagram-heading"><div class="eyebrow">AMOOT MACHINE · PARTS DIAGRAM</div><h1>نقشه و اجزای مجموعه قطعه</h1><p>نقشه‌های قابل نمایش فقط از مراجع مجاز و پس از تطبیق اطلاعات دستگاه بارگذاری می‌شوند.</p></section>
+<section class="diagram-heading"><div class="eyebrow">AMOOT MACHINE · TECHNICAL CATALOG</div><h1>نقشه و اجزای مجموعه قطعات</h1><p>مدل و شماره سریال را وارد کنید تا مجموعه‌های فنی منطبق نمایش داده شوند. نقشه‌ها فقط پس از ثبت منبع داده و بازبینی فنی قابل نمایش‌اند.</p></section>
 <section class="diagram-identity" aria-label="شناسه دستگاه">
-<div class="diagram-part-identity"><small>پارت‌نامبر انتخاب‌شده</small><strong id="diagramSku" dir="ltr">—</strong></div>
+<div class="diagram-part-identity"><small>پارت‌نامبر اختیاری</small><strong id="diagramSku" dir="ltr">همه قطعات</strong></div>
 <form id="diagramLookupForm" class="diagram-lookup-form">
-<label>مدل دستگاه / موتور<input id="diagramModel" maxlength="80" placeholder="مثلاً C18" dir="ltr"></label>
-<label>شماره سریال دستگاه<input id="diagramSerial" maxlength="120" placeholder="شماره سریال دقیق" dir="ltr"></label>
-<button class="btn yellow" type="submit">بررسی نقشه</button>
+<label>مدل دستگاه / موتور<input id="diagramModel" maxlength="80" placeholder="مثلاً C18" dir="ltr" required></label>
+<label>شماره سریال دستگاه<input id="diagramSerial" maxlength="120" placeholder="شماره سریال دقیق" dir="ltr" required></label>
+<label>پارت‌نامبر (اختیاری)<input id="diagramPartNumber" maxlength="60" placeholder="مثلاً 195-0329" dir="ltr"></label>
+<button class="btn yellow" type="submit">جستجوی مجموعه‌ها</button>
 </form></section>
-<section class="diagram-workspace">
-<div class="diagram-canvas" id="diagramCanvas"><div class="diagram-empty"><span class="diagram-empty-icon">⌕</span><h2>نقشه‌ای برای این شناسه ثبت نشده است</h2><p>در حال حاضر فایل نقشه‌ای با مجوز نمایش داخل آموت و اطلاعات تطبیق‌یافته برای این قطعه در کاتالوگ ثبت نشده است. برای جلوگیری از نمایش نقشه اشتباه، تصویر عمومی یا حدسی جایگزین نمی‌کنیم.</p><a id="diagramSearchLink" class="btn dark" href="./search.html">بازگشت به جستجوی قطعه</a></div></div>
-<aside class="diagram-parts-panel"><div class="diagram-panel-heading"><h2>قطعات این مجموعه</h2><span id="diagramPartsCount">۰ قطعه</span></div><div id="diagramPartsList" class="diagram-parts-list"><p class="diagram-parts-empty">پس از ثبت نقشه معتبر، شماره قطعات و نقاط قابل انتخاب در این بخش نمایش داده می‌شوند.</p></div></aside>
+<section class="diagram-browser" aria-label="مجموعه‌های نقشه">
+<div class="diagram-browser-heading"><div><h2>مجموعه‌های قابل مشاهده</h2><p id="diagramMatchSummary">برای شروع، مدل و شماره سریال را وارد کنید.</p></div><span id="diagramGroupCount">۰ مجموعه</span></div>
+<div id="diagramGroupList" class="diagram-group-list"><p class="diagram-parts-empty">پس از ثبت نقشه‌های اختصاصی و بازبینی‌شدهٔ آموت، گروه‌های قطعات اینجا ظاهر می‌شوند.</p></div>
 </section>
-<p class="diagram-disclaimer">تطبیق مدل و سریال برای انتخاب نقشه ضروری است. نمایش یک نقشه به‌تنهایی تأیید نهایی سازگاری قطعه نیست؛ تأیید فنی باید بر اساس اطلاعات کامل دستگاه انجام شود.</p>
+<section class="diagram-workspace">
+<div class="diagram-canvas" id="diagramCanvas">
+<div class="diagram-viewer-toolbar" id="diagramViewerToolbar" hidden>
+<div class="diagram-toolbar-title" id="diagramActiveTitle">نقشه مجموعه</div>
+<div class="diagram-zoom-controls"><button type="button" id="diagramZoomOut" aria-label="کوچک‌نمایی">−</button><button type="button" id="diagramZoomReset" aria-label="بازنشانی بزرگ‌نمایی">۱۰۰٪</button><button type="button" id="diagramZoomIn" aria-label="بزرگ‌نمایی">+</button></div>
+</div>
+<div class="diagram-viewport" id="diagramViewport"><div class="diagram-empty"><span class="diagram-empty-icon">⌕</span><h2>مجموعه‌ای انتخاب نشده است</h2><p>ابتدا مدل و سریال دستگاه را بررسی کنید. نقشه‌های فاقد منبع معتبر یا تطبیق فنی نمایش داده نمی‌شوند.</p><a id="diagramSearchLink" class="btn dark" href="./search.html">جستجوی شماره فنی</a></div></div>
+</div>
+<aside class="diagram-parts-panel"><div class="diagram-panel-heading"><h2>قطعات این مجموعه</h2><span id="diagramPartsCount">۰ قطعه</span></div>
+<div class="diagram-parts-filter"><input id="diagramPartsFilter" type="search" placeholder="جستجو در شماره یا شرح قطعه…" aria-label="جستجو در قطعات"></div>
+<div id="diagramPartsList" class="diagram-parts-list"><p class="diagram-parts-empty">پس از انتخاب یک مجموعه، فهرست قطعات این بخش نمایش داده می‌شود.</p></div></aside>
+</section>
+<p class="diagram-disclaimer">نقشه‌های این بخش باید بر پایهٔ داده‌های قابل استناد و طراحی اختصاصی آموت تهیه شوند. تطبیق مدل و سریال، به‌تنهایی تأیید نهایی سازگاری قطعه نیست؛ بررسی فنی همچنان ضروری است.</p>
 </main>
 <footer class="site-footer"><div class="wrap footer"><div class="footer-bottom"><small>© تمامی حقوق برای آموت ماشین محفوظ است.</small><small>AMOOT MACHINE · HEAVY EQUIPMENT & INDUSTRIAL PARTS</small></div></div></footer>
-<script src="./diagram.js?v=20261205viewer1" defer></script>
+<script src="./diagram.js?v=20261205viewer2" defer></script>
 </body></html>
