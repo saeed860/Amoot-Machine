@@ -674,17 +674,19 @@ Deno.serve(async (req) => {
       const days = requestedRange === "7d" ? 7 : requestedRange === "90d" ? 90 : requestedRange === "365d" ? 365 : 30;
       const range = days + "d";
       const since = new Date(Date.now() - days * 86400000).toISOString();
-      const [events, products, activeProducts, lowStock, parts, categories, quotes, orders] = await Promise.all([
+      const [events, products, activeProducts, lowStock, parts, activeParts, partRows, categories, quotes, orders] = await Promise.all([
         adminDb.from("analytics_events").select("event_type,session_id,product_sku,product_name,search_query,result_count,created_at").gte("created_at",since).order("created_at",{ascending:true}).limit(10000),
         adminDb.from("products").select("id",{count:"exact",head:true}),
         adminDb.from("products").select("id",{count:"exact",head:true}).eq("status","ACTIVE"),
         adminDb.from("products").select("id",{count:"exact",head:true}).eq("status","ACTIVE").lte("stock",5),
         adminDb.from("part_catalog").select("id",{count:"exact",head:true}),
+        adminDb.from("part_catalog").select("id",{count:"exact",head:true}).eq("is_active",true),
+        adminDb.from("part_catalog").select("technical_group").eq("is_active",true).limit(20000),
         adminDb.from("products").select("category").eq("status","ACTIVE").limit(20000),
         adminDb.from("quotes").select("id",{count:"exact",head:true}),
         adminDb.from("orders").select("status,total_irr").limit(10000)
       ]);
-      const failed = [events,products,activeProducts,lowStock,parts,categories,quotes,orders].find(x=>x.error);
+      const failed = [events,products,activeProducts,lowStock,parts,activeParts,partRows,categories,quotes,orders].find(x=>x.error);
       if (failed?.error) {
         console.error("[admin/analytics] query failed",failed.error.code,failed.error.message);
         return fail(500,"ANALYTICS_READ_FAILED","دریافت گزارش‌های تحلیلی ناموفق بود.");
@@ -705,7 +707,7 @@ Deno.serve(async (req) => {
       const orderStatus:Record<string,number>={};let orderValue=0;
       for(const x of orderRows){const status=clean(x.status,60)||"نامشخص";orderStatus[status]=(orderStatus[status]||0)+1;orderValue+=Number(x.total_irr||0)}
       const totals={
-        products:products.count??0,activeProducts:activeProducts.count??0,partNumbers:parts.count??0,activePartNumbers:parts.count??0,
+        products:products.count??0,activeProducts:activeProducts.count??0,partNumbers:parts.count??0,activePartNumbers:activeParts.count??0,
         pageViews:rows.filter(x=>x.event_type==="page_view").length,productViews:rows.filter(x=>x.event_type==="product_view").length,
         searches:searchRows.length,uniqueVisitors:new Set(rows.map(x=>x.session_id)).size,quotes:quotes.count??0,
         orders:orderRows.length,lowStockProducts:lowStock.count??0,productCategories:new Set((categories.data??[]).map(x=>x.category).filter(Boolean)).size,
@@ -713,7 +715,7 @@ Deno.serve(async (req) => {
       };
       return json({
         range,generatedAt:new Date().toISOString(),totals,daily:[...dailyMap.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-90),
-        topProducts,topSearches,partGroups:[],productCategories:countBy(categories.data??[],x=>x.category),
+        topProducts,topSearches,partGroups:countBy(partRows.data??[],x=>x.technical_group),productCategories:countBy(categories.data??[],x=>x.category),
         orderStatus,cappedEvents:rows.length===10000
       });
     }
