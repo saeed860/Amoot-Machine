@@ -54,7 +54,9 @@ function card(p){
       return '<div><small>'+esc(k.replace(/_/g," "))+'</small><b>'+esc(value)+'</b></div>';
     }).join("");
   const source=p.sourceUrl?'<a class="text-button" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده مرجع قطعه در Cat / منبع ثبت‌شده ↗</a>':"";
-  const diagramModel=String(p.machineModel||(Array.isArray(p.compatibleModels)?p.compatibleModels.find(m=>/^(C9|C15|C18|C32|3406|3408|3512|3516)(?:B|C|GC)?$/i.test(String(m).trim())):"")||"").trim();
+  const directDiagramModel=String(p.machineModel||"").trim();
+  const singleCompatibleModel=Array.isArray(p.compatibleModels)&&p.compatibleModels.length===1?String(p.compatibleModels[0]||"").trim():"";
+  const diagramModel=/^(C9|C15|C18|C32|3406|3408|3512|3516)(?:B|C|GC)?(?:\\s+MARINE)?$/i.test(directDiagramModel)?directDiagramModel:/^(C9|C15|C18|C32|3406|3408|3512|3516)(?:B|C|GC)?(?:\\s+MARINE)?$/i.test(singleCompatibleModel)?singleCompatibleModel:"";
   const catDiagramTools=/^(?:CAT|CATERPILLAR)$/i.test(String(p.brand||"Caterpillar").trim())&&/^[A-Z0-9]{1,4}-[A-Z0-9]{2,6}$/i.test(String(p.sku||"").trim())?'<div class="cat-diagram-tools"><a class="cat-diagram-link" href="./diagram.html?sku='+encodeURIComponent(String(p.sku).trim())+(diagramModel?'&model='+encodeURIComponent(diagramModel):'')+'">نمایش نقشه و قطعات مجموعه در آموت ↗</a><small>نمایش نقشه فقط در صورت ثبت مرجع مجاز و تطبیق مدل و شماره سریال انجام می‌شود؛ نقشه حدسی یا عمومی نمایش داده نمی‌شود.</small></div>':"";
   const crossReferenceTools=p.sku?'<div class="cross-reference-tools"><button type="button" class="text-button cross-reference-toggle" data-crossref="'+esc(p.sku)+'">بررسی شماره‌های جایگزین <span>＋</span></button><div class="cross-reference-results" data-crossref-panel="'+esc(p.sku)+'" hidden></div></div>':"";
   return '<article class="part-detail-card catalog-reference-card"><div class="part-detail-top">'+image+
