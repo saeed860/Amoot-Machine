@@ -314,8 +314,11 @@ jobs:
 
             const diagramFixtureItems=[
               {sku:'195-0329',name:'LINES GP-ENGINE OIL',technicalGroup:'Lubrication System',category:'Lubrication System',verificationStatus:'REFERENCE',serialMatchType:'RANGE',sourceSerialNumber:'C9A1-UP',sourceDocumentRef:'SEBP4001-40',arrangementNumber:null,sourceUrl:'https://parts.cat.com/en/catcorp/product/195-0329'},
-              {sku:'195-0762',name:'SPACER',technicalGroup:'Lubrication System',category:'Lubrication System',verificationStatus:'NEEDS_SERIAL_CHECK',serialMatchType:'RANGE',sourceSerialNumber:'C9A1-UP',sourceDocumentRef:'SEBP4001-40 pp.75-81',arrangementNumber:null,sourceUrl:null},
+              {sku:'195-0762',name:'SPACER',technicalGroup:'Lubrication System',category:'Lubrication System',verificationStatus:'REFERENCE',serialMatchType:'RANGE',sourceSerialNumber:'C9A1-UP',sourceDocumentRef:'SEBP4001-40 pp.75-81',arrangementNumber:null,sourceUrl:null},
               {sku:'200-7101',name:'HEAT EXCHANGER GP-SEA WATER',technicalGroup:'Cooling System',category:'Cooling System',verificationStatus:'REFERENCE',serialMatchType:'RANGE',sourceSerialNumber:'C9A1-UP',sourceDocumentRef:'SEBP4001-40',arrangementNumber:'SAE NO.1',sourceUrl:null}
+            ];
+            const diagramReviewFixture=[
+              {sku:'195-9999',name:'UNVERIFIED SERIAL REFERENCE',technicalGroup:'Lubrication System',category:'Lubrication System',verificationStatus:'NEEDS_SERIAL_CHECK',serialMatchType:'RANGE',sourceSerialNumber:'C9A1-UP',sourceDocumentRef:'SEBP4001-40 review row',arrangementNumber:null,sourceUrl:null}
             ];
             const diagramPage=await browser.newPage();
             const diagramErrors=[],diagramQueries=[];
@@ -323,7 +326,7 @@ jobs:
             await diagramPage.route('**/api/machine-parts**',async route=>{
               const url=new URL(route.request().url());
               diagramQueries.push({serialNumber:url.searchParams.get('serialNumber'),model:url.searchParams.get('model'),pageSize:url.searchParams.get('pageSize'),page:url.searchParams.get('page')});
-              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:diagramFixtureItems,count:3,totalCount:3,page:0,pageSize:200,hasMore:false,identifierMatch:true,serialRangeAware:true})});
+              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:diagramFixtureItems,count:3,totalCount:3,reviewItems:diagramReviewFixture,reviewCount:1,page:0,pageSize:200,hasMore:false,identifierMatch:true,serialRangeAware:true})});
             });
             await diagramPage.goto('http://127.0.0.1:4173/diagram-viewer.html?model=C9%20Marine',{waitUntil:'domcontentloaded',timeout:8000});
             await diagramPage.locator('#diagramSerial').fill('C9A300');
@@ -339,6 +342,14 @@ jobs:
                diagramQueries.length!==1 || diagramQueries[0].serialNumber!=='C9A300' ||
                diagramQueries[0].model!=='C9 Marine' || diagramQueries[0].pageSize!=='200') {
               throw new Error('Diagram groups did not load from model/serial API: '+JSON.stringify({groupState,diagramQueries}));
+            }
+            const reviewState=await diagramPage.evaluate(()=>({
+              visible:!document.querySelector('#diagramReview')?.hidden,
+              text:document.querySelector('#diagramReview')?.textContent||'',
+              leakedIntoGroups:[...document.querySelectorAll('.diagram-match-card,.diagram-structure-node,.diagram-part-row')].some(x=>x.textContent.includes('195-9999'))
+            }));
+            if(!reviewState.visible || !reviewState.text.includes('195-9999') || !reviewState.text.includes('نیازمند بررسی سریال') || reviewState.leakedIntoGroups) {
+              throw new Error('Unverified serial evidence was not segregated from eligible match groups: '+JSON.stringify(reviewState));
             }
             await diagramPage.locator('.diagram-match-card').first().click();
             await diagramPage.waitForSelector('.diagram-structure-node',{timeout:5000});
@@ -393,6 +404,31 @@ jobs:
             }
             checks.push({mode:'diagram-serial-mismatch-empty-state',mismatchState,queries:mismatchQueries});
             await mismatchPage.close();
+
+            const reviewOnlyPage=await browser.newPage();
+            const reviewOnlyErrors=[];
+            reviewOnlyPage.on('pageerror',e=>reviewOnlyErrors.push(e.message));
+            await reviewOnlyPage.route('**/api/machine-parts**',async route=>{
+              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[],count:0,totalCount:0,reviewItems:diagramReviewFixture,reviewCount:1,hasMore:false,identifierMatch:true,serialRangeAware:true})});
+            });
+            await reviewOnlyPage.goto('http://127.0.0.1:4173/diagram-viewer.html?model=C18&serial=C9A300',{waitUntil:'domcontentloaded',timeout:8000});
+            await reviewOnlyPage.waitForSelector('#diagramReview:not([hidden])',{timeout:5000});
+            await reviewOnlyPage.waitForSelector('.diagram-empty',{timeout:5000});
+            const reviewOnlyState=await reviewOnlyPage.evaluate(()=>({
+              groups:document.querySelectorAll('.diagram-match-card').length,
+              reviewVisible:!document.querySelector('#diagramReview')?.hidden,
+              title:document.querySelector('#diagramTitle')?.textContent||'',
+              status:document.querySelector('#diagramStatus')?.textContent||'',
+              reviewText:document.querySelector('#diagramReview')?.textContent||''
+            }));
+            if(reviewOnlyState.groups!==0 || !reviewOnlyState.reviewVisible ||
+               !reviewOnlyState.title.includes('فقط مراجع نیازمند بررسی') ||
+               !reviewOnlyState.status.includes('نیازمند بررسی') ||
+               !reviewOnlyState.reviewText.includes('195-9999') || reviewOnlyErrors.length) {
+              throw new Error('Review-only serial records must not appear as eligible matches: '+JSON.stringify({reviewOnlyState,reviewOnlyErrors}));
+            }
+            checks.push({mode:'diagram-review-only-not-a-match',reviewOnlyState});
+            await reviewOnlyPage.close();
 
           } finally {
             await browser.close().catch(()=>{});

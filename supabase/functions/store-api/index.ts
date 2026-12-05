@@ -208,17 +208,16 @@ Deno.serve(async (req) => {
           arrangementNumber:arrangementNumber || null,
           model:null,
           items:[],
+          reviewItems:[],
           count:0,
+          reviewCount:0,
           identifierMatch:true,
           serialRangeAware:true,
           modelRequired:true,
           candidateModels:candidateModels.slice(0,20)
         });
       }
-      const page = Math.max(0, Math.min(100, Number.parseInt(u.searchParams.get("page") || "0", 10) || 0));
-      const pageSize = Math.max(1, Math.min(200, Number.parseInt(u.searchParams.get("pageSize") || "200", 10) || 200));
-      const totalMatched = matched.length;
-      const items = matched.slice(page * pageSize, (page + 1) * pageSize).map(({part:p,serialMatch}:any) => {
+      const toDto = ({part:p,serialMatch}:any) => {
         const models = [...new Set((p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
         const compatibleModels = [...new Set((p.compatible_models?.length ? p.compatible_models : p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
         const evidence = [
@@ -249,10 +248,20 @@ Deno.serve(async (req) => {
           imageSourceNote:p.image_source_note ?? null, priceIrr:null, stock:0,
           sourceUrl:p.source_url ?? null
         };
-      });
+      };
+      // Keep records explicitly marked for serial review out of the primary match list.
+      // They remain visible in a separate evidence list and are never presented as confirmed matches.
+      const reviewOnly = matched.filter(({part}:any) => String(part.verification_status ?? "").toUpperCase() === "NEEDS_SERIAL_CHECK");
+      const eligible = matched.filter(({part}:any) => String(part.verification_status ?? "").toUpperCase() !== "NEEDS_SERIAL_CHECK");
+      const page = Math.max(0, Math.min(100, Number.parseInt(u.searchParams.get("page") || "0", 10) || 0));
+      const pageSize = Math.max(1, Math.min(200, Number.parseInt(u.searchParams.get("pageSize") || "200", 10) || 200));
+      const totalMatched = eligible.length;
+      const items = eligible.slice(page * pageSize, (page + 1) * pageSize).map(toDto);
+      const reviewItems = page === 0 ? reviewOnly.slice(0,100).map(toDto) : [];
       return json({
         serialNumber:serialNumber || null, arrangementNumber:arrangementNumber || null, model:model || null,
         items, count:items.length, totalCount:totalMatched, page, pageSize,
+        reviewItems, reviewCount:reviewOnly.length,
         hasMore:(page * pageSize + items.length) < totalMatched,
         identifierMatch:true, serialRangeAware:true
       });

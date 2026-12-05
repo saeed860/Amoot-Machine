@@ -56,3 +56,12 @@
 .diagram-part-detail strong{direction:ltr;color:#202326;font-size:12px}.diagram-part-detail p{margin:0;color:#5e686e}.diagram-part-detail a{width:fit-content;color:#715700;font-weight:850}
 @media(max-width:760px){.diagram-matches{padding:14px}.diagram-match-list{grid-template-columns:1fr}.diagram-matches-head{align-items:flex-start}.diagram-structure-nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram-canvas{height:460px}.diagram-parts-list{max-height:320px}}
 @media(max-width:420px){.diagram-structure-nodes{grid-template-columns:1fr}.diagram-structure-node{min-height:76px}}
+
+/* Explicitly segregate unresolved serial evidence from eligible match groups */
+.diagram-review{margin-top:14px;padding:14px 16px;border:1px solid #e5c75e;border-right:4px solid #ffc400;border-radius:10px;background:#fff9e5;color:#202326}
+.diagram-review-title{display:block;font-size:12px;font-weight:900}
+.diagram-review>p{margin:7px 0 10px;color:#655a35;font-size:10px;line-height:1.9}
+.diagram-review-list{display:grid;gap:7px}
+.diagram-review-item{display:grid;gap:4px;padding:9px 10px;border:1px solid #eee1b5;border-radius:8px;background:#fff}
+.diagram-review-item b{font-size:10px;overflow-wrap:anywhere}
+.diagram-review-item small,.diagram-review-more{color:#72706a;font-size:9px;line-height:1.8}

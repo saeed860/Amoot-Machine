@@ -6,7 +6,7 @@ const anon=String(window.AMOOT_SUPABASE_ANON_KEY||"");
 const params=new URLSearchParams(location.search);
 const norm=v=>String(v??"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
 const esc=v=>String(v??"").replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\'":"&#39;"}[c]));
-let groups=[],activeGroup=null,parts=[],scale=1,panX=0,panY=0,drag=null,activeIndex=-1,controller=null;
+let groups=[],reviewItems=[],activeGroup=null,parts=[],scale=1,panX=0,panY=0,drag=null,activeIndex=-1,controller=null;
 $("diagramSku").value=params.get("sku")||"";
 $("diagramModel").value=params.get("model")||"";
 $("diagramSerial").value=params.get("serial")||"";
@@ -50,19 +50,35 @@ function showEmpty(title,message){
 function renderGroups(){
  const host=$("diagramMatches");host.replaceChildren();
  $("diagramMatchCount").textContent=groups.length.toLocaleString("fa-IR")+" گروه";
- $("diagramMatchSummary").textContent=groups.length?"گروه‌های بازیابی‌شده با مدل و شماره سریال واردشده":"گروهی برای نمایش وجود ندارد.";
- if(!groups.length){const p=document.createElement("div");p.className="diagram-parts-empty";p.textContent="برای این شناسه، گروه فنی دارای قطعات مرجع پیدا نشد.";host.append(p);return;}
+ $("diagramMatchSummary").textContent=groups.length?"گروه‌های دارای وضعیت مرجع قابل نمایش با مدل و سریال واردشده":"گروه منطبقِ قابل نمایش پیدا نشد.";
+ if(!groups.length){const p=document.createElement("div");p.className="diagram-parts-empty";p.textContent="برای این شناسه، گروه فنیِ قابل نمایش پیدا نشد.";host.append(p);return;}
  groups.forEach((group,index)=>{
   const b=document.createElement("button");b.type="button";b.className="diagram-match-card";b.setAttribute("aria-pressed","false");
   const title=document.createElement("b");title.textContent=groupLabel(group.name);
   const verified=group.items.filter(x=>String(x.verificationStatus||"").toUpperCase()==="OEM_VERIFIED").length;
-  const meta=document.createElement("small");meta.textContent=group.items.length.toLocaleString("fa-IR")+" قطعه · "+verified.toLocaleString("fa-IR")+" مدخل تأییدشده OEM";
+  const meta=document.createElement("small");meta.textContent=group.items.length.toLocaleString("fa-IR")+" مدخل مرجع · "+verified.toLocaleString("fa-IR")+" تأیید OEM";
   const arrow=document.createElement("span");arrow.className="diagram-match-arrow";arrow.textContent="‹";b.append(title,meta,arrow);
   b.addEventListener("click",()=>renderGroup(group,index));host.append(b);
  });
 }
+function renderReviewItems(count=reviewItems.length){
+ const host=$("diagramReview");host.replaceChildren();
+ if(!count){host.hidden=true;return;}
+ host.hidden=false;
+ const title=document.createElement("b");title.className="diagram-review-title";title.textContent="مراجع نیازمند بررسی فنی · "+Number(count).toLocaleString("fa-IR")+" مورد";
+ const note=document.createElement("p");note.textContent="این رکوردها با شناسه واردشده هم‌پوشانی دارند، اما وضعیت منبع آن‌ها «نیازمند بررسی سریال» است؛ بنابراین در گروه‌های منطبق نمایش داده نمی‌شوند و نباید مبنای سفارش یا تأیید سازگاری قرار گیرند.";
+ const list=document.createElement("div");list.className="diagram-review-list";
+ reviewItems.slice(0,20).forEach(item=>{
+  const row=document.createElement("div");row.className="diagram-review-item";
+  const name=document.createElement("b");name.dir="auto";name.textContent=(item.sku||"شماره ثبت‌نشده")+" · "+(item.name||"شرح ثبت‌نشده");
+  const meta=document.createElement("small");meta.textContent=[item.sourceSerialNumber?"بازه سریال مرجع: "+item.sourceSerialNumber:"",item.arrangementNumber?"Arrangement: "+item.arrangementNumber:"",item.sourceDocumentRef?"سند مرجع: "+item.sourceDocumentRef:""].filter(Boolean).join(" · ")||"اطلاعات سند و بازه سریال کامل نیست.";
+  row.append(name,meta);list.append(row);
+ });
+ if(count>reviewItems.length){const more=document.createElement("small");more.className="diagram-review-more";more.textContent="نمایش "+reviewItems.length.toLocaleString("fa-IR")+" مورد نخست از "+Number(count).toLocaleString("fa-IR")+" مورد نیازمند بررسی.";list.append(more);}
+ host.append(title,note,list);
+}
 async function search(){
- controller?.abort();controller=null;groups=[];renderGroups();
+ controller?.abort();controller=null;groups=[];reviewItems=[];renderGroups();renderReviewItems(0);
  const sku=norm($("diagramSku").value),model=$("diagramModel").value.trim(),serial=$("diagramSerial").value.trim();
  if(!model||!serial){showEmpty("مدل و شماره سریال لازم است","برای جستجو، مدل دستگاه/موتور و شماره سریال کامل را وارد کنید. پارت‌نامبر اختیاری است.");setStatus("اطلاعات ناقص");return;}
  if(!apiBase||!anon){showEmpty("اتصال کاتالوگ تنظیم نشده","تنظیمات اتصال امن کاتالوگ در دسترس نیست. از استعلام فنی آموت استفاده کنید.");setStatus("اتصال برقرار نیست");return;}
@@ -74,17 +90,20 @@ async function search(){
  try{
   const url=new URL(apiBase+"/api/machine-parts");
   url.searchParams.set("serialNumber",serial);url.searchParams.set("model",model);url.searchParams.set("page","0");url.searchParams.set("pageSize","200");
-  let data=null,items=[];
+  let data=null,items=[],reviewRows=[];
   for(let page=0;page<5;page++){
    url.searchParams.set("page",String(page));
    const response=await fetch(url.toString(),{headers:{apikey:anon},signal:requestController.signal});
    const payload=await response.json();
    if(!response.ok)throw new Error(payload.error?.message||"دریافت اطلاعات فنی ناموفق بود.");
    data=payload;items.push(...(Array.isArray(payload.items)?payload.items:[]));
+   if(page===0)reviewRows=Array.isArray(payload.reviewItems)?payload.reviewItems:[];
    if(!payload.hasMore)break;
   }
   if(requestController.signal.aborted)return;
+  reviewItems=sku?reviewRows.filter(item=>norm(item.sku)===sku):reviewRows;
   if(sku)items=items.filter(item=>norm(item.sku)===sku);
+  const reviewCount=sku?reviewItems.length:Number(data?.reviewCount??reviewItems.length);
   const grouped=new Map();
   items.forEach(item=>{
    const name=String(item.technicalGroup||item.category||"سایر قطعات").trim();
@@ -92,17 +111,18 @@ async function search(){
    grouped.get(name).push(item);
   });
   groups=[...grouped.entries()].map(([name,rows])=>({name,items:rows})).sort((a,b)=>b.items.length-a.items.length);
-  renderGroups();
+  renderGroups();renderReviewItems(reviewCount);
   const total=Number(data?.totalCount??items.length);
-  if(!groups.length){showEmpty("قطعه‌ای پیدا نشد",sku?"این پارت‌نامبر در نتایج منطبق با مدل و سریال واردشده وجود ندارد.":"در کاتالوگ فعلی قطعه‌ای با این ترکیب مدل و سریال ثبت نشده است.");setStatus("بدون نتیجه");return;}
+  if(!groups.length&&reviewCount>0){showEmpty("فقط مراجع نیازمند بررسی پیدا شد",""+reviewCount.toLocaleString("fa-IR")+" رکورد با این شناسه هم‌پوشانی دارد، اما وضعیت آن‌ها نیازمند بررسی سریال است؛ برای جلوگیری از تطبیق اشتباه در نقشه اصلی قرار نگرفته‌اند.");setStatus("نیازمند بررسی");return;}
+  if(!groups.length){showEmpty("قطعه‌ای پیدا نشد",sku?"این پارت‌نامبر در نتایج قابل نمایشِ مدل و سریال واردشده وجود ندارد.":"در کاتالوگ فعلی قطعه‌ای با این ترکیب مدل و سریال ثبت نشده است.");setStatus("بدون نتیجه");return;}
   $("diagramTitle").textContent="گروه فنی را انتخاب کنید";
-  $("diagramSubtitle").textContent=items.length.toLocaleString("fa-IR")+" مدخل از مراجع فنی بازیابی شد؛ وضعیت هر مدخل در فهرست مشخص است.";
+  $("diagramSubtitle").textContent=items.length.toLocaleString("fa-IR")+" مدخل مرجع قابل نمایش بازیابی شد؛ وضعیت هر مدخل جداگانه مشخص است."+(reviewCount?" "+reviewCount.toLocaleString("fa-IR")+" مرجع دیگر در بخش نیازمند بررسی نگه داشته شد.":"");
   $("diagramCanvas").innerHTML='<div class="diagram-empty"><span class="diagram-empty-icon">▦</span><b>'+groups.length.toLocaleString("fa-IR")+' گروه فنی پیدا شد</b><p>برای مشاهده شماره‌ها و اطلاعات هر قطعه، یکی از گروه‌های بالا را انتخاب کنید.</p></div>';
   setStatus(items.length.toLocaleString("fa-IR")+" قطعه مرجع");
-  $("diagramMatchSummary").textContent=items.length.toLocaleString("fa-IR")+" مدخل بازیابی‌شده از کاتالوگ";
+  $("diagramMatchSummary").textContent=items.length.toLocaleString("fa-IR")+" مدخل مرجع قابل نمایش"+(reviewCount?" · "+reviewCount.toLocaleString("fa-IR")+" مورد نیازمند بررسی":"");
  }catch(error){
   if(error.name==="AbortError")return;
-  groups=[];renderGroups();showEmpty("خطا در دریافت کاتالوگ",error.message||"ارتباط با کاتالوگ فنی برقرار نشد.");setStatus("خطای دریافت");
+  groups=[];reviewItems=[];renderGroups();renderReviewItems(0);showEmpty("خطا در دریافت کاتالوگ",error.message||"ارتباط با کاتالوگ فنی برقرار نشد.");setStatus("خطای دریافت");
  }finally{if(controller===requestController)controller=null;}
 }
 function renderGroup(group,index){
