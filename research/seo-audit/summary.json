@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:02:03.937Z",
+  "generatedAt": "2026-12-05T09:04:52.165Z",
   "totalProductPages": 6352,
   "seoAliasPages": 2747,
   "seoAliasPagesCanonicalized": 2747,
@@ -32,7 +32,7 @@
     "productPagesWithSpecificDescriptionUnder8": 316,
     "productPagesWithNoTechnicalFacts": 3758,
     "productPagesWithModelFact": 5861,
-    "productPagesWithoutPrimaryImage": 5558,
+    "productPagesWithoutPrimaryImage": 5560,
     "note": "Diagnostic coverage only; short descriptions or missing specifications are enhancement priorities, not automatic reasons to remove or noindex a valid catalog URL."
   },
   "imageChecksExcluded": true,
