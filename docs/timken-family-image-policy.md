@@ -177,3 +177,11 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Timken's official TS Metric catalog listing page 2 explicitly lists 33207 and the combined part number JHM88540 / JHM88513.
 - Both use the official TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
 - Migration `20261205215000_replace_timken_ts_catalog_page2_33207_jhm88540.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional TS Metric image batch (2026-12-05)
+
+- Official Timken TS Metric product page confirms 33017.
+- Official TS Metric catalog and product records confirm 33213 and 30302; official Timken's combined X33215 / Y33215 page confirms 33215.
+- All four use the official TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
+- Migration `20261205220000_replace_timken_ts_33017_33213_33215_30302.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
