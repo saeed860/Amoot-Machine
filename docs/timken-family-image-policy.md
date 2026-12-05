@@ -86,3 +86,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Official Timken product pages identify 32016X, 32017X, 32019X, and 32020X as Tapered Roller Bearings - TS (Tapered Single) Metric and display the official TS family asset.
 - All four use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
 - Migration `20261205194000_replace_timken_ts_3201x_next_4.sql` uses exact SKU, exact previous-image URL, and unclassified-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional 3202-series TS family image batch (2026-12-05)
+
+- Official Timken product pages identify 32021X, 32024X, and 32026X as Tapered Roller Bearings - TS (Tapered Single) Metric and display the official TS family asset.
+- All three use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
+- Migration `20261205195000_replace_timken_ts_3202x_family_images.sql` uses exact SKU, exact previous-image URL, and unclassified-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
