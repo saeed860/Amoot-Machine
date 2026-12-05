@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>نمونه آموزشی شماتیک روغن‌کاری موتور دیزل | آموت ماشین</title>
+  <style>
+    :root{color-scheme:dark;--yellow:#ffc400;--ink:#202326;--panel:#292d31;--muted:#aeb5bc;--line:#68727c;--oil:#ffc400}
+    *{box-sizing:border-box}body{margin:0;background:#171a1d;color:#f4f5f6;font-family:Estedad,Vazirmatn,Tahoma,sans-serif}
+    main{max-width:1180px;margin:auto;padding:24px 16px 40px}.top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .eyebrow{color:var(--yellow);font-size:12px;font-weight:800;letter-spacing:.04em}.title{margin:6px 0;font-size:clamp(22px,4vw,32px)}
+    .sub{color:var(--muted);line-height:1.9;margin:0 0 18px;max-width:850px}.notice{border:1px solid #735f22;background:#302a18;color:#f5e6b2;border-radius:12px;padding:12px 14px;line-height:1.9;margin:16px 0}
+    .canvas{background:linear-gradient(145deg,#252a2e,#1d2125);border:1px solid #3b4248;border-radius:16px;padding:12px;overflow:hidden}
+    svg{display:block;width:100%;height:auto;min-width:680px}.scroll{overflow-x:auto}
+    .legend{display:flex;gap:18px;flex-wrap:wrap;color:#c7cdd2;font-size:13px;margin:14px 4px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--yellow);margin-left:6px}
+    .source{font-size:12px;color:#9ba4ac;line-height:1.9;margin-top:16px}.source a{color:#f2c94c}
+    .back{display:inline-block;color:#202326;background:var(--yellow);font-weight:800;text-decoration:none;border-radius:9px;padding:10px 14px}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div><div class="eyebrow">AMOOT MACHINE · TECHNICAL DEMO</div><h1 class="title">شماتیک آموزشی عمومی سیستم روغن‌کاری موتور دیزل</h1></div>
+    <a class="back" href="/diagram-viewer.html">بازگشت به نمایشگر نقشه‌ها</a>
+  </header>
+  <p class="sub">نمایش مفهومی مسیر گردش روغن از کارتل تا اجزای متحرک و بازگشت به مخزن. این تصویر از ابتدا برای آموت ترسیم شده و نقشه قطعات یا نقشه اختصاصی هیچ سازنده و مدل موتوری نیست.</p>
+  <div class="notice"><strong>محدودیت کاربرد:</strong> این شماتیک صرفاً آموزشی است؛ برای تشخیص فنی، تعمیر، سفارش قطعه، تطبیق پارت‌نامبر یا تعیین سازگاری هیچ موتور یا سریالی قابل استفاده نیست. آرایش واقعی، ترتیب فیلتر و خنک‌کن، شیرها و انشعاب‌ها با سازنده و مدل تغییر می‌کند.</div>
+  <section class="canvas"><div class="scroll">
+    <svg viewBox="0 0 1100 650" role="img" aria-labelledby="diagramTitle diagramDesc" xmlns="http://www.w3.org/2000/svg">
+      <title id="diagramTitle">شماتیک عمومی مدار روغن‌کاری موتور دیزل</title>
+      <desc id="diagramDesc">کارتل، صافی مکش، پمپ، فیلتر، خنک‌کن، گالری اصلی روغن، یاتاقان‌ها و مسیر برگشت ثقلی به کارتل به همراه شیر اطمینان.</desc>
+      <defs>
+        <marker id="arrowOil" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6Z" fill="#ffc400"/></marker>
+        <marker id="arrowReturn" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6Z" fill="#9ba7b2"/></marker>
+        <style>
+          .unit{fill:#30373d;stroke:#87929c;stroke-width:2}.unit2{fill:#242a2f;stroke:#ffc400;stroke-width:2}
+          .lbl{fill:#f4f5f6;font:700 18px Tahoma,sans-serif;text-anchor:middle}.small{fill:#c6cdd3;font:14px Tahoma,sans-serif;text-anchor:middle}
+          .oil{fill:none;stroke:#ffc400;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowOil)}
+          .ret{fill:none;stroke:#9ba7b2;stroke-width:3;stroke-dasharray:9 7;stroke-linecap:round;marker-end:url(#arrowReturn)}
+          .tag{fill:#ffc400;font:700 14px Tahoma,sans-serif}
+        </style>
+      </defs>
+      <rect x="16" y="16" width="1068" height="618" rx="18" fill="#20262b" stroke="#46515a"/>
+      <text x="550" y="55" class="tag" text-anchor="middle">مدار فشار روغن و مسیر برگشت — نمای مفهومی</text>
+      <!-- Main supply line -->
+      <path class="oil" d="M170 480 V390 H270"/>
+      <path class="oil" d="M390 390 H465"/>
+      <path class="oil" d="M585 390 H660"/>
+      <path class="oil" d="M780 390 H900 V210 H820"/>
+      <path class="oil" d="M900 210 H760"/>
+      <!-- Units -->
+      <path class="unit" d="M80 500 Q80 540 120 540 H230 Q270 540 270 500 V480 H80Z"/>
+      <text x="175" y="570" class="lbl">کارتل / مخزن روغن</text>
+      <rect x="105" y="420" width="130" height="42" rx="8" class="unit2"/>
+      <text x="170" y="447" class="small">صافی مکش</text>
+      <circle cx="330" cy="390" r="48" class="unit2"/>
+      <path d="M308 412 L353 390 L308 368Z" fill="#ffc400"/>
+      <text x="330" y="465" class="lbl">پمپ روغن</text>
+      <rect x="465" y="345" width="120" height="90" rx="10" class="unit"/>
+      <path d="M485 360 L565 420 M485 380 L565 400 M485 400 L565 380 M485 420 L565 360" stroke="#9ba7b2" stroke-width="2"/>
+      <text x="525" y="465" class="lbl">فیلتر</text>
+      <rect x="660" y="345" width="120" height="90" rx="10" class="unit"/>
+      <path d="M680 360 V420 M700 360 V420 M720 360 V420 M740 360 V420 M760 360 V420" stroke="#9ba7b2" stroke-width="3"/>
+      <text x="720" y="465" class="lbl">خنک‌کن روغن</text>
+      <rect x="760" y="150" width="240" height="92" rx="12" class="unit2"/>
+      <text x="880" y="187" class="lbl">گالری اصلی روغن</text>
+      <text x="880" y="215" class="small">توزیع روغن تحت فشار</text>
+      <!-- branches -->
+      <path class="oil" d="M820 242 V285 H260 V300"/>
+      <path class="oil" d="M880 242 V300"/>
+      <path class="oil" d="M940 242 V285 H1010 V300"/>
+      <rect x="190" y="300" width="140" height="62" rx="10" class="unit"/>
+      <rect x="810" y="300" width="140" height="62" rx="10" class="unit"/>
+      <rect x="950" y="300" width="110" height="62" rx="10" class="unit"/>
+      <text x="260" y="338" class="small">یاتاقان‌ها</text>
+      <text x="880" y="338" class="small">مجموعه سوپاپ</text>
+      <text x="1005" y="338" class="small">توربو*</text>
+      <!-- return -->
+      <path class="ret" d="M260 362 V590 H175 V540"/>
+      <path class="ret" d="M880 362 V590 H175"/>
+      <path class="ret" d="M1005 362 V590 H175"/>
+      <text x="520" y="615" class="small">بازگشت ثقلی روغن به کارتل</text>
+      <!-- relief branch -->
+      <path d="M410 390 V270 H480" fill="none" stroke="#ffc400" stroke-width="4" stroke-linecap="round"/>
+      <rect x="480" y="245" width="145" height="52" rx="9" class="unit2"/>
+      <text x="552" y="277" class="small">شیر اطمینان فشار</text>
+      <path class="ret" d="M552 297 V505 H175 V540"/>
+      <text x="418" y="252" class="small">مسیر تخلیه فشار بالا</text>
+      <text x="1020" y="390" class="small" text-anchor="end">* شاخه توربو در همه موتورها یکسان نیست</text>
+    </svg>
+  </div></section>
+  <div class="legend"><span><i class="dot"></i>مسیر روغن تحت فشار</span><span>╌ ╌ مسیر برگشت / تخلیه</span></div>
+  <p class="source">مبنای فنی مفهومی: U.S. Department of Energy, <em>DOE-HDBK-1018/1-93, Diesel Engine Fundamentals</em>، بخش Engine Lubrication، صفحه چاپی ۱۳. این صفحه بازطراحی مستقل بر پایه توضیحات متنی عمومی است؛ تصویر کتاب کپی یا ردیابی نشده است. <a href="https://www.energy.gov/documents/doe-hdbk-1018-93vol1#page=33" rel="noopener">مشاهده مرجع DOE</a>.</p>
+</main>
+</body>
+</html>
