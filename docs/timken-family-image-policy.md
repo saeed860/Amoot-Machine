@@ -229,3 +229,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Official Timken TS Metric pages individually confirm 32038X, 32040X, and 33030.
 - All four use the official TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
 - Migration `20261205224000_replace_timken_ts_15115_32038x_32040x_33030.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional TS Metric catalog-list image batch (2026-12-05)
+
+- Timken's official TS Metric catalog listing page 2 confirms 32307; page 18 confirms 32234; the individual Timken product page confirms 33030.
+- All three use the official TS Metric family assembly illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
+- Migration `20261205224000_replace_timken_ts_32234_32307_33030.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
