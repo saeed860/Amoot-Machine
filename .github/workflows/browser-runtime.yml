@@ -574,7 +574,7 @@ jobs:
               window.AMOOT_API_BASE_URL='https://mzcvmgxfcbspkyfqtjry.supabase.co/functions/v1/store-api';
               window.AMOOT_SUPABASE_ANON_KEY='test-public-key';
               localStorage.setItem('amoot_api_token_v1','mock-admin-token');
-              window.showModal=html=>{document.body.innerHTML=html;};
+              window.showModal=html=>{document.body.innerHTML='<main class="am-admin-content">'+html+'</main>';};
               window.toast=()=>{};
             });
             const longBatch=Array.from({length:22},(_,i)=>String(1000000+i).replace(/(\d{3})(\d{4})/,'$1-$2'));
@@ -619,7 +619,34 @@ jobs:
                result.rows.some(row=>row.status!=='NEW')||errors.length) {
               throw new Error('Admin quote rendering assertion failed: '+JSON.stringify({result,errors}));
             }
-            console.log(JSON.stringify({test:'admin-batch-quote-rendering',result,errors},null,2));
+            const layoutChecks=[];
+            for (const width of [390,1280]) {
+              await page.setViewportSize({width,height:844});
+              const layout=await page.evaluate(()=> {
+                const root=document.documentElement;
+                const wrapper=document.querySelector('.table-wrap');
+                const table=document.querySelector('.table-wrap table');
+                const admin=document.querySelector('.am-admin-content');
+                return {
+                  viewportWidth:innerWidth,
+                  documentWidth:root.scrollWidth,
+                  wrapperClientWidth:wrapper?.clientWidth||0,
+                  wrapperScrollWidth:wrapper?.scrollWidth||0,
+                  wrapperOverflowX:wrapper?getComputedStyle(wrapper).overflowX:'',
+                  tableWidth:table?.getBoundingClientRect().width||0,
+                  adminFont:getComputedStyle(admin).fontFamily
+                };
+              });
+              layoutChecks.push(layout);
+            }
+            const mobile=layoutChecks[0],desktop=layoutChecks[1];
+            if(mobile.documentWidth>mobile.viewportWidth||mobile.wrapperOverflowX!=='auto'||
+               mobile.wrapperScrollWidth<=mobile.wrapperClientWidth||
+               !mobile.adminFont.includes('Estedad')||
+               desktop.documentWidth>desktop.viewportWidth) {
+              throw new Error('Admin quote responsive layout assertion failed: '+JSON.stringify(layoutChecks));
+            }
+            console.log(JSON.stringify({test:'admin-batch-quote-rendering',result,layoutChecks,errors},null,2));
             await page.close();
           } finally {
             await browser.close().catch(()=>{});
