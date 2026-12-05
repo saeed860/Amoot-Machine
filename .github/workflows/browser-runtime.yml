@@ -15,6 +15,10 @@ on:
       - "search.html"
       - "search.js"
       - "search.css"
+      - "diagram-viewer.html"
+      - "diagram-viewer.js"
+      - "diagram-viewer.css"
+      - "diagram-catalog.js"
       - "supabase/functions/store-api/index.ts"
       - "assets/**"
       - ".github/workflows/browser-runtime.yml"
@@ -284,6 +288,69 @@ jobs:
               }
               await livePage.close();
             }
+
+            // Verify the internal diagram viewer never fabricates a diagram and exposes the official fallback.
+            const emptyDiagramPage = await browser.newPage();
+            const emptyDiagramErrors = [];
+            emptyDiagramPage.on('pageerror', e => emptyDiagramErrors.push(e.message));
+            await emptyDiagramPage.goto('http://127.0.0.1:4173/diagram-viewer.html?sku=195-0329&model=C9',{waitUntil:'domcontentloaded',timeout:8000});
+            await emptyDiagramPage.waitForSelector('.diagram-empty',{timeout:5000});
+            const emptyDiagramState = await emptyDiagramPage.evaluate(() => ({
+              title:document.querySelector('#diagramTitle')?.textContent||'',
+              empty:document.querySelector('.diagram-empty')?.textContent||'',
+              catFallback:document.querySelector('.diagram-empty-actions a[href="https://parts.cat.com/en/catcorp/parts-diagram"]')?.href||'',
+              inquiry:document.querySelector('.diagram-empty-actions a[href="./search.html?mode=machine"]')?.href||'',
+              iframeCount:document.querySelectorAll('iframe').length
+            }));
+            if(!emptyDiagramState.empty.includes('نقشه دارای مجوز') ||
+               !emptyDiagramState.catFallback.startsWith('https://parts.cat.com/') ||
+               !emptyDiagramState.inquiry.includes('search.html?mode=machine') ||
+               emptyDiagramState.iframeCount!==0 || emptyDiagramErrors.length) {
+              throw new Error('Diagram empty-state / official fallback failed: '+JSON.stringify({emptyDiagramState,emptyDiagramErrors}));
+            }
+            await emptyDiagramPage.close();
+
+            // A test-only licensed fixture exercises the positive rendering path; it is never stored in production.
+            const licensedDiagramPage = await browser.newPage();
+            const licensedDiagramErrors = [];
+            licensedDiagramPage.on('pageerror', e => licensedDiagramErrors.push(e.message));
+            await licensedDiagramPage.addInitScript(() => {
+              window.AMOOT_DIAGRAM_CATALOG = [{
+                title:'Browser test diagram',
+                modelLabel:'C9 test fixture',
+                sourceLabel:'Test-only licensed fixture',
+                models:['C9'],
+                partNumbers:['195-0329'],
+                serialPrefixes:['C9A'],
+                imageUrl:'https://fixture.test/licensed-diagram.png',
+                verified:true,
+                usageRightsConfirmed:true,
+                parts:[{position:'1',name:'Oil line',partNumber:'195-0329',x:50,y:50}]
+              }];
+            });
+            await licensedDiagramPage.route('https://fixture.test/licensed-diagram.png',route=>route.fulfill({
+              status:200,contentType:'image/png',
+              body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZl8AAAAASUVORK5CYII=','base64')
+            }));
+            await licensedDiagramPage.goto('http://127.0.0.1:4173/diagram-viewer.html?sku=195-0329&model=C9',{waitUntil:'domcontentloaded',timeout:8000});
+            await licensedDiagramPage.locator('#diagramSerial').fill('C9A300');
+            await licensedDiagramPage.locator('#diagramSearch').click();
+            await licensedDiagramPage.waitForSelector('.diagram-image-stage img',{timeout:5000});
+            const licensedDiagramState=await licensedDiagramPage.evaluate(()=>({
+              title:document.querySelector('#diagramTitle')?.textContent||'',
+              image:document.querySelector('.diagram-image-stage img')?.getAttribute('src')||'',
+              partRows:document.querySelectorAll('.diagram-part-row').length,
+              hotspotCount:document.querySelectorAll('.diagram-hotspot').length,
+              status:document.querySelector('#diagramStatus')?.textContent||''
+            }));
+            if(licensedDiagramState.title!=='Browser test diagram' ||
+               !licensedDiagramState.image.includes('fixture.test/licensed-diagram.png') ||
+               licensedDiagramState.partRows!==1 || licensedDiagramState.hotspotCount!==1 ||
+               licensedDiagramState.status!=='نقشه معتبر' || licensedDiagramErrors.length) {
+              throw new Error('Licensed diagram rendering failed: '+JSON.stringify({licensedDiagramState,licensedDiagramErrors}));
+            }
+            checks.push({mode:'diagram-viewer-empty-and-licensed-fixture',empty:emptyDiagramState,licensed:licensedDiagramState,errors:[...emptyDiagramErrors,...licensedDiagramErrors]});
+            await licensedDiagramPage.close();
 
           } finally {
             await browser.close().catch(()=>{});
