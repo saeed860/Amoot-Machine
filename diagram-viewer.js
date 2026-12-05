@@ -80,7 +80,7 @@ function serialLabel(item){
 }
 function statusClass(item){
  const status=String(item.verificationStatus||"").toUpperCase();
- return status==="OEM_VERIFIED"?"verified":status==="REFERENCE"?"reference":"pending";
+ return status==="OEM_VERIFIED"||status==="AMOOT_VERIFIED"?"verified":status==="REFERENCE"?"reference":"pending";
 }
 function setStatus(value){$("diagramStatus").textContent=value;}
 function resetViewer(){
