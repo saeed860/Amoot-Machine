@@ -1,0 +1,64 @@
+# Amoot-owned diagram authoring format
+
+This is the input contract for the interactive exploded/ordinary diagram viewer. It does not authorize importing third-party drawings.
+
+## What may be registered
+
+A drawing may enter the model-specific catalogue only when all of these are true:
+
+1. The drawing was created by Amoot, or a written license explicitly permits commercial hosting and public display by Amoot.
+2. The drawing is checked against the exact engine/equipment variant and serial prefix.
+3. The part callouts and part numbers are checked against a traceable technical source.
+4. A reviewer records a non-empty evidence reference in the catalogue.
+5. The source image is stored locally under `assets/owned-diagrams/`.
+
+A Cat Parts Store page, Cat publication preview, a paid manual, a screenshot, a supplier image, or a generic diesel illustration is not automatically an Amoot-owned drawing.
+
+## Catalogue record
+
+Add one object to `diagram-catalog.js`:
+
+- `title`, `group`, and `modelLabel`
+- `models`: exact model labels accepted by the viewer (normalization ignores spaces and punctuation only)
+- `serialPrefixes`: one or more verified serial prefixes; the entered serial must begin with one
+- `imageUrl`: local file path below `assets/owned-diagrams/`
+- `assetType: "ORIGINAL_AMOOT"`
+- `rights.status: "AMOOT_CREATED"`
+- `review.status: "VERIFIED"` and one or more evidence references
+- `parts`: each row has a unique callout `position`, `name`, `partNumber`, and `x/y` coordinates from 0 to 100
+
+Coordinates are percentages measured from the top-left corner of the source image. Callouts are overlaid on the original drawing and remain linked to the matching part row. A missing or invalid coordinate prevents the record from being rendered.
+
+## Example shape (illustrative only; not a real engine drawing)
+
+```js
+{
+  title: "Amoot original — lubrication group",
+  group: "LUBRICATION SYSTEM",
+  modelLabel: "Example engine variant",
+  models: ["EXAMPLE ENGINE"],
+  serialPrefixes: ["ABC"],
+  imageUrl: "assets/owned-diagrams/example-lubrication.svg",
+  assetType: "ORIGINAL_AMOOT",
+  rights: { status: "AMOOT_CREATED" },
+  review: {
+    status: "VERIFIED",
+    evidenceRefs: ["AMOOT-TECH-REVIEW-0001"]
+  },
+  parts: [
+    { position: "1", name: "Example component", partNumber: "000-0001", x: 42.5, y: 31.0 }
+  ]
+}
+```
+
+The example values above are placeholders and must never be used as product fitment, a real part number, or an engine application.
+
+## Validation
+
+Run:
+
+```sh
+node scripts/validate-diagram-catalog.mjs
+```
+
+The GitHub Actions workflow runs the same check for changes to the catalogue, renderer, documentation, and owned drawing assets. An empty catalogue passes structural validation but does not mean that any model-specific diagram is available.
