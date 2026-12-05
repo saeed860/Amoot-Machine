@@ -187,8 +187,8 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Migration `20261205220000_replace_timken_ts_33017_33213_33215_30302.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
 
 
-## Additional TS imperial/metric paired-bearing image batch (2026-12-05)
+## Additional individually verified TS Metric batch (2026-12-05)
 
-- Official Timken TS product pages individually confirm LM11949 / LM11910, 33275 / 33472, 3780 / 3720, 48290 / 48220, and JF4049 / JF4010.
-- All five pages display the official TS family assembly illustration. Images are recorded as `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
-- Migration `20261205220000_replace_timken_ts_imperial_metric_pairs.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+- Official Timken TS Metric product pages individually confirm 32222, 32312, 32313, 32316, 32318, 32319, 32320, 33018, 33019, 33020, and 33024.
+- All eleven use the official TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
+- Migration `20261205221000_replace_timken_ts_32222_32312_32320_33024.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
