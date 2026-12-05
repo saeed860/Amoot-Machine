@@ -100,3 +100,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Timken's official TS Metric product page confirms 32215 and 32217; the official TS Metric catalog listing confirms 32216 and 32218.
 - All four use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
 - Migration `20261205200000_replace_timken_ts_3221x_family_images.sql` uses exact SKU, exact previous-image URL, and unclassified-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional 303-series TS family image batch (2026-12-05)
+
+- Timken's official Metric Tapered Roller Bearing catalog identifies 30324; the official Timken Tapered Roller Bearing catalog identifies 30326. Both are listed as single-row tapered roller bearings.
+- Both use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
+- Migration `20261205201000_replace_timken_30324_30326_family_images.sql` uses exact SKU, exact previous-image URL, and unclassified-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
