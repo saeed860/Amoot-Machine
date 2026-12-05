@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'api/**'
+      - 'supabase/functions/store-api/**'
       - 'index.html'
       - 'app.js'
       - 'cart.js'
@@ -12,6 +13,7 @@ on:
   pull_request:
     paths:
       - 'api/**'
+      - 'supabase/functions/store-api/**'
       - '.github/workflows/api-ci.yml'
   workflow_dispatch:
 
@@ -65,6 +67,8 @@ jobs:
           node --check scripts/smoke-test.js
           node --check src/server.js
           node --check prisma/seed.js
+      - name: Test machine serial range matcher
+        run: node --test tests/serial-match.test.mjs
       - name: Validate Prisma schema
         run: npx prisma validate
       - name: Generate Prisma client
