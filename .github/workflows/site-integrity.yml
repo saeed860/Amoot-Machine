@@ -96,7 +96,7 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import path from 'node:path';
-          const rootFiles = fs.readdirSync('.').filter(file => /\\.(html|js|css|xml)$/i.test(file));
+          const rootFiles = fs.readdirSync('.').filter(file => /\.(html|js|css|xml)$/i.test(file));
           const walkHtml = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
             const full = path.join(dir, entry.name);
             if (entry.isDirectory()) return walkHtml(full);
@@ -106,12 +106,12 @@ jobs:
           const forbidden = ['09900800893', '09120730331'];
           const hits = [];
           for (const file of files) {
-            const digits = fs.readFileSync(file, 'utf8').replace(/\\D/g, '');
+            const digits = fs.readFileSync(file, 'utf8').replace(/\D/g, '');
             for (const number of forbidden) if (digits.includes(number)) hits.push(file + ': ' + number);
           }
-          if (hits.length) throw new Error('Forbidden contact phone found in public files:\\n' + hits.join('\\n'));
+          if (hits.length) throw new Error('Forbidden contact phone found in public files:\n' + hits.join('\n'));
           for (const file of ['index.html', 'about.html', 'image-credits.html']) {
-            const digits = fs.readFileSync(file, 'utf8').replace(/\\D/g, '');
+            const digits = fs.readFileSync(file, 'utf8').replace(/\D/g, '');
             if (!digits.includes('09355011994')) throw new Error('Approved contact phone missing from ' + file);
           }
           console.log('Verified approved contact phone and no forbidden phone numbers across ' + files.length + ' public files.');
