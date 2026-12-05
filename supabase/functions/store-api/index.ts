@@ -189,25 +189,24 @@ Deno.serve(async (req) => {
       let lookup = adminDb.from("part_catalog").select(fields).eq("is_active", true);
       if (arrangementNumber) lookup = lookup.ilike("arrangement_number", arrangementNumber);
       if (serialNumber) lookup = lookup.not("source_serial_number", "is", null);
-      if (model) {
-        const normalizedModel = model.toUpperCase().replace(/\s+/g, "").replace(/CB$/, "");
-        const candidates = normalizedModel === "3512"
-          ? ["3512","3512A","3512B","3512C","3512E","3512CB"]
-          : normalizedModel === "3516"
-            ? ["3516","3516A","3516B","3516C","3516E","3516CB"]
-            : [normalizedModel];
-        lookup = lookup.overlaps("engine_models", candidates);
-      }
       const { data, error } = await lookup.order("part_number", { ascending: true }).limit(500);
       if (error) {
         console.error("[store-api/machine-parts] identifier lookup failed", error.code, error.message);
         return fail(500, "MACHINE_PARTS_FAILED", "جستجوی شناسه دستگاه در مراجع فنی ناموفق بود.");
       }
+      const normalizeModel = (value:string) => value.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/CB$/, "");
+      const requestedModel = model ? normalizeModel(model) : "";
       const matched = (data ?? []).map((p:any) => ({
         part:p,
         serialMatch:serialNumber ? serialMatchType(String(p.source_serial_number ?? ""), serialNumber) : null
-      })).filter((entry:any) => (!serialNumber || entry.serialMatch) &&
-        (!arrangementNumber || String(entry.part.arrangement_number ?? "").toUpperCase() === arrangementNumber.toUpperCase()));
+      })).filter((entry:any) => {
+        const part = entry.part;
+        const serialOk = !serialNumber || entry.serialMatch;
+        const arrangementOk = !arrangementNumber || String(part.arrangement_number ?? "").toUpperCase() === arrangementNumber.toUpperCase();
+        const models = [...(part.engine_models ?? []), ...(part.compatible_models ?? [])].map((x:string) => normalizeModel(String(x)));
+        const modelOk = !requestedModel || models.some((candidate:string) => candidate === requestedModel || candidate.startsWith(requestedModel));
+        return Boolean(serialOk && arrangementOk && modelOk);
+      });
       const items = matched.slice(0,40).map(({part:p,serialMatch}:any) => {
         const models = [...new Set((p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
         const compatibleModels = [...new Set((p.compatible_models?.length ? p.compatible_models : p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
@@ -238,7 +237,7 @@ Deno.serve(async (req) => {
           sourceUrl:p.source_url ?? null
         };
       });
-      return json({ serialNumber:serialNumber || null, arrangementNumber:arrangementNumber || null, model:model || null, items, count:items.length, exactMatch:true, serialRangeAware:true });
+      return json({ serialNumber:serialNumber || null, arrangementNumber:arrangementNumber || null, model:model || null, items, count:items.length, identifierMatch:true, serialRangeAware:true });
     }
 
     if (req.method === "GET" && path === "/api/catalog/parts") {
