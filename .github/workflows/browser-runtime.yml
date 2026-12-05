@@ -141,10 +141,16 @@ jobs:
               // Verify the actual GitHub Pages site against the deployed Supabase API.
               // This deliberately has no route mocks: browser origin, CORS, scripts and live data are exercised.
               const livePage = await browser.newPage();
-              const liveErrors = [];
+              const liveErrors = [], liveConsoleErrors = [], liveFailedRequests = [], liveApiResponses = [];
               livePage.on('pageerror', e => liveErrors.push(e.message));
+              livePage.on('console', m => { if (m.type()==='error') liveConsoleErrors.push(m.text()); });
+              livePage.on('requestfailed', r => liveFailedRequests.push({url:r.url(),error:r.failure()?.errorText||''}));
+              livePage.on('response', r => { if (r.url().includes('/api/products')) liveApiResponses.push({url:r.url(),status:r.status()}); });
               const liveResponse = await livePage.goto('https://saeed860.github.io/Amoot-Machine/search.html?q=392-0217', {waitUntil:'domcontentloaded',timeout:25000});
-              await livePage.waitForSelector('.part-detail-card .part-number', {timeout:25000});
+              await livePage.waitForSelector('.part-detail-card .part-number', {timeout:25000}).catch(async error => {
+                console.log('Live search diagnostic', JSON.stringify({pageUrl:livePage.url(),apiBase:await livePage.evaluate(()=>window.AMOOT_API_BASE_URL||''),results:await livePage.locator('#resultsList').textContent().catch(()=>''),errors:liveErrors,consoleErrors:liveConsoleErrors,failedRequests:liveFailedRequests,apiResponses:liveApiResponses}));
+                throw error;
+              });
               const liveState = await livePage.evaluate(() => ({
                 title: document.title,
                 cards: document.querySelectorAll('.part-detail-card').length,
@@ -153,7 +159,7 @@ jobs:
                 inquiryButtons: document.querySelectorAll('.part-detail-card [data-open-quote]').length,
                 partImages:[...document.querySelectorAll('.part-detail-card .part-image')].map(img=>img.src)
               }));
-              checks.push({mode:'live-production-search',http:liveResponse?.status(),state:liveState,errors:liveErrors});
+              checks.push({mode:'live-production-search',http:liveResponse?.status(),state:liveState,errors:liveErrors,consoleErrors:liveConsoleErrors,failedRequests:liveFailedRequests,apiResponses:liveApiResponses});
               if (liveResponse?.status()!==200 || liveState.cards<1 || !liveState.partNumbers.some(x=>x.includes('392-0217')) || !liveState.partImages.some(x=>x.includes('caterpillar.scene7.com')) || liveState.inquiryButtons!==0 || liveErrors.length) {
                 throw new Error('Live production search did not render the 392-0217 part card');
               }
