@@ -4,6 +4,7 @@
 - Official manufacturer family illustrations may be used only when the part is independently classified into the same bearing family and construction. Mark them `FAMILY_REPRESENTATIVE` and display **تصویر رسمی نمونه خانواده**.
 - A family image is illustrative, not an exact part photograph. Never infer dimensions, cage material, seals, fitment, condition, stock, or interchangeability from it.
 - Do not cross-apply between tapered, spherical, cylindrical, deep-groove, sealed/open, cage-material, or mounted-unit families.
+- For mounted bearings, distinguish UCP pillow blocks, UCF four-bolt square flanges, UCFL two-bolt oval flanges, and UCT take-up units. Never reuse an image across these housing types.
 - Only reachable official manufacturer-domain assets are eligible. Supplier photos, unrelated thumbnails, and broken URLs are excluded.
 - Exact-SKU evidence may replace a family illustration only after review; never overwrite an existing non-empty image URL automatically.
 
@@ -19,7 +20,20 @@
 | `Timken_SRB_Steel-EJW33.jpg` | Steel-cage spherical roller bearing EJW33 |
 | `Timken_SRB_Brass-EMW33.jpg` | Brass-cage spherical roller bearing EMW33 |
 | `Housed_Unit_U-Series_UCT305.JPG` | UCT take-up mounted bearing unit |
-| `UCP.jpg` | UCP 200 pillow-block mounted bearing unit |
-| `Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg` | TS single-row tapered roller bearing family |
+| `UCP.jpg` | UCP 200 two-bolt pillow-block mounted bearing unit |
+| `Housed_Unit_U-Series_UCF305.JPG` | UCF 200 four-bolt square-flange mounted bearing unit |
+| `Housed_Unit_U-Series_UCFL305.JPG` | UCFL 200 two-bolt oval-flange mounted bearing unit |
 
-Migration `20261205130000_add_timken_family_image_metadata.sql` annotates rows already using the initial eight exact asset URLs. Migration `20261205150000_add_timken_ucp_pillow_block_image_metadata.sql` annotates the existing `TIMKEN-UCP205` row only when its image URL is exactly the official `UCP.jpg` asset. Migration `20261205153000_replace_reused_timken_302_series_generic_image.sql` replaces the same reused Timken news image on 15 specifically named 302-series SKUs with the official TS family image and records family-level provenance. That last migration changes only those 15 guarded image URLs and image-provenance fields; it does not change prices, stock, fitment, or descriptions.
+## Recorded migrations
+
+- `20261205130000_add_timken_family_image_metadata.sql` annotates rows already using the initial Timken asset URLs.
+- `20261205150000_add_timken_ucp_pillow_block_image_metadata.sql` annotates the existing `TIMKEN-UCP205` row only when its image URL is exactly the official `UCP.jpg` asset.
+- `20261205153000_replace_reused_timken_302_series_generic_image.sql` replaces one reused Timken news image on 15 specifically named 302-series SKUs with the official TS family image and records family-level provenance.
+- `20261205160000_replace_timken_mounted_unit_family_images.sql` replaces third-party generic images only on eight UCP and five UCF SKUs with the corresponding official Timken family assets.
+- `20261205161000_replace_timken_ucfl_family_images.sql` replaces the same reused third-party image on eight UCFL SKUs with the official UCFL two-bolt oval-flange family asset.
+- `20261205162000_replace_reused_timken_tapered_images.sql` replaces one reused third-party image on three SKUs that Timken independently lists in the TS single-row tapered family: 32310, 33208, and 594/592.
+- `20261205163000_replace_reused_timken_ts_news_images.sql` replaces one reused Timken news image on two more SKUs independently listed in the TS single-row tapered family: 15101/15243 and 25580/25520.
+- `20261205164000_replace_timken_30302_family_image.sql` replaces a third-party image for 30302 after its official Timken page confirmed the TS single-row tapered family and official family asset.
+- `20261205165000_replace_timken_ts_family_images_batch.sql` replaces third-party images on five additional SKUs independently listed by Timken in the TS metric single-row family: 31316, 32008X, 32018X, 32924, and 33013.
+
+These migrations do not change prices, stock, fitment, or descriptions. Image changes use exact SKU and previous-image guards.
