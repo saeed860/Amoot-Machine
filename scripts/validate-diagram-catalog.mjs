@@ -26,7 +26,8 @@ entries.forEach((entry, index) => {
   if (!Array.isArray(entry.models) || !entry.models.some(value => norm(value))) add(index, "models must contain an exact model label");
   if (!Array.isArray(entry.serialPrefixes) || !entry.serialPrefixes.some(value => norm(value))) add(index, "serialPrefixes must contain a verified prefix");
   const image = String(entry.imageUrl ?? "");
-  if (!image.startsWith("assets/owned-diagrams/") || !/\\.(svg|png|jpe?g|webp)$/i.test(image) || image.includes("..")) {
+  const extension = image.toLowerCase().split(".").pop();
+  if (!image.startsWith("assets/owned-diagrams/") || !["svg", "png", "jpg", "jpeg", "webp"].includes(extension) || image.includes("..")) {
     add(index, "imageUrl must be a local image below assets/owned-diagrams/");
   } else {
     const absolute = path.resolve(root, image);
