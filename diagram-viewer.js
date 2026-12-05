@@ -61,10 +61,11 @@ function renderGroups(){
  });
 }
 async function search(){
+ controller?.abort();controller=null;groups=[];renderGroups();
  const sku=norm($("diagramSku").value),model=$("diagramModel").value.trim(),serial=$("diagramSerial").value.trim();
  if(!model||!serial){showEmpty("مدل و شماره سریال لازم است","برای جستجو، مدل دستگاه/موتور و شماره سریال کامل را وارد کنید. پارت‌نامبر اختیاری است.");setStatus("اطلاعات ناقص");return;}
  if(!apiBase||!anon){showEmpty("اتصال کاتالوگ تنظیم نشده","تنظیمات اتصال امن کاتالوگ در دسترس نیست. از استعلام فنی آموت استفاده کنید.");setStatus("اتصال برقرار نیست");return;}
- controller?.abort();controller=new AbortController();resetViewer();groups=[];
+ controller=new AbortController();resetViewer();
  $("diagramMatches").innerHTML='<div class="diagram-parts-empty">در حال دریافت گروه‌ها و قطعات منطبق…</div>';
  $("diagramMatchCount").textContent="…";$("diagramMatchSummary").textContent="در حال بررسی مدل و شماره سریال";
  $("diagramTitle").textContent="در حال جستجوی کاتالوگ";$("diagramSubtitle").textContent="در حال دریافت اطلاعات فنی ثبت‌شده.";
