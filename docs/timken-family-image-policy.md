@@ -272,3 +272,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Official Timken product records confirm 32022X (single cone X32022X and cup Y32022X), 32220 (X32220/Y32220), 33021 (X33021/Y33021), 33022 (Y33022), and 33115 (X33115/Y33115) as TS Metric single-row tapered roller bearing parts.
 - These five catalog rows use the official Timken TS family assembly illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
 - Migration `20261205232000_replace_timken_ts_32022x_32220_33021_33022_33115.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional individually verified Timken tapered-roller catalog batch (2026-12-05)
+
+- Timken's official metric catalog lists 30226, 32205B, 32206B, and 32324; the official tapered-roller catalog lists 31319, 31322X, 32309B, and 32312B; the official German metric catalog lists 32310B.
+- These nine exact part numbers are recorded with the official Timken TS single-row tapered-roller family illustration as `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`. The image is representative, not an exact-SKU photograph.
+- Migration `20261205233000_replace_timken_ts_30226_31319_31322x_32205b_32206b_32309b_32310b_32312b_32324.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
