@@ -206,3 +206,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Official Timken TS Metric product pages individually confirm 32321, 32322, 32326, 32926, 32928, 32930, 32934, 33108, and 33110.
 - All nine use the official TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
 - Migration `20261205222000_replace_timken_ts_32321_32326_32934_33110.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional 323/329 TS Metric image batch (2026-12-05)
+
+- Official Timken TS Metric product pages individually confirm 32321, 32322, 32326, 32926, 32928, 32930, 32934, 32938, and 32940.
+- All nine use the official Timken TS Metric family assembly illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
+- Migration `20261205222000_replace_timken_ts_323_329_series.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
