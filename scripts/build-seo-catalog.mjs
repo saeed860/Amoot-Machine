@@ -210,11 +210,12 @@ for(const p of items){const cat=clean(p.category||"سایر قطعات");if(!gro
 const catalogPageSize=200;
 const catalogPageBySku=new Map(items.map((item,index)=>[item.sku,Math.floor(index/catalogPageSize)+1]));
 const imageContainsSku=(src,sku)=>{const token=slug(sku).replaceAll("-","");if(token.length<4)return false;return String(src??"").toUpperCase().replace(/[^A-Z0-9]/g,"").includes(token);};
+const approvedImageRefsForProduct=p=>[...new Set([p.imageUrl,...(p.imageGallery||[])].map(url).filter(Boolean))].filter(src=>p.officialCatImageVerified||imageContainsSku(src,p.sku));
 let imageRefsExcludedForSkuMismatch=0;
 for(const p of items){
  const id=slug(p.sku);if(!id)continue;
  const candidateImageRefs=[...new Set([p.imageUrl,...(p.imageGallery||[])].map(url).filter(Boolean))];
- const approvedImageRefs=p.officialCatImageVerified?candidateImageRefs:candidateImageRefs.filter(src=>imageContainsSku(src,p.sku));
+ const approvedImageRefs=approvedImageRefsForProduct(p);
  imageRefsExcludedForSkuMismatch+=candidateImageRefs.length-approvedImageRefs.length;
  const pageImageUrl=approvedImageRefs[0]||"";
  const pageGalleryImages=approvedImageRefs.filter(src=>src!==pageImageUrl);
@@ -504,7 +505,7 @@ const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sit
 await writeFile(join(root,"sitemap.xml"),xml,"utf8");
 const xmlEsc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&apos;");
 // Keep image sitemap entries identical to images actually approved for each product page.
-const imageUrls=items.map(p=>({
+const imageUrls=items.map(p=>({...p,approvedImageRefs:approvedImageRefsForProduct(p)})).filter(p=>p.approvedImageRefs.length);
  ...p,
  approvedImageRefs:[...new Set([p.imageUrl,...(p.imageGallery||[])].map(url).filter(Boolean))]
   .filter(src=>p.officialCatImageVerified||imageContainsSku(src,p.sku))
@@ -522,22 +523,23 @@ const imagePriority=p=>{
  if(/hydraulic|water pump|oil cooler|radiator|filter|transmission|gearbox|هیدرولیک|واترپمپ|رادیاتور|فیلتر|گیربکس/i.test(t))return {priority:"P2",reason:"قطعه سامانه عملیاتی یا سرویس"};
  return {priority:"P3",reason:"سایر قطعات؛ نیازمند بازبینی دسته"};
 };
-const missingImageItems=items.filter(p=>!p.imageUrl).map(p=>({...p,...imagePriority(p)})).sort((a,b)=>a.priority.localeCompare(b.priority)||a.sku.localeCompare(b.sku,"en"));
+const missingImageItems=items.filter(p=>!approvedImageRefsForProduct(p).length).map(p=>({...p,rawImageUrlPresent:[p.imageUrl,...(p.imageGallery||[])].some(value=>Boolean(url(value))),unapprovedImageRefs:[...new Set([p.imageUrl,...(p.imageGallery||[])].map(url).filter(Boolean))].filter(src=>!approvedImageRefsForProduct(p).includes(src)),...imagePriority(p)})).sort((a,b)=>a.priority.localeCompare(b.priority)||a.sku.localeCompare(b.sku,"en"));
 const csvCell=v=>'"'+String(v??"").replaceAll('"','""').replace(/[\r\n]+/g," ").trim()+'"';
 const auditDir=join(root,"research","image-audit");await mkdir(auditDir,{recursive:true});
-const auditHeader=["priority","priority_reason","sku","name","brand","category","model","kind","description"];
-const auditRows=[auditHeader,...missingImageItems.map(p=>[p.priority,p.reason,p.sku,p.name,p.brand,p.category,p.machineModel||(p.compatibleModels||[]).join(" / "),p.kind,clean(p.description).slice(0,420)])];
+const auditHeader=["priority","priority_reason","sku","name","brand","category","model","kind","description","raw_image_url_present","unapproved_image_refs_count"];
+const auditRows=[auditHeader,...missingImageItems.map(p=>[p.priority,p.reason,p.sku,p.name,p.brand,p.category,p.machineModel||(p.compatibleModels||[]).join(" / "),p.kind,clean(p.description).slice(0,420),p.rawImageUrlPresent,p.unapprovedImageRefs.length])];
 await writeFile(join(auditDir,"missing-product-images.csv"),"\uFEFF"+auditRows.map(row=>row.map(csvCell).join(",")).join("\n")+"\n","utf8");
 for(const priority of ["P1","P2","P3"]){
  const selected=missingImageItems.filter(p=>p.priority===priority);
  for(let offset=0;offset<selected.length;offset+=100){
   const batchNo=String(Math.floor(offset/100)+1).padStart(3,"0");
-  const rows=[auditHeader,...selected.slice(offset,offset+100).map(p=>[p.priority,p.reason,p.sku,p.name,p.brand,p.category,p.machineModel||(p.compatibleModels||[]).join(" / "),p.kind,clean(p.description).slice(0,420)])];
+  const rows=[auditHeader,...selected.slice(offset,offset+100).map(p=>[p.priority,p.reason,p.sku,p.name,p.brand,p.category,p.machineModel||(p.compatibleModels||[]).join(" / "),p.kind,clean(p.description).slice(0,420),p.rawImageUrlPresent,p.unapprovedImageRefs.length])];
   await writeFile(join(auditDir,priority.toLowerCase()+"-batch-"+batchNo+".csv"),"\uFEFF"+rows.map(row=>row.map(csvCell).join(",")).join("\n")+"\n","utf8");
  }
 }
-const apiProductRowsWithImageUrl=products.filter(p=>Boolean(url(p.imageUrl))).length;
-const catScene7ImageUrlCount=items.filter(p=>/^https:\/\/caterpillar\.scene7\.com\/is\/image\/Caterpillar\//i.test(p.imageUrl)).length;
-await writeFile(join(auditDir,"summary.json"),JSON.stringify({generatedAt:new Date().toISOString(),totalEligibleProductPages:items.length,withImageUrl:items.length-missingImageItems.length,withoutImageUrl:missingImageItems.length,coveragePercent:Number(((items.length-missingImageItems.length)*100/items.length).toFixed(1)),apiProductRows:products.length,apiProductRowsWithImageUrl,apiProductImageCoveragePercent:Number((apiProductRowsWithImageUrl*100/products.length).toFixed(1)),catScene7ImageUrlCount,officialCatEvidenceFiles:evidenceFiles.length,officialCatEvidenceSkus:officialEvidence.size,knownInvalidImageUrlsExcluded:knownInvalidImageUrls.size,officialCatEvidenceApplied:officialEvidenceApplied,officialCatEvidenceAssetsApplied:officialEvidenceAssets,priorityCounts:missingImageItems.reduce((a,p)=>(a[p.priority]=(a[p.priority]||0)+1,a),{}),note:"URL presence only; this report does not validate remote HTTP availability, visual correctness, stock, price, or machine fitment."},null,2)+"\n","utf8");
-const imageUrlPages=items.filter(p=>Boolean(p.imageUrl)).length;
-console.log(JSON.stringify({apiProducts:products.length,apiReferenceParts:parts.length,publishedPages:items.length,productPagesWithImageUrl:imageUrlPages,productPagesWithoutImageUrl:items.length-imageUrlPages,imageUrlCoveragePercent:items.length?Number((imageUrlPages*100/items.length).toFixed(1)):0,categoryPages:categoryCards.length,categoryBreakdown:categoryAudit,indexPages:count,sitemapUrls:urls.size,imageSitemapUrls:imageUrls.length,imageSitemapAssets},null,2));
+const apiProductRowsWithRawImageUrl=products.filter(p=>Boolean(url(p.imageUrl))).length;
+const approvedImagePages=items.filter(p=>approvedImageRefsForProduct(p).length).length;
+const rawImageUrlPresentPages=items.filter(p=>[p.imageUrl,...(p.imageGallery||[])].some(value=>Boolean(url(value)))).length;
+const catScene7ImageUrlCount=items.reduce((n,p)=>n+approvedImageRefsForProduct(p).filter(src=>/^https:\/\/caterpillar\.scene7\.com\/is\/image\/Caterpillar\//i.test(src)).length,0);
+await writeFile(join(auditDir,"summary.json"),JSON.stringify({generatedAt:new Date().toISOString(),totalEligibleProductPages:items.length,withApprovedImage:approvedImagePages,withoutApprovedImage:items.length-approvedImagePages,approvedImageCoveragePercent:Number((approvedImagePages*100/items.length).toFixed(1)),rawImageUrlPresentPages,rawImageRefsRejectedForSkuMismatch:imageRefsExcludedForSkuMismatch,apiProductRows:products.length,apiProductRowsWithRawImageUrl,apiProductRawImageUrlCoveragePercent:Number((apiProductRowsWithRawImageUrl*100/products.length).toFixed(1)),catScene7ApprovedImageAssets:catScene7ImageUrlCount,officialCatEvidenceFiles:evidenceFiles.length,officialCatEvidenceSkus:officialEvidence.size,knownInvalidImageUrlsExcluded:knownInvalidImageUrls.size,officialCatEvidenceApplied:officialEvidenceApplied,officialCatEvidenceAssetsApplied:officialEvidenceAssets,priorityCounts:missingImageItems.reduce((a,p)=>(a[p.priority]=(a[p.priority]||0)+1,a),{}),note:"Approved coverage counts only exact-SKU URL matches or explicitly verified official Cat evidence. Raw URL presence is reported separately and is not proof of a matching product image."},null,2)+"\n","utf8");
+console.log(JSON.stringify({apiProducts:products.length,apiReferenceParts:parts.length,publishedPages:items.length,productPagesWithApprovedImage:approvedImagePages,productPagesWithoutApprovedImage:items.length-approvedImagePages,approvedImageCoveragePercent:Number((approvedImagePages*100/items.length).toFixed(1)),rawImageUrlPresentPages,rawImageRefsRejectedForSkuMismatch:imageRefsExcludedForSkuMismatch,categoryPages:categoryCards.length,categoryBreakdown:categoryAudit,indexPages:count,sitemapUrls:urls.size,imageSitemapUrls:imageUrls.length,imageSitemapAssets},null,2));
