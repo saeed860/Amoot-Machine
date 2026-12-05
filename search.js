@@ -41,6 +41,7 @@ function card(p){
       return '<div><small>'+esc(k.replace(/_/g," "))+'</small><b>'+esc(value)+'</b></div>';
     }).join("");
   const source=p.sourceUrl?'<a class="text-button" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده مرجع قطعه در Cat / منبع ثبت‌شده ↗</a>':"";
+  const crossReferenceTools=p.sku?'<div class="cross-reference-tools"><button type="button" class="text-button cross-reference-toggle" data-crossref="'+esc(p.sku)+'">بررسی شماره‌های جایگزین <span>＋</span></button><div class="cross-reference-results" data-crossref-panel="'+esc(p.sku)+'" hidden></div></div>':"";
   return '<article class="part-detail-card catalog-reference-card"><div class="part-detail-top">'+image+
     '<div class="part-detail-title"><div class="part-brand">'+esc(p.brand||"Caterpillar")+' · '+(isProduct?"محصول فروشگاه":"کاتالوگ آموت")+'</div>'+
     '<h3>'+esc(p.name||"قطعه کاترپیلار")+'</h3><div class="part-number">PART NO: '+esc(p.sku||"—")+'</div>'+
@@ -49,7 +50,7 @@ function card(p){
     '<div><small>گروه فنی</small><b>'+esc(p.technicalGroup||p.category||"ثبت نشده")+'</b></div>'+specs+
     '<div><small>وضعیت</small><b>'+esc(statusLabel)+'</b></div></div>'+
     '<div class="part-stock-check"><div><b>وضعیت کاتالوگ</b><p>'+esc(statusDescription)+'</p></div></div>'+
-    (source?'<div class="catalog-source">'+source+'</div>':"")+'</article>';
+    (source?'<div class="catalog-source">'+source+'</div>':"")+crossReferenceTools+'</article>';
 }
 function render(rows,append=false){
   const list=$("#resultsList");
@@ -185,7 +186,33 @@ async function searchBatch(){
 $("#batchToggle").addEventListener("click",()=>{const panel=$("#batchPanel"),open=panel.hidden;panel.hidden=!open;panel.style.display=open?"block":"none";$("#batchToggle").textContent=open?"− بستن ورود گروهی":"＋ ورود گروهی پارت‌نامبرها";});
 $("#batchSearch").addEventListener("click",searchBatch);
 $("#partsSearchForm").addEventListener("submit",e=>{e.preventDefault();searchPartNumber($("#partQuery").value);});
-$("#resultsList").addEventListener("click",e=>{if(e.target?.id==="loadMoreParts"&&!isLoading)fetchCatalogPage(currentPage+1,true,requestVersion);});
+$("#resultsList").addEventListener("click",async e=>{
+  if(e.target?.id==="loadMoreParts"&&!isLoading){fetchCatalogPage(currentPage+1,true,requestVersion);return;}
+  const trigger=e.target.closest?.("[data-crossref]");
+  if(!trigger)return;
+  const sku=trigger.getAttribute("data-crossref"),panel=trigger.parentElement.querySelector("[data-crossref-panel]");
+  if(!panel)return;
+  if(!panel.hidden){panel.hidden=true;trigger.querySelector("span").textContent="＋";return;}
+  panel.hidden=false;trigger.querySelector("span").textContent="−";
+  if(panel.dataset.loaded==="true")return;
+  trigger.disabled=true;panel.innerHTML='<p class="cross-reference-loading">در حال بررسی مراجع شماره جایگزین…</p>';
+  try{
+    const url=new URL(apiBase+"/api/cross-references");url.searchParams.set("partNumber",sku);
+    const response=await fetch(url,{headers:{apikey:anon}});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error?.message||"دریافت شماره‌های جایگزین ناموفق بود.");
+    const items=Array.isArray(data.items)?data.items:[];
+    panel.dataset.loaded="true";
+    if(!items.length){panel.innerHTML='<p>برای این پارت‌نامبر مرجع جایگزین ثبت نشده است.</p>';return;}
+    panel.innerHTML='<p class="cross-reference-warning">این موارد صرفاً ارجاع‌های ثبت‌شده در منابع ثالث هستند؛ تا زمان بررسی مستقل، سازگاری فنی آن‌ها تأییدشده محسوب نمی‌شود.</p><div class="cross-reference-list">'+items.map(item=>{
+      const status=String(item.verificationStatus||"").toUpperCase();
+      const label=status==="VERIFIED"||status==="OEM_VERIFIED"?"تأییدشده":status==="REJECTED"?"ردشده":"نیازمند بررسی";
+      const link=item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">منبع ↗</a>':"";
+      return '<div class="cross-reference-item"><b>'+esc(item.alternateBrand)+' · <span dir="ltr">'+esc(item.alternatePartNumber)+'</span></b><small>'+esc(label)+' · '+esc(item.sourceName)+'</small>'+link+'</div>';
+    }).join("")+'</div>';
+  }catch(error){panel.innerHTML='<p class="cross-reference-error">'+esc(error.message||"خطا در دریافت اطلاعات.")+'</p>';}
+  finally{trigger.disabled=false;}
+});
 const initial=new URLSearchParams(location.search).get("q");
 prepareSearchOnly();
 if(initial){$("#partQuery").value=initial;searchPartNumber(initial);}
