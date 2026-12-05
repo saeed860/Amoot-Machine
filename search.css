@@ -264,3 +264,26 @@
 .parts-search-page .service-options-search .service-option-bulk[aria-expanded="true"]{border-color:#d8b42e;background:#fffdf5}
 .parts-search-page .service-options-note{margin:9px 2px 0}
 @media(max-width:720px){.parts-search-page .service-options-search{grid-template-columns:1fr}.parts-search-page .service-options-search .service-option{min-height:100px}}
+
+
+/* Three consistent service choices in the finder */
+.parts-search-page .service-options-search{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:720px){.parts-search-page .service-options-search{grid-template-columns:1fr}}
+
+/* Exact machine serial / arrangement lookup */
+.parts-search-page .machine-inquiry-link{color:#46565e;font-size:10px;font-weight:800;text-decoration:none;padding:5px 9px;border:1px solid #d9e0e3;border-radius:6px;background:#f8fafb}
+.parts-search-page .machine-inquiry-link:hover{border-color:#b9c5ca;background:#eef2f4}
+.parts-search-page.machine-mode .search-panel,.parts-search-page.machine-mode .filter-area{display:none}
+.parts-search-page.machine-mode .machine-identifier-form{margin:0 0 18px;padding:20px;border:1px solid #e2e7e9;border-right:5px solid #ffc400;border-radius:9px;background:#fff;box-shadow:0 5px 18px #17212b08}
+.parts-search-page.machine-mode .machine-identifier-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #edf0f1}
+.parts-search-page.machine-mode .machine-identifier-heading b{font-size:13px;color:#293136}
+.parts-search-page.machine-mode .machine-identifier-heading span{font-size:9px;color:#78838a}
+.parts-search-page.machine-mode .machine-identifier-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.parts-search-page.machine-mode .machine-identifier-grid label{display:grid;gap:6px;font-size:10px;font-weight:800;color:#394247}
+.parts-search-page.machine-mode .machine-identifier-grid input{width:100%;min-width:0;min-height:42px;padding:9px 11px;border:1px solid #dce2e5;border-radius:6px;background:#fafbfb;color:#273137;font:11px Estedad,Tahoma,sans-serif}
+.parts-search-page.machine-mode .machine-identifier-grid input:focus{outline:0;border-color:#d5ad19;box-shadow:0 0 0 3px #ffc40025;background:#fff}
+.parts-search-page.machine-mode .machine-identifier-actions{display:flex;align-items:center;gap:14px;margin-top:14px}
+.parts-search-page.machine-mode .machine-identifier-actions button{min-height:40px;padding:0 17px;border:0;border-radius:6px;font:800 10px Estedad,Tahoma,sans-serif;cursor:pointer}
+.parts-search-page.machine-mode .machine-identifier-actions a{font-size:10px;color:#66747b;text-decoration:underline}
+.parts-search-page.machine-mode .machine-identifier-actions button:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.parts-search-page .batch-head{gap:8px}.parts-search-page.machine-mode .machine-identifier-form{padding:14px}.parts-search-page.machine-mode .machine-identifier-heading{align-items:flex-start;flex-direction:column}.parts-search-page.machine-mode .machine-identifier-grid{grid-template-columns:1fr}.parts-search-page.machine-mode .machine-identifier-actions{align-items:stretch;flex-direction:column}.parts-search-page.machine-mode .machine-identifier-actions button{width:100%}}
