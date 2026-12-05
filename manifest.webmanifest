@@ -13,13 +13,13 @@
   "theme_color": "#202326",
   "icons": [
     {
-      "src": "./assets/pwa-icon-192.svg?v=20261201transparent4",
+      "src": "./assets/pwa-icon-192.svg?v=20261205cleanlogo1",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "./assets/pwa-icon-512.svg?v=20261201transparent4",
+      "src": "./assets/pwa-icon-512.svg?v=20261205cleanlogo1",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
