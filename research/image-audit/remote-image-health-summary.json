@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-05T09:19:22.325Z",
+  "generatedAt": "2026-12-05T09:29:50.369Z",
   "productPagesScanned": 9099,
-  "productPagesWithImageUrl": 781,
-  "uniqueImageUrls": 780,
-  "checkedUniqueImageUrls": 780,
+  "productPagesWithImageUrl": 762,
+  "uniqueImageUrls": 761,
+  "checkedUniqueImageUrls": 761,
   "concurrency": 24,
   "timeoutMs": 8000,
   "resultCounts": {
     "NETWORK_ERROR": 2,
-    "OK": 773,
+    "OK": 754,
     "BLOCKED": 5
   },
   "note": "HTTP/content-type availability only. This does not validate whether an image visually depicts the exact part, stock, price, condition, or machine fitment."
