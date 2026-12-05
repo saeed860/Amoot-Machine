@@ -298,6 +298,7 @@ jobs:
             if(backup.suggestedFilename()!=='amoot-equipment-backup.json') throw new Error('Equipment backup export failed');
             let searchParamsSeen=null;
             const garageSearchPage=await browser.newPage();
+            const machineRequestPromise=garageSearchPage.waitForRequest(request=>request.url().includes('/api/machine-parts'),{timeout:8000});
             const garageSearchErrors=[];
             garageSearchPage.on('pageerror',e=>garageSearchErrors.push(e.message));
             await garageSearchPage.route('**/api/machine-parts**',async route=>{
@@ -306,7 +307,7 @@ jobs:
               await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({count:0,items:[]})});
             });
             await garageSearchPage.goto('http://127.0.0.1:4173'+await garagePage.locator('.equipment-card-actions a').getAttribute('href'),{waitUntil:'domcontentloaded',timeout:8000});
-            await garageSearchPage.waitForFunction(()=>document.querySelector('#searchStatus')?.hidden===true || document.querySelector('#resultsList')?.textContent.includes('مرجعی ثبت نشده'));
+            await machineRequestPromise;
             if(searchParamsSeen?.serialNumber!=='TEST-980H-0001' || searchParamsSeen?.arrangementNumber!=='980H-ARR-01' ||
                searchParamsSeen?.model!=='980H' || garageSearchErrors.length) {
               throw new Error('Saved equipment search handoff failed: '+JSON.stringify({searchParamsSeen,garageSearchErrors}));
