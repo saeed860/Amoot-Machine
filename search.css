@@ -222,3 +222,19 @@
 
 /* Distinguish official family illustrations from exact-SKU product photos. */
 .parts-search-page .image-evidence-badge{display:block;margin-top:7px;padding:5px 8px;border-radius:7px;background:#fff4df;color:#805500;font-size:11px;line-height:1.5;text-align:center;max-width:180px}.parts-search-page .image-evidence-badge.exact{background:#e9f6ee;color:#17633b}.parts-search-page .part-image-wrap{display:flex;flex-direction:column;align-items:center;max-width:100%}
+
+
+/* Evidence-labelled alternate part references */
+.parts-search-page .cross-reference-tools{margin-top:12px;padding-top:10px;border-top:1px solid #e8ecee}
+.parts-search-page .cross-reference-toggle{font:800 10px "Estedad",Tahoma,sans-serif;cursor:pointer}
+.parts-search-page .cross-reference-toggle:disabled{opacity:.55;cursor:wait}
+.parts-search-page .cross-reference-results{margin-top:9px;padding:12px;border:1px solid #e4e9eb;border-radius:7px;background:#fafbfb}
+.parts-search-page .cross-reference-results[hidden]{display:none!important}
+.parts-search-page .cross-reference-results p{margin:0 0 9px;font-size:10px;line-height:1.9}
+.parts-search-page .cross-reference-warning{color:#805b19}
+.parts-search-page .cross-reference-loading,.parts-search-page .cross-reference-error{color:#657179}
+.parts-search-page .cross-reference-list{display:grid;gap:8px}
+.parts-search-page .cross-reference-item{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:8px 0;border-top:1px solid #edf0f1;font-size:10px}
+.parts-search-page .cross-reference-item:first-child{border-top:0}
+.parts-search-page .cross-reference-item small{color:#707c82}
+.parts-search-page .cross-reference-item a{margin-inline-start:auto;color:#596b73;text-decoration:underline}
