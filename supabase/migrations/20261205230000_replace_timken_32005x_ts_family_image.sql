@@ -1,7 +1,7 @@
 -- Timken's official TS Metric catalog/product records identify 32005X as a single-row tapered roller bearing family.
 with targets(sku, previous_image_url) as (
   values
-    ('TIMKEN-32005X', 'https://a.allegroimg.com/original/113c41/d73c41/d73d40704714b1a451490bd83647/Lozysko-stozkowe-TIMKEN-32005X-zwrotnicy-osi-do-CASE-DEUTZ-FENDT-JOHN-DEERE-Numer-katalogowy-czesci-TIMKEN-32005X')
+    ('TIMKEN-32005X', 'https://a.allegroimg.com/original/113c41/d73d40704714b1a451490bd83647/Lozysko-stozkowe-TIMKEN-32005X-zwrotnicy-osi-do-CASE-DEUTZ-FENDT-JOHN-DEERE-Numer-katalogowy-czesci-TIMKEN-32005X')
 )
 update public.products p
 set image_url = 'https://cad.timken.com/ImgMedium/Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg',
