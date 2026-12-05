@@ -170,3 +170,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Official Timken TS Metric product pages confirm 33216, 33217, and 33220; the official TS Metric catalog listing confirms 33206. The 33206 page also appears in Timken's official cup-series documentation.
 - All four use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
 - Migration `20261205214000_replace_timken_ts_33206_33220_family_images.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional TS Metric catalog-list batch (2026-12-05)
+
+- Timken's official TS Metric catalog listing page 2 explicitly lists 33207 and the combined part number JHM88540 / JHM88513.
+- Both use the official TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
+- Migration `20261205215000_replace_timken_ts_catalog_page2_33207_jhm88540.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
