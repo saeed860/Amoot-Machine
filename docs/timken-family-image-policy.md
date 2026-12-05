@@ -58,3 +58,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 
 - `20261205181000_replace_timken_ts_303_313_family_images.sql` replaces third-party images on seven exact SKUs (30313, 30319, 30320, 30322, 31309, 31317, and 31318) after official Timken TS Metric catalog or product pages confirmed their family classification.
 - These seven SKUs use the official TS family representative image and are labeled as family-level illustrations, not exact-SKU photographs.
+
+
+## Additional TS family image batch (2026-12-05)
+
+- The next five verified SKUs are 32004X, 31320X, 31324X, 31326X, and 31328X. Each official Timken TS Metric product page confirms its single-row tapered roller bearing family.
+- All five use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; the image is not an exact-SKU photograph.
+- Migration `20261205190000_replace_timken_ts_next_5_family_images.sql` uses exact-SKU, exact-previous-image, and unclassified-provenance guards. It does not alter prices, stock, fitment, dimensions, or descriptions.
