@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { serialMatchType } from "./serial-match.js";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -162,29 +163,6 @@ Deno.serve(async (req) => {
           (arrangementNumber && !safeIdentifier(arrangementNumber))) {
         return fail(400, "INVALID_MACHINE_IDENTIFIER", "شماره سریال یا Arrangement معتبر وارد کنید.");
       }
-      const normalizeSerial = (value:string) => value.toUpperCase().replace(/[^A-Z0-9]/g, "");
-      const serialMatchType = (reference:string, actual:string):"EXACT"|"RANGE"|null => {
-        const query = normalizeSerial(actual);
-        const exact = normalizeSerial(reference);
-        if (query === exact) return "EXACT";
-        const actualMatch = query.match(/^([A-Z]+)(\d+)$/);
-        if (!actualMatch) return null;
-        const actualPrefix = actualMatch[1], actualNumber = Number(actualMatch[2]);
-        for (const segment of String(reference).toUpperCase().split(/[;,؛]/).map(x => x.trim()).filter(Boolean)) {
-          const openRange = segment.match(/^([A-Z]+)(\d+)\s*-\s*UP$/);
-          if (openRange && actualPrefix === openRange[1] && actualNumber >= Number(openRange[2])) return "RANGE";
-          const closedRange = segment.match(/^([A-Z]+)(\d+)\s*-\s*([A-Z]*)(\d+)$/);
-          if (closedRange) {
-            const lowerPrefix = closedRange[1], upperPrefix = closedRange[4] || lowerPrefix;
-            if (actualPrefix !== lowerPrefix || actualPrefix !== upperPrefix) continue;
-            const lower = Number(closedRange[2]), upper = Number(closedRange[5]);
-            if (actualNumber >= Math.min(lower, upper) && actualNumber <= Math.max(lower, upper)) return "RANGE";
-          }
-          const exactSegment = normalizeSerial(segment);
-          if (query === exactSegment) return "EXACT";
-        }
-        return null;
-      };
       const fields = "id,brand,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,source_serial_number,arrangement_number,verification_status,image_url,image_source_type,image_match_level,image_source_url,image_source_note,specifications,compatible_models,application_type,application_evidence,application_source_url";
       let lookup = adminDb.from("part_catalog").select(fields).eq("is_active", true);
       if (arrangementNumber) lookup = lookup.ilike("arrangement_number", arrangementNumber);
