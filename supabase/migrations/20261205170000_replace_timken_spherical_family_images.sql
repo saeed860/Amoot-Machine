@@ -39,3 +39,54 @@ set image_url = 'https://cad.timken.com/ImgMedium/Timken_SRB_Brass-EMW33.jpg',
 where sku = 'TIMKEN-22210EMW33'
   and image_url = 'https://cdn11.bigcommerce.com/s-03842/images/stencil/500x659/products/112475/391599/PR44276BI44208_22210emw33_timken_22210EMW33_Timken_Spherical_Roller_Bearing_50x90x_SZ4__22201.1761348925.jpg?c=2'
   and image_match_level is null;
+
+-- Five additional EJW33 models listed in Timken's official Steel Cage catalog.
+update public.products
+set image_url = 'https://cad.timken.com/ImgMedium/Timken_SRB_Steel-EJW33.jpg',
+    image_source_type = 'MANUFACTURER_OFFICIAL',
+    image_match_level = 'FAMILY_REPRESENTATIVE',
+    image_source_url = 'https://cad.timken.com/viewitems/spherical-roller-bearings/spherical-roller-bearings-steel-cage',
+    image_source_note = 'Official Timken steel-cage spherical roller bearing listing confirms the EJW33 series. Representative family image, not an exact-SKU photograph.'
+where sku = 'TIMKEN-22211EJW33'
+  and image_url = 'https://www.georgelodgedirect.co.uk/image.php?filename=22211w33.jpg&stockcode=22211W33&category=0032000c00010004&width=350&height=350'
+  and image_match_level is null;
+
+update public.products
+set image_url = 'https://cad.timken.com/ImgMedium/Timken_SRB_Steel-EJW33.jpg',
+    image_source_type = 'MANUFACTURER_OFFICIAL',
+    image_match_level = 'FAMILY_REPRESENTATIVE',
+    image_source_url = 'https://cad.timken.com/viewitems/spherical-roller-bearings/spherical-roller-bearings-steel-cage',
+    image_source_note = 'Official Timken steel-cage spherical roller bearing listing confirms the EJW33 series. Representative family image, not an exact-SKU photograph.'
+where sku = 'TIMKEN-22212EJW33'
+  and image_url = 'https://www.georgelodgedirect.co.uk/image.php?filename=22212w33.jpg&stockcode=22212W33&category=0032000c00010004&width=350&height=350'
+  and image_match_level is null;
+
+update public.products
+set image_url = 'https://cad.timken.com/ImgMedium/Timken_SRB_Steel-EJW33.jpg',
+    image_source_type = 'MANUFACTURER_OFFICIAL',
+    image_match_level = 'FAMILY_REPRESENTATIVE',
+    image_source_url = 'https://cad.timken.com/viewitems/spherical-roller-bearings/spherical-roller-bearings-steel-cage',
+    image_source_note = 'Official Timken steel-cage spherical roller bearing listing confirms the EJW33 series. Representative family image, not an exact-SKU photograph.'
+where sku = 'TIMKEN-22213EJW33'
+  and image_url = 'https://www.georgelodgedirect.co.uk/image.php?filename=22213w33.jpg&stockcode=22213W33&category=0032000c00010004&width=350&height=350'
+  and image_match_level is null;
+
+update public.products
+set image_url = 'https://cad.timken.com/ImgMedium/Timken_SRB_Steel-EJW33.jpg',
+    image_source_type = 'MANUFACTURER_OFFICIAL',
+    image_match_level = 'FAMILY_REPRESENTATIVE',
+    image_source_url = 'https://cad.timken.com/viewitems/spherical-roller-bearings/spherical-roller-bearings-steel-cage',
+    image_source_note = 'Official Timken steel-cage spherical roller bearing listing confirms the EJW33 series. Representative family image, not an exact-SKU photograph.'
+where sku = 'TIMKEN-22214EJW33'
+  and image_url = 'https://www.georgelodgedirect.co.uk/image.php?filename=22214w33.jpg&stockcode=22214W33&category=0032000c00010004&width=350&height=350'
+  and image_match_level is null;
+
+update public.products
+set image_url = 'https://cad.timken.com/ImgMedium/Timken_SRB_Steel-EJW33.jpg',
+    image_source_type = 'MANUFACTURER_OFFICIAL',
+    image_match_level = 'FAMILY_REPRESENTATIVE',
+    image_source_url = 'https://cad.timken.com/viewitems/spherical-roller-bearings/spherical-roller-bearings-steel-cage',
+    image_source_note = 'Official Timken steel-cage spherical roller bearing listing confirms the EJW33 series. Representative family image, not an exact-SKU photograph.'
+where sku = 'TIMKEN-22215EJW33'
+  and image_url = 'https://www.georgelodgedirect.co.uk/image.php?filename=22215w33.jpg&stockcode=22215W33&category=0032000c00010004&width=350&height=350'
+  and image_match_level is null;
