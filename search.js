@@ -25,7 +25,8 @@ function card(p){
   const isProduct=p.kind==="PRODUCT";
   const verificationStatus=String(p.verificationStatus||"").toUpperCase();
   const statusLabel=isProduct?"محصول فروشگاه":verificationStatus==="NEEDS_SERIAL_CHECK"?"نیازمند بررسی شماره سریال":verificationStatus==="REFERENCE"?"مرجع فنی ثبت‌شده":"اطلاعات در حال تکمیل";
-  const statusDescription=isProduct?"این پارت‌نامبر در فهرست محصولات فعال فروشگاه ثبت شده است.":verificationStatus==="NEEDS_SERIAL_CHECK"?"اطلاعات این مدخل نیازمند بررسی شماره سریال است؛ سازگاری دستگاه هنوز تأیید نشده است.":"این مدخل مرجع فنی کاتالوگ است و به‌تنهایی به معنی موجودی یا تأیید سازگاری نیست.";
+  const serialMatchType=String(p.serialMatchType||"").toUpperCase();
+  const statusDescription=isProduct?"این پارت‌نامبر در فهرست محصولات فعال فروشگاه ثبت شده است.":serialMatchType==="EXACT"?"شماره سریال ورودی با شماره دقیق مرجع منطبق است؛ تأیید فنی نهایی همچنان لازم است.":serialMatchType==="RANGE"?"شماره سریال ورودی داخل بازه ثبت‌شده مرجع قرار دارد؛ این تطبیق به‌تنهایی تأیید سازگاری قطعه نیست.":verificationStatus==="NEEDS_SERIAL_CHECK"?"اطلاعات این مدخل نیازمند بررسی شماره سریال است؛ سازگاری دستگاه هنوز تأیید نشده است.":"این مدخل مرجع فنی کاتالوگ است و به‌تنهایی به معنی موجودی یا تأیید سازگاری نیست.";
   const imageMatchLevel=String(p.image_match_level||p.imageMatchLevel||"").toUpperCase();
   const imageBadge=imageMatchLevel==="FAMILY_REPRESENTATIVE"
     ?'<small class="image-evidence-badge" title="'+esc(p.image_source_note||p.imageSourceNote||"تصویر نمونه از خانواده محصول؛ عکس دقیق این پارت‌نامبر نیست.")+'">تصویر رسمی نمونه خانواده</small>'
@@ -35,6 +36,17 @@ function card(p){
     ?'<div class="part-image-wrap"><img class="part-image" src="'+esc(p.imageUrl)+'" alt="تصویر مرجع '+esc(p.sku)+'" loading="lazy" referrerpolicy="no-referrer">'+imageBadge+'</div>'
     :'<div class="part-image-placeholder">تصویر محصول<br>در دسترس نیست</div>';
   const modelList=p.compatibleModels||[];const models=modelList.length?modelList.slice(0,8).join("، ")+(modelList.length>8?" و "+faNum(modelList.length-8)+" مدل دیگر":""):(p.machineModel||"نیازمند بررسی سریال");
+  const serialMatchLabel=serialMatchType==="EXACT"?"تطبیق دقیق شماره سریال":serialMatchType==="RANGE"?"شماره داخل بازه سریال مرجع":"";
+  const applicationLabels={MARINE:"دریایی",LAND:"خشکی",BOTH:"دریایی و خشکی",UNVERIFIED:"نامشخص / تأییدنشده"};
+  const applicationLabel=applicationLabels[String(p.applicationType||"").toUpperCase()]||"";
+  const fitmentFields=
+    (p.sourceSerialNumber?'<div><small>شماره / بازه سریال مرجع</small><b dir="ltr">'+esc(p.sourceSerialNumber)+'</b></div>':"")+
+    (p.arrangementNumber?'<div><small>Arrangement مرجع</small><b dir="ltr">'+esc(p.arrangementNumber)+'</b></div>':"")+
+    (serialMatchLabel?'<div><small>نتیجه تطبیق سریال</small><b>'+esc(serialMatchLabel)+'</b></div>':"")+
+    (applicationLabel?'<div><small>کاربری ثبت‌شده</small><b>'+esc(applicationLabel)+'</b></div>':"");
+  const applicationEvidence=String(p.applicationEvidence||"").trim();
+  const applicationEvidenceLink=p.applicationSourceUrl?'<a href="'+esc(p.applicationSourceUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده مدرک کاربری ↗</a>':"";
+  const fitmentNote=applicationEvidence?'<div class="part-fitment-note"><b>یادداشت مدرک کاربری</b><p>'+esc(applicationEvidence.slice(0,700))+'</p>'+applicationEvidenceLink+'</div>':"";
   const specs=Object.entries(p.specifications||{})
     .filter(([k,v])=>v!=null&&!/^cat_/i.test(k)&&!/(source|status|reviewed|evidence|compatibility_status)/i.test(k))
     .map(([k,v])=>{
@@ -48,8 +60,8 @@ function card(p){
     '<h3>'+esc(p.name||"قطعه کاترپیلار")+'</h3><div class="part-number">PART NO: '+esc(p.sku||"—")+'</div>'+
     '<p>'+esc(p.description||(isProduct?"اطلاعات تکمیلی محصول در حال بررسی است.":"اطلاعات تکمیلی این پارت‌نامبر هنوز در کاتالوگ تکمیل نشده است."))+'</p></div></div>'+
     '<div class="part-spec-grid"><div><small>مدل‌ها / کاربردهای ثبت‌شده</small><b>'+esc(models)+'</b></div>'+
-    '<div><small>گروه فنی</small><b>'+esc(p.technicalGroup||p.category||"ثبت نشده")+'</b></div>'+specs+
-    '<div><small>وضعیت</small><b>'+esc(statusLabel)+'</b></div></div>'+
+    '<div><small>گروه فنی</small><b>'+esc(p.technicalGroup||p.category||"ثبت نشده")+'</b></div>'+fitmentFields+specs+
+    '<div><small>وضعیت</small><b>'+esc(statusLabel)+'</b></div></div>'+fitmentNote+
     '<div class="part-stock-check"><div><b>وضعیت کاتالوگ</b><p>'+esc(statusDescription)+'</p></div></div>'+
     (source?'<div class="catalog-source">'+source+'</div>':"")+crossReferenceTools+'</article>';
 }
