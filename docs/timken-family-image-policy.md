@@ -279,3 +279,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Timken's official records identify X32205-B as the single cone and Y32205-B as the single cup in the TS tapered roller bearing family.
 - TIMKEN-32205B uses the official TS family assembly illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
 - Migration `20261205233000_replace_timken_32205b_family_image.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional individually verified Timken tapered-roller catalog batch (2026-12-05)
+
+- Timken's official metric catalog lists 30226, 32206B, and 32324; the official tapered-roller catalog lists 31319, 31322X, and 32309B; the official German metric catalog lists 32310B and the 2025 catalog lists 32312B.
+- These eight exact part numbers use the official Timken TS single-row tapered-roller family illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is a family illustration, not an exact-SKU photograph.
+- Migration `20261205234000_replace_timken_ts_30226_31319_31322x_32206b_32309b_32310b_32312b_32324.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
