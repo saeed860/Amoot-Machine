@@ -10,7 +10,7 @@ set image_url = 'https://cad.timken.com/ImgMedium/Timken_TRB_1ROWASSY_TS_32005X-
     image_source_url = 'https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/32004x',
     image_source_note = 'Official Timken 32004X TS Metric product page confirms the single-row tapered roller bearing family. Representative family image, not an exact-SKU photograph.'
 where sku = 'TIMKEN-32004X'
-  and image_url = 'https://cdn11.bigcommerce.com/s-03842/products/51015/images/400301/PR18217BI18177_32004x_timken_32004X_Timken_Metric_Taper_Roller_Bearing_20x42x15mm_SZ4__37113.1761337255.250.250.jpg?c=2'
+  and image_url = 'https://cdn11.bigcommerce.com/s-03842/products/51015/images/400301/PR18217BI18177_32004x_timken_32004X_Timken_Taper_Roller_Bearing_20x42x15mm_SZ4__37113.1761337255.250.250.jpg?c=2'
   and image_match_level is null;
 
 update public.products
