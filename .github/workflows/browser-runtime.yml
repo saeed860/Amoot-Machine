@@ -129,6 +129,24 @@ jobs:
             checks.push({mode:'parts-search',state:searchState,queries:searched,errors:searchErrors});
             console.log('Parts search diagnostic',JSON.stringify({searchState,queries:searched,errors:searchErrors}));
             if (searchState.results!==1 || !searchState.shown.includes('392-0217') || !searchState.catalogStatus.includes('مرجع فنی ثبت‌شده') || searchState.hasInquiry || !searchState.image.includes('caterpillar.scene7.com') || !searchState.dimensions.includes('14.8') || searched[0]!=='392-0217' || searchErrors.length) throw new Error('Catalog-only part number search failed runtime test');
+            await searchPage.locator('[data-save-part="392-0217"]').click();
+            if(!(await searchPage.locator('[data-save-part="392-0217"]').textContent()).includes('اضافه شد')) throw new Error('Saving a part from search results failed');
+            await searchPage.goto('http://127.0.0.1:4173/my-equipment.html',{waitUntil:'domcontentloaded',timeout:8000});
+            await searchPage.waitForSelector('.saved-part-row',{timeout:5000});
+            const savedPartState=await searchPage.evaluate(()=>({
+              count:document.querySelectorAll('.saved-part-row').length,
+              sku:document.querySelector('.saved-part-sku')?.textContent||'',
+              bulkHref:document.querySelector('#savedPartsQuote')?.getAttribute('href')||''
+            }));
+            if(savedPartState.count!==1 || savedPartState.sku!=='392-0217' || !savedPartState.bulkHref.includes('parts=392-0217')) throw new Error('Saved part list page failed: '+JSON.stringify(savedPartState));
+            await searchPage.locator('#savedPartsQuote').click();
+            await searchPage.waitForURL('**/search.html?mode=bulk&parts=392-0217',{timeout:5000});
+            if(await searchPage.locator('#batchNumbers').inputValue()!=='392-0217') throw new Error('Saved part list did not prefill bulk inquiry');
+            checks.push({mode:'saved-parts-list-and-bulk-prefill',state:savedPartState});
+            await searchPage.goto('http://127.0.0.1:4173/my-equipment.html',{waitUntil:'domcontentloaded',timeout:8000});
+            await searchPage.waitForSelector('.saved-part-row',{timeout:5000});
+            await searchPage.locator('[data-remove-saved-part]').click();
+            if(await searchPage.locator('.saved-part-row').count()!==0) throw new Error('Saved part removal failed');
             await searchPage.close();
 
             // Unknown part numbers must stay out of the catalog and must not create store products.
