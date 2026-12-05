@@ -1,0 +1,1 @@
+Cloudflare Pages isolated preview build trigger. Production Amoot website is not modified.
