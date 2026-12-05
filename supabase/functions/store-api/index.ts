@@ -89,25 +89,25 @@ Deno.serve(async (req) => {
       const pageSize = Math.max(50, Math.min(500, Number.parseInt(u.searchParams.get("pageSize") || "300", 10) || 300));
       const from = page * pageSize, to = from + pageSize - 1;
       const [products, parts] = await Promise.all([
-        adminDb.from("products").select("id,sku,name,brand,category,machine_model,description,image_url,image_gallery,price_irr,price_usd,stock,status,updated_at").eq("status", "ACTIVE").order("sku", { ascending: true }).range(from, to),
-        adminDb.from("part_catalog").select("id,part_number,name,description,engine_models,technical_group,source_url,source_serial_number,arrangement_number,source_document_ref,source_accessed_at,verification_status,image_url,specifications,compatible_models,application_type,application_evidence,application_source_url").eq("is_active", true).eq("verification_status", "REFERENCE").order("part_number", { ascending: true }).range(from, to)
+        adminDb.from("products").select("id,sku,name,brand,category,machine_model,description,image_url,image_gallery,image_source_type,image_match_level,image_source_url,image_source_note,price_irr,price_usd,stock,status,updated_at").eq("status", "ACTIVE").order("sku", { ascending: true }).range(from, to),
+        adminDb.from("part_catalog").select("id,part_number,name,description,engine_models,technical_group,source_url,source_serial_number,arrangement_number,source_document_ref,source_accessed_at,verification_status,image_url,image_source_type,image_match_level,image_source_url,image_source_note,specifications,compatible_models,application_type,application_evidence,application_source_url").eq("is_active", true).eq("verification_status", "REFERENCE").order("part_number", { ascending: true }).range(from, to)
       ]);
       if (products.error) { console.error("[store-api/seo-catalog] products query failed", products.error.code, products.error.message); return fail(500, "SEO_PRODUCTS_FAILED", "دریافت فهرست صفحات محصولات ناموفق بود."); }
       if (parts.error && parts.error.code !== "42P01") { console.error("[store-api/seo-catalog] parts query failed", parts.error.code, parts.error.message); return fail(500, "SEO_PARTS_FAILED", "دریافت فهرست مراجع فنی ناموفق بود."); }
-      const productItems = (products.data ?? []).map((p:any) => ({ kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr), priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock, updatedAt:p.updated_at }));
-      const partItems = (parts.data ?? []).map((p:any) => ({ kind:"PART_REFERENCE", sku:p.part_number, name:p.name, brand:p.brand ?? "Caterpillar", category:p.technical_group ?? "قطعات موتور", technicalGroup:p.technical_group ?? null, machineModel:(p.engine_models ?? []).join(" / "), compatibleModels:p.compatible_models ?? [], description:p.description, imageUrl:p.image_url, specifications:p.specifications ?? {}, sourceUrl:p.source_url ?? null, sourceSerialNumber:p.source_serial_number ?? null, arrangementNumber:p.arrangement_number ?? null, sourceDocumentRef:p.source_document_ref ?? null, sourceAccessedAt:p.source_accessed_at ?? null, applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null, applicationSourceUrl:p.application_source_url ?? null, verificationStatus:p.verification_status }));
+      const productItems = (products.data ?? []).map((p:any) => ({ kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, imageMatchLevel:p.image_match_level ?? null, imageSourceNote:p.image_source_note ?? null, imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr), priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock, updatedAt:p.updated_at }));
+      const partItems = (parts.data ?? []).map((p:any) => ({ kind:"PART_REFERENCE", sku:p.part_number, name:p.name, brand:p.brand ?? "Caterpillar", category:p.technical_group ?? "قطعات موتور", technicalGroup:p.technical_group ?? null, machineModel:(p.engine_models ?? []).join(" / "), compatibleModels:p.compatible_models ?? [], description:p.description, imageUrl:p.image_url, imageMatchLevel:p.image_match_level ?? null, imageSourceNote:p.image_source_note ?? null, specifications:p.specifications ?? {}, sourceUrl:p.source_url ?? null, sourceSerialNumber:p.source_serial_number ?? null, arrangementNumber:p.arrangement_number ?? null, sourceDocumentRef:p.source_document_ref ?? null, sourceAccessedAt:p.source_accessed_at ?? null, applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null, applicationSourceUrl:p.application_source_url ?? null, verificationStatus:p.verification_status }));
       return json({ page, pageSize, products:productItems, parts:partItems, hasMore:productItems.length === pageSize || partItems.length === pageSize });
     }
 
     if (req.method === "GET" && path === "/api/featured-products") {
       const { data, error } = await adminDb.from("products")
-        .select("id,sku,name,brand,category,machine_model,description,image_url,image_gallery,price_irr,price_usd,stock,application_type,application_evidence,application_source_url,is_featured")
+        .select("id,sku,name,brand,category,machine_model,description,image_url,image_gallery,image_source_type,image_match_level,image_source_url,image_source_note,price_irr,price_usd,stock,application_type,application_evidence,application_source_url,is_featured")
         .eq("status", "ACTIVE").eq("is_featured", true)
         .order("category", { ascending: true }).order("stock", { ascending: false }).limit(60);
       if (error) { console.error("[store-api/featured-products] listing failed", error.code, error.message); return fail(500, "FEATURED_PRODUCTS_FAILED", "دریافت محصولات منتخب صفحه اول ناموفق بود."); }
       return json({ items: (data ?? []).map(p => ({
         id:p.id, kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category,
-        machineModel:p.machine_model, description:p.description, imageUrl:p.image_url,
+        machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, imageMatchLevel:p.image_match_level ?? null, imageSourceNote:p.image_source_note ?? null,
         imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr),
         priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock,
         applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null,
@@ -121,7 +121,7 @@ Deno.serve(async (req) => {
       const rawQuery = clean(u.searchParams.get("q"), 80);
       const normalized = rawQuery.toUpperCase().replace(/[^A-Z0-9]/g, "");
       if (normalized.length < 2) return fail(400, "INVALID_PART_NUMBER", "پارت‌نامبر معتبر وارد کنید.");
-      const fields = "id,brand,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,verification_status,image_url,specifications,compatible_models,application_type,application_evidence,application_source_url";
+      const fields = "id,brand,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,verification_status,image_url,image_source_type,image_match_level,image_source_url,image_source_note,specifications,compatible_models,application_type,application_evidence,application_source_url";
       const exactActual = await adminDb.from("part_catalog").select(fields)
         .eq("is_active", true).eq("part_number_normalized", normalized)
         .not("part_number", "ilike", "CAT-%").limit(1).maybeSingle();
@@ -223,8 +223,8 @@ Deno.serve(async (req) => {
         for (let i = 1; i <= Math.min(6, normalized.length - 1); i++) {
           skuPatterns.add(normalized.slice(0, i) + "-" + normalized.slice(i) + "%");
         }
-        const productFields = "id,sku,name,brand,category,machine_model,description,image_url,image_gallery,price_irr,price_usd,stock,application_type,application_evidence,application_source_url,is_featured";
-        const partFields = "id,part_number,part_number_normalized,name,brand,description,engine_models,technical_group,source_name,source_url,source_note,verification_status,image_url,specifications,compatible_models,application_type,application_evidence,application_source_url";
+        const productFields = "id,sku,name,brand,category,machine_model,description,image_url,image_gallery,image_source_type,image_match_level,image_source_url,image_source_note,price_irr,price_usd,stock,application_type,application_evidence,application_source_url,is_featured";
+        const partFields = "id,part_number,part_number_normalized,name,brand,description,engine_models,technical_group,source_name,source_url,source_note,verification_status,image_url,image_source_type,image_match_level,image_source_url,image_source_note,specifications,compatible_models,application_type,application_evidence,application_source_url";
         const productQueries = [...skuPatterns].map(pattern => adminDb.from("products").select(productFields)
           .eq("status", "ACTIVE").ilike("sku", pattern).order("sku", { ascending: true }).range(from, to));
         const [productResults, partsResult, aliasResult] = await Promise.all([
@@ -245,7 +245,7 @@ Deno.serve(async (req) => {
         for (const result of productResults) for (const product of result.data ?? []) productMap.set(String(product.id), product);
         const productItems = [...productMap.values()].map(p => ({
           id:p.id, kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category,
-          machineModel:p.machine_model, description:p.description, imageUrl:p.image_url,
+          machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, imageMatchLevel:p.image_match_level ?? null, imageSourceNote:p.image_source_note ?? null,
           imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr),
           priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock,
           applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null,
@@ -265,7 +265,7 @@ Deno.serve(async (req) => {
           applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null,
           applicationSourceUrl:p.application_source_url ?? null, specifications:p.specifications ?? {},
           description:[p.description, p.source_note, "مرجع: " + p.source_name, "وضعیت مرجع: " + p.verification_status].filter(Boolean).join(" · "),
-          imageUrl:p.image_url ?? null, priceIrr:null, stock:0, sourceUrl:p.source_url ?? null
+          imageUrl:p.image_url ?? null, imageMatchLevel:p.image_match_level ?? null, imageSourceNote:p.image_source_note ?? null, priceIrr:null, stock:0, sourceUrl:p.source_url ?? null
         }));
         const mergedBySku = new Map<string, any>();
         for (const item of [...partItems, ...productItems]) {
@@ -285,7 +285,7 @@ Deno.serve(async (req) => {
             applicationType:primary.applicationType && primary.applicationType !== "UNVERIFIED" ? primary.applicationType : secondary.applicationType ?? "UNVERIFIED",
             applicationEvidence:primary.applicationEvidence || secondary.applicationEvidence || null,
             applicationSourceUrl:primary.applicationSourceUrl || secondary.applicationSourceUrl || null,
-            imageUrl:primary.imageUrl || secondary.imageUrl || null,
+            imageUrl:primary.imageUrl || secondary.imageUrl || null,\n            imageMatchLevel:primary.imageMatchLevel || secondary.imageMatchLevel || null,\n            imageSourceNote:primary.imageSourceNote || secondary.imageSourceNote || null,
             imageGallery:primary.imageGallery?.length ? primary.imageGallery : secondary.imageGallery ?? []
           });
         }
@@ -323,10 +323,10 @@ Deno.serve(async (req) => {
         if (result.error) { console.error("[store-api/products] product listing failed", result.error.code, result.error.message); return fail(500, "PRODUCTS_FAILED", "دریافت محصولات ناموفق بود."); }
         productData = result.data ?? [];
       }
-      const productItems = productData.map(p => ({ id:p.id, kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr), priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock, applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null, applicationSourceUrl:p.application_source_url ?? null, isFeatured:p.is_featured === true }));
+      const productItems = productData.map(p => ({ id:p.id, kind:"PRODUCT", sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, imageMatchLevel:p.image_match_level ?? null, imageSourceNote:p.image_source_note ?? null, imageGallery:p.image_gallery ?? [], priceIrr:p.price_irr == null ? null : String(p.price_irr), priceUsd:p.price_usd == null ? null : Number(p.price_usd), stock:p.stock, applicationType:p.application_type ?? "UNVERIFIED", applicationEvidence:p.application_evidence ?? null, applicationSourceUrl:p.application_source_url ?? null, isFeatured:p.is_featured === true }));
       let partItems:any[] = [];
       if (q || model) {
-        const fields = "id,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,verification_status,image_url,specifications,compatible_models,application_type,application_evidence,application_source_url";
+        const fields = "id,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,verification_status,image_url,image_source_type,image_match_level,image_source_url,image_source_note,specifications,compatible_models,application_type,application_evidence,application_source_url";
         const basePartsQuery = () => adminDb.from("part_catalog").select(fields).eq("is_active",true).limit(100);
         const normalizeEngineFamily=(value:string)=>value.toUpperCase().replace(/\s+/g,"").replace(/CB$/,"");
         const familyModelCandidates=(value:string)=>value==="3512"?["3512","3512A","3512B","3512C","3512E","3512CB"]:value==="3516"?["3516","3516A","3516B","3516C","3516E","3516CB"]:[value];
@@ -383,7 +383,7 @@ Deno.serve(async (req) => {
           const supplierReference=String(p.source_name??"").toLowerCase().includes("hamkar");
           const partPageUrl=supplierReference?"https://htshco.ir/brands/caterpillar/parts/"+encodeURIComponent(p.part_number):p.source_url;
           const partImageUrl=p.image_url||(supplierReference?"https://htshco.ir/images/cat-parts/"+encodeURIComponent(p.part_number)+".webp":null);
-          return {id:p.id,kind:"PART_REFERENCE",sku:p.part_number,name:p.name,brand:p.brand??"Caterpillar",category:p.technical_group??"قطعات موتور",machineModel:models.join(" / "),compatibleModels,technicalGroup:p.technical_group??null,verificationStatus:p.verification_status??null,applicationType:p.application_type??"UNVERIFIED",applicationEvidence:p.application_evidence??null,applicationSourceUrl:p.application_source_url??null,specifications:p.specifications??{},description:[p.description,"مدل‌های ثبت‌شده: "+(compatibleModels.join("، ")||"نیازمند بررسی"),p.source_note,"مرجع: "+p.source_name,"وضعیت مرجع: "+p.verification_status].filter(Boolean).join(" · "),imageUrl:partImageUrl,priceIrr:null,stock:0,sourceUrl:partPageUrl};
+          return {id:p.id,kind:"PART_REFERENCE",sku:p.part_number,name:p.name,brand:p.brand??"Caterpillar",category:p.technical_group??"قطعات موتور",machineModel:models.join(" / "),compatibleModels,technicalGroup:p.technical_group??null,verificationStatus:p.verification_status??null,applicationType:p.application_type??"UNVERIFIED",applicationEvidence:p.application_evidence??null,applicationSourceUrl:p.application_source_url??null,specifications:p.specifications??{},description:[p.description,"مدل‌های ثبت‌شده: "+(compatibleModels.join("، ")||"نیازمند بررسی"),p.source_note,"مرجع: "+p.source_name,"وضعیت مرجع: "+p.verification_status].filter(Boolean).join(" · "),imageUrl:partImageUrl,imageMatchLevel:p.image_match_level ?? null,imageSourceNote:p.image_source_note ?? null,priceIrr:null,stock:0,sourceUrl:partPageUrl};
         });
       }
       const mergedBySku = new Map<string,any>();
@@ -404,7 +404,7 @@ Deno.serve(async (req) => {
           applicationType: primary.applicationType && primary.applicationType !== "UNVERIFIED" ? primary.applicationType : secondary.applicationType ?? "UNVERIFIED",
           applicationEvidence: primary.applicationEvidence || secondary.applicationEvidence || null,
           applicationSourceUrl: primary.applicationSourceUrl || secondary.applicationSourceUrl || null,
-          imageUrl: primary.imageUrl || secondary.imageUrl || null,
+          imageUrl: primary.imageUrl || secondary.imageUrl || null,\n          imageMatchLevel: primary.imageMatchLevel || secondary.imageMatchLevel || null,\n          imageSourceNote: primary.imageSourceNote || secondary.imageSourceNote || null,
           imageGallery: primary.imageGallery?.length ? primary.imageGallery : secondary.imageGallery ?? []
         });
       }
@@ -711,7 +711,7 @@ Deno.serve(async (req) => {
       if (!isAdmin) return fail(403, "FORBIDDEN", "دسترسی مدیریت مجاز نیست.");
       const { data, error } = await adminDb.from("products").select("*").order("updated_at", { ascending: false }).limit(500);
       if (error) return fail(500, "ADMIN_PRODUCTS_FAILED", "دریافت فهرست کالاها ناموفق بود.");
-      return json({ items: (data ?? []).map(p => ({ sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, priceIrr:p.price_irr == null ? "" : String(p.price_irr), stock:p.stock, status:p.status, isFeatured:p.is_featured === true })) });
+      return json({ items: (data ?? []).map(p => ({ sku:p.sku, name:p.name, brand:p.brand, category:p.category, machineModel:p.machine_model, description:p.description, imageUrl:p.image_url, imageMatchLevel:p.image_match_level ?? null, imageSourceNote:p.image_source_note ?? null, priceIrr:p.price_irr == null ? "" : String(p.price_irr), stock:p.stock, status:p.status, isFeatured:p.is_featured === true })) });
     }
 
     if (req.method === "POST" && path === "/api/admin/products/import") {
