@@ -55,6 +55,7 @@ function card(p){
     }).join("");
   const source=p.sourceUrl?'<a class="text-button" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده مرجع قطعه در Cat / منبع ثبت‌شده ↗</a>':"";
   const catDiagramTools=/^(?:CAT|CATERPILLAR)$/i.test(String(p.brand||"Caterpillar").trim())&&/^[A-Z0-9]{1,4}-[A-Z0-9]{2,6}$/i.test(String(p.sku||"").trim())?'<div class="cat-diagram-tools"><a class="cat-diagram-link" href="./diagram-viewer.html?sku='+encodeURIComponent(String(p.sku).trim())+'&model='+encodeURIComponent((p.compatibleModels||[]).slice(0,3).join(","))+'">نمایش نقشه قطعات در آموت ↗</a><small>نقشه فقط در صورت وجود مرجع معتبر و تطبیق با مدل و شماره سریال نمایش داده می‌شود.</small></div>':"";
+  const savedPartButton=p.sku?'<button type="button" class="text-button saved-part-button" data-save-part="'+esc(p.sku)+'" data-save-name="'+esc(p.name||"")+'" data-save-brand="'+esc(p.brand||"")+'" data-save-category="'+esc(p.technicalGroup||p.category||"")+'">افزودن به فهرست قطعات من</button>':"";
   const crossReferenceTools=p.sku?'<div class="cross-reference-tools"><button type="button" class="text-button cross-reference-toggle" data-crossref="'+esc(p.sku)+'">بررسی شماره‌های جایگزین <span>＋</span></button><div class="cross-reference-results" data-crossref-panel="'+esc(p.sku)+'" hidden></div></div>':"";
   return '<article class="part-detail-card catalog-reference-card"><div class="part-detail-top">'+image+
     '<div class="part-detail-title"><div class="part-brand">'+esc(p.brand||"Caterpillar")+' · '+(isProduct?"محصول فروشگاه":"کاتالوگ آموت")+'</div>'+
@@ -64,7 +65,7 @@ function card(p){
     '<div><small>گروه فنی</small><b>'+esc(p.technicalGroup||p.category||"ثبت نشده")+'</b></div>'+fitmentFields+specs+
     '<div><small>وضعیت</small><b>'+esc(statusLabel)+'</b></div></div>'+fitmentNote+
     '<div class="part-stock-check"><div><b>وضعیت کاتالوگ</b><p>'+esc(statusDescription)+'</p></div></div>'+
-    (source?'<div class="catalog-source">'+source+'</div>':"")+(catDiagramTools?catDiagramTools:"")+crossReferenceTools+'</article>';
+    (source?'<div class="catalog-source">'+source+'</div>':"")+(catDiagramTools?catDiagramTools:"")+(savedPartButton?'<div class="saved-part-action">'+savedPartButton+'</div>':"")+crossReferenceTools+'</article>';
 }
 function render(rows,append=false){
   const list=$("#resultsList");
@@ -261,6 +262,21 @@ document.addEventListener("click",e=>{if(e.target?.id==="runPlateOcr")runPlateOc
 $("#partsSearchForm").addEventListener("submit",e=>{e.preventDefault();searchPartNumber($("#partQuery").value);});
 $("#resultsList").addEventListener("click",async e=>{
   if(e.target?.id==="loadMoreParts"&&!isLoading){fetchCatalogPage(currentPage+1,true,requestVersion);return;}
+  const saveTrigger=e.target.closest?.("[data-save-part]");
+  if(saveTrigger){
+    const sku=String(saveTrigger.getAttribute("data-save-part")||"").trim();
+    if(!sku)return;
+    try{
+      const key="amoot:saved-parts:v1",stored=JSON.parse(localStorage.getItem(key)||"[]");
+      const exists=Array.isArray(stored)&&stored.some(x=>norm(x.sku)===norm(sku));
+      if(exists){saveTrigger.textContent="قبلاً ذخیره شده";saveTrigger.disabled=true;return;}
+      const next=Array.isArray(stored)?stored:[];
+      next.unshift({sku,name:saveTrigger.getAttribute("data-save-name")||"",brand:saveTrigger.getAttribute("data-save-brand")||"",category:saveTrigger.getAttribute("data-save-category")||"",savedAt:new Date().toISOString()});
+      localStorage.setItem(key,JSON.stringify(next.slice(0,500)));
+      saveTrigger.textContent="به فهرست اضافه شد ✓";saveTrigger.disabled=true;
+    }catch(_){saveTrigger.textContent="ذخیره در این مرورگر ممکن نیست";}
+    return;
+  }
   const trigger=e.target.closest?.("[data-crossref]");
   if(!trigger)return;
   const sku=trigger.getAttribute("data-crossref"),panel=trigger.parentElement.querySelector("[data-crossref-panel]");
@@ -376,7 +392,7 @@ function setupMachineSearch() {
 }
 const params=new URLSearchParams(location.search),initial=params.get("q"),mode=params.get("mode");
 prepareSearchOnly();
-if(mode==="bulk"){setBatchPanel(true);$("#batchNumbers").focus();}
+if(mode==="bulk"){setBatchPanel(true);const savedParts=params.get("parts");if(savedParts)$("#batchNumbers").value=savedParts.split(/\r?\n/).slice(0,20).join("\n");$("#batchNumbers").focus();}
 if(mode==="machine"){setupMachineSearch();}
 if(mode==="plate"){plateOnlyMode=true;document.body.classList.add("plate-mode");const intro=document.querySelector(".search-intro");if(intro){const title=intro.querySelector("h1"),copy=intro.querySelector("p");if(title)title.textContent="استعلام فنی با عکس پلاک دستگاه";if(copy)copy.textContent="اگر شماره فنی قطعه را نمی‌دانید، عکس واضح پلاک دستگاه یا موتور را ارسال کنید. واحد فنی آموت اطلاعات را بررسی می‌کند و برای شناسایی قطعه راهنمایی‌تان خواهد کرد.";}searchBatch();}
 if(initial){$("#partQuery").value=initial;searchPartNumber(initial);}
