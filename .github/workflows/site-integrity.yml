@@ -101,9 +101,11 @@ jobs:
           grep -q 'part-stock-check' search.js
           grep -q 'catalog-reference-card' search.js
           grep -Fq 'diagram-viewer.html?sku=' search.js
-          grep -Fq 'usageRightsConfirmed===true' diagram-viewer.js
-          grep -Fq 'parts.cat.com/en/catcorp/parts-diagram' diagram-viewer.js
-          grep -Fq 'AMOOT_DIAGRAM_CATALOG' diagram-catalog.js
+          grep -Fq 'apiBase+"/api/machine-parts"' diagram-viewer.js
+          grep -Fq 'sourceDocumentRef' diagram-viewer.js
+          grep -Fq 'assetType: "ORIGINAL_AMOOT"' diagram-catalog.js
+          grep -Fq 'path === "/api/machine-parts"' supabase/functions/store-api/index.ts
+          grep -Fq 'totalCount:totalMatched' supabase/functions/store-api/index.ts
       - name: Verify approved public contact number
         run: |
           node --input-type=module <<'NODE'

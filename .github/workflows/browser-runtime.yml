@@ -42,7 +42,7 @@ jobs:
           import { readFile, stat } from 'node:fs/promises';
           import { resolve, extname, sep } from 'node:path';
           const root = process.cwd();
-          const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png'};
+          const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};
           const server = createServer(async (req,res) => {
             try {
               const url = new URL(req.url,'http://localhost');
@@ -289,68 +289,110 @@ jobs:
               await livePage.close();
             }
 
-            // Verify the internal diagram viewer never fabricates a diagram and exposes the official fallback.
-            const emptyDiagramPage = await browser.newPage();
-            const emptyDiagramErrors = [];
-            emptyDiagramPage.on('pageerror', e => emptyDiagramErrors.push(e.message));
+            // The live structural parts map must use serial/model-filtered catalogue data,
+            // never external images or invented physical positions.
+            const emptyDiagramPage=await browser.newPage();
+            const emptyDiagramErrors=[];
+            let emptyApiHits=0;
+            emptyDiagramPage.on('pageerror',e=>emptyDiagramErrors.push(e.message));
+            await emptyDiagramPage.route('**/api/machine-parts**',async route=>{emptyApiHits++;await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[],count:0,totalCount:0,hasMore:false})});});
             await emptyDiagramPage.goto('http://127.0.0.1:4173/diagram-viewer.html?sku=195-0329&model=C9',{waitUntil:'domcontentloaded',timeout:8000});
             await emptyDiagramPage.waitForSelector('.diagram-empty',{timeout:5000});
-            const emptyDiagramState = await emptyDiagramPage.evaluate(() => ({
+            const emptyDiagramState=await emptyDiagramPage.evaluate(()=>({
               title:document.querySelector('#diagramTitle')?.textContent||'',
-              empty:document.querySelector('.diagram-empty')?.textContent||'',
-              catFallback:document.querySelector('.diagram-empty-actions a[href="https://parts.cat.com/en/catcorp/parts-diagram"]')?.href||'',
-              inquiry:document.querySelector('.diagram-empty-actions a[href="./search.html?mode=machine"]')?.href||'',
+              message:document.querySelector('.diagram-empty')?.textContent||'',
+              status:document.querySelector('#diagramStatus')?.textContent||'',
+              externalImages:document.querySelectorAll('img[src^="http"]').length,
               iframeCount:document.querySelectorAll('iframe').length
             }));
-            if(!emptyDiagramState.empty.includes('نقشه دارای مجوز') ||
-               !emptyDiagramState.catFallback.startsWith('https://parts.cat.com/') ||
-               !emptyDiagramState.inquiry.includes('search.html?mode=machine') ||
-               emptyDiagramState.iframeCount!==0 || emptyDiagramErrors.length) {
-              throw new Error('Diagram empty-state / official fallback failed: '+JSON.stringify({emptyDiagramState,emptyDiagramErrors}));
+            if(!emptyDiagramState.title.includes('مدل و شماره سریال لازم است') ||
+               emptyDiagramState.externalImages!==0 || emptyDiagramState.iframeCount!==0 ||
+               emptyApiHits!==0 || emptyDiagramErrors.length) {
+              throw new Error('Diagram viewer must require model+serial and avoid external assets: '+JSON.stringify({emptyDiagramState,emptyApiHits,emptyDiagramErrors}));
             }
             await emptyDiagramPage.close();
 
-            // A test-only licensed fixture exercises the positive rendering path; it is never stored in production.
-            const licensedDiagramPage = await browser.newPage();
-            const licensedDiagramErrors = [];
-            licensedDiagramPage.on('pageerror', e => licensedDiagramErrors.push(e.message));
-            await licensedDiagramPage.addInitScript(() => {
-              window.AMOOT_DIAGRAM_CATALOG = [{
-                title:'Browser test diagram',
-                modelLabel:'C9 test fixture',
-                sourceLabel:'Test-only licensed fixture',
-                models:['C9'],
-                partNumbers:['195-0329'],
-                serialPrefixes:['C9A'],
-                imageUrl:'https://fixture.test/licensed-diagram.png',
-                verified:true,
-                usageRightsConfirmed:true,
-                parts:[{position:'1',name:'Oil line',partNumber:'195-0329',x:50,y:50}]
-              }];
+            const diagramFixtureItems=[
+              {sku:'195-0329',name:'LINES GP-ENGINE OIL',technicalGroup:'Lubrication System',category:'Lubrication System',verificationStatus:'REFERENCE',serialMatchType:'RANGE',sourceSerialNumber:'C9A1-UP',sourceDocumentRef:'SEBP4001-40',arrangementNumber:null,sourceUrl:'https://parts.cat.com/en/catcorp/product/195-0329'},
+              {sku:'195-0762',name:'SPACER',technicalGroup:'Lubrication System',category:'Lubrication System',verificationStatus:'NEEDS_SERIAL_CHECK',serialMatchType:'RANGE',sourceSerialNumber:'C9A1-UP',sourceDocumentRef:'SEBP4001-40 pp.75-81',arrangementNumber:null,sourceUrl:null},
+              {sku:'200-7101',name:'HEAT EXCHANGER GP-SEA WATER',technicalGroup:'Cooling System',category:'Cooling System',verificationStatus:'REFERENCE',serialMatchType:'RANGE',sourceSerialNumber:'C9A1-UP',sourceDocumentRef:'SEBP4001-40',arrangementNumber:'SAE NO.1',sourceUrl:null}
+            ];
+            const diagramPage=await browser.newPage();
+            const diagramErrors=[],diagramQueries=[];
+            diagramPage.on('pageerror',e=>diagramErrors.push(e.message));
+            await diagramPage.route('**/api/machine-parts**',async route=>{
+              const url=new URL(route.request().url());
+              diagramQueries.push({serialNumber:url.searchParams.get('serialNumber'),model:url.searchParams.get('model'),pageSize:url.searchParams.get('pageSize'),page:url.searchParams.get('page')});
+              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:diagramFixtureItems,count:3,totalCount:3,page:0,pageSize:200,hasMore:false,identifierMatch:true,serialRangeAware:true})});
             });
-            await licensedDiagramPage.route('https://fixture.test/licensed-diagram.png',route=>route.fulfill({
-              status:200,contentType:'image/png',
-              body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZl8AAAAASUVORK5CYII=','base64')
+            await diagramPage.goto('http://127.0.0.1:4173/diagram-viewer.html?model=C9%20Marine',{waitUntil:'domcontentloaded',timeout:8000});
+            await diagramPage.locator('#diagramSerial').fill('C9A300');
+            await diagramPage.locator('#diagramSearch').click();
+            await diagramPage.waitForSelector('.diagram-match-card',{timeout:5000});
+            const groupState=await diagramPage.evaluate(()=>({
+              groups:document.querySelectorAll('.diagram-match-card').length,
+              labels:[...document.querySelectorAll('.diagram-match-card b')].map(x=>x.textContent),
+              summary:document.querySelector('#diagramMatchSummary')?.textContent||''
             }));
-            await licensedDiagramPage.goto('http://127.0.0.1:4173/diagram-viewer.html?sku=195-0329&model=C9',{waitUntil:'domcontentloaded',timeout:8000});
-            await licensedDiagramPage.locator('#diagramSerial').fill('C9A300');
-            await licensedDiagramPage.locator('#diagramSearch').click();
-            await licensedDiagramPage.waitForSelector('.diagram-image-stage img',{timeout:5000});
-            const licensedDiagramState=await licensedDiagramPage.evaluate(()=>({
+            if(groupState.groups!==2 || !groupState.labels.some(x=>x.includes('سیستم روغن‌کاری')) ||
+               !groupState.labels.some(x=>x.includes('سیستم خنک‌کاری')) ||
+               diagramQueries.length!==1 || diagramQueries[0].serialNumber!=='C9A300' ||
+               diagramQueries[0].model!=='C9 Marine' || diagramQueries[0].pageSize!=='200') {
+              throw new Error('Diagram groups did not load from model/serial API: '+JSON.stringify({groupState,diagramQueries}));
+            }
+            await diagramPage.locator('.diagram-match-card').first().click();
+            await diagramPage.waitForSelector('.diagram-structure-node',{timeout:5000});
+            const beforeZoom=await diagramPage.locator('#diagramStructureNodes').evaluate(el=>el.style.transform);
+            await diagramPage.locator('#zoomIn').click();
+            const afterZoom=await diagramPage.locator('#diagramStructureNodes').evaluate(el=>el.style.transform);
+            await diagramPage.locator('.diagram-structure-node').first().click();
+            const mapState=await diagramPage.evaluate(()=>({
               title:document.querySelector('#diagramTitle')?.textContent||'',
-              image:document.querySelector('.diagram-image-stage img')?.getAttribute('src')||'',
-              partRows:document.querySelectorAll('.diagram-part-row').length,
-              hotspotCount:document.querySelectorAll('.diagram-hotspot').length,
+              nodes:document.querySelectorAll('.diagram-structure-node').length,
+              rows:document.querySelectorAll('.diagram-part-row').length,
+              detail:document.querySelector('#diagramPartDetail')?.textContent||'',
+              note:document.querySelector('.diagram-structure-note')?.textContent||'',
+              zoom:document.querySelector('#zoomReset')?.textContent||'',
               status:document.querySelector('#diagramStatus')?.textContent||''
             }));
-            if(licensedDiagramState.title!=='Browser test diagram' ||
-               !licensedDiagramState.image.includes('fixture.test/licensed-diagram.png') ||
-               licensedDiagramState.partRows!==1 || licensedDiagramState.hotspotCount!==1 ||
-               licensedDiagramState.status!=='نقشه معتبر' || licensedDiagramErrors.length) {
-              throw new Error('Licensed diagram rendering failed: '+JSON.stringify({licensedDiagramState,licensedDiagramErrors}));
+            if(!mapState.title.includes('سیستم روغن‌کاری') || mapState.nodes!==2 || mapState.rows!==2 ||
+               !mapState.detail.includes('SEBP4001-40') ||
+               !mapState.note.includes('محل فیزیکی') || beforeZoom===afterZoom ||
+               !mapState.zoom.includes('۱۲۰') || !mapState.status.includes('نمای ساختاری')) {
+              throw new Error('Structural map, part details or zoom failed: '+JSON.stringify({mapState,beforeZoom,afterZoom}));
             }
-            checks.push({mode:'diagram-viewer-empty-and-licensed-fixture',empty:emptyDiagramState,licensed:licensedDiagramState,errors:[...emptyDiagramErrors,...licensedDiagramErrors]});
-            await licensedDiagramPage.close();
+            await diagramPage.locator('#diagramPartsFilter').fill('spacer');
+            const filtered=await diagramPage.evaluate(()=>({
+              rows:document.querySelectorAll('.diagram-part-row').length,
+              nodes:document.querySelectorAll('.diagram-structure-node').length,
+              rowText:document.querySelector('.diagram-part-row')?.textContent||''
+            }));
+            if(filtered.rows!==1 || filtered.nodes!==1 || !filtered.rowText.includes('195-0762') || diagramErrors.length) {
+              throw new Error('Structural parts filter failed: '+JSON.stringify({filtered,diagramErrors}));
+            }
+            checks.push({mode:'amoot-structural-parts-map',groupState,mapState,filtered,queries:diagramQueries,errors:diagramErrors});
+            await diagramPage.close();
+
+            const mismatchPage=await browser.newPage();
+            const mismatchErrors=[],mismatchQueries=[];
+            mismatchPage.on('pageerror',e=>mismatchErrors.push(e.message));
+            await mismatchPage.route('**/api/machine-parts**',async route=>{
+              const url=new URL(route.request().url());mismatchQueries.push({serialNumber:url.searchParams.get('serialNumber'),model:url.searchParams.get('model')});
+              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[],count:0,totalCount:0,hasMore:false,identifierMatch:true,serialRangeAware:true})});
+            });
+            await mismatchPage.goto('http://127.0.0.1:4173/diagram-viewer.html?model=C9%20Marine&serial=RSD123',{waitUntil:'domcontentloaded',timeout:8000});
+            await mismatchPage.waitForSelector('.diagram-empty',{timeout:5000});
+            const mismatchState=await mismatchPage.evaluate(()=>({
+              groups:document.querySelectorAll('.diagram-match-card').length,
+              status:document.querySelector('#diagramStatus')?.textContent||'',
+              message:document.querySelector('#diagramSubtitle')?.textContent||''
+            }));
+            if(mismatchState.groups!==0 || !mismatchState.status.includes('بدون نتیجه') ||
+               mismatchQueries[0]?.serialNumber!=='RSD123' || mismatchQueries[0]?.model!=='C9 Marine' || mismatchErrors.length) {
+              throw new Error('Mismatched serial result was not rejected: '+JSON.stringify({mismatchState,mismatchQueries,mismatchErrors}));
+            }
+            checks.push({mode:'diagram-serial-mismatch-empty-state',mismatchState,queries:mismatchQueries});
+            await mismatchPage.close();
 
           } finally {
             await browser.close().catch(()=>{});
