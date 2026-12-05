@@ -675,7 +675,7 @@ Deno.serve(async (req) => {
       const range = days + "d";
       const since = new Date(Date.now() - days * 86400000).toISOString();
       const [events, products, activeProducts, lowStock, parts, activeParts, partRows, categories, quotes, orders] = await Promise.all([
-        adminDb.from("analytics_events").select("event_type,session_id,product_sku,product_name,search_query,result_count,created_at").gte("created_at",since).order("created_at",{ascending:true}).limit(10000),
+        adminDb.from("analytics_events").select("event_type,session_id,user_id,page_path,product_sku,product_name,search_query,result_count,created_at").gte("created_at",since).order("created_at",{ascending:true}).limit(10000),
         adminDb.from("products").select("id",{count:"exact",head:true}),
         adminDb.from("products").select("id",{count:"exact",head:true}).eq("status","ACTIVE"),
         adminDb.from("products").select("id",{count:"exact",head:true}).eq("status","ACTIVE").lte("stock",5),
@@ -703,6 +703,31 @@ Deno.serve(async (req) => {
       const topSearches=[...searchMap.entries()].map(([query,v])=>({query,...v})).sort((a,b)=>b.count-a.count).slice(0,12);
       const dailyMap=new Map<string,{date:string;pageViews:number;productViews:number}>();
       for(const x of rows){const day=String(x.created_at).slice(0,10);const v=dailyMap.get(day)||{date:day,pageViews:0,productViews:0};if(x.event_type==="page_view")v.pageViews++;if(x.event_type==="product_view")v.productViews++;dailyMap.set(day,v)}
+      const visitorMap=new Map<string,any>();
+      for(const x of rows){
+        const key=String(x.session_id);
+        const v=visitorMap.get(key)||{sessionId:key,userId:x.user_id??null,firstSeen:x.created_at,lastSeen:x.created_at,pageViews:0,productViews:0,searches:0,paths:new Set<string>()};
+        if(!v.userId&&x.user_id)v.userId=x.user_id;
+        if(String(x.created_at)<String(v.firstSeen))v.firstSeen=x.created_at;
+        if(String(x.created_at)>String(v.lastSeen))v.lastSeen=x.created_at;
+        if(x.event_type==="page_view")v.pageViews++;
+        if(x.event_type==="product_view")v.productViews++;
+        if(x.event_type==="search")v.searches++;
+        if(x.page_path)v.paths.add(String(x.page_path).slice(0,120));
+        visitorMap.set(key,v);
+      }
+      const visitorRows=[...visitorMap.values()];
+      const userIds=[...new Set(visitorRows.map(v=>v.userId).filter(Boolean))];
+      const profiles=userIds.length?await adminDb.from("profiles").select("id,display_name").in("id",userIds.slice(0,500)):({data:[],error:null} as any);
+      if(profiles.error)return fail(500,"ANALYTICS_VISITORS_FAILED","دریافت جزئیات نشست‌ها ناموفق بود.");
+      const names=new Map((profiles.data??[]).map((p:any)=>[p.id,p.display_name]));
+      const visitors=visitorRows.sort((a,b)=>String(b.lastSeen).localeCompare(String(a.lastSeen))).slice(0,100).map(v=>({
+        visitorType:v.userId?"حساب کاربری":"مهمان",
+        label:v.userId?(names.get(v.userId)||"کاربر واردشده"):"بازدیدکننده مهمان",
+        sessionRef:String(v.sessionId).slice(0,8),
+        firstSeen:v.firstSeen,lastSeen:v.lastSeen,pageViews:v.pageViews,productViews:v.productViews,
+        searches:v.searches,visitedPages:[...v.paths].slice(0,8)
+      }));
       const orderRows:any[]=orders.data??[];
       const orderStatus:Record<string,number>={};let orderValue=0;
       for(const x of orderRows){const status=clean(x.status,60)||"نامشخص";orderStatus[status]=(orderStatus[status]||0)+1;orderValue+=Number(x.total_irr||0)}
@@ -716,7 +741,7 @@ Deno.serve(async (req) => {
       return json({
         range,generatedAt:new Date().toISOString(),totals,daily:[...dailyMap.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-90),
         topProducts,topSearches,partGroups:countBy(partRows.data??[],x=>x.technical_group),productCategories:countBy(categories.data??[],x=>x.category),
-        orderStatus,cappedEvents:rows.length===10000
+        orderStatus,visitors,cappedEvents:rows.length===10000
       });
     }
 
