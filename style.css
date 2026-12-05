@@ -794,9 +794,19 @@ main.seo-part:has(>p:first-child a[href="/parts/index.html"]) th{white-space:now
 }
 
 
-/* Quick access from the homepage search bar to batch and plate inquiries. */
-.header-search .search-mode-link{display:flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0 10px;border-right:1px solid #e4e7e9;background:#fafbfb;color:#30383c;text-decoration:none;font-size:10px;font-weight:800;white-space:nowrap;transition:background .15s,color .15s}.header-search .search-mode-link:hover{background:#fff4c7;color:#725500}.header-search .search-mode-link.plate{background:#f5f6f6}.header-search .search-mode-link.plate:hover{background:#fff4c7}
-@media(max-width:720px){.header-search .search-mode-link{padding:0 8px;font-size:9px}.header-search input{min-width:60px}}
+/* Shared Amoot service entry cards: batch part-number and machine-plate inquiry */
+.service-options-section{padding:27px 0 30px;background:#f5f6f7;border-bottom:1px solid #e8ebed}
+.service-options-heading{margin:0 0 15px}.service-options-heading>span{display:inline-flex;align-items:center;gap:7px;color:#8b6b00;font-size:10px;font-weight:900}.service-options-heading>span:before{content:"";width:17px;height:3px;border-radius:2px;background:#ffc400}.service-options-heading h2{margin:5px 0 3px;color:#202326;font-size:20px;font-weight:900}.service-options-heading p{margin:0;color:#707a80;font-size:10px;line-height:1.9}
+.service-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.service-option{position:relative;display:flex;align-items:center;gap:15px;min-width:0;min-height:126px;padding:17px 18px;border:1px solid #e0e5e7;border-right:4px solid #ffc400;border-radius:9px;background:#fff;color:#202326;text-align:right;text-decoration:none;box-shadow:0 5px 18px #20232608;transition:transform .18s,border-color .18s,box-shadow .18s;cursor:pointer;font:inherit}
+.service-option:hover{transform:translateY(-2px);border-color:#e2c04c;box-shadow:0 9px 22px #20232612}
+.service-option-plate{border-right-color:#202326}
+.service-option-icon{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border-radius:8px;background:#fff4c6;color:#735900}.service-option-icon svg{width:34px;height:34px}
+.service-option-plate .service-option-icon{background:#252a2d;color:#ffc400}
+.service-option-copy{display:grid;gap:4px;min-width:0;flex:1}.service-option-copy small{color:#927000;font-size:9px;font-weight:850}.service-option-copy b{color:#202326;font-size:14px;font-weight:900;line-height:1.6}.service-option-copy em{color:#737d82;font-size:9px;font-style:normal;line-height:1.9}
+.service-option-action{display:inline-flex;align-items:center;gap:9px;flex:0 0 auto;padding:8px 10px;border-radius:5px;background:#202326;color:#ffc400;font-size:9px;font-weight:900;white-space:nowrap}.service-option-plate .service-option-action{background:#ffc400;color:#202326}
+.service-options-note{margin:10px 2px 0;color:#7b858a;font-size:9px;line-height:1.8}
+@media(max-width:720px){.service-options-section{padding:20px 0 22px}.service-options-heading h2{font-size:17px}.service-options{grid-template-columns:1fr;gap:9px}.service-option{min-height:104px;padding:13px 12px;gap:11px}.service-option-icon{flex-basis:48px;width:48px;height:48px}.service-option-icon svg{width:29px;height:29px}.service-option-copy b{font-size:12px}.service-option-copy em{font-size:8px}.service-option-action{padding:7px 8px;font-size:8px}}
 
 
 /* Amoot unified machine-plate inquiry identity */
