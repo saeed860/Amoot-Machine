@@ -136,6 +136,70 @@ jobs:
             if (unknownState.cards!==0 || !unknownState.message.includes('هیچ محصولی ساخته')) throw new Error('Unknown part number was not kept catalog-only');
             await unknownPage.close();
 
+
+            // Exercise the plate-only quote flow with a deterministic local OCR worker.
+            // This validates browser wiring and multipart submission without creating a real quote
+            // or depending on an external OCR CDN/model download.
+            const platePage = await browser.newPage();
+            const plateErrors = [];
+            platePage.on('pageerror', e => plateErrors.push(e.message));
+            await platePage.addInitScript(() => {
+              window.__ocrWorkerTerminated = false;
+              window.Tesseract = {
+                createWorker: async (language, workers, options) => {
+                  if (language !== 'eng' || workers !== 1) throw new Error('Unexpected OCR worker configuration');
+                  return {
+                    recognize: async file => {
+                      if (file.name !== 'cat-c9-plate.png' || file.type !== 'image/png') throw new Error('Plate image was not passed to OCR');
+                      options?.logger?.({status:'recognizing text',progress:1});
+                      return {data:{text:'CAT C9\\nSERIAL: TEST-SERIAL-0001\\nARRANGEMENT: TEST-ARR-0001'}};
+                    },
+                    terminate: async () => { window.__ocrWorkerTerminated = true; }
+                  };
+                }
+              };
+            });
+            await platePage.route('**/api/quotes', async route => {
+              const request = route.request();
+              const body = request.postData() || '';
+              const headers = request.headers();
+              const payload = {method:request.method(),contentType:headers['content-type']||'',hasName:body.includes('Test Operator'),hasPhone:body.includes('09000000000'),hasModel:body.includes('C9'),hasSerial:body.includes('TEST-SERIAL-0001'),hasArrangement:body.includes('TEST-ARR-0001'),hasOcr:body.includes('CAT C9'),hasFile:body.includes('cat-c9-plate.png')};
+              await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,quote:{quoteNumber:'AQ-BROWSER-TEST'}})});
+              platePage.__plateQuoteRequest = payload;
+            });
+            await platePage.goto('http://127.0.0.1:4173/search.html?mode=plate',{waitUntil:'domcontentloaded',timeout:8000});
+            await platePage.waitForSelector('#batchQuoteForm',{timeout:8000});
+            await platePage.locator('#batchQuoteForm input[name="attachment"]').setInputFiles({
+              name:'cat-c9-plate.png',mimeType:'image/png',buffer:Buffer.from('synthetic plate image fixture')
+            });
+            await platePage.locator('#runPlateOcr').click();
+            await platePage.waitForFunction(() => document.querySelector('#plateOcrText')?.value.includes('TEST-SERIAL-0001'));
+            const ocrState = await platePage.evaluate(() => ({
+              text:document.querySelector('#plateOcrText')?.value||'',
+              status:document.querySelector('#plateOcrStatus')?.textContent||'',
+              terminated:window.__ocrWorkerTerminated,
+              buttonDisabled:document.querySelector('#runPlateOcr')?.disabled
+            }));
+            if (!ocrState.text.includes('CAT C9') || !ocrState.text.includes('TEST-ARR-0001') ||
+                !ocrState.status.includes('OCR به‌تنهایی') || !ocrState.terminated || ocrState.buttonDisabled || plateErrors.length) {
+              throw new Error('Plate OCR browser flow failed: '+JSON.stringify({ocrState,plateErrors}));
+            }
+            await platePage.locator('#batchQuoteForm input[name="name"]').fill('Test Operator');
+            await platePage.locator('#batchQuoteForm input[name="phone"]').fill('09000000000');
+            await platePage.locator('#batchQuoteForm input[name="machineModel"]').fill('C9');
+            await platePage.locator('#batchQuoteForm input[name="serialNumber"]').fill('TEST-SERIAL-0001');
+            await platePage.locator('#batchQuoteForm input[name="arrangementNumber"]').fill('TEST-ARR-0001');
+            await platePage.locator('#batchQuoteForm button[type="submit"]').click();
+            await platePage.waitForFunction(() => document.querySelector('#batchQuoteFeedback')?.textContent.includes('AQ-BROWSER-TEST'));
+            const plateRequest = await platePage.evaluate(() => window.__plateQuoteRequest || null);
+            if (!plateRequest || plateRequest.method!=='POST' || !plateRequest.contentType.includes('multipart/form-data') ||
+                !plateRequest.hasName || !plateRequest.hasPhone || !plateRequest.hasModel ||
+                !plateRequest.hasSerial || !plateRequest.hasArrangement || !plateRequest.hasOcr || !plateRequest.hasFile) {
+              throw new Error('Plate quote multipart submission did not contain expected fields: '+JSON.stringify(plateRequest));
+            }
+            checks.push({mode:'plate-ocr-and-quote-flow',ocr:ocrState,submission:plateRequest,errors:plateErrors});
+            await platePage.close();
+
             // Production checks are meaningful only after a push deployment; PR builds are not live yet.
             if (process.env.GITHUB_EVENT_NAME === 'push') {
               // Verify the actual GitHub Pages site against the deployed Supabase API.
