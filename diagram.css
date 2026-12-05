@@ -61,3 +61,5 @@
 .diagram-part-details{position:sticky;bottom:0;padding:12px;margin:10px 0;background:#fff8dc;border:1px solid #f0df9c;border-radius:8px;font-size:10px;line-height:1.9}
 .diagram-part-details a{display:inline-flex;margin-top:5px;color:#725900;font-weight:900}
 @media(max-width:760px){.diagram-group-list{grid-template-columns:1fr}.diagram-browser{padding:12px}.diagram-browser-heading{align-items:flex-start}.diagram-workspace{grid-template-columns:1fr}.diagram-viewport{min-height:280px}.diagram-canvas{min-height:330px;padding:12px}.diagram-viewer-toolbar{align-items:flex-start;flex-direction:column}.diagram-zoom-controls{width:100%}.diagram-zoom-controls button{flex:1}.diagram-parts-list{max-height:360px}}
+
+.diagram-canvas{flex-direction:column;align-items:stretch;justify-content:flex-start}
