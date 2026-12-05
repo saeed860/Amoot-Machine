@@ -26,6 +26,9 @@ function showEmpty(title,message){
  ["zoomIn","zoomOut","zoomReset"].forEach(id=>$(id).disabled=true);$("zoomReset").textContent="۱۰۰٪";setStatus("نقشه ثبت نشده");
 }
 function findMatches(){
+ currentDiagram=null;parts=[];activeIndex=-1;
+ ["zoomIn","zoomOut","zoomReset"].forEach(id=>$(id).disabled=true);
+ $("zoomReset").textContent="۱۰۰٪";$("diagramPartsFilter").value="";$("diagramPartsFilter").disabled=true;
  const sku=norm($("diagramSku").value),models=$("diagramModel").value.split(",").map(norm).filter(Boolean),serial=norm($("diagramSerial").value);
  if(!models.length||!serial){matches=[];renderMatches();showEmpty("مدل و شماره سریال لازم است","برای تطبیق دقیق، مدل موتور/دستگاه و شماره سریال کامل را وارد کنید. پارت‌نامبر اختیاری است.");setStatus("اطلاعات ناقص");return;}
  matches=registry.filter(d=>{
