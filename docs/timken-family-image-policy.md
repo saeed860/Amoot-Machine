@@ -121,3 +121,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Official Timken TS Metric product pages individually confirm 32219, 32221, 32224, 32226, and 32228.
 - The official TS family illustration is recorded as `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, never as an exact-SKU photograph.
 - Migration `20261205203000_replace_timken_3221x_3222x_ts_family_images.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional 3223-series TS metric family image batch (2026-12-05)
+
+- Official Timken TS Metric product pages individually confirm 32230, 32232, 32236, and 32238.
+- The official TS family illustration is recorded as `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not an exact-SKU photograph.
+- Migration `20261205204000_replace_timken_3223x_ts_family_images.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
