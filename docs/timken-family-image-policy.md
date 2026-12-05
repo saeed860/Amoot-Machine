@@ -79,3 +79,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Timken's official product page identifies `22211KEJW33` as a spherical roller bearing in the steel-cage family; the official steel-cage catalog lists the part number in the same EJW33 family.
 - Both SKUs use the official Timken EJW33 family illustration at `https://cad.timken.com/ImgMedium/Timken_SRB_Steel-EJW33.jpg`, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`. It is not an exact-SKU photograph.
 - Migration `20261205193000_add_timken_srb_ejw33_family_images.sql` uses exact SKU, exact previous-image URL, and unclassified-provenance guards. It changes no prices, stock, fitment, dimensions, or descriptions.
+
+
+## Additional 3201-series TS family image batch (2026-12-05)
+
+- Official Timken product pages identify 32016X, 32017X, 32019X, and 32020X as Tapered Roller Bearings - TS (Tapered Single) Metric and display the official TS family asset.
+- All four use the official Timken TS family representative illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
+- Migration `20261205194000_replace_timken_ts_3201x_next_4.sql` uses exact SKU, exact previous-image URL, and unclassified-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
