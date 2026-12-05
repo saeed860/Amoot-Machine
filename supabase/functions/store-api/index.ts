@@ -913,7 +913,7 @@ Deno.serve(async (req) => {
 
     if (req.method === "GET" && path === "/api/admin/quotes") {
       if (!canOperate) return fail(403,"FORBIDDEN","دسترسی مدیریت مجاز نیست.");
-      const {data,error}=await adminDb.from("quotes").select("quote_number,name,phone,product_sku,machine_model,message,status,created_at").order("created_at",{ascending:false}).limit(300);
+      const {data,error}=await adminDb.from("quotes").select("quote_number,name,phone,product_sku,machine_model,serial_number,arrangement_number,plate_ocr_text,message,status,created_at").order("created_at",{ascending:false}).limit(300);
       if(error) return fail(500,"QUOTES_FAILED","دریافت استعلام‌ها ناموفق بود.");
       const items = await Promise.all((data??[]).map(async q=>{
         const match = String(q.message??"").match(/تصویر پلاک\/قطعه: quote-attachments\/([^\s]+)/);
