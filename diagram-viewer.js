@@ -18,9 +18,59 @@ const groupLabels={
  "OPERATOR STATION / ELECTRICAL":"کابین و برق"
 };
 function groupLabel(value){const key=String(value||"").trim().toUpperCase();return groupLabels[key]||value||"سایر قطعات";}
+function findOwnedDiagram(model,serial,sku){
+ const catalog=Array.isArray(window.AMOOT_DIAGRAM_CATALOG)?window.AMOOT_DIAGRAM_CATALOG:[];
+ const modelKey=norm(model),serialKey=norm(serial),skuKey=norm(sku);
+ return catalog.find(entry=>{
+  if(!entry||entry.assetType!=="ORIGINAL_AMOOT"||!["EXPLODED","SCHEMATIC"].includes(entry.diagramType)||entry.rights?.status!=="AMOOT_CREATED"||entry.review?.status!=="VERIFIED")return false;
+  if(!Array.isArray(entry.review?.evidenceRefs)||!entry.review.evidenceRefs.some(x=>String(x||"").trim()))return false;
+  if(!Array.isArray(entry.models)||!entry.models.some(x=>norm(x)===modelKey))return false;
+  if(!Array.isArray(entry.serialPrefixes)||!entry.serialPrefixes.some(x=>{const p=norm(x);return p&&serialKey.startsWith(p);}))return false;
+  if(typeof entry.imageUrl!=="string"||!/^assets\/owned-diagrams\/[A-Za-z0-9._/-]+\.(svg|png|jpe?g|webp)$/i.test(entry.imageUrl)||entry.imageUrl.includes(".."))return false;
+  if(!Array.isArray(entry.parts)||!entry.parts.length)return false;
+  const positions=new Set();
+  for(const part of entry.parts){
+   const x=Number(part?.x),y=Number(part?.y),position=String(part?.position||"").trim();
+   if(!position||positions.has(position)||!String(part?.partNumber||"").trim()||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>100||y<0||y>100)return false;
+   positions.add(position);
+  }
+  return !skuKey||entry.parts.some(part=>norm(part.partNumber)===skuKey);
+ });
+}
+function renderOwnedHotspots(stage){
+ const host=stage||$("diagramCanvas").querySelector(".diagram-image-stage");
+ if(!host)return;
+ host.querySelectorAll(".diagram-hotspot").forEach(node=>node.remove());
+ filteredParts().forEach(({part,index})=>{
+  const button=document.createElement("button");button.type="button";button.className="diagram-hotspot";
+  button.dataset.index=String(index);button.style.left=Number(part.x)+"%";button.style.top=Number(part.y)+"%";
+  button.textContent=String(part.position);button.title=String(part.position)+" · "+String(part.name||part.partNumber);
+  button.setAttribute("aria-label","موقعیت "+part.position+"، "+String(part.name||part.partNumber));
+  button.addEventListener("click",()=>selectPart(index));host.append(button);
+ });
+}
+function renderOwnedDiagram(entry,sku){
+ const evidence=entry.review.evidenceRefs.filter(Boolean).join(" · ");
+ parts=entry.parts.map(part=>({...part,sku:part.partNumber,name:part.name||"قطعه",verificationStatus:"AMOOT_VERIFIED",serialMatchType:"EXACT",sourceDocumentRef:evidence}));
+ activeGroup={name:entry.group||entry.title,items:parts,ownedEntry:entry};groups=[activeGroup];
+ activeIndex=-1;scale=1;panX=0;panY=0;renderGroups();renderReviewItems(0);
+ $("diagramTitle").textContent=entry.title||"نقشه فنی آموت";
+ const diagramTypeLabel=entry.diagramType==="SCHEMATIC"?"نقشه شماتیک":"نقشه انفجاری";
+ $("diagramSubtitle").textContent=(entry.modelLabel||$("diagramModel").value.trim())+" · سریال "+$("diagramSerial").value.trim()+" · "+diagramTypeLabel+" اصیل آموت با بررسی فنی";
+ $("diagramPartsFilter").disabled=false;$("diagramPartsFilter").value="";renderParts();
+ $("diagramCanvas").replaceChildren();
+ const stage=document.createElement("div");stage.className="diagram-image-stage";
+ const img=document.createElement("img");img.src="./"+entry.imageUrl;img.alt=entry.title||"نقشه فنی اصیل آموت";img.draggable=false;
+ img.addEventListener("error",()=>{stage.replaceChildren();const message=document.createElement("p");message.className="diagram-parts-empty";message.textContent="فایل نقشه ثبت‌شده در مخزن آموت پیدا نشد؛ این نقشه برای جلوگیری از نمایش ناقص متوقف شد.";stage.append(message);setStatus("فایل نقشه در دسترس نیست");});
+ stage.append(img);renderOwnedHotspots(stage);$("diagramCanvas").append(stage);
+ ["zoomIn","zoomOut","zoomReset"].forEach(id=>$(id).disabled=false);setZoom(1);
+ setStatus("نقشه اصیل آموت · تأیید فنی");
+ if(sku){const index=parts.findIndex(part=>norm(part.sku)===norm(sku));if(index>=0)selectPart(index);}
+}
 function statusLabel(item){
  const status=String(item.verificationStatus||"").toUpperCase();
  if(status==="OEM_VERIFIED")return "تأییدشده در مرجع OEM";
+ if(status==="AMOOT_VERIFIED")return "تأیید فنی آموت";
  if(status==="REFERENCE")return "مرجع ثبت‌شده · نیازمند تأیید نهایی";
  if(status==="NEEDS_SERIAL_CHECK")return "نیازمند بررسی فنی";
  return "وضعیت تأییدنشده";
@@ -31,7 +81,7 @@ function serialLabel(item){
 }
 function statusClass(item){
  const status=String(item.verificationStatus||"").toUpperCase();
- return status==="OEM_VERIFIED"?"verified":status==="REFERENCE"?"reference":"pending";
+ return status==="OEM_VERIFIED"||status==="AMOOT_VERIFIED"?"verified":status==="REFERENCE"?"reference":"pending";
 }
 function setStatus(value){$("diagramStatus").textContent=value;}
 function resetViewer(){
@@ -55,10 +105,10 @@ function renderGroups(){
  groups.forEach((group,index)=>{
   const b=document.createElement("button");b.type="button";b.className="diagram-match-card";b.setAttribute("aria-pressed","false");
   const title=document.createElement("b");title.textContent=groupLabel(group.name);
-  const verified=group.items.filter(x=>String(x.verificationStatus||"").toUpperCase()==="OEM_VERIFIED").length;
-  const meta=document.createElement("small");meta.textContent=group.items.length.toLocaleString("fa-IR")+" مدخل مرجع · "+verified.toLocaleString("fa-IR")+" تأیید OEM";
+  const verified=group.items.filter(x=>["OEM_VERIFIED","AMOOT_VERIFIED"].includes(String(x.verificationStatus||"").toUpperCase())).length;
+  const meta=document.createElement("small");meta.textContent=group.items.length.toLocaleString("fa-IR")+" مدخل · "+verified.toLocaleString("fa-IR")+" تأیید فنی";
   const arrow=document.createElement("span");arrow.className="diagram-match-arrow";arrow.textContent="‹";b.append(title,meta,arrow);
-  b.addEventListener("click",()=>renderGroup(group,index));host.append(b);
+  b.addEventListener("click",()=>group.ownedEntry?renderOwnedDiagram(group.ownedEntry):renderGroup(group,index));host.append(b);
  });
 }
 function renderReviewItems(count=reviewItems.length){
@@ -81,6 +131,8 @@ async function search(){
  controller?.abort();controller=null;groups=[];reviewItems=[];renderGroups();renderReviewItems(0);
  const sku=norm($("diagramSku").value),model=$("diagramModel").value.trim(),serial=$("diagramSerial").value.trim();
  if(!model||!serial){showEmpty("مدل و شماره سریال لازم است","برای جستجو، مدل دستگاه/موتور و شماره سریال کامل را وارد کنید. پارت‌نامبر اختیاری است.");setStatus("اطلاعات ناقص");return;}
+ const ownedDiagram=findOwnedDiagram(model,serial,sku);
+ if(ownedDiagram){renderOwnedDiagram(ownedDiagram,sku);return;}
  if(!apiBase||!anon){showEmpty("اتصال کاتالوگ تنظیم نشده","تنظیمات اتصال امن کاتالوگ در دسترس نیست. از استعلام فنی آموت استفاده کنید.");setStatus("اتصال برقرار نیست");return;}
  const requestController=new AbortController();controller=requestController;resetViewer();
  $("diagramMatches").innerHTML='<div class="diagram-parts-empty">در حال دریافت گروه‌ها و قطعات منطبق…</div>';
@@ -146,7 +198,11 @@ function filteredParts(){
  return parts.map((part,index)=>({part,index})).filter(({part})=>!query||norm([part.sku,part.name,part.sourceDocumentRef,part.arrangementNumber].join(" ")).includes(query));
 }
 function renderMapNodes(){
- const host=$("diagramStructureNodes");if(!host)return;host.replaceChildren();
+ const stage=$("diagramCanvas").querySelector(".diagram-image-stage");
+ if(activeGroup?.ownedEntry){if(stage)renderOwnedHotspots(stage);return;}
+ const host=$("diagramStructureNodes");
+ if(!host)return;
+ host.replaceChildren();
  filteredParts().forEach(({part,index})=>{
   const b=document.createElement("button");b.type="button";b.className="diagram-structure-node";b.dataset.index=String(index);
   const n=document.createElement("span");n.className="diagram-structure-node-index";n.textContent=String(index+1).padStart(2,"0");
@@ -174,7 +230,7 @@ function renderParts(){
 }
 function selectPart(index){
  const part=parts[index];if(!part)return;activeIndex=index;
- document.querySelectorAll(".diagram-part-row,.diagram-structure-node").forEach(el=>el.classList.toggle("active",Number(el.dataset.index)===index));
+ document.querySelectorAll(".diagram-part-row,.diagram-structure-node,.diagram-hotspot").forEach(el=>el.classList.toggle("active",Number(el.dataset.index)===index));
  let detail=$("diagramPartDetail");if(detail)detail.remove();
  detail=document.createElement("div");detail.id="diagramPartDetail";detail.className="diagram-part-detail";
  const title=document.createElement("b");title.textContent=part.name||"قطعه";
@@ -187,7 +243,7 @@ function selectPart(index){
  $("diagramPartsList").append(detail);
 }
 function setZoom(value){if(!activeGroup)return;scale=Math.max(.6,Math.min(3,value));applyTransform();}
-function applyTransform(){const node=$("diagramStructureNodes");if(node)node.style.transform="translate("+panX+"px,"+panY+"px) scale("+scale+")";$("zoomReset").textContent=Math.round(scale*100).toLocaleString("fa-IR")+"٪";}
+function applyTransform(){const node=$("diagramCanvas").querySelector(".diagram-image-stage")||$("diagramStructureNodes");if(node)node.style.transform="translate("+panX+"px,"+panY+"px) scale("+scale+")";$("zoomReset").textContent=Math.round(scale*100).toLocaleString("fa-IR")+"٪";}
 $("diagramSearch").addEventListener("click",search);
 ["diagramSku","diagramModel","diagramSerial"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")search();}));
 $("diagramPartsFilter").addEventListener("input",()=>{renderParts();renderMapNodes();});

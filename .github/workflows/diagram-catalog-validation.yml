@@ -1,0 +1,46 @@
+name: Diagram catalogue validation
+
+on:
+  push:
+    paths:
+      - "diagram-catalog.js"
+      - "diagram-viewer.js"
+      - "diagram-viewer.html"
+      - "diagram-demo-lubrication.html"
+      - "diagram-demo-cooling.html"
+      - "assets/owned-diagrams/**"
+      - "scripts/validate-diagram-catalog.mjs"
+      - "docs/diagram-authoring-format.md"
+      - "docs/diagram-evidence/**"
+      - ".github/workflows/diagram-catalog-validation.yml"
+  pull_request:
+    paths:
+      - "diagram-catalog.js"
+      - "diagram-viewer.js"
+      - "diagram-viewer.html"
+      - "diagram-demo-lubrication.html"
+      - "diagram-demo-cooling.html"
+      - "assets/owned-diagrams/**"
+      - "scripts/validate-diagram-catalog.mjs"
+      - "docs/diagram-authoring-format.md"
+      - "docs/diagram-evidence/**"
+      - ".github/workflows/diagram-catalog-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check viewer JavaScript syntax
+        run: node --check diagram-viewer.js
+      - name: Check catalogue validator syntax
+        run: node --check scripts/validate-diagram-catalog.mjs
+      - name: Validate owned diagram catalogue
+        run: node scripts/validate-diagram-catalog.mjs
