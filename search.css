@@ -1,5 +1,5 @@
 /* Amoot Machine — complete responsive parts finder layout */
-.parts-search-page{--ink:#22292d;--muted:#778187;--line:#e4e9eb;--gold:#f0c331;background:#f3f5f6;color:var(--ink);font-family:"Estedad",Tahoma,sans-serif}
+.parts-search-page{--ink:#22292d;--muted:#778187;--line:#e4e9eb;--gold:#ffc400;background:#f3f5f6;color:var(--ink);font-family:"Estedad",Tahoma,sans-serif}
 .parts-search-page *{box-sizing:border-box}
 .parts-search-page .topline{background:#191d1f;color:#dce0e2}
 .parts-search-page .top-inner{min-height:34px;display:flex;align-items:center;justify-content:space-between}
@@ -19,15 +19,15 @@
 .parts-search-page .search-main{width:calc(100% - 40px);max-width:1180px;margin:0 auto;padding:25px 0 52px}
 .parts-search-page .search-intro{position:relative;isolation:isolate;overflow:hidden;min-height:136px;margin:0 0 14px;padding:22px 30px;display:flex;flex-direction:column;justify-content:center;border-radius:11px;background:linear-gradient(112deg,#1b2023,#30393e);color:#fff;box-shadow:0 8px 22px #17212b12}
 .parts-search-page .search-intro:before{content:"";position:absolute;z-index:-1;width:270px;height:270px;left:-80px;top:-145px;border:1px solid #ffffff14;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
-.parts-search-page .search-intro:after{content:"";position:absolute;z-index:-1;left:17%;bottom:-100px;width:180px;height:180px;border-radius:50%;background:#f0c331;opacity:.1;filter:blur(35px)}
-.parts-search-page .search-intro .eyebrow{font-size:9px;letter-spacing:1.1px;color:#f4d15b;font-weight:800}
+.parts-search-page .search-intro:after{content:"";position:absolute;z-index:-1;left:17%;bottom:-100px;width:180px;height:180px;border-radius:50%;background:#ffc400;opacity:.1;filter:blur(35px)}
+.parts-search-page .search-intro .eyebrow{font-size:9px;letter-spacing:1.1px;color:#ffe27a;font-weight:800}
 .parts-search-page .search-intro h1{margin:6px 0 3px;color:#fff;font-size:clamp(22px,2.3vw,29px);line-height:1.5;font-weight:900}
 .parts-search-page .search-intro p{max-width:730px;margin:0;color:#cbd1d4;font-size:10px;line-height:1.9}
 .parts-search-page .search-panel,.parts-search-page .filter-area,.parts-search-page .results-section,.parts-search-page .search-help{margin:0 0 13px;padding:17px 19px;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:0 4px 14px #17212b06}
 .parts-search-page .parts-search-form>label,.parts-search-page .batch-panel>label{display:block;margin-bottom:7px;color:#394247;font-size:10px;font-weight:800}
 .parts-search-page .search-input-row{display:flex;gap:9px}
 .parts-search-page .search-input-row input{height:45px;min-width:0;flex:1;padding:0 13px;border:1px solid #dce2e5;border-radius:6px;background:#fafbfb;color:#242b2f;font:500 12px "Estedad",Tahoma,sans-serif;direction:auto}
-.parts-search-page .search-input-row input:focus{outline:0;border-color:#d3ad28;box-shadow:0 0 0 3px #f0c33125;background:#fff}
+.parts-search-page .search-input-row input:focus{outline:0;border-color:#d5ad19;box-shadow:0 0 0 3px #ffc40025;background:#fff}
 .parts-search-page .search-input-row input::placeholder{color:#a0a8ac}
 .parts-search-page .search-input-row button{height:45px;min-width:112px;border:0;border-radius:6px;font:800 11px "Estedad",Tahoma,sans-serif;cursor:pointer}
 .parts-search-page .batch-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid #eef0f1}
@@ -41,7 +41,7 @@
 .parts-search-page .filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
 .parts-search-page .filter-grid label{display:grid;gap:5px;min-width:0;color:#747d82;font-size:9px;font-weight:700}
 .parts-search-page .filter-grid select{width:100%;height:35px;min-width:0;padding:0 9px;border:1px solid #e0e5e7;border-radius:6px;background:#fff;color:#333b40;font:500 10px "Estedad",Tahoma,sans-serif}
-.parts-search-page .filter-grid select:focus{outline:0;border-color:#d3ad28}
+.parts-search-page .filter-grid select:focus{outline:0;border-color:#d5ad19}
 .parts-search-page .active-filters{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:10px;padding-top:9px;border-top:1px solid #eef0f1;color:#899196;font-size:9px}
 .parts-search-page .active-filters b{color:#525b60}
 .parts-search-page .active-chip{padding:4px 9px;border:1px solid #f1e3ad;border-radius:20px;background:#fff9e7;color:#725800}
