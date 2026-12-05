@@ -1,0 +1,39 @@
+.amoot-diagram-page{background:#f5f6f6;color:#202326}
+.diagram-main{padding-top:30px;padding-bottom:44px}
+.diagram-heading{margin-bottom:18px}
+.diagram-heading .eyebrow{color:#8a6b00;font-size:10px;font-weight:850;letter-spacing:.08em}
+.diagram-heading h1{margin:8px 0;font-size:clamp(22px,3vw,30px);font-weight:900}
+.diagram-heading p{margin:0;color:#687177;font-size:13px;line-height:2}
+.diagram-identity{display:flex;align-items:end;justify-content:space-between;gap:18px;padding:16px;background:#fff;border:1px solid #e4e7e8;border-radius:12px;box-shadow:0 5px 18px #2023260a}
+.diagram-part-identity{display:flex;flex-direction:column;gap:6px;min-width:130px}
+.diagram-part-identity small,.diagram-lookup-form label{font-size:10px;color:#727b80;font-weight:750}
+.diagram-part-identity strong{font-size:19px;color:#202326}
+.diagram-lookup-form{display:flex;align-items:end;gap:10px;flex:1;justify-content:flex-end}
+.diagram-lookup-form label{display:flex;flex-direction:column;gap:6px;max-width:220px;width:100%}
+.diagram-lookup-form input{width:100%;height:40px;border:1px solid #d9dfe1;border-radius:7px;padding:0 10px;font:600 12px Estedad,Tahoma,sans-serif;background:#fff;color:#202326}
+.diagram-lookup-form .btn{height:40px;white-space:nowrap}
+.diagram-workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-top:16px;align-items:stretch}
+.diagram-canvas,.diagram-parts-panel{background:#fff;border:1px solid #e2e6e7;border-radius:12px;min-height:430px;overflow:hidden}
+.diagram-canvas{display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#fff,#fafbfb)}
+.diagram-empty{text-align:center;max-width:520px;padding:28px 18px}
+.diagram-empty-icon{display:inline-flex;width:54px;height:54px;border-radius:16px;align-items:center;justify-content:center;background:#fff5cf;color:#8c6c00;font-size:34px}
+.diagram-empty h2{font-size:18px;margin:15px 0 8px}
+.diagram-empty p{font-size:12px;line-height:2.1;color:#687177;margin:0 0 16px}
+.diagram-empty .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:7px;text-decoration:none;font-size:11px}
+.diagram-panel-heading{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid #edf0f1}
+.diagram-panel-heading h2{font-size:14px;margin:0}
+.diagram-panel-heading span{font-size:10px;color:#7b8488}
+.diagram-parts-list{padding:12px}
+.diagram-parts-empty{font-size:11px;line-height:2;color:#7b8488;margin:0}
+.diagram-svg-wrap{position:relative;width:100%;max-width:900px}
+.diagram-svg-wrap img{display:block;width:100%;height:auto;object-fit:contain}
+.diagram-hotspot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border:2px solid #202326;border-radius:50%;background:#ffc400;color:#202326;font:900 11px Estedad;cursor:pointer;box-shadow:0 2px 8px #0003}
+.diagram-part-row{display:flex;align-items:flex-start;gap:8px;padding:10px 8px;border-bottom:1px solid #edf0f1;text-align:right;width:100%;background:#fff;border-top:0;border-left:0;border-right:0;cursor:pointer;font-family:Estedad,Tahoma,sans-serif}
+.diagram-part-row b{font-size:11px;color:#202326}
+.diagram-part-row small{display:block;color:#727b80;font-size:9px;margin-top:3px}
+.diagram-part-row.active{background:#fff8dc;border-right:3px solid #ffc400}
+.diagram-part-index{display:grid;place-items:center;flex:0 0 23px;height:23px;border-radius:6px;background:#202326;color:#ffc400;font-size:10px;font-weight:900}
+.diagram-part-details{padding:12px;margin:10px 0;background:#f7f8f8;border-radius:8px;font-size:11px;line-height:1.9}
+.diagram-part-details a{color:#725900;font-weight:800}
+.diagram-disclaimer{font-size:10px;color:#727b80;line-height:2;margin:12px 2px}
+@media(max-width:760px){.diagram-main{padding-top:20px}.diagram-identity{align-items:stretch;flex-direction:column}.diagram-lookup-form{display:grid;grid-template-columns:1fr;justify-content:stretch}.diagram-lookup-form label{max-width:none}.diagram-lookup-form .btn{width:100%}.diagram-workspace{grid-template-columns:1fr}.diagram-canvas{min-height:300px;padding:12px}.diagram-parts-panel{min-height:150px}.diagram-empty{padding:22px 8px}.diagram-empty h2{font-size:16px}}
