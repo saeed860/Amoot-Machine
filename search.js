@@ -107,6 +107,28 @@ async function searchPartNumber(value){
   $("#searchStatus").hidden=false;$("#searchStatus").textContent="در حال جستجوی کاتالوگ پارت‌نامبرهای آموت...";
   $("#resultsList").innerHTML="";$("#resultCount").textContent="…";
   await fetchCatalogPage(0,false,version);
+  if(version===requestVersion&&!allRows.length&&apiBase){
+    try{
+      const url=new URL(apiBase+"/api/cross-references");url.searchParams.set("partNumber",query);
+      const response=await fetch(url,{headers:{apikey:anon}}),data=await response.json();
+      if(response.ok&&Array.isArray(data.items)&&data.items.length){
+        const items=data.items;
+        const rows=items.map(item=>{
+          const reverse=item.matchDirection==="ALTERNATE_TO_CAT";
+          const status=String(item.verificationStatus||"").toUpperCase();
+          const label=status==="VERIFIED"||status==="OEM_VERIFIED"?"تأییدشده":status==="REJECTED"?"ردشده":status==="UNVERIFIED_SOURCE_ROW"?"منبع ثبت‌شده · بررسی‌نشده":"نیازمند بررسی";
+          const relation=reverse?"شماره واردشده در برند "+String(item.alternateBrand||"دیگر")+"؛ شماره متناظر کاترپیلار:":"ارجاع جایگزین برای کاترپیلار:";
+          const brand=reverse?"Caterpillar":item.alternateBrand,part=reverse?item.catPartNumber:item.alternatePartNumber;
+          const link=item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">منبع ↗</a>':"";
+          return '<div class="cross-reference-item"><span class="cross-reference-direction">'+relation+'</span><b>'+esc(brand)+' · <span dir="ltr">'+esc(part)+'</span></b><small>'+esc(label)+' · '+esc(item.sourceName)+'</small>'+link+'</div>';
+        }).join("");
+        $("#resultsList").innerHTML='<article class="part-detail-card cross-reference-lookup-card"><div class="part-detail-title"><div class="part-brand">تطبیق شماره فنی · مراجع ثبت‌شده</div><h3>شماره جایگزین برای '+esc(query)+'</h3><div class="part-number" dir="ltr">'+esc(query)+'</div></div><div class="cross-reference-results"><p class="cross-reference-warning">شماره در کاتالوگ محصولات پیدا نشد؛ این مراجع از جدول تطبیق دوطرفه بازیابی شده‌اند. همه موارد ثبت‌شده در این مرحله نیازمند تأیید فنی هستند.</p><div class="cross-reference-list">'+rows+'</div></div></article>';
+        $("#resultCount").textContent=faNum(items.length)+" مرجع تطبیق";
+        $("#resultsMeta").textContent="جستجوی مستقیم شماره جایگزین در مراجع ثبت‌شده";
+        $("#searchStatus").hidden=true;
+      }
+    }catch(error){/* Keep the original catalog empty state when cross-reference lookup is unavailable. */}
+  }
 }
 
 async function searchBatch(){
