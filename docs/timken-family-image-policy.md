@@ -236,3 +236,10 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Timken's official TS Metric catalog listing page 2 confirms 32307; page 18 confirms 32234; the individual Timken product page confirms 33030.
 - All three use the official TS Metric family assembly illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photographs.
 - Migration `20261205224000_replace_timken_ts_32234_32307_33030.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional 32311 TS engineering-documentation batch (2026-12-05)
+
+- Timken's official TS Engineering PDF, page 11, identifies both 32311 and 32311B in the TS tapered-roller bearing series.
+- Both use the official Timken TS family assembly illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
+- Migration `20261205225000_replace_timken_ts_32311_32311b.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
