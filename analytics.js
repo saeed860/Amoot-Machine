@@ -13,5 +13,22 @@
   if(token)headers.Authorization="Bearer "+token;
   fetch(apiBase+"/api/analytics/events",{method:"POST",headers,body:JSON.stringify(body),keepalive:true}).catch(()=>{});
  };
+ document.addEventListener("submit",event=>{
+  const form=event.target;
+  if(!(form instanceof HTMLFormElement))return;
+  const input=form.querySelector('input[name="q"],#partQuery,input[type="search"]');
+  const query=String(input?.value||"").trim();
+  if(query && (form.id==="quickSearchForm"||form.id==="partsSearchForm"||input?.type==="search"))
+   window.amootTrack("search",{searchQuery:query});
+ },true);
+ document.addEventListener("click",event=>{
+  const target=event.target instanceof Element?event.target:null;
+  const trigger=target?.closest(".product-open");
+  if(!trigger)return;
+  const card=trigger.closest("article.product[data-product-id]");
+  if(!card)return;
+  const image=card.querySelector(".product-img img");
+  window.amootTrack("product_view",{productName:image?.alt||trigger.getAttribute("aria-label")||""});
+ },true);
  window.amootTrack("page_view");
 })();
