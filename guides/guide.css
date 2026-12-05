@@ -1,0 +1,33 @@
+/* Shared guide system — aligned with Amoot Machine site tokens. */
+.guide-index,.guide-wrap,.engine-guide,.fuel-guide{width:min(1120px,calc(100% - 48px));max-width:1120px;margin:0 auto;padding:34px 0 64px;color:#252a2e;font-family:Estedad,Tahoma,sans-serif;line-height:2.1}
+.guide-index .guide-kicker,.guide-wrap .guide-kicker,.engine-guide .guide-kicker,.fuel-guide .kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 7px;color:#987400;font-size:10px;font-weight:900;letter-spacing:.03em}
+.guide-index .guide-kicker:before,.guide-wrap .guide-kicker:before,.engine-guide .guide-kicker:before,.fuel-guide .kicker:before{content:"";width:19px;height:2px;background:#ffc400}
+.guide-index h1,.guide-wrap h1,.engine-guide h1,.fuel-guide h1{margin:4px 0 12px;color:#202326;font-size:clamp(23px,2.7vw,32px);font-weight:900;line-height:1.7}
+.guide-index>p,.guide-wrap p,.engine-guide p,.fuel-guide p{color:#626a70;font-size:13px;line-height:2.15;margin:9px 0 14px}
+.guide-wrap li,.engine-guide li,.fuel-guide li{color:#626a70;font-size:13px;line-height:2.1}
+.guide-index .guide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.guide-index .guide-cards article{min-width:0;padding:17px 18px;background:#fff;border:1px solid #e2e5e6;border-radius:8px;box-shadow:0 2px 8px #20232606;transition:border-color .18s,box-shadow .18s}
+.guide-index .guide-cards article:hover{border-color:#d8b32c;box-shadow:0 5px 14px #2023260b}
+.guide-index .guide-cards h2{margin:0 0 6px;font-size:14px;line-height:1.9;font-weight:900}
+.guide-index .guide-cards h2 a{color:#252a2e;text-decoration:none}
+.guide-index .guide-cards p{margin:0 0 8px;font-size:11px;line-height:2;color:#687076}
+.guide-index .guide-cards .more,.guide-index a:not(.brand){color:#8a6900;font-size:10px;font-weight:900;text-decoration:none}
+.guide-breadcrumb,.guide-wrap .crumb,.engine-guide .crumb,.fuel-guide .crumb{margin:0 0 16px;color:#7a8287;font-size:10px}
+.guide-breadcrumb a,.guide-wrap a,.engine-guide a,.fuel-guide a{color:#806100;text-decoration:none}
+.guide-breadcrumb a:hover,.guide-wrap a:hover,.engine-guide a:hover,.fuel-guide a:hover{text-decoration:underline}
+.guide-meta,.engine-guide .meta{margin:8px 0 18px;color:#7a8287;font-size:10px}
+.guide-lead,.engine-guide .lead,.fuel-guide .lead{margin:14px 0 22px;padding:14px 17px;background:#f6f7f8;border:1px solid #e5e8e9;border-right:3px solid #ffc400;border-radius:7px;color:#4e575d;font-size:14px;line-height:2.15}
+.guide-wrap h2,.engine-guide h2,.fuel-guide h2{margin:27px 0 7px;padding-right:10px;border-right:3px solid #ffc400;color:#202326;font-size:18px;font-weight:900;line-height:1.8}
+.guide-wrap h3,.engine-guide h3,.fuel-guide h3{margin:18px 0 5px;color:#30363a;font-size:14px;font-weight:900}
+.guide-wrap section,.engine-guide section,.fuel-guide section{margin:14px 0 20px}
+.guide-callout,.engine-guide .cta,.fuel-guide .callout{margin:24px 0;padding:16px 18px;background:#252a2e;border-radius:8px;color:#fff}
+.guide-callout p,.engine-guide .cta p,.fuel-guide .callout p{color:#e3e6e7}
+.guide-callout a,.engine-guide .cta a,.fuel-guide .callout a{color:#ffda55;font-weight:800}
+.guide-related,.engine-guide .related,.engine-guide .sources,.fuel-guide .related{margin-top:22px;padding:16px 18px;background:#f6f7f8;border:1px solid #e3e6e7;border-radius:8px}
+.guide-related h2,.engine-guide .related h2,.engine-guide .sources h2,.fuel-guide .related h2{margin-top:0}
+.guide-table,.guide-wrap table,.engine-guide table,.fuel-guide table{width:100%;margin:16px 0;border-collapse:collapse;font-size:12px}
+.guide-table th,.guide-table td,.guide-wrap th,.guide-wrap td,.engine-guide th,.engine-guide td,.fuel-guide th,.fuel-guide td{padding:9px 11px;border:1px solid #e1e5e7;text-align:right;vertical-align:top;white-space:normal}
+.guide-table th,.guide-wrap th,.engine-guide th,.fuel-guide th{background:#f3f5f6;color:#30363a;font-weight:900}
+.guide-wrap blockquote,.engine-guide blockquote,.fuel-guide blockquote{margin:16px 0;padding:12px 16px;background:#f6f7f8;border-right:3px solid #ffc400;border-radius:6px;color:#5e676d}
+@media(max-width:700px){.guide-index,.guide-wrap,.engine-guide,.fuel-guide{width:calc(100% - 28px);padding:25px 0 46px}.guide-index .guide-cards{grid-template-columns:1fr;gap:9px}.guide-index h1,.guide-wrap h1,.engine-guide h1,.fuel-guide h1{font-size:22px}.guide-wrap h2,.engine-guide h2,.fuel-guide h2{font-size:16px}.guide-wrap p,.engine-guide p,.fuel-guide p,.guide-wrap li,.engine-guide li,.fuel-guide li{font-size:12px}.guide-lead,.engine-guide .lead,.fuel-guide .lead{font-size:12px;padding:11px 13px}.guide-table,.guide-wrap table,.engine-guide table,.fuel-guide table{font-size:10px}.guide-table th,.guide-table td,.guide-wrap th,.guide-wrap td,.engine-guide th,.engine-guide td,.fuel-guide th,.fuel-guide td{padding:7px}}
+@media(prefers-reduced-motion:reduce){.guide-index .guide-cards article{transition:none}}
