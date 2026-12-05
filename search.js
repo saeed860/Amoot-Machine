@@ -242,11 +242,15 @@ $("#resultsList").addEventListener("click",async e=>{
     const items=Array.isArray(data.items)?data.items:[];
     panel.dataset.loaded="true";
     if(!items.length){panel.innerHTML='<p>برای این پارت‌نامبر مرجع جایگزین ثبت نشده است.</p>';return;}
-    panel.innerHTML='<p class="cross-reference-warning">این موارد صرفاً ارجاع‌های ثبت‌شده در منابع ثالث هستند؛ تا زمان بررسی مستقل، سازگاری فنی آن‌ها تأییدشده محسوب نمی‌شود.</p><div class="cross-reference-list">'+items.map(item=>{
+    panel.innerHTML='<p class="cross-reference-warning">این فهرست، ارجاع‌های ثبت‌شده در منابع را از هر دو جهت نشان می‌دهد. ثبت در منبع به‌تنهایی تأیید سازگاری فنی نیست.</p><div class="cross-reference-list">'+items.map(item=>{
       const status=String(item.verificationStatus||"").toUpperCase();
-      const label=status==="VERIFIED"||status==="OEM_VERIFIED"?"تأییدشده":status==="REJECTED"?"ردشده":"نیازمند بررسی";
+      const label=status==="VERIFIED"||status==="OEM_VERIFIED"?"تأییدشده":status==="REJECTED"?"ردشده":status==="UNVERIFIED_SOURCE_ROW"?"منبع ثبت‌شده · بررسی‌نشده":"نیازمند بررسی";
+      const reverse=item.matchDirection==="ALTERNATE_TO_CAT";
+      const relation=reverse?"شماره واردشده در برند "+String(item.alternateBrand||"دیگر")+"؛ مرجع کاترپیلار:":"ارجاع جایگزین برای کاترپیلار:";
+      const part=reverse?item.catPartNumber:item.alternatePartNumber;
+      const brand=reverse?"Caterpillar":item.alternateBrand;
       const link=item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">منبع ↗</a>':"";
-      return '<div class="cross-reference-item"><b>'+esc(item.alternateBrand)+' · <span dir="ltr">'+esc(item.alternatePartNumber)+'</span></b><small>'+esc(label)+' · '+esc(item.sourceName)+'</small>'+link+'</div>';
+      return '<div class="cross-reference-item"><span class="cross-reference-direction">'+relation+'</span><b>'+esc(brand)+' · <span dir="ltr">'+esc(part)+'</span></b><small>'+esc(label)+' · '+esc(item.sourceName)+'</small>'+link+'</div>';
     }).join("")+'</div>';
   }catch(error){panel.innerHTML='<p class="cross-reference-error">'+esc(error.message||"خطا در دریافت اطلاعات.")+'</p>';}
   finally{trigger.disabled=false;}
