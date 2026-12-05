@@ -52,3 +52,9 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 
 - `20261205180000_replace_timken_ts_303_313_322_323_family_images.sql` replaces third-party images on ten exact SKUs (30314, 30316, 30317, 30318, 31313, 32211, 32212, 32213, 32214, and 32309) after official Timken TS Metric product pages or catalog listings confirmed their family classification.
 - These ten SKUs use the official TS family representative image and are labeled as family-level illustrations, not exact-SKU photographs.
+
+
+## Additional verified TS family image batch
+
+- `20261205181000_replace_timken_ts_303_313_family_images.sql` replaces third-party images on seven exact SKUs (30313, 30319, 30320, 30322, 31309, 31317, and 31318) after official Timken TS Metric catalog or product pages confirmed their family classification.
+- These seven SKUs use the official TS family representative image and are labeled as family-level illustrations, not exact-SKU photographs.
