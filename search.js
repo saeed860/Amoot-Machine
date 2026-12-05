@@ -391,7 +391,7 @@ function setupMachineSearch() {
 }
 const params=new URLSearchParams(location.search),initial=params.get("q"),mode=params.get("mode");
 prepareSearchOnly();
-if(mode==="bulk"){setBatchPanel(true);$("#batchNumbers").focus();}
+if(mode==="bulk"){setBatchPanel(true);const savedParts=params.get("parts");if(savedParts)$("#batchNumbers").value=savedParts.split(/\r?\n/).slice(0,20).join("\n");$("#batchNumbers").focus();}
 if(mode==="machine"){setupMachineSearch();}
 if(mode==="plate"){plateOnlyMode=true;document.body.classList.add("plate-mode");const intro=document.querySelector(".search-intro");if(intro){const title=intro.querySelector("h1"),copy=intro.querySelector("p");if(title)title.textContent="استعلام فنی با عکس پلاک دستگاه";if(copy)copy.textContent="اگر شماره فنی قطعه را نمی‌دانید، عکس واضح پلاک دستگاه یا موتور را ارسال کنید. واحد فنی آموت اطلاعات را بررسی می‌کند و برای شناسایی قطعه راهنمایی‌تان خواهد کرد.";}searchBatch();}
 if(initial){$("#partQuery").value=initial;searchPartNumber(initial);}

@@ -124,6 +124,29 @@ jobs:
             await savedPage.close();
             checks.push({mode:'equipment-garage-maintenance-and-saved-parts',due,overflow,machine,saved});
 
+            // Assign saved parts to a machine and build a machine-specific bulk inquiry kit.
+            const kitPage=await browser.newPage();
+            await kitPage.addInitScript(()=>localStorage.setItem('amoot:saved-parts:v1',JSON.stringify([{sku:'195-0329',name:'Engine oil line',brand:'Caterpillar',category:'Lubrication'}])));
+            await kitPage.goto('http://127.0.0.1:4173/my-equipment.html',{waitUntil:'domcontentloaded',timeout:8000});
+            await kitPage.locator('input[name="nickname"]').fill('ژنراتور تست');
+            await kitPage.locator('input[name="model"]').fill('C9');
+            await kitPage.locator('input[name="serialNumber"]').fill('C9-TEST-001');
+            await kitPage.locator('#saveEquipment').click();
+            const machineId=await kitPage.evaluate(()=>JSON.parse(localStorage.getItem('amoot:customer-equipment:v1')||'[]')[0]?.id||'');
+            if(!machineId)throw new Error('Equipment ID missing for per-machine parts kit');
+            await kitPage.locator('.saved-part-row [data-assign-equipment]').selectOption(machineId);
+            await kitPage.waitForSelector('.equipment-kit-link');
+            const kitHref=await kitPage.locator('.equipment-kit-link').getAttribute('href');
+            if(!kitHref?.includes('mode=bulk')||!kitHref.includes('parts=195-0329'))throw new Error('Per-machine kit link is incorrect: '+kitHref);
+            await kitPage.locator('.equipment-kit-link').click();
+            await kitPage.waitForURL(url=>url.pathname.endsWith('/search.html')&&url.searchParams.get('mode')==='bulk'&&url.searchParams.get('parts')==='195-0329',{timeout:5000});
+            if(await kitPage.locator('#batchNumbers').inputValue()!=='195-0329')throw new Error('Per-machine kit did not prefill bulk inquiry');
+            await kitPage.goto('http://127.0.0.1:4173/my-equipment.html',{waitUntil:'domcontentloaded',timeout:8000});
+            kitPage.on('dialog',dialog=>dialog.accept());
+            await kitPage.locator('.equipment-card [data-action="delete"]').click();
+            if(await kitPage.locator('.equipment-kit-link').count()!==0||await kitPage.locator('.saved-part-row [data-assign-equipment]').inputValue()!=='')throw new Error('Deleting equipment did not safely unassign its saved parts');
+            await kitPage.close();
+
             // Verify that the homepage search bar routes to the full parts catalog.
             const homeSearchPage = await browser.newPage();
             let homeApiMockHits = 0;
