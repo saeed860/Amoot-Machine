@@ -151,6 +151,66 @@ Deno.serve(async (req) => {
     }
 
 
+    if (req.method === "GET" && path === "/api/machine-parts") {
+      const u = new URL(req.url);
+      const serialNumber = clean(u.searchParams.get("serialNumber"), 120);
+      const arrangementNumber = clean(u.searchParams.get("arrangementNumber"), 120);
+      const model = clean(u.searchParams.get("model"), 120);
+      const safeIdentifier = (value:string) => /^[A-Za-z0-9][A-Za-z0-9 .\/-]{1,119}$/.test(value);
+      if ((!serialNumber && !arrangementNumber) ||
+          (serialNumber && !safeIdentifier(serialNumber)) ||
+          (arrangementNumber && !safeIdentifier(arrangementNumber))) {
+        return fail(400, "INVALID_MACHINE_IDENTIFIER", "شماره سریال یا Arrangement معتبر وارد کنید.");
+      }
+      const fields = "id,brand,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,source_serial_number,arrangement_number,verification_status,image_url,image_source_type,image_match_level,image_source_url,image_source_note,specifications,compatible_models,application_type,application_evidence,application_source_url";
+      let lookup = adminDb.from("part_catalog").select(fields).eq("is_active", true);
+      if (serialNumber) lookup = lookup.ilike("source_serial_number", serialNumber);
+      if (arrangementNumber) lookup = lookup.ilike("arrangement_number", arrangementNumber);
+      if (model) {
+        const normalizedModel = model.toUpperCase().replace(/\s+/g, "").replace(/CB$/, "");
+        const candidates = normalizedModel === "3512"
+          ? ["3512","3512A","3512B","3512C","3512E","3512CB"]
+          : normalizedModel === "3516"
+            ? ["3516","3516A","3516B","3516C","3516E","3516CB"]
+            : [normalizedModel];
+        lookup = lookup.overlaps("engine_models", candidates);
+      }
+      const { data, error } = await lookup.order("part_number", { ascending: true }).limit(40);
+      if (error) {
+        console.error("[store-api/machine-parts] identifier lookup failed", error.code, error.message);
+        return fail(500, "MACHINE_PARTS_FAILED", "جستجوی شناسه دستگاه در مراجع فنی ناموفق بود.");
+      }
+      const items = (data ?? []).map((p:any) => {
+        const models = [...new Set((p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
+        const compatibleModels = [...new Set((p.compatible_models?.length ? p.compatible_models : p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
+        const evidence = [
+          p.source_serial_number ? "شماره سریال مرجع: " + p.source_serial_number : "",
+          p.arrangement_number ? "Arrangement مرجع: " + p.arrangement_number : "",
+          p.source_note,
+          "منبع: " + (p.source_name ?? "ثبت‌نشده"),
+          "وضعیت مرجع: " + (p.verification_status ?? "نیازمند بررسی")
+        ].filter(Boolean).join(" · ");
+        return {
+          id:p.id, kind:"PART_REFERENCE", sku:p.part_number, name:p.name,
+          brand:p.brand ?? "Caterpillar", category:p.technical_group ?? "قطعات موتور",
+          machineModel:models.join(" / "), compatibleModels,
+          technicalGroup:p.technical_group ?? null,
+          sourceSerialNumber:p.source_serial_number ?? null,
+          arrangementNumber:p.arrangement_number ?? null,
+          verificationStatus:p.verification_status ?? null,
+          applicationType:p.application_type ?? "UNVERIFIED",
+          applicationEvidence:p.application_evidence ?? null,
+          applicationSourceUrl:p.application_source_url ?? null,
+          specifications:p.specifications ?? {},
+          description:[p.description, evidence].filter(Boolean).join(" · "),
+          imageUrl:p.image_url ?? null, imageMatchLevel:p.image_match_level ?? null,
+          imageSourceNote:p.image_source_note ?? null, priceIrr:null, stock:0,
+          sourceUrl:p.source_url ?? null
+        };
+      });
+      return json({ serialNumber:serialNumber || null, arrangementNumber:arrangementNumber || null, model:model || null, items, count:items.length, exactMatch:true });
+    }
+
     if (req.method === "GET" && path === "/api/catalog/parts") {
       const u = new URL(req.url);
       const rawQuery = clean(u.searchParams.get("q"), 80);
