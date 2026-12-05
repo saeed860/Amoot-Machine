@@ -88,7 +88,7 @@ Deno.serve(async (req) => {
       const u = new URL(req.url);
       const rawPartNumber = clean(u.searchParams.get("partNumber"), 80);
       const normalized = rawPartNumber.toUpperCase().replace(/[^A-Z0-9]/g, "");
-      if (normalized.length < 2) return fail(400, "INVALID_PART_NUMBER", "پارت‌نامبر معتبر وارد کنید.");
+      if (normalized.length < 2 || !/^[A-Za-z0-9][A-Za-z0-9 .\/-]{1,79}$/.test(rawPartNumber)) return fail(400, "INVALID_PART_NUMBER", "پارت‌نامبر معتبر وارد کنید.");
 
       // Accept common CAT, hyphenated, spaced, and compact formats without fuzzy matching.
       const candidates = new Set<string>([rawPartNumber, rawPartNumber.toUpperCase(), normalized, "CAT-" + rawPartNumber, "CAT" + normalized]);
