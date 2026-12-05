@@ -22,12 +22,14 @@
 | `Housed_Unit_U-Series_UCT305.JPG` | UCT take-up mounted bearing unit |
 | `UCP.jpg` | UCP 200 two-bolt pillow-block mounted bearing unit |
 | `Housed_Unit_U-Series_UCF305.JPG` | UCF 200 four-bolt square-flange mounted bearing unit |
+| `Housed_Unit_U-Series_UCFL305.JPG` | UCFL 200 two-bolt oval-flange mounted bearing unit |
 
 ## Recorded migrations
 
 - `20261205130000_add_timken_family_image_metadata.sql` annotates rows already using the initial Timken asset URLs.
 - `20261205150000_add_timken_ucp_pillow_block_image_metadata.sql` annotates the existing `TIMKEN-UCP205` row only when its image URL is exactly the official `UCP.jpg` asset.
 - `20261205153000_replace_reused_timken_302_series_generic_image.sql` replaces one reused Timken news image on 15 specifically named 302-series SKUs with the official TS family image and records family-level provenance.
-- `20261205160000_replace_timken_mounted_unit_family_images.sql` replaces third-party generic images only on eight UCP and five UCF SKUs with the corresponding official Timken family assets. UCFL rows are intentionally excluded because their two-bolt oval housing is a different construction.
+- `20261205160000_replace_timken_mounted_unit_family_images.sql` replaces third-party generic images only on eight UCP and five UCF SKUs with the corresponding official Timken family assets.
+- `20261205161000_replace_timken_ucfl_family_images.sql` replaces the same reused third-party image on eight UCFL SKUs with the official UCFL two-bolt oval-flange family asset. UCP, UCF, and UCFL are kept separate by housing construction.
 
 These migrations do not change prices, stock, fitment, or descriptions. Image changes use exact SKU and previous-image guards.
