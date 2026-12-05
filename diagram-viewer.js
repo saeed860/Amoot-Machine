@@ -65,7 +65,7 @@ async function search(){
  const sku=norm($("diagramSku").value),model=$("diagramModel").value.trim(),serial=$("diagramSerial").value.trim();
  if(!model||!serial){showEmpty("مدل و شماره سریال لازم است","برای جستجو، مدل دستگاه/موتور و شماره سریال کامل را وارد کنید. پارت‌نامبر اختیاری است.");setStatus("اطلاعات ناقص");return;}
  if(!apiBase||!anon){showEmpty("اتصال کاتالوگ تنظیم نشده","تنظیمات اتصال امن کاتالوگ در دسترس نیست. از استعلام فنی آموت استفاده کنید.");setStatus("اتصال برقرار نیست");return;}
- controller=new AbortController();resetViewer();
+ const requestController=new AbortController();controller=requestController;resetViewer();
  $("diagramMatches").innerHTML='<div class="diagram-parts-empty">در حال دریافت گروه‌ها و قطعات منطبق…</div>';
  $("diagramMatchCount").textContent="…";$("diagramMatchSummary").textContent="در حال بررسی مدل و شماره سریال";
  $("diagramTitle").textContent="در حال جستجوی کاتالوگ";$("diagramSubtitle").textContent="در حال دریافت اطلاعات فنی ثبت‌شده.";
@@ -76,13 +76,13 @@ async function search(){
   let data=null,items=[];
   for(let page=0;page<5;page++){
    url.searchParams.set("page",String(page));
-   const response=await fetch(url.toString(),{headers:{apikey:anon},signal:controller.signal});
+   const response=await fetch(url.toString(),{headers:{apikey:anon},signal:requestController.signal});
    const payload=await response.json();
    if(!response.ok)throw new Error(payload.error?.message||"دریافت اطلاعات فنی ناموفق بود.");
    data=payload;items.push(...(Array.isArray(payload.items)?payload.items:[]));
    if(!payload.hasMore)break;
   }
-  if(controller.signal.aborted)return;
+  if(requestController.signal.aborted)return;
   if(sku)items=items.filter(item=>norm(item.sku)===sku);
   const grouped=new Map();
   items.forEach(item=>{
@@ -102,7 +102,7 @@ async function search(){
  }catch(error){
   if(error.name==="AbortError")return;
   groups=[];renderGroups();showEmpty("خطا در دریافت کاتالوگ",error.message||"ارتباط با کاتالوگ فنی برقرار نشد.");setStatus("خطای دریافت");
- }finally{if(controller&&!controller.signal.aborted)controller=null;}
+ }finally{if(controller===requestController)controller=null;}
 }
 function renderGroup(group,index){
  activeGroup=group;parts=group.items;activeIndex=-1;scale=1;panX=0;panY=0;
