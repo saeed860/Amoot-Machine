@@ -162,10 +162,33 @@ Deno.serve(async (req) => {
           (arrangementNumber && !safeIdentifier(arrangementNumber))) {
         return fail(400, "INVALID_MACHINE_IDENTIFIER", "شماره سریال یا Arrangement معتبر وارد کنید.");
       }
+      const normalizeSerial = (value:string) => value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      const serialMatchType = (reference:string, actual:string):"EXACT"|"RANGE"|null => {
+        const query = normalizeSerial(actual);
+        const exact = normalizeSerial(reference);
+        if (query === exact) return "EXACT";
+        const actualMatch = query.match(/^([A-Z]+)(\d+)$/);
+        if (!actualMatch) return null;
+        const actualPrefix = actualMatch[1], actualNumber = Number(actualMatch[2]);
+        for (const segment of String(reference).toUpperCase().split(/[;,؛]/).map(x => x.trim()).filter(Boolean)) {
+          const openRange = segment.match(/^([A-Z]+)(\d+)\s*-\s*UP$/);
+          if (openRange && actualPrefix === openRange[1] && actualNumber >= Number(openRange[2])) return "RANGE";
+          const closedRange = segment.match(/^([A-Z]+)(\d+)\s*-\s*([A-Z]*)(\d+)$/);
+          if (closedRange) {
+            const lowerPrefix = closedRange[1], upperPrefix = closedRange[4] || lowerPrefix;
+            if (actualPrefix !== lowerPrefix || actualPrefix !== upperPrefix) continue;
+            const lower = Number(closedRange[2]), upper = Number(closedRange[5]);
+            if (actualNumber >= Math.min(lower, upper) && actualNumber <= Math.max(lower, upper)) return "RANGE";
+          }
+          const exactSegment = normalizeSerial(segment);
+          if (query === exactSegment) return "EXACT";
+        }
+        return null;
+      };
       const fields = "id,brand,part_number,part_number_normalized,name,description,engine_models,technical_group,source_name,source_url,source_note,source_serial_number,arrangement_number,verification_status,image_url,image_source_type,image_match_level,image_source_url,image_source_note,specifications,compatible_models,application_type,application_evidence,application_source_url";
       let lookup = adminDb.from("part_catalog").select(fields).eq("is_active", true);
-      if (serialNumber) lookup = lookup.ilike("source_serial_number", serialNumber);
       if (arrangementNumber) lookup = lookup.ilike("arrangement_number", arrangementNumber);
+      if (serialNumber) lookup = lookup.not("source_serial_number", "is", null);
       if (model) {
         const normalizedModel = model.toUpperCase().replace(/\s+/g, "").replace(/CB$/, "");
         const candidates = normalizedModel === "3512"
@@ -175,20 +198,26 @@ Deno.serve(async (req) => {
             : [normalizedModel];
         lookup = lookup.overlaps("engine_models", candidates);
       }
-      const { data, error } = await lookup.order("part_number", { ascending: true }).limit(40);
+      const { data, error } = await lookup.order("part_number", { ascending: true }).limit(500);
       if (error) {
         console.error("[store-api/machine-parts] identifier lookup failed", error.code, error.message);
         return fail(500, "MACHINE_PARTS_FAILED", "جستجوی شناسه دستگاه در مراجع فنی ناموفق بود.");
       }
-      const items = (data ?? []).map((p:any) => {
+      const matched = (data ?? []).map((p:any) => ({
+        part:p,
+        serialMatch:serialNumber ? serialMatchType(String(p.source_serial_number ?? ""), serialNumber) : null
+      })).filter((entry:any) => (!serialNumber || entry.serialMatch) &&
+        (!arrangementNumber || String(entry.part.arrangement_number ?? "").toUpperCase() === arrangementNumber.toUpperCase()));
+      const items = matched.slice(0,40).map(({part:p,serialMatch}:any) => {
         const models = [...new Set((p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
         const compatibleModels = [...new Set((p.compatible_models?.length ? p.compatible_models : p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
         const evidence = [
-          p.source_serial_number ? "شماره سریال مرجع: " + p.source_serial_number : "",
+          p.source_serial_number ? "بازه/شماره سریال مرجع: " + p.source_serial_number : "",
           p.arrangement_number ? "Arrangement مرجع: " + p.arrangement_number : "",
           p.source_note,
           "منبع: " + (p.source_name ?? "ثبت‌نشده"),
-          "وضعیت مرجع: " + (p.verification_status ?? "نیازمند بررسی")
+          "وضعیت مرجع: " + (p.verification_status ?? "نیازمند بررسی"),
+          serialMatch === "RANGE" ? "شماره ورودی داخل بازه سریال ثبت‌شده قرار دارد؛ بررسی فنی نهایی لازم است." : ""
         ].filter(Boolean).join(" · ");
         return {
           id:p.id, kind:"PART_REFERENCE", sku:p.part_number, name:p.name,
@@ -196,6 +225,7 @@ Deno.serve(async (req) => {
           machineModel:models.join(" / "), compatibleModels,
           technicalGroup:p.technical_group ?? null,
           sourceSerialNumber:p.source_serial_number ?? null,
+          serialMatchType:serialMatch,
           arrangementNumber:p.arrangement_number ?? null,
           verificationStatus:p.verification_status ?? null,
           applicationType:p.application_type ?? "UNVERIFIED",
@@ -208,7 +238,7 @@ Deno.serve(async (req) => {
           sourceUrl:p.source_url ?? null
         };
       });
-      return json({ serialNumber:serialNumber || null, arrangementNumber:arrangementNumber || null, model:model || null, items, count:items.length, exactMatch:true });
+      return json({ serialNumber:serialNumber || null, arrangementNumber:arrangementNumber || null, model:model || null, items, count:items.length, exactMatch:true, serialRangeAware:true });
     }
 
     if (req.method === "GET" && path === "/api/catalog/parts") {
