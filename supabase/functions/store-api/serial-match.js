@@ -1,14 +1,12 @@
-export type SerialMatchType = "EXACT" | "RANGE" | null;
-
-const normalizeSerial = (value: string): string =>
+const normalizeSerial = (value) =>
   value.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
-const splitSerial = (value: string): { prefix: string; number: number } | null => {
+const splitSerial = (value) => {
   const match = normalizeSerial(value).match(/^([A-Z0-9]*[A-Z])(\d+)$/);
   return match ? { prefix: match[1], number: Number(match[2]) } : null;
 };
 
-export function serialMatchType(reference: string, actual: string): SerialMatchType {
+export function serialMatchType(reference, actual) {
   const query = normalizeSerial(actual);
   const exact = normalizeSerial(reference);
   if (query === exact) return "EXACT";
