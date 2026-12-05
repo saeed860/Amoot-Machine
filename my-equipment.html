@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202326">
+<title>دستگاه‌های من | آموت ماشین</title>
+<meta name="description" content="ثبت مشخصات دستگاه‌ها و موتورهای شما برای دسترسی سریع‌تر به جستجوی قطعات و استعلام فنی در آموت ماشین.">
+<meta name="robots" content="noindex,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css?v=20261205yellowbulk2">
+<link rel="stylesheet" href="./my-equipment.css?v=20261205garage1">
+</head>
+<body class="equipment-page">
+<div class="topline"><div class="wrap top-inner"><div class="top-left"><a href="./index.html">بازگشت به فروشگاه</a><a href="./search.html">جستجوی قطعات</a></div><div class="top-right">AMOOT MACHINE <b></b></div></div></div>
+<header class="header"><div class="wrap equipment-header"><a class="brand" href="./index.html"><span class="brand-mark"><img src="./assets/amoot-logo.png" alt="آموت ماشین"></span><span class="brand-name">آموت ماشین<small>AMOOT MACHINE</small></span></a><nav><a href="./index.html">صفحه اصلی</a><a href="./search.html">جستجوی قطعات</a><a class="selected" href="./my-equipment.html">دستگاه‌های من</a></nav></div></header>
+<main class="wrap equipment-main">
+<section class="equipment-hero"><span class="equipment-eyebrow">AMOOT MACHINE · MY EQUIPMENT</span><h1>پرونده دستگاه‌های من</h1><p>مدل، شماره سریال و Arrangement دستگاه‌هایتان را یک‌بار ثبت کنید تا هر بار سریع‌تر جستجوی قطعات و استعلام فنی را انجام دهید.</p><div class="equipment-hero-points"><span>ثبت چند دستگاه</span><span>جستجوی سریع با سریال</span><span>خروجی و پشتیبان اطلاعات</span></div></section>
+<section class="equipment-form-panel">
+<div class="equipment-section-heading"><div><span>دفترچه دستگاه‌ها</span><h2 id="formHeading">افزودن دستگاه جدید</h2></div><span class="equipment-count" id="equipmentCount">۰ دستگاه</span></div>
+<form id="equipmentForm">
+<input type="hidden" name="id">
+<div class="equipment-fields">
+<label>نام دلخواه دستگاه<input name="nickname" maxlength="80" placeholder="مثلاً لودر معدن شماره ۱"></label>
+<label>برند<input name="brand" maxlength="60" value="Caterpillar" placeholder="مثلاً Caterpillar"></label>
+<label>مدل دستگاه / موتور<input name="model" maxlength="80" placeholder="مثلاً 980H یا C18"></label>
+<label>شماره سریال<input name="serialNumber" maxlength="120" dir="ltr" placeholder="Serial Number"></label>
+<label>شماره Arrangement<input name="arrangementNumber" maxlength="120" dir="ltr" placeholder="Arrangement Number"></label>
+<label>سال ساخت<input name="year" inputmode="numeric" maxlength="4" placeholder="مثلاً ۲۰۱۸"></label>
+<label>ساعت کارکرد فعلی<input name="hours" inputmode="numeric" maxlength="12" placeholder="مثلاً ۱۲۵۰۰"></label>
+<label>موعد سرویس بعدی (ساعت)<input name="nextServiceHours" inputmode="numeric" maxlength="12" placeholder="مثلاً ۱۳۰۰۰"></label>
+<label>فاصله سرویس (ساعت)<input name="serviceIntervalHours" inputmode="numeric" maxlength="8" placeholder="مثلاً ۵۰۰"></label>
+<label class="equipment-notes">یادداشت‌ها<textarea name="notes" rows="2" maxlength="700" placeholder="توضیحات، محل کار دستگاه یا نکات نگهداری..."></textarea></label>
+</div>
+<div class="equipment-form-actions"><button class="equipment-primary" type="submit" id="saveEquipment">ذخیره دستگاه</button><button class="equipment-secondary" type="button" id="cancelEdit" hidden>لغو ویرایش</button><span id="equipmentFeedback" role="status" aria-live="polite"></span></div>
+</form>
+</section>
+<section class="equipment-list-panel">
+<div class="equipment-section-heading"><div><span>ناوگان شخصی</span><h2>دستگاه‌های ثبت‌شده</h2></div><div class="equipment-tools"><button type="button" id="exportEquipment">خروجی پشتیبان</button><label class="equipment-import">بازیابی پشتیبان<input type="file" id="importEquipment" accept="application/json,.json"></label></div></div>
+<div id="equipmentList" class="equipment-list"><div class="equipment-empty">هنوز دستگاهی ثبت نکرده‌اید. اولین دستگاه را از فرم بالا اضافه کنید.</div></div>
+</section>
+<section class="equipment-list-panel saved-parts-panel">
+<div class="equipment-section-heading"><div><span>فهرست خریدهای تکراری</span><h2>قطعات ذخیره‌شده من</h2></div><div class="equipment-tools"><span class="equipment-count" id="savedPartsCount">۰ قطعه</span><a class="equipment-primary saved-parts-quote" id="savedPartsQuote" href="./search.html?mode=bulk">استعلام گروهی این فهرست</a></div></div>
+<div id="savedPartsList" class="saved-parts-list"><div class="equipment-empty">هنوز قطعه‌ای ذخیره نکرده‌اید. از کارت نتیجه جستجو، «افزودن به فهرست قطعات من» را انتخاب کنید.</div></div>
+</section>
+<aside class="equipment-privacy"><b>نکته درباره نگهداری اطلاعات</b><p>در این نسخه، اطلاعات دستگاه‌ها فقط در حافظه همین مرورگر و همین دستگاه ذخیره می‌شود و به سرور ارسال نمی‌شود. برای انتقال به دستگاه دیگر از «خروجی پشتیبان» استفاده کنید. موعد سرویس بر اساس ساعت کارکردی است که خودتان ثبت می‌کنید و از دستگاه به‌صورت زنده خوانده نمی‌شود. همگام‌سازی با حساب کاربری در مرحله بعد قابل اضافه شدن است.</p></aside>
+</main>
+<footer class="site-footer"><div class="wrap footer"><div class="footer-main"><div class="footer-brand-col"><a class="brand" href="./index.html"><span class="brand-mark"><img src="./assets/amoot-logo.png" alt=""></span><span class="brand-name">آموت ماشین<small>AMOOT MACHINE</small></span></a><p>تأمین تخصصی قطعات یدکی ماشین‌آلات سنگین و صنعتی.</p></div><nav class="footer-col"><h3>دسترسی سریع</h3><a href="./search.html">جستجوی قطعات</a><a href="./my-equipment.html">دستگاه‌های من</a><a href="./parts/index.html">کاتالوگ قطعات</a></nav></div></div></footer>
+<script src="./my-equipment.js?v=20261205garage1" defer></script>
+</body></html>
