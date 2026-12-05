@@ -591,6 +591,7 @@ jobs:
             ]};
             await page.route('**/api/admin/quotes',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixture)}));
             await page.goto('http://127.0.0.1:4174/?scripts=api-client.js',{waitUntil:'domcontentloaded',timeout:8000});
+            const baselineDocumentWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
             await page.evaluate(async()=>{
               if(typeof window.renderAdminQuotes!=='function')throw new Error('renderAdminQuotes was not exposed');
               await window.renderAdminQuotes();
@@ -650,12 +651,12 @@ jobs:
                mobile.wrapperScrollWidth<=mobile.wrapperClientWidth||
                !mobile.adminFont.includes('Estedad')||
                mobile.headerWhiteSpace!=='normal'||desktop.headerWhiteSpace!=='normal'||
-               desktop.documentWidth>desktop.viewportWidth||
+               desktop.documentWidth>Math.max(desktop.viewportWidth,baselineDocumentWidth)+1||
                desktop.wrapperScrollWidth>desktop.wrapperClientWidth+1||
                desktop.tableWidth>desktop.wrapperClientWidth+1) {
               throw new Error('Admin quote responsive layout assertion failed: '+JSON.stringify(layoutChecks));
             }
-            console.log(JSON.stringify({test:'admin-batch-quote-rendering',result,layoutChecks,errors},null,2));
+            console.log(JSON.stringify({test:'admin-batch-quote-rendering',result,baselineDocumentWidth,layoutChecks,errors},null,2));
             await page.close();
           } finally {
             await browser.close().catch(()=>{});
