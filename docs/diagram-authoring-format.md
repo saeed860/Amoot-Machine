@@ -18,7 +18,7 @@ A Cat Parts Store page, Cat publication preview, a paid manual, a screenshot, a 
 
 Add one object to `diagram-catalog.js`:
 
-- `title`, `group`, and `modelLabel`
+- `title`, `group`, `modelLabel`, and `diagramType` (`EXPLODED` or `SCHEMATIC`)
 - `models`: exact model labels accepted by the viewer (normalization ignores spaces and punctuation only)
 - `serialPrefixes`: one or more verified serial prefixes; the entered serial must begin with one
 - `imageUrl`: local file path below `assets/owned-diagrams/`
@@ -36,6 +36,7 @@ Coordinates are percentages measured from the top-left corner of the source imag
   title: "Amoot original — lubrication group",
   group: "LUBRICATION SYSTEM",
   modelLabel: "Example engine variant",
+  diagramType: "EXPLODED",
   models: ["EXAMPLE ENGINE"],
   serialPrefixes: ["ABC"],
   imageUrl: "assets/owned-diagrams/example-lubrication.svg",
