@@ -251,9 +251,71 @@ $("#resultsList").addEventListener("click",async e=>{
   }catch(error){panel.innerHTML='<p class="cross-reference-error">'+esc(error.message||"خطا در دریافت اطلاعات.")+'</p>';}
   finally{trigger.disabled=false;}
 });
+async function searchMachineIdentifiers(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const serialNumber = String(form.elements.serialNumber.value || "").trim();
+  const arrangementNumber = String(form.elements.arrangementNumber.value || "").trim();
+  const model = String(form.elements.machineModel.value || "").trim();
+  const status = $("#searchStatus"), list = $("#resultsList"), button = form.querySelector('button[type="submit"]');
+  if (!serialNumber && !arrangementNumber) {
+    status.hidden = false; status.textContent = "شماره سریال یا Arrangement دستگاه را وارد کنید."; return;
+  }
+  button.disabled = true; button.textContent = "در حال جستجو…";
+  status.hidden = false; status.textContent = "در حال جستجوی شماره یا بازه سریال در مراجع فنی آموت…";
+  list.innerHTML = ""; $("#resultCount").textContent = "…";
+  try {
+    const url = new URL(apiBase + "/api/machine-parts");
+    if (serialNumber) url.searchParams.set("serialNumber", serialNumber);
+    if (arrangementNumber) url.searchParams.set("arrangementNumber", arrangementNumber);
+    if (model) url.searchParams.set("model", model);
+    const response = await fetch(url, { headers: { apikey: anon } });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error?.message || "جستجوی شناسه دستگاه ناموفق بود.");
+    const rows = Array.isArray(data.items) ? data.items : [];
+    $("#resultCount").textContent = faNum(rows.length) + " نتیجه";
+    $("#resultsMeta").textContent = "جستجو بر اساس شناسه دقیق یا بازه سریال ثبت‌شده در مرجع فنی؛ بدون تأیید خودکار سازگاری قطعه.";
+    list.innerHTML = rows.length
+      ? rows.map(card).join("")
+      : '<div class="search-empty">برای این شناسه، مرجع قطعه‌ای ثبت نشده است. می‌توانید از <a href="./search.html?mode=plate">استعلام با عکس پلاک</a> استفاده کنید.</div>';
+    list.querySelectorAll("img.part-image").forEach(img => img.addEventListener("error", () => {
+      const fallback = document.createElement("div"); fallback.className = "part-image-placeholder";
+      fallback.textContent = "تصویر مرجع در دسترس نیست"; img.replaceWith(fallback);
+    }, { once:true }));
+    status.hidden = true;
+    window.amootTrack?.("machine_identifier_search", { hasSerial:!!serialNumber, hasArrangement:!!arrangementNumber, resultCount:rows.length });
+  } catch (error) {
+    status.hidden = false; status.textContent = error.message || "خطا در جستجوی شناسه دستگاه.";
+    list.innerHTML = "";
+  } finally {
+    button.disabled = false; button.textContent = "جستجوی شناسه دستگاه";
+  }
+}
+function setupMachineSearch() {
+  document.body.classList.add("machine-mode");
+  const intro = document.querySelector(".search-intro");
+  if (intro) {
+    const title = intro.querySelector("h1"), copy = intro.querySelector("p");
+    if (title) title.textContent = "جستجوی قطعه با شماره سریال دستگاه";
+    if (copy) copy.textContent = "شماره سریال یا Arrangement درج‌شده روی پلاک موتور/دستگاه را وارد کنید. مراجع دارای شماره دقیق یا بازه سریال منطبق نمایش داده می‌شوند؛ این نتیجه تأیید سازگاری قطعه نیست.";
+  }
+  const form = document.createElement("form");
+  form.id = "machineIdentifierForm";
+  form.className = "machine-identifier-form";
+  form.innerHTML = '<div class="machine-identifier-heading"><b>شناسه‌های درج‌شده روی پلاک</b><span>جستجوی دقیق و بازه‌ای، نه حدس سازگاری</span></div>' +
+    '<div class="machine-identifier-grid">' +
+    '<label>شماره سریال دستگاه<input name="serialNumber" maxlength="120" dir="ltr" placeholder="مثلاً REH10281"></label>' +
+    '<label>شماره Arrangement<input name="arrangementNumber" maxlength="120" dir="ltr" placeholder="مثلاً 3930595"></label>' +
+    '<label>مدل دستگاه / موتور (اختیاری)<input name="machineModel" maxlength="120" dir="ltr" placeholder="مثلاً C9"></label>' +
+    '</div><div class="machine-identifier-actions"><button class="btn yellow" type="submit">جستجوی شناسه دستگاه</button><a href="./search.html?mode=plate">اگر شماره را نمی‌دانید، عکس پلاک را ارسال کنید</a></div>';
+  const results = document.querySelector(".results-section");
+  results?.insertAdjacentElement("beforebegin", form);
+  form.addEventListener("submit", searchMachineIdentifiers);
+}
 const params=new URLSearchParams(location.search),initial=params.get("q"),mode=params.get("mode");
 prepareSearchOnly();
 if(mode==="bulk"){setBatchPanel(true);$("#batchNumbers").focus();}
+if(mode==="machine"){setupMachineSearch();}
 if(mode==="plate"){plateOnlyMode=true;document.body.classList.add("plate-mode");const intro=document.querySelector(".search-intro");if(intro){const title=intro.querySelector("h1"),copy=intro.querySelector("p");if(title)title.textContent="استعلام فنی با عکس پلاک دستگاه";if(copy)copy.textContent="اگر شماره فنی قطعه را نمی‌دانید، عکس واضح پلاک دستگاه یا موتور را ارسال کنید. واحد فنی آموت اطلاعات را بررسی می‌کند و برای شناسایی قطعه راهنمایی‌تان خواهد کرد.";}searchBatch();}
 if(initial){$("#partQuery").value=initial;searchPartNumber(initial);}
 })();

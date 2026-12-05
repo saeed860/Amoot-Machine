@@ -853,3 +853,9 @@ main.seo-part:has(>p:first-child a[href="/parts/index.html"]) th{white-space:now
 .parts-search-page .service-options-search .service-option-bulk:hover{
   background:#f2bd00!important;border-color:#c99e00!important;
 }
+
+/* Third service choice: exact / range-based machine serial lookup */
+.service-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.service-option-machine .service-option-icon{background:#eaf0f2;color:#35434a}
+.service-option-machine .service-option-action{background:#202326;color:#ffc400}
+@media(max-width:720px){.service-options{grid-template-columns:1fr}}
