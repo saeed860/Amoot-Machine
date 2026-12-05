@@ -42,7 +42,7 @@ jobs:
           import { readFile, stat } from 'node:fs/promises';
           import { resolve, extname, sep } from 'node:path';
           const root = process.cwd();
-          const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png'};
+          const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};
           const server = createServer(async (req,res) => {
             try {
               const url = new URL(req.url,'http://localhost');
@@ -289,7 +289,8 @@ jobs:
               await livePage.close();
             }
 
-            // Verify the internal diagram viewer never fabricates a diagram and exposes the official fallback.
+            // The native diagram viewer must reject unowned/external/unreviewed assets and
+            // match original Amoot diagrams by exact model plus serial prefix.
             const emptyDiagramPage = await browser.newPage();
             const emptyDiagramErrors = [];
             emptyDiagramPage.on('pageerror', e => emptyDiagramErrors.push(e.message));
@@ -298,59 +299,95 @@ jobs:
             const emptyDiagramState = await emptyDiagramPage.evaluate(() => ({
               title:document.querySelector('#diagramTitle')?.textContent||'',
               empty:document.querySelector('.diagram-empty')?.textContent||'',
-              catFallback:document.querySelector('.diagram-empty-actions a[href="https://parts.cat.com/en/catcorp/parts-diagram"]')?.href||'',
+              externalImages:document.querySelectorAll('.diagram-image-stage img[src^="http"]').length,
               inquiry:document.querySelector('.diagram-empty-actions a[href="./search.html?mode=machine"]')?.href||'',
               iframeCount:document.querySelectorAll('iframe').length
             }));
-            if(!emptyDiagramState.empty.includes('نقشه دارای مجوز') ||
-               !emptyDiagramState.catFallback.startsWith('https://parts.cat.com/') ||
+            if(!emptyDiagramState.empty.includes('نقشه اختصاصی منطبق') ||
+               emptyDiagramState.externalImages!==0 ||
                !emptyDiagramState.inquiry.includes('search.html?mode=machine') ||
                emptyDiagramState.iframeCount!==0 || emptyDiagramErrors.length) {
-              throw new Error('Diagram empty-state / official fallback failed: '+JSON.stringify({emptyDiagramState,emptyDiagramErrors}));
+              throw new Error('Diagram empty-state / no-external-asset guard failed: '+JSON.stringify({emptyDiagramState,emptyDiagramErrors}));
             }
             await emptyDiagramPage.close();
 
-            // A test-only licensed fixture exercises the positive rendering path; it is never stored in production.
-            const licensedDiagramPage = await browser.newPage();
-            const licensedDiagramErrors = [];
-            licensedDiagramPage.on('pageerror', e => licensedDiagramErrors.push(e.message));
-            await licensedDiagramPage.addInitScript(() => {
-              window.AMOOT_DIAGRAM_CATALOG = [{
-                title:'Browser test diagram',
-                modelLabel:'C9 test fixture',
-                sourceLabel:'Test-only licensed fixture',
-                models:['C9'],
-                partNumbers:['195-0329'],
-                serialPrefixes:['C9A'],
-                imageUrl:'https://fixture.test/licensed-diagram.png',
-                verified:true,
-                usageRightsConfirmed:true,
-                parts:[{position:'1',name:'Oil line',partNumber:'195-0329',x:50,y:50}]
-              }];
-            });
-            await licensedDiagramPage.route('https://fixture.test/licensed-diagram.png',route=>route.fulfill({
-              status:200,contentType:'image/png',
-              body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZl8AAAAASUVORK5CYII=','base64')
+            const fixture = {
+              title:'Browser test diagram',group:'Lubrication system',modelLabel:'C9 test fixture',
+              models:['C9'],partNumbers:['195-0329'],serialPrefixes:['C9A'],
+              imageUrl:'./assets/diagrams/amoot/browser-test.svg',assetType:'ORIGINAL_AMOOT',
+              rights:{status:'AMOOT_CREATED'},
+              review:{status:'VERIFIED',evidenceRefs:['AMOOT-TEST-REVIEW-001']},
+              parts:[
+                {position:'1',name:'Oil line',partNumber:'195-0329',x:30,y:40},
+                {position:'2',name:'Spacer',partNumber:'195-0762',x:70,y:65}
+              ]
+            };
+            const diagramPage = await browser.newPage();
+            const diagramErrors = [];
+            diagramPage.on('pageerror', e => diagramErrors.push(e.message));
+            await diagramPage.addInitScript(data => { window.AMOOT_DIAGRAM_CATALOG=data; }, [
+              fixture,
+              {...fixture,title:'Unverified fixture',review:{status:'PENDING',evidenceRefs:[]}},
+              {...fixture,title:'External fixture',imageUrl:'https://fixture.test/external.svg'}
+            ]);
+            await diagramPage.route('**/assets/diagrams/amoot/browser-test.svg',route=>route.fulfill({
+              status:200,contentType:'image/svg+xml',
+              body:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240"><rect x="10" y="10" width="380" height="220" fill="#f5f6f6" stroke="#202326" stroke-width="4"/><circle cx="120" cy="110" r="45" fill="#ffc400" stroke="#202326" stroke-width="4"/></svg>'
             }));
-            await licensedDiagramPage.goto('http://127.0.0.1:4173/diagram-viewer.html?sku=195-0329&model=C9',{waitUntil:'domcontentloaded',timeout:8000});
-            await licensedDiagramPage.locator('#diagramSerial').fill('C9A300');
-            await licensedDiagramPage.locator('#diagramSearch').click();
-            await licensedDiagramPage.waitForSelector('.diagram-image-stage img',{timeout:5000});
-            const licensedDiagramState=await licensedDiagramPage.evaluate(()=>({
+            await diagramPage.goto('http://127.0.0.1:4173/diagram-viewer.html?sku=195-0329&model=C9&serial=C9A300',{waitUntil:'domcontentloaded',timeout:8000});
+            await diagramPage.waitForSelector('.diagram-match-card',{timeout:5000});
+            const matchState=await diagramPage.evaluate(()=>({
+              cards:document.querySelectorAll('.diagram-match-card').length,
+              title:document.querySelector('.diagram-match-card b')?.textContent||'',
+              count:document.querySelector('#diagramMatchCount')?.textContent||''
+            }));
+            if(matchState.cards!==1 || !matchState.title.includes('Browser test diagram')) {
+              throw new Error('Diagram registry did not reject unverified/external assets: '+JSON.stringify(matchState));
+            }
+            await diagramPage.locator('.diagram-match-card').click();
+            await diagramPage.waitForSelector('.diagram-image-stage img',{timeout:5000});
+            const beforeZoom=await diagramPage.locator('#diagramStage').evaluate(el=>getComputedStyle(el).transform);
+            await diagramPage.locator('#zoomIn').click();
+            const afterZoom=await diagramPage.locator('#diagramStage').evaluate(el=>getComputedStyle(el).transform);
+            await diagramPage.locator('.diagram-hotspot').first().click();
+            const interactionState=await diagramPage.evaluate(()=>({
               title:document.querySelector('#diagramTitle')?.textContent||'',
               image:document.querySelector('.diagram-image-stage img')?.getAttribute('src')||'',
               partRows:document.querySelectorAll('.diagram-part-row').length,
               hotspotCount:document.querySelectorAll('.diagram-hotspot').length,
+              activePart:document.querySelector('.diagram-part-row.active .diagram-part-number')?.textContent||'',
+              zoom:document.querySelector('#zoomReset')?.textContent||'',
               status:document.querySelector('#diagramStatus')?.textContent||''
             }));
-            if(licensedDiagramState.title!=='Browser test diagram' ||
-               !licensedDiagramState.image.includes('fixture.test/licensed-diagram.png') ||
-               licensedDiagramState.partRows!==1 || licensedDiagramState.hotspotCount!==1 ||
-               licensedDiagramState.status!=='نقشه معتبر' || licensedDiagramErrors.length) {
-              throw new Error('Licensed diagram rendering failed: '+JSON.stringify({licensedDiagramState,licensedDiagramErrors}));
+            if(interactionState.title!=='Browser test diagram' ||
+               !interactionState.image.includes('./assets/diagrams/amoot/browser-test.svg') ||
+               interactionState.partRows!==2 || interactionState.hotspotCount!==2 ||
+               interactionState.activePart!=='1' || beforeZoom===afterZoom ||
+               !interactionState.zoom.includes('۱۲۰') || !interactionState.status.includes('نقشه اختصاصی')) {
+              throw new Error('Diagram rendering, callouts or zoom failed: '+JSON.stringify({interactionState,beforeZoom,afterZoom}));
             }
-            checks.push({mode:'diagram-viewer-empty-and-licensed-fixture',empty:emptyDiagramState,licensed:licensedDiagramState,errors:[...emptyDiagramErrors,...licensedDiagramErrors]});
-            await licensedDiagramPage.close();
+            await diagramPage.locator('#diagramPartsFilter').fill('spacer');
+            const filteredRows=await diagramPage.locator('.diagram-part-row').count();
+            if(filteredRows!==1 || !(await diagramPage.locator('.diagram-part-row').first().textContent()).includes('195-0762') || diagramErrors.length) {
+              throw new Error('Diagram part search failed: '+JSON.stringify({filteredRows,diagramErrors}));
+            }
+            checks.push({mode:'amoot-owned-diagram-browser',matchState,interactionState,filteredRows,errors:diagramErrors});
+            await diagramPage.close();
+
+            const mismatchPage=await browser.newPage();
+            await mismatchPage.addInitScript(data=>{window.AMOOT_DIAGRAM_CATALOG=data;},[fixture]);
+            await mismatchPage.goto('http://127.0.0.1:4173/diagram-viewer.html?sku=195-0329&model=C9&serial=RSD123',{waitUntil:'domcontentloaded',timeout:8000});
+            await mismatchPage.waitForSelector('.diagram-empty',{timeout:5000});
+            const mismatchState=await mismatchPage.evaluate(()=>({
+              matches:document.querySelectorAll('.diagram-match-card').length,
+              status:document.querySelector('#diagramStatus')?.textContent||'',
+              message:document.querySelector('#diagramSubtitle')?.textContent||''
+            }));
+            if(mismatchState.matches!==0 || !mismatchState.status.includes('نقشه ثبت نشده') || !mismatchState.message.includes('تطبیق نداشت')) {
+              throw new Error('Diagram viewer accepted a mismatched serial: '+JSON.stringify(mismatchState));
+            }
+            checks.push({mode:'diagram-serial-prefix-rejection',mismatchState});
+            await mismatchPage.close();
 
           } finally {
             await browser.close().catch(()=>{});
