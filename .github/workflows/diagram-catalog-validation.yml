@@ -17,6 +17,7 @@ on:
       - "diagram-catalog.js"
       - "diagram-viewer.js"
       - "diagram-viewer.html"
+      - "diagram-demo-lubrication.html"
       - "assets/owned-diagrams/**"
       - "scripts/validate-diagram-catalog.mjs"
       - "docs/diagram-authoring-format.md"
