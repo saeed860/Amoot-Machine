@@ -165,7 +165,8 @@ async function searchBatch(){
       event.preventDefault();
       const submit=quoteForm.querySelector('button[type="submit"]'),feedback=$("#batchQuoteFeedback");
       const fd=new FormData(quoteForm),file=fd.get("attachment");
-      if(plateOnlyMode&&(!(file instanceof File)||!file.size)){feedback.textContent="برای استعلام با پلاک، بارگذاری عکس الزامی است.";return;}\n      if(file instanceof File&&file.size&& (file.size>5*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type))){feedback.textContent="فایل باید JPG، PNG یا WEBP و حداکثر ۵ مگابایت باشد.";return;}
+      if(plateOnlyMode&&(!(file instanceof File)||!file.size)){feedback.textContent="برای استعلام با پلاک، بارگذاری عکس الزامی است.";return;}
+      if(file instanceof File&&file.size&& (file.size>5*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type))){feedback.textContent="فایل باید JPG، PNG یا WEBP و حداکثر ۵ مگابایت باشد.";return;}
       const notes=String(fd.get("notes")||"").trim();
       const machineModel=String(fd.get("machineModel")||"").trim();
       const serial=String(fd.get("serialNumber")||"").trim();
