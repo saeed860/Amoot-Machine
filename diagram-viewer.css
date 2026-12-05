@@ -23,3 +23,36 @@
 .diagram-part-row.active{border-right:3px solid #ffc400;background:#fff7d6}
 .diagram-empty-actions .btn.dark{background:#202326;color:#ffc400}
 @media(max-width:760px){.diagram-matches{padding:14px}.diagram-match-list{grid-template-columns:1fr}.diagram-matches-head{align-items:flex-start}.diagram-canvas{height:390px}.diagram-image-stage img{max-height:350px}.diagram-parts-list{max-height:300px}}
+
+/* Live structured parts map — not a physical exploded drawing */
+.diagram-lookup-hint{margin:12px 0 0;color:#737b80;font-size:11px;line-height:1.9}
+.diagram-matches{margin-top:18px;padding:18px;background:#fff;border:1px solid #e4e6e8;border-radius:16px}
+.diagram-matches-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.diagram-matches-head h2{margin:0;font-size:16px;color:#202326}.diagram-matches-head p{margin:4px 0 0;color:#737b80;font-size:11px;line-height:1.8}
+.diagram-matches-head>span{white-space:nowrap;color:#745a00;font-size:11px;font-weight:850}
+.diagram-match-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.diagram-match-card{position:relative;display:grid;gap:5px;min-width:0;padding:13px 42px 13px 12px;border:1px solid #e2e6e8;border-radius:9px;background:#fafbfb;color:#202326;text-align:right;font:inherit;cursor:pointer}
+.diagram-match-card:hover,.diagram-match-card:focus-visible,.diagram-match-card.active{border-color:#d8b52f;background:#fff9e5;outline:0}
+.diagram-match-card b{font-size:12px}.diagram-match-card small{color:#737b80;font-size:10px;line-height:1.8}
+.diagram-match-arrow{position:absolute;right:13px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:25px;height:25px;border-radius:6px;background:#202326;color:#ffc400;font-size:20px}
+.diagram-lookup-hint{margin-top:10px}
+.diagram-toolbar{align-items:center}.diagram-toolbar>span{margin-inline-end:auto;color:#e4e7e9;font-size:10px}
+.diagram-canvas{overflow:hidden;touch-action:none;cursor:grab}.diagram-canvas:active{cursor:grabbing}
+.diagram-structure-map{width:100%;max-width:1000px;min-height:100%;padding:12px}
+.diagram-structure-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:9px;background:#202326;color:#ffc400}
+.diagram-structure-head b{font-size:13px}.diagram-structure-head span{font-size:10px;color:#fff}
+.diagram-structure-note{margin:10px 2px 14px;color:#727b80;font-size:10px;line-height:1.9}
+.diagram-structure-nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;transform-origin:center center;transition:transform .12s}
+.diagram-structure-node{display:flex;align-items:flex-start;gap:9px;min-width:0;min-height:95px;padding:11px;border:1px solid #e0e5e7;border-radius:9px;background:#fff;color:#202326;text-align:right;font:inherit;cursor:pointer}
+.diagram-structure-node:hover,.diagram-structure-node.active{border-color:#d5b12b;background:#fff9e4}
+.diagram-structure-node-index{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:7px;background:#202326;color:#ffc400;font-size:10px;font-weight:900}
+.diagram-structure-node-body{display:grid;gap:5px;min-width:0}.diagram-structure-node-body b{font-size:11px;overflow-wrap:anywhere}.diagram-structure-node-body small{font-size:9px;color:#687177;line-height:1.7}
+.diagram-status-pill{display:inline-flex;width:fit-content;max-width:100%;padding:3px 6px;border-radius:5px;background:#f1f2f3;color:#5f686e;font-size:8px;font-style:normal;line-height:1.7}
+.diagram-status-pill.verified{background:#e4f5ea;color:#17683a}.diagram-status-pill.reference{background:#fff3cf;color:#765800}.diagram-status-pill.pending{background:#f0f1f2;color:#596168}
+.diagram-parts-filter{padding:9px;border-bottom:1px solid #eceeef}.diagram-parts-filter input{width:100%;min-height:38px;border:1px solid #d8dcdf;border-radius:8px;padding:8px 10px;background:#fafafa;color:#202326;font:11px Estedad,Tahoma,sans-serif}
+.diagram-parts-list{max-height:470px;overflow:auto}.diagram-part-row.active{border-right:3px solid #ffc400;background:#fff7d6}
+.diagram-part-row-detail{display:grid;gap:4px;min-width:0}.diagram-part-row-detail .diagram-status-pill{margin-top:3px}
+.diagram-part-detail{display:grid;gap:7px;margin:12px;padding:12px;border:1px solid #eedc9c;border-radius:9px;background:#fff9e4;font-size:10px;line-height:1.9}
+.diagram-part-detail strong{direction:ltr;color:#202326;font-size:12px}.diagram-part-detail p{margin:0;color:#5e686e}.diagram-part-detail a{width:fit-content;color:#715700;font-weight:850}
+@media(max-width:760px){.diagram-matches{padding:14px}.diagram-match-list{grid-template-columns:1fr}.diagram-matches-head{align-items:flex-start}.diagram-structure-nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram-canvas{height:460px}.diagram-parts-list{max-height:320px}}
+@media(max-width:420px){.diagram-structure-nodes{grid-template-columns:1fr}.diagram-structure-node{min-height:76px}}
