@@ -73,10 +73,10 @@ model Product {
   machineModel String?
   description  String?
   imageUrl     String?
-  imageSourceType String?
-  imageMatchLevel String?
-  imageSourceUrl String?
-  imageSourceNote String?
+  imageSourceType String? @map("image_source_type")
+  imageMatchLevel String? @map("image_match_level")
+  imageSourceUrl String? @map("image_source_url")
+  imageSourceNote String? @map("image_source_note")
   priceIrr     BigInt?
   stock        Int           @default(0)
   status       ProductStatus @default(ACTIVE)
