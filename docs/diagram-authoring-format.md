@@ -9,7 +9,9 @@ A drawing may enter the model-specific catalogue only when all of these are true
 1. The drawing was created by Amoot, or a written license explicitly permits commercial hosting and public display by Amoot.
 2. The drawing is checked against the exact engine/equipment variant and serial prefix.
 3. The part callouts and part numbers are checked against a traceable technical source.
-4. A reviewer records a non-empty evidence reference in the catalogue.
+4. A reviewer records an evidence ID in the catalogue, and the matching `docs/diagram-evidence/<ID>.md` file exists.
+5. The evidence record documents the source, permitted use, model/serial coverage, checked part rows and independent technical review.
+6. The source image is stored locally under `assets/owned-diagrams/`.
 5. The source image is stored locally under `assets/owned-diagrams/`.
 
 A Cat Parts Store page, Cat publication preview, a paid manual, a screenshot, a supplier image, or a generic diesel illustration is not automatically an Amoot-owned drawing.
@@ -28,6 +30,19 @@ Add one object to `diagram-catalog.js`:
 - `parts`: each row has a unique callout `position`, `name`, `partNumber`, and `x/y` coordinates from 0 to 100
 
 Coordinates are percentages measured from the top-left corner of the source image. Callouts are overlaid on the original drawing and remain linked to the matching part row. A missing or invalid coordinate prevents the record from being rendered.
+
+## Evidence record
+
+For each evidence ID in `review.evidenceRefs`, create `docs/diagram-evidence/<ID>.md`. Record:
+
+- Original source name, URL or internal document identifier, version/date and exact pages/sections used
+- Why the source may lawfully be used for this purpose; for third-party material, link the written permission and its commercial/public-display scope
+- Exact engine model, arrangement and serial break checked
+- Part numbers, descriptions, quantities and any technical facts independently checked
+- Reviewer, review date, unresolved discrepancies and limitations
+- Confirmation that the Amoot drawing was independently authored and does not trace or reproduce a third-party illustration
+
+Do not create an evidence file with guessed values just to satisfy CI. The evidence ID must correspond to a real review record.
 
 ## Example shape (illustrative only; not a real engine drawing)
 
