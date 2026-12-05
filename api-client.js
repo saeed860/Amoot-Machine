@@ -276,7 +276,11 @@
     const synthetic=String(q.quoteNumber||'').includes('TEST')||String(q.name||'').includes('ساختگی')||String(q.message||'').includes('ساختگی');
     const rawMessage=String(q.message||'');
     const parts=parseBatchParts(rawMessage);
-    const message=rawMessage.replace(/استعلام گروهی پارت‌نامبرها:\s*[\s\S]*?(?=\n(?:مدل دستگاه\/موتور:|شماره سریال دستگاه:|شماره Arrangement:|متن OCR پلاک|توضیحات:)|$)/,'').trim();
+    const message=rawMessage
+     .replace(/(?:^|\n)استعلام گروهی پارت‌نامبرها:\s*[\s\S]*?(?=\n(?:مدل دستگاه\/موتور:|شماره سریال دستگاه:|شماره Arrangement:|متن OCR پلاک|توضیحات:)|$)/,'')
+     .replace(/(?:^|\n)(?:مدل دستگاه\/موتور:|شماره سریال دستگاه:|شماره Arrangement:)[^\n]*/g,'')
+     .replace(/(?:^|\n)متن OCR پلاک(?: \(نیازمند بازبینی\))?:[\s\S]*?(?=\nتوضیحات:|$)/,'')
+     .trim();
     const partCell=parts.length?'<ol class="quote-part-list">'+parts.map(part=>'<li dir="ltr">'+escHtml(part)+'</li>').join('')+'</ol>':escHtml(q.productSku||'—');
     const details='<div class="quote-machine-meta">'+detail('مدل دستگاه',q.machineModel)+detail('شماره سریال',q.serialNumber)+detail('Arrangement',q.arrangementNumber)+detail('متن استخراج‌شده OCR',q.plateOcrText)+'</div>';
     const attachment=q.attachmentUrl?'<p><a href="'+escHtml(q.attachmentUrl)+'" target="_blank" rel="noopener noreferrer">مشاهده عکس پلاک (لینک موقت)</a></p>':'';
