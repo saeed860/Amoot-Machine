@@ -287,3 +287,9 @@
 .parts-search-page.machine-mode .machine-identifier-actions a{font-size:10px;color:#66747b;text-decoration:underline}
 .parts-search-page.machine-mode .machine-identifier-actions button:disabled{opacity:.6;cursor:wait}
 @media(max-width:600px){.parts-search-page .batch-head{gap:8px}.parts-search-page.machine-mode .machine-identifier-form{padding:14px}.parts-search-page.machine-mode .machine-identifier-heading{align-items:flex-start;flex-direction:column}.parts-search-page.machine-mode .machine-identifier-grid{grid-template-columns:1fr}.parts-search-page.machine-mode .machine-identifier-actions{align-items:stretch;flex-direction:column}.parts-search-page.machine-mode .machine-identifier-actions button{width:100%}}
+
+
+/* Bidirectional cross-reference labels */
+.parts-search-page .cross-reference-direction{display:block;flex-basis:100%;color:#68737a;font-size:9px;font-weight:750;line-height:1.8}
+.parts-search-page .cross-reference-item b{color:#202326;font-weight:900}
+.parts-search-page .cross-reference-item small{color:#707c82}
