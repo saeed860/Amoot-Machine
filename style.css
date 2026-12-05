@@ -654,3 +654,26 @@ input,button,select,textarea{font-family:"Estedad",Tahoma,sans-serif!important}
 @media(max-width:800px){.seo-content{padding:30px 0}.seo-content-grid{grid-template-columns:1fr;gap:9px}.seo-info-card{min-height:0;padding:14px 15px}.seo-content-footer{align-items:flex-start;flex-direction:column;gap:10px}}
 @media(max-width:480px){.seo-content{padding:25px 0}.seo-content-heading{margin-bottom:14px}.seo-content-heading h2{font-size:18px}.seo-content-heading>div>p{font-size:10px}.seo-content-actions{width:100%}.seo-primary-link,.seo-secondary-link{flex:1}.seo-content-footer{padding:12px}}
 @media(prefers-reduced-motion:reduce){.seo-info-card{transition:none}}
+
+
+/* Homepage parts-selection guide — final site-consistent presentation */
+#home .seo-content{padding:34px 0 32px;background:#f5f6f7;border-top:1px solid #e5e7e8;border-bottom:1px solid #e5e7e8}
+#home .seo-content-inner{max-width:1120px}
+#home .seo-content-heading{display:block;margin:0 0 17px;padding:0}
+#home .seo-content-heading>div{max-width:900px}
+#home .seo-content .seo-eyebrow{margin:0 0 5px;font-size:10px;letter-spacing:.02em}
+#home .seo-content .seo-content-heading h2{display:block;margin:0 0 7px;padding-right:12px;border-right:5px solid var(--yellow);color:#202326;font-size:clamp(20px,2.1vw,25px);font-weight:900;line-height:1.7}
+#home .seo-content .seo-content-heading p{max-width:880px;margin:0;color:#626a70;font-size:12px;line-height:2.1}
+#home .seo-content-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#home .seo-info-card{min-height:150px;padding:17px 18px;background:#fff;border:1px solid #e1e4e6;border-radius:7px;box-shadow:0 2px 8px #20232607}
+#home .seo-info-card:hover{border-color:#d8b32c;box-shadow:0 5px 14px #2023260c}
+#home .seo-card-index{width:30px;height:28px;margin:0 0 9px;background:#fff1b8;color:#715900;border-radius:4px;font-size:11px}
+#home .seo-info-card h3{margin:0 0 7px;color:#252a2e;font-size:13px;font-weight:900;line-height:1.8}
+#home .seo-info-card p{margin:0;color:#626a70;font-size:11px;line-height:2.15}
+#home .seo-content-footer{margin-top:13px;padding:13px 16px;background:#fff;border:1px solid #e1e4e6;border-radius:7px}
+#home .seo-content-footer>p{color:#626a70;font-size:11px;line-height:2.1}
+#home .seo-primary-link{background:var(--yellow);color:#202326}
+#home .seo-secondary-link{border-color:#dfe2e3;color:#343a3e}
+@media(max-width:800px){#home .seo-content{padding:28px 0}#home .seo-content-grid{grid-template-columns:1fr;gap:9px}#home .seo-info-card{min-height:0;padding:14px 15px}#home .seo-content-footer{align-items:flex-start;flex-direction:column;gap:10px}}
+@media(max-width:480px){#home .seo-content{padding:24px 0}#home .seo-content .seo-content-heading h2{font-size:19px}#home .seo-content .seo-content-heading p{font-size:11px}#home .seo-content-actions{width:100%}#home .seo-primary-link,#home .seo-secondary-link{flex:1}}
+@media(prefers-reduced-motion:reduce){#home .seo-info-card{transition:none}}
