@@ -22,7 +22,7 @@ function findOwnedDiagram(model,serial,sku){
  const catalog=Array.isArray(window.AMOOT_DIAGRAM_CATALOG)?window.AMOOT_DIAGRAM_CATALOG:[];
  const modelKey=norm(model),serialKey=norm(serial),skuKey=norm(sku);
  return catalog.find(entry=>{
-  if(!entry||entry.assetType!=="ORIGINAL_AMOOT"||entry.rights?.status!=="AMOOT_CREATED"||entry.review?.status!=="VERIFIED")return false;
+  if(!entry||entry.assetType!=="ORIGINAL_AMOOT"||!["EXPLODED","SCHEMATIC"].includes(entry.diagramType)||entry.rights?.status!=="AMOOT_CREATED"||entry.review?.status!=="VERIFIED")return false;
   if(!Array.isArray(entry.review?.evidenceRefs)||!entry.review.evidenceRefs.some(x=>String(x||"").trim()))return false;
   if(!Array.isArray(entry.models)||!entry.models.some(x=>norm(x)===modelKey))return false;
   if(!Array.isArray(entry.serialPrefixes)||!entry.serialPrefixes.some(x=>{const p=norm(x);return p&&serialKey.startsWith(p);}))return false;
@@ -55,7 +55,8 @@ function renderOwnedDiagram(entry,sku){
  activeGroup={name:entry.group||entry.title,items:parts,ownedEntry:entry};groups=[activeGroup];
  activeIndex=-1;scale=1;panX=0;panY=0;renderGroups();renderReviewItems(0);
  $("diagramTitle").textContent=entry.title||"نقشه فنی آموت";
- $("diagramSubtitle").textContent=(entry.modelLabel||$("diagramModel").value.trim())+" · سریال "+$("diagramSerial").value.trim()+" · نقشه اصیل آموت با بررسی فنی";
+ const diagramTypeLabel=entry.diagramType==="SCHEMATIC"?"نقشه شماتیک":"نقشه انفجاری";
+ $("diagramSubtitle").textContent=(entry.modelLabel||$("diagramModel").value.trim())+" · سریال "+$("diagramSerial").value.trim()+" · "+diagramTypeLabel+" اصیل آموت با بررسی فنی";
  $("diagramPartsFilter").disabled=false;$("diagramPartsFilter").value="";renderParts();
  $("diagramCanvas").replaceChildren();
  const stage=document.createElement("div");stage.className="diagram-image-stage";
