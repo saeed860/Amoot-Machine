@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "about.html"
+      - "image-credits.html"
       - "app.js"
       - "cart.js"
       - "api-client.js"
@@ -26,6 +28,8 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "about.html"
+      - "image-credits.html"
       - "app.js"
       - "cart.js"
       - "api-client.js"
@@ -87,6 +91,31 @@ jobs:
           grep -Fq 'if (req.method === "GET" && path === "/api/catalog/parts")' supabase/functions/store-api/index.ts
           grep -q 'part-stock-check' search.js
           grep -q 'catalog-reference-card' search.js
+      - name: Verify approved public contact number
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const rootFiles = fs.readdirSync('.').filter(file => /\.(html|js|css|xml)$/i.test(file));
+          const walkHtml = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+            const full = path.join(dir, entry.name);
+            if (entry.isDirectory()) return walkHtml(full);
+            return entry.isFile() && entry.name.endsWith('.html') ? [full] : [];
+          });
+          const files = [...new Set([...rootFiles, ...walkHtml('guides'), ...walkHtml('parts')])];
+          const forbidden = ['09900800893', '09120730331'];
+          const hits = [];
+          for (const file of files) {
+            const digits = fs.readFileSync(file, 'utf8').replace(/\D/g, '');
+            for (const number of forbidden) if (digits.includes(number)) hits.push(file + ': ' + number);
+          }
+          if (hits.length) throw new Error('Forbidden contact phone found in public files:\n' + hits.join('\n'));
+          for (const file of ['index.html', 'about.html', 'image-credits.html']) {
+            const digits = fs.readFileSync(file, 'utf8').replace(/\D/g, '');
+            if (!digits.includes('09355011994')) throw new Error('Approved contact phone missing from ' + file);
+          }
+          console.log('Verified approved contact phone and no forbidden phone numbers across ' + files.length + ' public files.');
+          NODE
       - name: Verify secure account password flow
         run: |
           grep -Fq 'path === "/api/me/password"' supabase/functions/store-api/index.ts
