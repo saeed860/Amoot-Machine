@@ -792,3 +792,8 @@ main.seo-part:has(>p:first-child a[href="/parts/index.html"]) th{white-space:now
  main.seo-part:has(>p:first-child a[href="/parts/index.html"])>h1+p{padding:13px 14px;font-size:12px}
  main.seo-part:has(>p:first-child a[href="/parts/index.html"]) nav[aria-label^="صفحه‌بندی"]{justify-content:flex-start}
 }
+
+
+/* Quick access from the homepage search bar to batch and plate inquiries. */
+.header-search .search-mode-link{display:flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0 10px;border-right:1px solid #e4e7e9;background:#fafbfb;color:#30383c;text-decoration:none;font-size:10px;font-weight:800;white-space:nowrap;transition:background .15s,color .15s}.header-search .search-mode-link:hover{background:#fff4c7;color:#725500}.header-search .search-mode-link.plate{background:#f5f6f6}.header-search .search-mode-link.plate:hover{background:#fff4c7}
+@media(max-width:720px){.header-search .search-mode-link{padding:0 8px;font-size:9px}.header-search input{min-width:60px}}
