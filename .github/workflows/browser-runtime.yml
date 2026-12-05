@@ -140,7 +140,7 @@ jobs:
             }));
             if(savedPartState.count!==1 || savedPartState.sku!=='392-0217' || !savedPartState.bulkHref.includes('parts=392-0217')) throw new Error('Saved part list page failed: '+JSON.stringify(savedPartState));
             await searchPage.locator('#savedPartsQuote').click();
-            await searchPage.waitForURL('**/search.html?mode=bulk&parts=392-0217',{timeout:5000});
+            await searchPage.waitForURL(url=>url.pathname.endsWith('/search.html') && url.searchParams.get('mode')==='bulk' && url.searchParams.get('parts')==='392-0217',{timeout:5000});
             if(await searchPage.locator('#batchNumbers').inputValue()!=='392-0217') throw new Error('Saved part list did not prefill bulk inquiry');
             checks.push({mode:'saved-parts-list-and-bulk-prefill',state:savedPartState});
             await searchPage.goto('http://127.0.0.1:4173/my-equipment.html',{waitUntil:'domcontentloaded',timeout:8000});
