@@ -5,6 +5,7 @@ const apiBase=String(window.AMOOT_API_BASE_URL||"").replace(/\/$/,"");
 const anon=String(window.AMOOT_SUPABASE_ANON_KEY||"");
 const params=new URLSearchParams(location.search);
 const norm=v=>String(v??"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+const esc=v=>String(v??"").replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\'":"&#39;"}[c]));
 let groups=[],activeGroup=null,parts=[],scale=1,panX=0,panY=0,drag=null,activeIndex=-1,controller=null;
 $("diagramSku").value=params.get("sku")||"";
 $("diagramModel").value=params.get("model")||"";
@@ -44,7 +45,7 @@ function resetViewer(){
 function showEmpty(title,message){
  resetViewer();
  $("diagramTitle").textContent=title;$("diagramSubtitle").textContent=message;
- $("diagramCanvas").innerHTML='<div class="diagram-empty"><span class="diagram-empty-icon">⌕</span><b>داده منطبق پیدا نشد</b><p>'+message+'</p><div class="diagram-empty-actions"><a class="btn dark" href="./search.html?mode=machine">استعلام فنی از آموت</a></div></div>';
+ $("diagramCanvas").innerHTML='<div class="diagram-empty"><span class="diagram-empty-icon">⌕</span><b>داده منطبق پیدا نشد</b><p>'+esc(message)+'</p><div class="diagram-empty-actions"><a class="btn dark" href="./search.html?mode=machine">استعلام فنی از آموت</a></div></div>';
 }
 function renderGroups(){
  const host=$("diagramMatches");host.replaceChildren();
