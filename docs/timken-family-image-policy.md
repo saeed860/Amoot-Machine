@@ -19,5 +19,7 @@
 | `Timken_SRB_Steel-EJW33.jpg` | Steel-cage spherical roller bearing EJW33 |
 | `Timken_SRB_Brass-EMW33.jpg` | Brass-cage spherical roller bearing EMW33 |
 | `Housed_Unit_U-Series_UCT305.JPG` | UCT take-up mounted bearing unit |
+| `UCP.jpg` | UCP 200 pillow-block mounted bearing unit |
+| `Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg` | TS single-row tapered roller bearing family |
 
-Migration `20261205130000_add_timken_family_image_metadata.sql` annotates only rows already using these exact asset URLs. It does not change image URLs, prices, stock, fitment, or descriptions.
+Migration `20261205130000_add_timken_family_image_metadata.sql` annotates rows already using the initial eight exact asset URLs. Migration `20261205150000_add_timken_ucp_pillow_block_image_metadata.sql` annotates the existing `TIMKEN-UCP205` row only when its image URL is exactly the official `UCP.jpg` asset. Migration `20261205153000_replace_reused_timken_302_series_generic_image.sql` replaces the same reused Timken news image on 15 specifically named 302-series SKUs with the official TS family image and records family-level provenance. That last migration changes only those 15 guarded image URLs and image-provenance fields; it does not change prices, stock, fitment, or descriptions.
