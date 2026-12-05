@@ -37,3 +37,27 @@
 .diagram-part-details a{color:#725900;font-weight:800}
 .diagram-disclaimer{font-size:10px;color:#727b80;line-height:2;margin:12px 2px}
 @media(max-width:760px){.diagram-main{padding-top:20px}.diagram-identity{align-items:stretch;flex-direction:column}.diagram-lookup-form{display:grid;grid-template-columns:1fr;justify-content:stretch}.diagram-lookup-form label{max-width:none}.diagram-lookup-form .btn{width:100%}.diagram-workspace{grid-template-columns:1fr}.diagram-canvas{min-height:300px;padding:12px}.diagram-parts-panel{min-height:150px}.diagram-empty{padding:22px 8px}.diagram-empty h2{font-size:16px}}
+/* Amoot independent diagram browser v2 */
+.diagram-browser{margin-top:14px;padding:16px;border:1px solid #e2e6e7;border-radius:12px;background:#fff}
+.diagram-browser-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.diagram-browser-heading h2{margin:0;font-size:14px;font-weight:900}.diagram-browser-heading p{margin:4px 0 0;color:#727b80;font-size:10px;line-height:1.8}
+.diagram-browser-heading>span{white-space:nowrap;color:#6d5508;font-size:10px;font-weight:850}
+.diagram-group-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.diagram-group-card{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid #e5e9ea;border-radius:8px;background:#fafbfb;color:#202326;text-align:right;font-family:Estedad,Tahoma,sans-serif;cursor:pointer}
+.diagram-group-card:hover,.diagram-group-card:focus-visible{border-color:#d6b12b;background:#fffaf0;outline:0}
+.diagram-group-mark{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:8px;background:#202326;color:#ffc400;font-size:20px}
+.diagram-group-card>span:nth-child(2){display:grid;gap:4px;min-width:0}.diagram-group-card b{font-size:11px}.diagram-group-card small{color:#748087;font-size:9px;line-height:1.7}.diagram-group-arrow{margin-inline-start:auto;color:#987600;font-size:20px}
+.diagram-viewer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0 0 12px;border-bottom:1px solid #edf0f1}
+.diagram-toolbar-title{font-size:11px;font-weight:900;color:#202326}
+.diagram-zoom-controls{display:flex;align-items:center;gap:5px}.diagram-zoom-controls button{min-width:34px;height:32px;border:1px solid #dce2e4;border-radius:6px;background:#fff;color:#202326;font:800 12px Estedad,Tahoma,sans-serif;cursor:pointer}.diagram-zoom-controls button:hover{border-color:#d4b12e;background:#fff8dc}
+.diagram-viewport{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:360px;overflow:hidden;touch-action:pan-y;cursor:grab}
+.diagram-viewport:active{cursor:grabbing}.diagram-zoom-stage{transform-origin:center center;will-change:transform}
+.diagram-svg-wrap{position:relative;width:min(100%,900px);margin:auto;transform-origin:0 0;user-select:none}
+.diagram-svg-wrap img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;pointer-events:none}
+.diagram-hotspot{position:absolute;z-index:2;transform:translate(-50%,-50%);width:29px;height:29px;border:2px solid #202326;border-radius:50%;background:#ffc400;color:#202326;font:900 10px Estedad;cursor:pointer;box-shadow:0 2px 8px #0003}
+.diagram-hotspot.active{background:#202326;color:#ffc400;outline:3px solid #ffc400}
+.diagram-parts-filter{padding:10px 12px;border-bottom:1px solid #edf0f1}.diagram-parts-filter input{width:100%;height:36px;padding:0 10px;border:1px solid #dce2e4;border-radius:6px;background:#fafbfb;color:#202326;font:10px Estedad,Tahoma,sans-serif}
+.diagram-parts-list{max-height:500px;overflow:auto;padding:8px 12px}
+.diagram-part-details{position:sticky;bottom:0;padding:12px;margin:10px 0;background:#fff8dc;border:1px solid #f0df9c;border-radius:8px;font-size:10px;line-height:1.9}
+.diagram-part-details a{display:inline-flex;margin-top:5px;color:#725900;font-weight:900}
+@media(max-width:760px){.diagram-group-list{grid-template-columns:1fr}.diagram-browser{padding:12px}.diagram-browser-heading{align-items:flex-start}.diagram-workspace{grid-template-columns:1fr}.diagram-viewport{min-height:280px}.diagram-canvas{min-height:330px;padding:12px}.diagram-viewer-toolbar{align-items:flex-start;flex-direction:column}.diagram-zoom-controls{width:100%}.diagram-zoom-controls button{flex:1}.diagram-parts-list{max-height:360px}}
