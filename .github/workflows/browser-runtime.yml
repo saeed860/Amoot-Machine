@@ -136,7 +136,6 @@ jobs:
             if (unknownState.cards!==0 || !unknownState.message.includes('هیچ محصولی ساخته')) throw new Error('Unknown part number was not kept catalog-only');
             await unknownPage.close();
 
-
             // Exercise the plate-only quote flow with a deterministic local OCR worker.
             // This validates browser wiring and multipart submission without creating a real quote
             // or depending on an external OCR CDN/model download.
@@ -152,7 +151,7 @@ jobs:
                     recognize: async file => {
                       if (file.name !== 'cat-c9-plate.png' || file.type !== 'image/png') throw new Error('Plate image was not passed to OCR');
                       options?.logger?.({status:'recognizing text',progress:1});
-                      return {data:{text:'CAT C9\\nSERIAL: TEST-SERIAL-0001\\nARRANGEMENT: TEST-ARR-0001'}};
+                      return {data:{text:'CAT C9\nSERIAL: TEST-SERIAL-0001\nARRANGEMENT: TEST-ARR-0001'}};
                     },
                     terminate: async () => { window.__ocrWorkerTerminated = true; }
                   };
@@ -192,7 +191,7 @@ jobs:
             await platePage.locator('#batchQuoteForm input[name="arrangementNumber"]').fill('TEST-ARR-0001');
             await platePage.locator('#batchQuoteForm button[type="submit"]').click();
             await platePage.waitForFunction(() => document.querySelector('#batchQuoteFeedback')?.textContent.includes('AQ-BROWSER-TEST'));
-                        if (!plateRequest || plateRequest.method!=='POST' || !plateRequest.contentType.includes('multipart/form-data') ||
+            if (!plateRequest || plateRequest.method!=='POST' || !plateRequest.contentType.includes('multipart/form-data') ||
                 !plateRequest.hasName || !plateRequest.hasPhone || !plateRequest.hasModel ||
                 !plateRequest.hasSerial || !plateRequest.hasArrangement || !plateRequest.hasOcr || !plateRequest.hasFile) {
               throw new Error('Plate quote multipart submission did not contain expected fields: '+JSON.stringify(plateRequest));
