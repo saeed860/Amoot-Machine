@@ -9,6 +9,7 @@ on:
       - "assets/owned-diagrams/**"
       - "scripts/validate-diagram-catalog.mjs"
       - "docs/diagram-authoring-format.md"
+      - "docs/diagram-evidence/**"
       - ".github/workflows/diagram-catalog-validation.yml"
   pull_request:
     paths:
@@ -18,6 +19,7 @@ on:
       - "assets/owned-diagrams/**"
       - "scripts/validate-diagram-catalog.mjs"
       - "docs/diagram-authoring-format.md"
+      - "docs/diagram-evidence/**"
       - ".github/workflows/diagram-catalog-validation.yml"
   workflow_dispatch:
 
