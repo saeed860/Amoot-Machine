@@ -213,3 +213,11 @@ These migrations do not change prices, stock, fitment, or descriptions. Image ch
 - Official Timken TS Metric product pages individually confirm 32321, 32322, 32326, 32926, 32928, 32930, 32934, 32938, and 32940.
 - All nine use the official Timken TS Metric family assembly illustration, marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`; it is not an exact-SKU photograph.
 - Migration `20261205222000_replace_timken_ts_323_329_series.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
+
+
+## Additional official cylindrical and deep-groove family images (2026-12-05)
+
+- Timken's official NU205ETP page confirms the ETP polymer-cage cylindrical roller family and its official ETP family illustration.
+- Timken's official Fafnir pages confirm 209K and 210K as open deep-groove ball bearings and display the official ball-family collage asset.
+- The ETP image is restricted to NU205ETP; the deep-groove collage is restricted to 209K and 210K. Both are marked `MANUFACTURER_OFFICIAL` / `FAMILY_REPRESENTATIVE`, not exact-SKU photos.
+- Migration `20261205223000_replace_timken_nu205etp_209k_210k_images.sql` uses exact SKU, exact previous-image URL, and null-provenance guards. No prices, stock, fitment, dimensions, or descriptions are changed.
