@@ -12,7 +12,6 @@ A drawing may enter the model-specific catalogue only when all of these are true
 4. A reviewer records an evidence ID in the catalogue, and the matching `docs/diagram-evidence/<ID>.md` file exists.
 5. The evidence record documents the source, permitted use, model/serial coverage, checked part rows and independent technical review.
 6. The source image is stored locally under `assets/owned-diagrams/`.
-5. The source image is stored locally under `assets/owned-diagrams/`.
 
 A Cat Parts Store page, Cat publication preview, a paid manual, a screenshot, a supplier image, or a generic diesel illustration is not automatically an Amoot-owned drawing.
 
