@@ -293,3 +293,12 @@
 .parts-search-page .cross-reference-direction{display:block;flex-basis:100%;color:#68737a;font-size:9px;font-weight:750;line-height:1.8}
 .parts-search-page .cross-reference-item b{color:#202326;font-weight:900}
 .parts-search-page .cross-reference-item small{color:#707c82}
+
+
+/* Serial-range and arrangement evidence in Amoot fitment results */
+.parts-search-page .part-fitment-note{margin-top:10px;padding:11px 13px;border:1px solid #e7ebed;border-right:3px solid #ffc400;border-radius:7px;background:#f8f9f9}
+.parts-search-page .part-fitment-note>b{display:block;color:#394248;font-size:10px;font-weight:900}
+.parts-search-page .part-fitment-note p{margin:4px 0;color:#68737a;font-size:10px;line-height:1.9;overflow-wrap:anywhere}
+.parts-search-page .part-fitment-note a{display:inline-flex;margin-top:4px;color:#755900;font-size:9px;font-weight:850;text-decoration:underline;text-underline-offset:3px}
+.parts-search-page .part-spec-grid [dir="ltr"]{unicode-bidi:embed;overflow-wrap:anywhere}
+@media(max-width:600px){.parts-search-page .part-fitment-note{padding:9px 10px}.parts-search-page .part-fitment-note p{font-size:9px}}
