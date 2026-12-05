@@ -159,13 +159,14 @@ jobs:
                 }
               };
             });
+            let plateRequest = null;
             await platePage.route('**/api/quotes', async route => {
               const request = route.request();
               const body = request.postData() || '';
               const headers = request.headers();
               const payload = {method:request.method(),contentType:headers['content-type']||'',hasName:body.includes('Test Operator'),hasPhone:body.includes('09000000000'),hasModel:body.includes('C9'),hasSerial:body.includes('TEST-SERIAL-0001'),hasArrangement:body.includes('TEST-ARR-0001'),hasOcr:body.includes('CAT C9'),hasFile:body.includes('cat-c9-plate.png')};
               await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,quote:{quoteNumber:'AQ-BROWSER-TEST'}})});
-              platePage.__plateQuoteRequest = payload;
+              plateRequest = payload;
             });
             await platePage.goto('http://127.0.0.1:4173/search.html?mode=plate',{waitUntil:'domcontentloaded',timeout:8000});
             await platePage.waitForSelector('#batchQuoteForm',{timeout:8000});
@@ -191,8 +192,7 @@ jobs:
             await platePage.locator('#batchQuoteForm input[name="arrangementNumber"]').fill('TEST-ARR-0001');
             await platePage.locator('#batchQuoteForm button[type="submit"]').click();
             await platePage.waitForFunction(() => document.querySelector('#batchQuoteFeedback')?.textContent.includes('AQ-BROWSER-TEST'));
-            const plateRequest = await platePage.evaluate(() => window.__plateQuoteRequest || null);
-            if (!plateRequest || plateRequest.method!=='POST' || !plateRequest.contentType.includes('multipart/form-data') ||
+                        if (!plateRequest || plateRequest.method!=='POST' || !plateRequest.contentType.includes('multipart/form-data') ||
                 !plateRequest.hasName || !plateRequest.hasPhone || !plateRequest.hasModel ||
                 !plateRequest.hasSerial || !plateRequest.hasArrangement || !plateRequest.hasOcr || !plateRequest.hasFile) {
               throw new Error('Plate quote multipart submission did not contain expected fields: '+JSON.stringify(plateRequest));
