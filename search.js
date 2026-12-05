@@ -208,14 +208,17 @@ async function runPlateOcr(){
   if(!file){status.textContent="ابتدا عکس پلاک را انتخاب کنید.";return;}
   if(file.size>5*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type)){status.textContent="فایل باید JPG، PNG یا WEBP و حداکثر ۵ مگابایت باشد.";return;}
   const button=$("#runPlateOcr");button.disabled=true;status.textContent="در حال آماده‌سازی OCR محلی…";
+  let worker;
   try{
     if(!window.Tesseract) await new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";script.onload=resolve;script.onerror=()=>reject(new Error("بارگذاری موتور OCR ناموفق بود."));document.head.appendChild(script);});
-    status.textContent="در حال خواندن تصویر روی دستگاه شما؛ ممکن است کمی زمان ببرد…";
-    const result=await window.Tesseract.recognize(file,"eng",{logger:m=>{if(m.status==="recognizing text")status.textContent="استخراج متن پلاک: "+Math.round((m.progress||0)*100)+"٪";}});
+    if(typeof window.Tesseract?.createWorker!=="function")throw new Error("نسخه موتور OCR پشتیبانی نمی‌شود؛ صفحه را تازه‌سازی کنید.");
+    status.textContent="در حال آماده‌سازی مدل انگلیسی روی دستگاه شما…";
+    worker=await window.Tesseract.createWorker("eng",1,{logger:m=>{if(m.status==="recognizing text")status.textContent="استخراج متن پلاک: "+Math.round((m.progress||0)*100)+"٪";}});
+    const result=await worker.recognize(file);
     output.value=String(result.data?.text||"").trim().slice(0,2000);
     status.textContent=output.value?"متن استخراج شد. آن را بررسی و اصلاح کنید؛ OCR به‌تنهایی مدل یا سازگاری را تأیید نمی‌کند.":"متنی خوانا پیدا نشد؛ تصویر واضح‌تر یا ورود دستی را امتحان کنید.";
   }catch(error){status.textContent=error.message||"خواندن تصویر ناموفق بود.";}
-  finally{button.disabled=false;}
+  finally{if(worker){try{await worker.terminate();}catch(_){}}button.disabled=false;}
 }
 $("#batchSearch").addEventListener("click",searchBatch);
 document.addEventListener("click",e=>{if(e.target?.id==="runPlateOcr")runPlateOcr();});
