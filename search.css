@@ -238,3 +238,7 @@
 .parts-search-page .cross-reference-item:first-child{border-top:0}
 .parts-search-page .cross-reference-item small{color:#707c82}
 .parts-search-page .cross-reference-item a{margin-inline-start:auto;color:#596b73;text-decoration:underline}
+
+
+/* CSV/TXT import and direct plate inquiry actions */
+.parts-search-page .batch-head{flex-wrap:wrap}.parts-search-page .plate-inquiry-link{color:#65500a;font-size:10px;font-weight:800;text-decoration:none;padding:5px 9px;border:1px solid #f0dfaa;border-radius:6px;background:#fff9e7}.parts-search-page .plate-inquiry-link:hover{background:#fff1c2}.parts-search-page .batch-file-label{display:grid;gap:6px;margin:10px 0;color:#515b60;font-size:10px;font-weight:700}.parts-search-page .batch-file-label input{width:100%;padding:8px;border:1px dashed #cbd2d6;border-radius:6px;background:#fafbfb;font:10px Estedad,Tahoma,sans-serif}.parts-search-page .batch-file-label small{font-size:9px;color:#7c878d;font-weight:400}
