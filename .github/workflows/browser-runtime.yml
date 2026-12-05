@@ -629,6 +629,10 @@ jobs:
                 const admin=document.querySelector('.modal-card');
                 return {
                   viewportWidth:innerWidth,
+                  htmlClientWidth:root.clientWidth,htmlScrollWidth:root.scrollWidth,
+                  bodyClientWidth:document.body.clientWidth,bodyScrollWidth:document.body.scrollWidth,
+                  modalRect:(()=>{const r=document.querySelector('.modal').getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}})(),
+                  cardRect:(()=>{const r=document.querySelector('.modal-card').getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,clientWidth:document.querySelector('.modal-card').clientWidth,scrollWidth:document.querySelector('.modal-card').scrollWidth}})(),
                   documentWidth:root.scrollWidth,
                   wrapperClientWidth:wrapper?.clientWidth||0,
                   wrapperScrollWidth:wrapper?.scrollWidth||0,
