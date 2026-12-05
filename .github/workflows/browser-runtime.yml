@@ -106,7 +106,7 @@ jobs:
             if(!dueState.includes('نزدیک موعد سرویس')||mobileOverflow||equipmentErrors.length)throw new Error('Equipment garage due/mobile check failed: '+JSON.stringify({dueState,mobileOverflow,equipmentErrors}));
             await equipmentPage.locator('[data-action="service"]').click();
             const serviced=await equipmentPage.evaluate(()=>JSON.parse(localStorage.getItem('amoot:customer-equipment:v1')||'[]')[0]);
-            if(serviced.nextServiceHours!=='1450'||serviced.serviceHistory?.[0]?.hours!==1200)throw new Error('Service completion did not advance next due hours: '+JSON.stringify(serviced));
+            if(serviced.nextServiceHours!=='1450'||serviced.serviceHistory?.[0]?.hours!==1200||!(await equipmentPage.locator('.equipment-service-history').textContent()).includes('۱٬۲۰۰'))throw new Error('Service completion/history did not advance next due hours: '+JSON.stringify(serviced));
             await equipmentPage.route('**/api/machine-parts**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[]})}));
             await equipmentPage.locator('.equipment-card-actions a').click();
             await equipmentPage.waitForURL('**/search.html?mode=machine**',{timeout:8000});
