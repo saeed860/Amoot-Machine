@@ -185,6 +185,21 @@ Deno.serve(async (req) => {
         const modelOk = !requestedModel || models.some((candidate:string) => candidate === requestedModel || candidate.startsWith(requestedModel));
         return Boolean(serialOk && arrangementOk && modelOk);
       });
+      const candidateModels = [...new Set((matched ?? []).flatMap((entry:any) => entry.part.engine_models ?? [])
+        .map((value:string) => String(value).trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+      if (!model && candidateModels.length > 1) {
+        return json({
+          serialNumber:serialNumber || null,
+          arrangementNumber:arrangementNumber || null,
+          model:null,
+          items:[],
+          count:0,
+          identifierMatch:true,
+          serialRangeAware:true,
+          modelRequired:true,
+          candidateModels:candidateModels.slice(0,20)
+        });
+      }
       const items = matched.slice(0,40).map(({part:p,serialMatch}:any) => {
         const models = [...new Set((p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];
         const compatibleModels = [...new Set((p.compatible_models?.length ? p.compatible_models : p.engine_models ?? []).map((m:string) => String(m).toUpperCase()))];

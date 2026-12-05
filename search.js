@@ -272,6 +272,20 @@ async function searchMachineIdentifiers(event) {
     const response = await fetch(url, { headers: { apikey: anon } });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error?.message || "جستجوی شناسه دستگاه ناموفق بود.");
+    if (data.modelRequired) {
+      const modelInput = form.elements.machineModel;
+      modelInput.required = true;
+      modelInput.placeholder = "مدل الزامی است؛ مثلاً C9";
+      $("#resultCount").textContent = "انتخاب مدل";
+      $("#resultsMeta").textContent = "این شماره سریال در مراجع فنی برای چند خانواده موتور ثبت شده است. برای جلوگیری از نمایش قطعات نامرتبط، ابتدا مدل دقیق دستگاه را مشخص کنید.";
+      list.innerHTML = '<div class="search-empty machine-model-required"><b>مدل موتور را مشخص کنید</b><p></p></div>';
+      const candidates = list.querySelector(".machine-model-required p");
+      if (candidates) candidates.textContent = "مدل‌های ثبت‌شده در مرجع: " + (Array.isArray(data.candidateModels) ? data.candidateModels.join("، ") : "چند مدل");
+      status.hidden = false;
+      status.textContent = "برای ادامه جستجو، مدل دستگاه را وارد کنید.";
+      modelInput.focus();
+      return;
+    }
     const rows = Array.isArray(data.items) ? data.items : [];
     $("#resultCount").textContent = faNum(rows.length) + " نتیجه";
     $("#resultsMeta").textContent = "جستجو بر اساس شناسه دقیق یا بازه سریال ثبت‌شده در مرجع فنی؛ بدون تأیید خودکار سازگاری قطعه.";
