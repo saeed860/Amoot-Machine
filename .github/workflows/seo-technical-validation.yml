@@ -1,0 +1,64 @@
+name: Amoot technical SEO validation
+on:
+  push:
+    branches: [seo/model-technical-depth-and-authority]
+    paths:
+      - "scripts/build-seo-catalog.mjs"
+      - "guides/**"
+      - "sitemap.xml"
+      - ".github/workflows/seo-technical-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/build-seo-catalog.mjs"
+      - "guides/**"
+      - "sitemap.xml"
+      - ".github/workflows/seo-technical-validation.yml"
+permissions:
+  contents: read
+concurrency:
+  group: amoot-technical-seo-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check SEO generator syntax
+        run: node --check scripts/build-seo-catalog.mjs
+      - name: Check SEO quality audit syntax
+        run: node --check scripts/audit-product-seo-quality.mjs
+      - name: Validate model guides, article schema and sitemap
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile } from 'node:fs/promises';
+          const models = ['c9','c15','c18','3406','3408','3512','3516'];
+          const files = [
+            ...models.map(x => `guides/${x.startsWith('c') ? 'cat-' + x : 'cat-' + x}-engine-parts.html`),
+            'guides/caterpillar-engine-model-parts.html',
+            'guides/index.html',
+            'guides/part-identification-checklist.html'
+          ];
+          for (const file of files) {
+            const html = await readFile(file, 'utf8');
+            if (!/<title>[^<]+<\/title>/i.test(html)) throw new Error(`Missing title: ${file}`);
+            if (!/<link rel="canonical" href="https:\/\/amootmachine\.ir\//i.test(html)) throw new Error(`Missing canonical: ${file}`);
+            for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+              JSON.parse(match[1]);
+            }
+          }
+          for (const model of models) {
+            const file = `guides/cat-${model}-engine-parts.html`;
+            const html = await readFile(file, 'utf8');
+            if (!html.includes('/guides/part-identification-checklist.html')) throw new Error(`Checklist link missing: ${file}`);
+          }
+          const sitemap = await readFile('sitemap.xml', 'utf8');
+          if (!sitemap.includes('https://amootmachine.ir/guides/part-identification-checklist.html')) throw new Error('Checklist missing from sitemap');
+          const article = await readFile('guides/part-identification-checklist.html', 'utf8');
+          if (!article.includes('"@type":"TechArticle"')) throw new Error('TechArticle schema missing');
+          console.log('PASS: 7 model guides, hub, checklist, JSON-LD and sitemap');
+          NODE
