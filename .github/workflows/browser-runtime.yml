@@ -626,7 +626,7 @@ jobs:
                 const root=document.documentElement;
                 const wrapper=document.querySelector('.table-wrap');
                 const table=document.querySelector('.table-wrap table');
-                const admin=document.querySelector('.am-admin-content');
+                const admin=document.querySelector('.modal-card');
                 return {
                   viewportWidth:innerWidth,
                   documentWidth:root.scrollWidth,
