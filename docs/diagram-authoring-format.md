@@ -30,6 +30,15 @@ Add one object to `diagram-catalog.js`:
 
 Coordinates are percentages measured from the top-left corner of the source image. Callouts are overlaid on the original drawing and remain linked to the matching part row. A missing or invalid coordinate prevents the record from being rendered.
 
+## When to use each drawing type
+
+- `EXPLODED`: use only when Amoot has an original CAD assembly, measured geometry, or another independently created engineering source that establishes the relative component geometry and assembly order. The drawing must not be traced from a Cat/WinsDiesel/other third-party illustration.
+- `SCHEMATIC`: use when verified technical evidence establishes the connections or functional flow, but does not establish physical position. Use lines, blocks and flow arrows; do not imply assembly order, dimensions, exact mounting position, or serial applicability that the evidence does not establish.
+- If only a part list is available, publish a searchable parts table or group map—not an exploded view.
+- If a relationship, position, quantity, serial break, or arrangement is uncertain, leave it out or mark it explicitly as unresolved. Do not fill gaps with a plausible-looking guess.
+
+An exploded view and a system schematic are different deliverables. A generic educational schematic must never be registered as a model-specific Cat drawing.
+
 ## Evidence record
 
 For each evidence ID in `review.evidenceRefs`, create `docs/diagram-evidence/<ID>.md`. Record:
