@@ -28,12 +28,14 @@
 
 - `20261205130000_add_timken_family_image_metadata.sql` annotates rows already using the initial Timken asset URLs.
 - `20261205150000_add_timken_ucp_pillow_block_image_metadata.sql` annotates the existing `TIMKEN-UCP205` row only when its image URL is exactly the official `UCP.jpg` asset.
-- `20261205153000_replace_reused_timken_302_series_generic_image.sql` replaces one reused Timken news image on 15 specifically named 302-series SKUs with the official TS family image and records family-level provenance.
+- `20261205153000_replace_timken_302_series_generic_image.sql` replaces one reused Timken news image on 15 specifically named 302-series SKUs with the official TS family image and records family-level provenance.
 - `20261205160000_replace_timken_mounted_unit_family_images.sql` replaces third-party generic images only on eight UCP and five UCF SKUs with the corresponding official Timken family assets.
 - `20261205161000_replace_timken_ucfl_family_images.sql` replaces the same reused third-party image on eight UCFL SKUs with the official UCFL two-bolt oval-flange family asset.
 - `20261205162000_replace_reused_timken_tapered_images.sql` replaces one reused third-party image on three SKUs that Timken independently lists in the TS single-row tapered family: 32310, 33208, and 594/592.
 - `20261205163000_replace_reused_timken_ts_news_images.sql` replaces one reused Timken news image on two more SKUs independently listed in the TS single-row tapered family: 15101/15243 and 25580/25520.
 - `20261205164000_replace_timken_30302_family_image.sql` replaces a third-party image for 30302 after its official Timken page confirmed the TS single-row tapered family and official family asset.
 - `20261205165000_replace_timken_ts_family_images_batch.sql` replaces third-party images on five additional SKUs independently listed by Timken in the TS metric single-row family: 31316, 32008X, 32018X, 32924, and 33013.
+- `20261205170000_replace_timken_spherical_family_images.sql` records official family-level images for 22207, 22208, 22210, 22211, 22212, 22213, 22214, 22215, 22216, 22217, 22218, and 22222 EJW33 steel-cage variants, plus 22210EMW33 brass-cage variant.
+- `20261205171000_add_timken_22206_family_image.sql` records the official Timken 22206EJW33 steel-cage family image.
 
 These migrations do not change prices, stock, fitment, or descriptions. Image changes use exact SKU and previous-image guards.
