@@ -460,6 +460,9 @@ Deno.serve(async (req) => {
       const message = clean(body.get ? body.get("message") : body.message,2000);
       const productSku = clean(body.get ? body.get("productSku") : body.productSku,80) || null;
       const machineModel = clean(body.get ? body.get("machineModel") : body.machineModel,120) || null;
+      const serialNumber = clean(body.get ? body.get("serialNumber") : body.serialNumber,120) || null;
+      const arrangementNumber = clean(body.get ? body.get("arrangementNumber") : body.arrangementNumber,120) || null;
+      const plateOcrText = clean(body.get ? body.get("ocrText") : body.plateOcrText,2000) || null;
       if (name.length < 2 || phone.length < 8 || message.length < 5) return fail(400, "VALIDATION_ERROR", "اطلاعات استعلام معتبر نیست.");
       const authHeader = req.headers.get("Authorization") ?? "";
       let quoteUserId = null;
@@ -487,7 +490,7 @@ Deno.serve(async (req) => {
         if (uploadError) return fail(500, "ATTACHMENT_UPLOAD_FAILED", "بارگذاری تصویر انجام نشد؛ لطفاً دوباره تلاش کنید.");
       }
       const savedMessage = attachmentPath ? message + "\n\nتصویر پلاک/قطعه: quote-attachments/" + attachmentPath : message;
-      const { data, error } = await adminDb.from("quotes").insert({ quote_number: "AQ-" + crypto.randomUUID().replaceAll("-","").slice(0,10).toUpperCase(), user_id: quoteUserId, name, phone, message: savedMessage, product_sku: productSku, machine_model: machineModel }).select("quote_number,status,created_at").single();
+      const { data, error } = await adminDb.from("quotes").insert({ quote_number: "AQ-" + crypto.randomUUID().replaceAll("-","").slice(0,10).toUpperCase(), user_id: quoteUserId, name, phone, message: savedMessage, product_sku: productSku, machine_model: machineModel, serial_number: serialNumber, arrangement_number: arrangementNumber, plate_ocr_text: plateOcrText }).select("quote_number,status,created_at").single();
       if (error) {
         if (attachmentPath) await adminDb.storage.from("quote-attachments").remove([attachmentPath]);
         return fail(500, "QUOTE_FAILED", "ثبت استعلام ناموفق بود.");
@@ -587,7 +590,7 @@ Deno.serve(async (req) => {
     }
 
     if (req.method === "GET" && path === "/api/quotes") {
-      const { data, error } = await adminDb.from("quotes").select("quote_number,name,phone,product_sku,machine_model,message,status,created_at")
+      const { data, error } = await adminDb.from("quotes").select("quote_number,name,phone,product_sku,machine_model,serial_number,arrangement_number,plate_ocr_text,message,status,created_at")
         .eq("user_id", profile.id).order("created_at", { ascending:false }).limit(100);
       if (error) return fail(500,"QUOTES_FAILED","دریافت استعلام‌های شما ناموفق بود.");
       return json({ items:(data??[]).map(q=>({quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,machineModel:q.machine_model,message:String(q.message??"").split("\n\nتصویر پلاک/قطعه: quote-attachments/")[0],status:q.status,createdAt:q.created_at})) });
@@ -919,7 +922,7 @@ Deno.serve(async (req) => {
           const { data: signed } = await adminDb.storage.from("quote-attachments").createSignedUrl(match[1], 600);
           attachmentUrl = signed?.signedUrl ?? null;
         }
-        return {quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,machineModel:q.machine_model,message:String(q.message??"").split("\n\nتصویر پلاک/قطعه: quote-attachments/")[0],status:q.status,createdAt:q.created_at,attachmentUrl};
+        return {quoteNumber:q.quote_number,name:q.name,phone:q.phone,productSku:q.product_sku,machineModel:q.machine_model,serialNumber:q.serial_number,arrangementNumber:q.arrangement_number,plateOcrText:q.plate_ocr_text,message:String(q.message??"").split("\n\nتصویر پلاک/قطعه: quote-attachments/")[0],status:q.status,createdAt:q.created_at,attachmentUrl};
       }));
       return json({items});
     }
