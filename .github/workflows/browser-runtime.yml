@@ -15,6 +15,9 @@ on:
       - "search.html"
       - "search.js"
       - "search.css"
+      - "my-equipment.css"
+      - "my-equipment.js"
+      - "my-equipment.html"
       - "diagram-viewer.html"
       - "diagram-viewer.js"
       - "diagram-viewer.css"
@@ -83,6 +86,43 @@ jobs:
             console.log(JSON.stringify(checks,null,2));
             const full = checks.find(x=>x.mode==='all');
             if (!full || full.state?.blocked || !['interactive','complete'].includes(full.state?.ready) || full.state?.catalogTotal<500 || full.state?.catalogGroups<1 || full.state?.products<1 || full.errors?.length) throw new Error('Full storefront failed startup test');
+
+            // Verify customer equipment, service history, mobile layout and saved-parts list.
+            const equipmentPage=await browser.newPage({viewport:{width:390,height:844}});
+            const equipmentErrors=[];
+            equipmentPage.on('pageerror',e=>equipmentErrors.push(e.message));
+            await equipmentPage.goto('http://127.0.0.1:4173/my-equipment.html',{waitUntil:'domcontentloaded',timeout:8000});
+            await equipmentPage.locator('input[name="nickname"]').fill('لودر تست');
+            await equipmentPage.locator('input[name="model"]').fill('980H');
+            await equipmentPage.locator('input[name="serialNumber"]').fill('TEST-980H-001');
+            await equipmentPage.locator('input[name="arrangementNumber"]').fill('3930595');
+            await equipmentPage.locator('input[name="hours"]').fill('1200');
+            await equipmentPage.locator('input[name="nextServiceHours"]').fill('1250');
+            await equipmentPage.locator('input[name="serviceIntervalHours"]').fill('250');
+            await equipmentPage.locator('#saveEquipment').click();
+            await equipmentPage.waitForSelector('.equipment-card');
+            const due=await equipmentPage.locator('.equipment-service-status').textContent();
+            const overflow=await equipmentPage.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth);
+            if(!due.includes('نزدیک موعد سرویس')||overflow||equipmentErrors.length)throw new Error('Equipment due/mobile check failed: '+JSON.stringify({due,overflow,equipmentErrors}));
+            await equipmentPage.locator('[data-action="service"]').click();
+            const serviced=await equipmentPage.evaluate(()=>JSON.parse(localStorage.getItem('amoot:customer-equipment:v1')||'[]')[0]);
+            const historyText=await equipmentPage.locator('.equipment-service-history').textContent();
+            if(serviced.nextServiceHours!=='1450'||serviced.serviceHistory?.[0]?.hours!==1200||!historyText.includes('۱٬۲۰۰'))throw new Error('Service history update failed: '+JSON.stringify({serviced,historyText}));
+            await equipmentPage.route('**/api/machine-parts**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({items:[]})}));
+            await equipmentPage.locator('.equipment-card-actions a').click();
+            await equipmentPage.waitForURL('**/search.html?mode=machine**',{timeout:8000});
+            await equipmentPage.waitForSelector('#machineIdentifierForm');
+            const machine=await equipmentPage.evaluate(()=>({serial:document.querySelector('#machineIdentifierForm [name="serialNumber"]')?.value||'',arrangement:document.querySelector('#machineIdentifierForm [name="arrangementNumber"]')?.value||'',model:document.querySelector('#machineIdentifierForm [name="machineModel"]')?.value||''}));
+            if(machine.serial!=='TEST-980H-001'||machine.arrangement!=='3930595'||machine.model!=='980H'||equipmentErrors.length)throw new Error('Equipment search handoff failed: '+JSON.stringify({machine,equipmentErrors}));
+            await equipmentPage.close();
+            const savedPage=await browser.newPage();
+            await savedPage.addInitScript(()=>localStorage.setItem('amoot:saved-parts:v1',JSON.stringify([{sku:'195-0329',name:'Engine oil line',brand:'Caterpillar',category:'Lubrication'}])));
+            await savedPage.goto('http://127.0.0.1:4173/my-equipment.html',{waitUntil:'domcontentloaded',timeout:8000});
+            await savedPage.waitForSelector('.saved-part-row');
+            const saved=await savedPage.evaluate(()=>({count:document.querySelectorAll('.saved-part-row').length,sku:document.querySelector('.saved-part-sku')?.textContent||'',bulk:document.querySelector('#savedPartsQuote')?.getAttribute('href')||''}));
+            if(saved.count!==1||saved.sku!=='195-0329'||!saved.bulk.includes('parts=195-0329'))throw new Error('Saved parts check failed: '+JSON.stringify(saved));
+            await savedPage.close();
+            checks.push({mode:'equipment-garage-maintenance-and-saved-parts',due,overflow,machine,saved});
 
             // Verify that the homepage search bar routes to the full parts catalog.
             const homeSearchPage = await browser.newPage();
