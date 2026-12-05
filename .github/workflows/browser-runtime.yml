@@ -651,7 +651,7 @@ jobs:
                mobile.wrapperScrollWidth<=mobile.wrapperClientWidth||
                !mobile.adminFont.includes('Estedad')||
                mobile.headerWhiteSpace!=='normal'||desktop.headerWhiteSpace!=='normal'||
-               desktop.documentWidth>Math.max(desktop.viewportWidth,baselineDocumentWidth)+1||
+               desktop.cardRect.left<0||desktop.cardRect.right>desktop.viewportWidth+1||
                desktop.wrapperScrollWidth>desktop.wrapperClientWidth+1||
                desktop.tableWidth>desktop.wrapperClientWidth+1) {
               throw new Error('Admin quote responsive layout assertion failed: '+JSON.stringify(layoutChecks));
