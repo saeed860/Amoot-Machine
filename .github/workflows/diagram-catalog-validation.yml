@@ -7,6 +7,7 @@ on:
       - "diagram-viewer.js"
       - "diagram-viewer.html"
       - "diagram-demo-lubrication.html"
+      - "diagram-demo-cooling.html"
       - "assets/owned-diagrams/**"
       - "scripts/validate-diagram-catalog.mjs"
       - "docs/diagram-authoring-format.md"
