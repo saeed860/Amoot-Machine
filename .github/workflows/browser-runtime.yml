@@ -2,6 +2,8 @@ name: Amoot Browser Runtime Test
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
     paths:
       - "index.html"
       - "app.js"
