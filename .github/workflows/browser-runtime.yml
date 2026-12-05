@@ -299,12 +299,13 @@ jobs:
             await emptyDiagramPage.goto('http://127.0.0.1:4173/diagram-viewer.html?sku=195-0329&model=C9',{waitUntil:'domcontentloaded',timeout:8000});
             await emptyDiagramPage.waitForSelector('.diagram-empty',{timeout:5000});
             const emptyDiagramState=await emptyDiagramPage.evaluate(()=>({
+              title:document.querySelector('#diagramTitle')?.textContent||'',
               message:document.querySelector('.diagram-empty')?.textContent||'',
               status:document.querySelector('#diagramStatus')?.textContent||'',
               externalImages:document.querySelectorAll('img[src^="http"]').length,
               iframeCount:document.querySelectorAll('iframe').length
             }));
-            if(!emptyDiagramState.message.includes('مدل و شماره سریال لازم است') ||
+            if(!emptyDiagramState.title.includes('مدل و شماره سریال لازم است') ||
                emptyDiagramState.externalImages!==0 || emptyDiagramState.iframeCount!==0 ||
                emptyApiHits!==0 || emptyDiagramErrors.length) {
               throw new Error('Diagram viewer must require model+serial and avoid external assets: '+JSON.stringify({emptyDiagramState,emptyApiHits,emptyDiagramErrors}));
