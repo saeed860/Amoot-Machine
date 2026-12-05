@@ -21,8 +21,20 @@ entries.forEach((entry, index) => {
   if (!["EXPLODED", "SCHEMATIC"].includes(entry.diagramType)) add(index, "diagramType must be EXPLODED or SCHEMATIC");
   if (entry.rights?.status !== "AMOOT_CREATED") add(index, "rights.status must be AMOOT_CREATED");
   if (entry.review?.status !== "VERIFIED") add(index, "review.status must be VERIFIED");
-  if (!Array.isArray(entry.review?.evidenceRefs) || !entry.review.evidenceRefs.some(value => String(value ?? "").trim())) {
-    add(index, "at least one non-empty review evidenceRef is required");
+  if (!Array.isArray(entry.review?.evidenceRefs) || entry.review.evidenceRefs.length === 0) {
+    add(index, "at least one review evidenceRef is required");
+  } else {
+    entry.review.evidenceRefs.forEach(reference => {
+      const id = String(reference ?? "").trim();
+      if (!/^[A-Z0-9][A-Z0-9._-]{2,100}$/i.test(id)) {
+        add(index, "invalid evidence reference ID: " + id);
+        return;
+      }
+      const evidencePath = path.join(root, "docs", "diagram-evidence", id + ".md");
+      if (!fs.existsSync(evidencePath) || !fs.statSync(evidencePath).isFile()) {
+        add(index, "evidence record does not exist: docs/diagram-evidence/" + id + ".md");
+      }
+    });
   }
   if (!Array.isArray(entry.models) || !entry.models.some(value => norm(value))) add(index, "models must contain an exact model label");
   if (!Array.isArray(entry.serialPrefixes) || !entry.serialPrefixes.some(value => norm(value))) add(index, "serialPrefixes must contain a verified prefix");
