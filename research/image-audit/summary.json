@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-05T12:35:57.926Z",
+  "generatedAt": "2026-12-05T12:38:09.017Z",
   "totalEligibleProductPages": 6352,
-  "withApprovedImage": 691,
-  "withoutApprovedImage": 5661,
-  "approvedImageCoveragePercent": 10.9,
-  "rawImageUrlPresentPages": 5101,
+  "withApprovedImage": 717,
+  "withoutApprovedImage": 5635,
+  "approvedImageCoveragePercent": 11.3,
+  "rawImageUrlPresentPages": 5116,
   "rawImageRefsRejectedForSkuMismatch": 5523,
   "apiProductRows": 9732,
   "apiProductRowsWithRawImageUrl": 7091,
@@ -12,13 +12,13 @@
   "catScene7ApprovedImageAssets": 703,
   "officialCatEvidenceFiles": 15,
   "officialCatEvidenceSkus": 235,
-  "knownInvalidImageUrlsExcluded": 33,
+  "knownInvalidImageUrlsExcluded": 6,
   "officialCatEvidenceApplied": 223,
   "officialCatEvidenceAssetsApplied": 703,
   "priorityCounts": {
-    "P1": 2496,
-    "P2": 371,
-    "P3": 2794
+    "P1": 2484,
+    "P2": 369,
+    "P3": 2782
   },
   "note": "Approved coverage counts only exact-SKU URL matches or explicitly verified official Cat evidence. Raw URL presence is reported separately and is not proof of a matching product image."
 }
