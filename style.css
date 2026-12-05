@@ -821,3 +821,35 @@ main.seo-part:has(>p:first-child a[href="/parts/index.html"]) th{white-space:now
 .plate-visual-frame{position:relative;z-index:1;width:min(78%,230px);padding:14px 16px;border:1px solid #aeb5b8;border-radius:5px;background:linear-gradient(145deg,#e6e8e7,#bfc5c4);box-shadow:0 8px 18px #0004;transform:rotate(-4deg);color:#293034}.plate-visual-label{display:block;padding-bottom:7px;border-bottom:1px solid #929a9b;font:800 8px Arial,sans-serif;letter-spacing:1.5px}
 .plate-visual-lines{display:grid;gap:7px;padding:11px 0}.plate-visual-lines i{display:block;width:84%;height:5px;border-radius:2px;background:#626b6d;opacity:.65}.plate-visual-lines i:nth-child(2){width:62%}.plate-visual-lines i:nth-child(3){width:74%}.plate-visual-lines i:nth-child(4){width:48%}.plate-visual-frame>b{font:800 7px Arial,sans-serif;letter-spacing:1px;color:#5b6466}.plate-visual-scan{position:absolute;z-index:2;width:82%;height:2px;background:#ffc400;box-shadow:0 0 13px 3px #ffc40077;transform:rotate(-4deg)}
 @media(max-width:720px){.plate-help-section{padding:17px 0 23px}.plate-help-card{grid-template-columns:1fr;gap:14px;padding:18px 16px}.plate-help-visual{min-height:115px;grid-row:1}.plate-visual-frame{width:190px;padding:9px 12px}.plate-visual-lines{gap:5px;padding:7px 0}.plate-help-copy h2{font-size:19px}.plate-help-copy>p{font-size:11px}.plate-help-points{display:grid;gap:7px}.plate-help-cta{width:100%}}
+
+
+/* Explicit Amoot-yellow treatment for the first (bulk inquiry) service card */
+.service-options .service-option-bulk,
+.parts-search-page .service-options-search .service-option-bulk{
+  background:#ffc400!important;
+  border-color:#e0b000!important;
+  border-right:4px solid #202326!important;
+  color:#202326!important;
+}
+.service-options .service-option-bulk .service-option-copy small,
+.service-options .service-option-bulk .service-option-copy b,
+.service-options .service-option-bulk .service-option-copy em,
+.parts-search-page .service-options-search .service-option-bulk .service-option-copy small,
+.parts-search-page .service-options-search .service-option-bulk .service-option-copy b,
+.parts-search-page .service-options-search .service-option-bulk .service-option-copy em{
+  color:#202326!important;
+}
+.service-options .service-option-bulk .service-option-icon,
+.parts-search-page .service-options-search .service-option-bulk .service-option-icon{
+  background:#202326!important;color:#ffc400!important;
+}
+.service-options .service-option-bulk .service-option-action,
+.parts-search-page .service-options-search .service-option-bulk .service-option-action{
+  background:#202326!important;color:#ffc400!important;
+}
+.service-options .service-option-bulk .service-option-action b,
+.parts-search-page .service-options-search .service-option-bulk .service-option-action b{color:#ffc400!important}
+.service-options .service-option-bulk:hover,
+.parts-search-page .service-options-search .service-option-bulk:hover{
+  background:#f2bd00!important;border-color:#c99e00!important;
+}
