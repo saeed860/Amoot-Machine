@@ -1,0 +1,23 @@
+# Timken official family-image policy
+
+- Exact-SKU manufacturer images have priority and use `VERIFIED_EXACT_SKU`.
+- Official manufacturer family illustrations may be used only when the part is independently classified into the same bearing family and construction. Mark them `FAMILY_REPRESENTATIVE` and display **تصویر رسمی نمونه خانواده**.
+- A family image is illustrative, not an exact part photograph. Never infer dimensions, cage material, seals, fitment, condition, stock, or interchangeability from it.
+- Do not cross-apply between tapered, spherical, cylindrical, deep-groove, sealed/open, cage-material, or mounted-unit families.
+- Only reachable official manufacturer-domain assets are eligible. Supplier photos, unrelated thumbnails, and broken URLs are excluded.
+- Exact-SKU evidence may replace a family illustration only after review; never overwrite an existing non-empty image URL automatically.
+
+## Initial Timken asset allowlist
+
+| Asset | Family |
+|---|---|
+| `Timken_TRB_1ROWASSY_TS_32005X-90KA1-A.jpg` | Single-row tapered roller bearing TS |
+| `timken-ETP-cylindrical-roller-bearing-with-polymer-cage-NU216ETPC3-facing-left.jpg` | ETP polymer-cage cylindrical roller bearing |
+| `Single-Row-CRB-EJ-Steel-Cage-Product-Image.jpg` | EJ steel-cage cylindrical roller bearing |
+| `Timken_BB_DGBB_6000_open_6315-C3_Z17-A.jpg` | Open deep-groove ball bearing |
+| `Timken_BB_DGBB_6000_2RS_6205-2RS_Z17-A.jpg` | Sealed deep-groove ball bearing |
+| `Timken_SRB_Steel-EJW33.jpg` | Steel-cage spherical roller bearing EJW33 |
+| `Timken_SRB_Brass-EMW33.jpg` | Brass-cage spherical roller bearing EMW33 |
+| `Housed_Unit_U-Series_UCT305.JPG` | UCT take-up mounted bearing unit |
+
+Migration `20261205130000_add_timken_family_image_metadata.sql` annotates only rows already using these exact asset URLs. It does not change image URLs, prices, stock, fitment, or descriptions.

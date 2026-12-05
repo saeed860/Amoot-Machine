@@ -25,9 +25,14 @@ function card(p){
   const verificationStatus=String(p.verificationStatus||"").toUpperCase();
   const statusLabel=isProduct?"محصول فروشگاه":verificationStatus==="NEEDS_SERIAL_CHECK"?"نیازمند بررسی شماره سریال":verificationStatus==="REFERENCE"?"مرجع فنی ثبت‌شده":"اطلاعات در حال تکمیل";
   const statusDescription=isProduct?"این پارت‌نامبر در فهرست محصولات فعال فروشگاه ثبت شده است.":verificationStatus==="NEEDS_SERIAL_CHECK"?"اطلاعات این مدخل نیازمند بررسی شماره سریال است؛ سازگاری دستگاه هنوز تأیید نشده است.":"این مدخل مرجع فنی کاتالوگ است و به‌تنهایی به معنی موجودی یا تأیید سازگاری نیست.";
+  const imageMatchLevel=String(p.image_match_level||p.imageMatchLevel||"").toUpperCase();
+  const imageBadge=imageMatchLevel==="FAMILY_REPRESENTATIVE"
+    ?'<small class="image-evidence-badge" title="'+esc(p.image_source_note||p.imageSourceNote||"تصویر نمونه از خانواده محصول؛ عکس دقیق این پارت‌نامبر نیست.")+'">تصویر رسمی نمونه خانواده</small>'
+    :imageMatchLevel==="VERIFIED_EXACT_SKU"
+      ?'<small class="image-evidence-badge exact">تصویر تأییدشده پارت‌نامبر</small>':"";
   const image=p.imageUrl
-    ?'<img class="part-image" src="'+esc(p.imageUrl)+'" alt="تصویر مرجع '+esc(p.sku)+'" loading="lazy" referrerpolicy="no-referrer">'
-    :'<div class="part-image-placeholder">تصویر رسمی Cat<br>در دسترس نیست</div>';
+    ?'<div class="part-image-wrap"><img class="part-image" src="'+esc(p.imageUrl)+'" alt="تصویر مرجع '+esc(p.sku)+'" loading="lazy" referrerpolicy="no-referrer">'+imageBadge+'</div>'
+    :'<div class="part-image-placeholder">تصویر محصول<br>در دسترس نیست</div>';
   const modelList=p.compatibleModels||[];const models=modelList.length?modelList.slice(0,8).join("، ")+(modelList.length>8?" و "+faNum(modelList.length-8)+" مدل دیگر":""):(p.machineModel||"نیازمند بررسی سریال");
   const specs=Object.entries(p.specifications||{})
     .filter(([k,v])=>v!=null&&!/^cat_/i.test(k)&&!/(source|status|reviewed|evidence|compatibility_status)/i.test(k))
