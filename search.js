@@ -149,7 +149,7 @@ async function searchBatch(){
     $("#resultsList").querySelectorAll("img.part-image").forEach(img=>img.addEventListener("error",()=>{const f=document.createElement("div");f.className="part-image-placeholder";f.textContent="تصویر مرجع در دسترس نیست";img.replaceWith(f);},{once:true}));
     const quoteForm = document.createElement("form");
     quoteForm.id = "batchQuoteForm";
-    quoteForm.className = "batch-quote-form";
+    quoteForm.className = "batch-quote-form"+(plateOnlyMode?" plate-quote-form":"");
     quoteForm.innerHTML = '<div class="batch-quote-head"><div><b>'+(plateOnlyMode?"ثبت استعلام با عکس پلاک دستگاه":"ثبت یک‌جای استعلام این فهرست")+'</b><p>'+(plateOnlyMode?"تصویر پلاک و مشخصات دستگاه برای شناسایی قطعه به واحد فنی ارسال می‌شود.":"شماره‌های بررسی‌شده همراه اطلاعات دستگاه برای واحد فروش ارسال می‌شوند.")+'</p></div><span>'+(plateOnlyMode?"استعلام پلاک":faNum(queries.length)+" پارت‌نامبر")+'</span></div>'+
       '<div class="batch-quote-grid">'+
       '<label>نام و نام خانوادگی<input name="name" required minlength="2" maxlength="100" autocomplete="name"></label>'+
@@ -253,6 +253,6 @@ $("#resultsList").addEventListener("click",async e=>{
 const params=new URLSearchParams(location.search),initial=params.get("q"),mode=params.get("mode");
 prepareSearchOnly();
 if(mode==="bulk"){const panel=$("#batchPanel");panel.hidden=false;panel.style.display="block";$("#batchToggle").textContent="− بستن ورود گروهی";$("#batchNumbers").focus();}
-if(mode==="plate"){plateOnlyMode=true;searchBatch();}
+if(mode==="plate"){plateOnlyMode=true;document.body.classList.add("plate-mode");const intro=document.querySelector(".search-intro");if(intro){const title=intro.querySelector("h1"),copy=intro.querySelector("p");if(title)title.textContent="استعلام فنی با عکس پلاک دستگاه";if(copy)copy.textContent="اگر شماره فنی قطعه را نمی‌دانید، عکس واضح پلاک دستگاه یا موتور را ارسال کنید. واحد فنی آموت اطلاعات را بررسی می‌کند و برای شناسایی قطعه راهنمایی‌تان خواهد کرد.";}searchBatch();}
 if(initial){$("#partQuery").value=initial;searchPartNumber(initial);}
 })();

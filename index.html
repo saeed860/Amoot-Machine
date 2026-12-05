@@ -45,6 +45,24 @@
 <header class="header"><div class="wrap header-main"><a class="brand" href="#home"><span class="brand-mark"><img src="./assets/pwa-icon-512.svg?v=20261201transparent4" alt="نشان آموت ماشین"></span><span class="brand-name">آموت ماشین<small>AMOOT MACHINE</small></span></a><nav class="main-nav"><a class="selected" href="#home">خانه</a><a href="./parts/index.html">محصولات و کاتالوگ</a><a href="./search.html">جستجوی قطعات</a><a href="#catalog">دسته‌بندی‌ها</a><a href="./about.html">درباره ما</a><a href="#contact">تماس با ما</a></nav><form class="header-search" id="quickSearchForm" action="./search.html" method="get" role="search"><input id="search" name="q" type="search" autocomplete="off" placeholder="پارت‌نامبر، نام قطعه یا مدل موتور..." required><button type="submit" aria-label="جستجوی پارت‌نامبر">⌕</button><a class="search-mode-link" href="./search.html?mode=bulk" aria-label="ورود گروهی پارت‌نامبرها">گروهی</a><a class="search-mode-link plate" href="./search.html?mode=plate" aria-label="استعلام با عکس پلاک دستگاه">عکس پلاک</a></form><button class="category-entry" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">☰ دسته‌بندی محصولات</button><button class="hamb" aria-label="باز کردن منو" onclick="document.querySelector('.main-nav').classList.toggle('show')">☰</button></div></header>
 <main id="home">
 <section class="hero"><div class="hero-photo" id="heroPhoto" role="img" aria-label="ماشین‌آلات سنگین"></div><div class="hero-shade"></div><div class="wrap hero-content"><div class="hero-copy"><div class="eyebrow"><i></i> مرجع تخصصی قطعات ماشین‌آلات سنگین</div><h1>قطعات یدکی کاترپیلار و ماشین‌آلات سنگین<br><em>با استعلام تخصصی و تطبیق پارت‌نامبر</em></h1><p class="hero-tagline">قدرت ماشین‌آلات شما، با قطعات مطمئن</p><p>جستجو و تأمین قطعات یدکی ماشین‌آلات سنگین و راه‌سازی، موتورهای صنعتی و دریایی، ژنراتورها و تجهیزات صنعتی؛ با امکان جستجو بر اساس پارت‌نامبر، نام قطعه و مدل موتور.</p><div class="hero-points"><span>◆ جستجو با شماره فنی</span><span>◆ بررسی مدل و سریال</span><span>◆ استعلام شفاف</span></div><a class="hero-cta" href="./search.html">جستجوی قطعات <b>←</b></a></div></div><div class="hero-stripe"></div></section>
+<section class="plate-help-section" aria-labelledby="plateHelpTitle">
+  <div class="wrap">
+    <div class="plate-help-card">
+      <div class="plate-help-copy">
+        <span class="plate-help-kicker"><i></i> خدمات فنی آموت ماشین</span>
+        <h2 id="plateHelpTitle">شماره فنی قطعه را نمی‌دانید؟</h2>
+        <p>از پلاک مشخصات دستگاه یا موتور عکس بفرستید تا کارشناسان آموت اطلاعات دستگاه را بررسی و برای شناسایی قطعه راهنمایی‌تان کنند.</p>
+        <div class="plate-help-points"><span>۱. عکس واضح از پلاک</span><span>۲. ثبت مدل یا سریال در صورت دسترسی</span><span>۳. بررسی توسط واحد فنی</span></div>
+        <a class="plate-help-cta" href="./search.html?mode=plate">شروع استعلام با عکس پلاک <b aria-hidden="true">←</b></a>
+        <small>استخراج متن با OCR کمکی است و تأیید نهایی سازگاری با بررسی فنی انجام می‌شود.</small>
+      </div>
+      <div class="plate-help-visual" aria-hidden="true">
+        <div class="plate-visual-frame"><span class="plate-visual-label">MACHINE DATA</span><div class="plate-visual-lines"><i></i><i></i><i></i><i></i></div><b>MODEL · SERIAL · ARR.</b><span class="plate-visual-corner"></span></div>
+        <div class="plate-visual-scan"></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="category-section" id="catalog"><div class="wrap categories">
 <a class="cat" href="/parts/categories/filters.html" data-cat="فیلترها"><img src="./assets/cat-filters.jpg" alt="فیلترها"><span><b>فیلترها</b><small>هوا، روغن، سوخت، کابین و هیدرولیک</small></span><i>←</i></a>
 <a class="cat" href="/parts/categories/engine-generator.html" data-cat="موتور و ژنراتور"><img src="./assets/cat-engine.jpg" alt="موتور و ژنراتور"><span><b>موتور و ژنراتور</b><small>قطعات داخلی، سوخت‌رسانی و سرویس</small></span><i>←</i></a>
