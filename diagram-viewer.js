@@ -198,8 +198,10 @@ function filteredParts(){
  return parts.map((part,index)=>({part,index})).filter(({part})=>!query||norm([part.sku,part.name,part.sourceDocumentRef,part.arrangementNumber].join(" ")).includes(query));
 }
 function renderMapNodes(){
+ const stage=$("diagramCanvas").querySelector(".diagram-image-stage");
+ if(activeGroup?.ownedEntry){if(stage)renderOwnedHotspots(stage);return;}
  const host=$("diagramStructureNodes");
- if(!host){const stage=$("diagramCanvas").querySelector(".diagram-image-stage");if(stage)renderOwnedHotspots(stage);return;}
+ if(!host)return;
  host.replaceChildren();
  filteredParts().forEach(({part,index})=>{
   const b=document.createElement("button");b.type="button";b.className="diagram-structure-node";b.dataset.index=String(index);
