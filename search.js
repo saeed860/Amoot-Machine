@@ -190,7 +190,8 @@ async function searchBatch(){
   }finally{button.disabled=false;button.textContent=old;}
 }
 
-$("#batchToggle").addEventListener("click",()=>{const panel=$("#batchPanel"),open=panel.hidden;panel.hidden=!open;panel.style.display=open?"block":"none";$("#batchToggle").textContent=open?"− بستن ورود گروهی":"＋ ورود گروهی پارت‌نامبرها";});
+function setBatchPanel(open){const panel=$("#batchPanel"),toggle=$("#batchToggle"),action=toggle.querySelector(".service-option-action");panel.hidden=!open;panel.style.display=open?"block":"none";toggle.setAttribute("aria-expanded",String(open));toggle.classList.toggle("is-open",open);if(action)action.innerHTML=open?'بستن فهرست <b aria-hidden="true">↑</b>':'ورود فهرست <b aria-hidden="true">←</b>';}
+$("#batchToggle").addEventListener("click",()=>setBatchPanel($("#batchPanel").hidden));
 $("#batchFile").addEventListener("change",async event=>{
   const file=event.target.files?.[0];if(!file)return;
   if(file.size>256*1024){$("#searchStatus").hidden=false;$("#searchStatus").textContent="حجم فایل فهرست باید حداکثر ۲۵۶ کیلوبایت باشد.";event.target.value="";return;}
@@ -252,7 +253,7 @@ $("#resultsList").addEventListener("click",async e=>{
 });
 const params=new URLSearchParams(location.search),initial=params.get("q"),mode=params.get("mode");
 prepareSearchOnly();
-if(mode==="bulk"){const panel=$("#batchPanel");panel.hidden=false;panel.style.display="block";$("#batchToggle").textContent="− بستن ورود گروهی";$("#batchNumbers").focus();}
+if(mode==="bulk"){setBatchPanel(true);$("#batchNumbers").focus();}
 if(mode==="plate"){plateOnlyMode=true;document.body.classList.add("plate-mode");const intro=document.querySelector(".search-intro");if(intro){const title=intro.querySelector("h1"),copy=intro.querySelector("p");if(title)title.textContent="استعلام فنی با عکس پلاک دستگاه";if(copy)copy.textContent="اگر شماره فنی قطعه را نمی‌دانید، عکس واضح پلاک دستگاه یا موتور را ارسال کنید. واحد فنی آموت اطلاعات را بررسی می‌کند و برای شناسایی قطعه راهنمایی‌تان خواهد کرد.";}searchBatch();}
 if(initial){$("#partQuery").value=initial;searchPartNumber(initial);}
 })();

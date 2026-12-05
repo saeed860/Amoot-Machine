@@ -254,3 +254,13 @@
 .parts-search-page.plate-mode #runPlateOcr{display:inline-flex;align-items:center;min-height:34px;margin-top:8px;padding:0 12px;border:1px solid #d9bd5d;border-radius:5px;background:#fff8df;color:#665000;font:800 10px Estedad,Tahoma,sans-serif;cursor:pointer}.parts-search-page.plate-mode #runPlateOcr:hover{background:#ffefb3}.parts-search-page.plate-mode #plateOcrText{min-height:76px;margin-top:5px}
 .parts-search-page.plate-mode .batch-quote-actions{margin-top:18px;padding-top:14px;border-top:1px solid #edf0f1}.parts-search-page.plate-mode .batch-quote-actions button{min-height:44px;padding:0 22px;border:1px solid #202326;border-radius:6px;background:#202326;color:#ffc400;font:900 11px Estedad,Tahoma,sans-serif;transition:background .15s,color .15s}.parts-search-page.plate-mode .batch-quote-actions button:hover{border-color:#ffc400;background:#ffc400;color:#202326}.parts-search-page.plate-mode #batchQuoteFeedback{font-size:10px}.parts-search-page.plate-mode .search-help{border-right:4px solid #ffc400;background:#f7f8f8}
 @media(max-width:600px){.parts-search-page.plate-mode .batch-quote-form{padding:15px}.parts-search-page.plate-mode .batch-quote-head{flex-direction:column}.parts-search-page.plate-mode .batch-quote-head b{font-size:15px}.parts-search-page.plate-mode .batch-quote-grid{grid-template-columns:1fr}.parts-search-page.plate-mode .batch-quote-photo,.parts-search-page.plate-mode .batch-quote-notes{grid-column:1}.parts-search-page.plate-mode .batch-quote-actions{align-items:stretch}.parts-search-page.plate-mode .batch-quote-actions button{width:100%}}
+
+
+/* Same Amoot service cards inside the parts finder */
+.parts-search-page .service-options-search{margin-top:14px}
+.parts-search-page .service-options-search .service-option{min-height:112px}
+.parts-search-page .service-options-search .service-option-bulk{width:100%;font-family:inherit}
+.parts-search-page .service-options-search .service-option-bulk:focus-visible,.parts-search-page .service-options-search a:focus-visible{outline:3px solid #ffc400;outline-offset:3px}
+.parts-search-page .service-options-search .service-option-bulk[aria-expanded="true"]{border-color:#d8b42e;background:#fffdf5}
+.parts-search-page .service-options-note{margin:9px 2px 0}
+@media(max-width:720px){.parts-search-page .service-options-search{grid-template-columns:1fr}.parts-search-page .service-options-search .service-option{min-height:100px}}
