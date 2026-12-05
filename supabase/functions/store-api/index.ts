@@ -285,7 +285,8 @@ Deno.serve(async (req) => {
             applicationType:primary.applicationType && primary.applicationType !== "UNVERIFIED" ? primary.applicationType : secondary.applicationType ?? "UNVERIFIED",
             applicationEvidence:primary.applicationEvidence || secondary.applicationEvidence || null,
             applicationSourceUrl:primary.applicationSourceUrl || secondary.applicationSourceUrl || null,
-            imageUrl:primary.imageUrl || secondary.imageUrl || null,\n            imageMatchLevel:primary.imageMatchLevel || secondary.imageMatchLevel || null,\n            imageSourceNote:primary.imageSourceNote || secondary.imageSourceNote || null,
+            imageUrl:primary.imageUrl || secondary.imageUrl || null,
+            imageMatchLevel:primary.imageMatchLevel || secondary.imageMatchLevel || null,\n            imageSourceNote:primary.imageSourceNote || secondary.imageSourceNote || null,
             imageGallery:primary.imageGallery?.length ? primary.imageGallery : secondary.imageGallery ?? []
           });
         }
@@ -404,7 +405,8 @@ Deno.serve(async (req) => {
           applicationType: primary.applicationType && primary.applicationType !== "UNVERIFIED" ? primary.applicationType : secondary.applicationType ?? "UNVERIFIED",
           applicationEvidence: primary.applicationEvidence || secondary.applicationEvidence || null,
           applicationSourceUrl: primary.applicationSourceUrl || secondary.applicationSourceUrl || null,
-          imageUrl: primary.imageUrl || secondary.imageUrl || null,\n          imageMatchLevel: primary.imageMatchLevel || secondary.imageMatchLevel || null,\n          imageSourceNote: primary.imageSourceNote || secondary.imageSourceNote || null,
+          imageUrl: primary.imageUrl || secondary.imageUrl || null,
+          imageMatchLevel: primary.imageMatchLevel || secondary.imageMatchLevel || null,\n          imageSourceNote: primary.imageSourceNote || secondary.imageSourceNote || null,
           imageGallery: primary.imageGallery?.length ? primary.imageGallery : secondary.imageGallery ?? []
         });
       }
