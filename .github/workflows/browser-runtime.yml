@@ -643,7 +643,9 @@ jobs:
             if(mobile.documentWidth>mobile.viewportWidth||mobile.wrapperOverflowX!=='auto'||
                mobile.wrapperScrollWidth<=mobile.wrapperClientWidth||
                !mobile.adminFont.includes('Estedad')||
-               desktop.documentWidth>desktop.viewportWidth) {
+               desktop.documentWidth>desktop.viewportWidth||
+               desktop.wrapperScrollWidth>desktop.wrapperClientWidth+1||
+               desktop.tableWidth>desktop.wrapperClientWidth+1) {
               throw new Error('Admin quote responsive layout assertion failed: '+JSON.stringify(layoutChecks));
             }
             console.log(JSON.stringify({test:'admin-batch-quote-rendering',result,layoutChecks,errors},null,2));
