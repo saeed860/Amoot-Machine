@@ -1,4 +1,15 @@
 {
-  "version": 1,
+  "version": 2,
+  "schema": {
+    "assetPolicy": "Local original Amoot-created diagrams only",
+    "requiredAssetDirectory": "./assets/diagrams/amoot/",
+    "requiredAssetType": "ORIGINAL_AMOOT",
+    "requiredRightsStatus": "AMOOT_CREATED",
+    "requiredReviewStatus": "VERIFIED",
+    "requiredEvidenceRefs": true,
+    "serialMatching": "Exact normalized prefix match",
+    "requiredFields": ["id", "model", "group", "title", "serialPrefixes", "asset", "assetType", "rights", "review", "parts"],
+    "partFields": ["callout", "partNumber", "label", "x", "y"]
+  },
   "diagrams": []
 }
